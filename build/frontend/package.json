@@ -1,0 +1,43 @@
+{
+  "name": "pokevault",
+  "private": true,
+  "version": "1.57.9",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check:translations": "node scripts/check-translations.mjs",
+    "preview": "vite preview",
+    "test": "npm run check:translations && node --test scripts/translation-validation.test.mjs scripts/configure-public-mode.test.mjs scripts/deployment.test.mjs && vitest run src",
+    "test:visual": "playwright test",
+    "test:visual:webkit": "playwright test --config=playwright.webkit.config.js",
+    "test:visual:mobile-webkit": "playwright test --config=playwright.mobile-webkit.config.js",
+    "test:visual:update": "playwright test --update-snapshots",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.18.0",
+    "axios": "^1.20.0",
+    "clsx": "^2.1.0",
+    "date-fns": "^3.3.1",
+    "jspdf": "4.2.1",
+    "lucide-react": "^0.323.0",
+    "qrcode": "1.5.4",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^7.18.2",
+    "recharts": "^2.12.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^6.0.2",
+    "jsqr": "1.4.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.5",
+    "vitest": "^4.1.12"
+  }
+}

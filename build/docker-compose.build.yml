@@ -1,0 +1,8 @@
+# Optional source-build overlay. Paths resolve from the root Compose file.
+# From the deployment directory:
+# docker compose -f docker-compose.yml -f build/docker-compose.build.yml up -d --build
+services:
+  app:
+    build:
+      context: ./build
+      dockerfile: Dockerfile

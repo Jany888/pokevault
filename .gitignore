@@ -1,0 +1,93 @@
+# Runtime data, databases, backups, and SQLite sidecars
+data/
+db/
+backups/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.sql.gz
+*.sqlite-journal
+*.db-journal
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Reviewed, bundled source fixtures (not runtime data)
+!/build/backend/data/
+/build/backend/data/*
+!/build/backend/data/pokedex.json
+!/build/backend/data/pricecharting-artwork-index.json
+!/build/backend/data/pricecharting-prices.json
+
+# Environment files: only placeholder examples/samples belong in Git
+.env*
+!.env.example
+!.env.sample
+
+# Local Compose configuration (keep base files and source-build overlay)
+docker-compose.override.yml
+compose.override.yml
+*.local.yml
+
+# Dependencies and Python-generated files
+node_modules/
+venv/
+.venv/
+__pycache__/
+vendor/
+target/
+*.py[cod]
+*.egg
+*.egg-info/
+.Python
+
+# Bundled frontend source, not a dependency installation
+!/build/frontend/src/vendor/
+!/build/frontend/src/vendor/**
+
+# Caches, logs, coverage, and test reports
+.cache/
+*.log
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tsbuildinfo
+.coverage
+.coverage.*
+htmlcov/
+.nyc_output/
+.vite/
+.vitest/
+playwright-report/
+blob-report/
+test-results/
+test-results-*/
+
+# Generated builds; build/ is deliberately NOT ignored: it contains source
+dist/
+out/
+.next/
+.nuxt/
+.turbo/
+.parcel-cache/
+!/build/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*.swo
+*~
+
+# Explicitly preserve repository configuration and source-build configuration
+!docker-compose.yml
+!compose.yml
+!/build/docker-compose.build.yml

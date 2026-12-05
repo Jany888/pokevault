@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+# build/ contains application source in this repository; keep it trackable.
+*.egg
+.env*
+!.env.example
+!.env.sample
+.venv
+venv/
+node_modules/
+*.log
+frontend/playwright-report/
+frontend/test-results/
+frontend/test-results-webkit/
+
+# Local persistent data / caches
+/data/
+/backups/
+/db/
+backend/data/db/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+
+# Generated JWT signing key (never commit)
+backend/data/auth/
+data/auth/

@@ -1,0 +1,77 @@
+# Run from this directory. Normal startup needs no source files:
+#   docker compose up -d
+#
+# First build / source update (before removing build/):
+#   docker compose -f docker-compose.yml -f build/docker-compose.build.yml up -d --build
+#
+# After a successful build, build/ is optional. Keep this file, .env, db/, data/,
+# backups/, and the Docker image pokevault:local. Do not prune that image.
+# To move to another Docker host, save/load the image as well as copying data:
+#   docker image save -o data/pokevault-image.tar pokevault:local ghcr.io/flaresolverr/flaresolverr:v3.5.2
+#   docker image load -i data/pokevault-image.tar
+# Stop the app before copying the complete db/, data/, and backups/ directories.
+# Keep runtime identity independent of the deployment folder name.
+name: pokevault
+
+services:
+  app:
+    image: pokevault:local
+    pull_policy: never
+    container_name: pokevault
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 60s
+    environment:
+      DATABASE_URL: sqlite:////app/db/pokevault.sqlite3
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-latest}
+      GEMINI_ALLOWED_MODELS: ${GEMINI_ALLOWED_MODELS:-}
+      OPENAI_SCANNER_ENABLED: ${OPENAI_SCANNER_ENABLED:-false}
+      OPENAI_PROVIDER_LABEL: ${OPENAI_PROVIDER_LABEL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.6-luna}
+      OPENAI_ALLOWED_MODELS: ${OPENAI_ALLOWED_MODELS:-}
+      OPENAI_API_KEY_REQUIRED: ${OPENAI_API_KEY_REQUIRED:-}
+      TCGDEX_SYNC_LANGUAGES: ${TCGDEX_SYNC_LANGUAGES:-en}
+      PRICECHARTING_FLARESOLVERR_URL: ${PRICECHARTING_FLARESOLVERR_URL-http://flaresolverr:8191/v1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      PRE_UPGRADE_BACKUP_ENABLED: ${PRE_UPGRADE_BACKUP_ENABLED:-true}
+      PRE_UPGRADE_BACKUP_REQUIRED: ${PRE_UPGRADE_BACKUP_REQUIRED:-true}
+      PRE_UPGRADE_BACKUP_KEEP: ${PRE_UPGRADE_BACKUP_KEEP:-10}
+      POKEDEX_IMAGE_CACHE_DIR: /app/data/pokedex-images
+      CARD_IMAGE_CACHE_DIR: /app/data/card-images
+      SCAN_UPLOAD_DIR: /app/data/scan-uploads
+      SCAN_TRACE_DIR: ${SCAN_TRACE_DIR:-}
+      SCAN_TRACE_STORAGE_DIR: /app/data/scan-traces
+      FETCH_LOG_PATH: /app/data/fetch-logs/failures.jsonl
+      DEBUG_LOG_PATH: /app/data/logs/pokevault-debug.log
+    # Lets OPENAI_BASE_URL reach a model running on the Docker host. Automatic on
+    # Docker Desktop, but Linux Docker Engine needs it stated.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - type: bind
+        source: ${DB_FOLDER:-./db}
+        target: /app/db
+      - ./backups:/app/backups
+      # Mount the parent too, so startup can repair its permissions as well.
+      - ./data:/app/data
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+  # Used only after a PriceCharting Cloudflare challenge. No public host port.
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:v3.5.2
+    restart: unless-stopped
+    init: true
+    environment:
+      LOG_LEVEL: warn
+      LOG_HTML: "false"
+    shm_size: 256m
+    tmpfs:
+      - /tmp:size=256M,mode=1777
