@@ -64,6 +64,9 @@ CSS tokens and tests. Include a style/support/verification matrix in the result.
    This is required before completion: run `design:generate`, `design:check`
    and `test:design`; compare admin/guest without losing the review position.
    If blocked, explicitly report the preview as stale/unverified.
+   Keep README images current too: `docs:screenshots` wraps preview generation
+   and image capture; `docs:screenshots:check` validates both. Follow the
+   [screenshot skill](../skills/readme-screenshots/SKILL.md).
 5. Add meaningful acceptance/regression tests, including per-style differences.
    Run focused checks from [skills/testing.md](../skills/testing.md).
 6. Propose a version based on the change set; update synchronized version files

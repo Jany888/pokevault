@@ -173,3 +173,16 @@ including first starting as a guest, and retained routes/scroll/counter state.
 
 This catalog is contributor documentation/tooling, not a new production route;
 it does not itself require an application release bump or deployment.
+
+## README images
+
+The [root README](../../README.md) shows actual Home, Binders and Settings page
+captures from this offline UI, using default-style administrator demo data.
+Refresh them after design changes with `npm run docs:screenshots` from the
+frontend directory; this regenerates the reference before capture. The stable
+PNGs and source/capture/image hashes live in [images/](images/).
+
+`npm run docs:screenshots:check` verifies reference freshness, image hashes,
+dimensions and README links without a browser. Normal `npm test` invokes this
+combined guard, which includes `design:check`. A UI task is not complete with
+stale images; follow the [screenshot skill](../../.github/skills/readme-screenshots/SKILL.md).

@@ -1,8 +1,9 @@
 # PokeVault
 
-![Version](https://img.shields.io/badge/version-v1.0.0-red)
+For the short introduction, build/run commands and UI screenshots, start with the
+[repository README](../README.md). This page contains the detailed operating guide.
 
-**Current version:** `v1.0.0`
+![Version](https://img.shields.io/badge/version-v1.0.0-red)
 
 A self-hosted Pokemon card checklist app with official set Collections, custom
 Binders, and Decks. The website is English-only; card languages remain
@@ -601,7 +602,6 @@ error rather than being reset.
 - [Shopping cart, session behavior, and downloadable QR codes](docs/SHOPPING_CART.md)
 - [Deployment, recovery, and container verification](docs/DEPLOYMENT.md)
 - [Website versus card/scanner languages](docs/TRANSLATING.md)
-
 
 November 28 update: card views support long-press multi-selection and scoped
 bulk actions, with themed selection buttons and loading spinners. An offline,

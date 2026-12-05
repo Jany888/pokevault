@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "sourceHash": "573dc2e914b38c3f44a4039242e0ea377a68d546ac0aae7c3da44084deb94eba",
+  "specHash": "895d25f497af8d5bcf63c497cf9e02faf8d7591ee2e1d2b68d7be682fa423641",
+  "renderer": "158.0.8127.38",
+  "role": "admin",
+  "style": "default",
+  "data": "offline demo fixtures",
+  "images": [
+    {
+      "file": "homepage.png",
+      "designId": "DS-VIEW-HOME",
+      "route": "/",
+      "width": 1440,
+      "height": 1413,
+      "fullPage": true,
+      "sha256": "dea6740064a61b8498f30e3380c73cd3213459ee6c427ed0a1e59e8f95c5b78d"
+    },
+    {
+      "file": "binders.png",
+      "designId": "DS-VIEW-BINDERS",
+      "route": "/binders",
+      "width": 1440,
+      "height": 820,
+      "fullPage": false,
+      "sha256": "e13dd7fcec7f96d9ce3c1c9ddeee588bc51aba6098dcb031081bf1168eaba786"
+    },
+    {
+      "file": "settings.png",
+      "designId": "DS-VIEW-SETTINGS",
+      "route": "/settings",
+      "width": 1440,
+      "height": 1040,
+      "fullPage": false,
+      "sha256": "af154faf5f18f01d30d985cc5e84958fbe8651aa27ca2af90f653e02ace4f5b5"
+    }
+  ]
+}

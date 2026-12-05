@@ -120,6 +120,11 @@ These are mandatory for **every** UI/design change, whether a feature, bugfix or
 refactor. Do not finish with a stale artifact or merely promise to regenerate
 later. The normal `npm test` includes `design:check` as an automated guard.
 
+Also refresh [README images](../readme-screenshots/SKILL.md) for UI changes.
+`npm run docs:screenshots` wraps reference generation plus actual-page captures;
+`npm run docs:screenshots:check` wraps `design:check` plus image/manifest validation.
+Normal `npm test` reaches both freshness checks through this combined guard.
+
 Generation compiles existing project CSS/themes, renders shared primitives with
 demo-only contexts, parses all source JSX and updates the HTML/index. It requires
 the frontend's locked development dependencies and compatible Node, not a backend.

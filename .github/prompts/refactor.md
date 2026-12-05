@@ -21,6 +21,8 @@ Read [AGENTS.md](../AGENTS.md) and the relevant [skill docs](../skills/).
    If rendered UI/design changes, update the affected preview/demo and run
    `design:generate`, `design:check` and `test:design` before completion; preserve
    stable IDs and in-place admin/guest comparison. Report blocked checks.
+   Keep README images matched to the changed UI using
+   [README screenshot maintenance](../skills/readme-screenshots/SKILL.md).
 6. Report structural changes, preserved invariants, verification results and any
    remaining risks. Treat intentional behavior changes as separate feature work.
 

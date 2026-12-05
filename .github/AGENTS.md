@@ -26,6 +26,7 @@ unrelated work.
 | [build/backend/data/](../build/backend/data/) | Legacy bundled JSON fixtures plus ignored local database storage |
 | [build/scripts/](../build/scripts/), [build/backend/scripts/](../build/backend/scripts/) | Existing automation and maintenance scripts |
 | [build/docs/](../build/docs/) | Architecture and domain documentation |
+| [build/docs/images/](../build/docs/images/) | Source-backed README screenshots and freshness manifest |
 | [.github/prompts/](prompts/), [.github/skills/](skills/) | Reusable task templates and focused contributor guidance |
 | [docker-compose.yml](../docker-compose.yml) | Tracked base local deployment configuration |
 | [data/](../data/), [db/](../db/), [backups/](../backups/) | Private runtime files; never commit |
@@ -70,6 +71,7 @@ when it is not listed in a client's installed skill catalog.
 | Files, behavior, commands, settings, or architecture change | [Documentation](skills/documentation/SKILL.md): update affected product docs, AI guide, prompts and skill docs in the same change |
 | Adding/changing external fetches or diagnosing blocked pages | [FlareSolverr](skills/flaresolverr/SKILL.md): choose the existing direct transport or bounded browser fallback appropriately |
 | Implementing or changing UI / new features | [Design reference](skills/design-reference/SKILL.md): review existing designs by stable ID, inspect their source, reuse components/tokens, and regenerate the catalog for UI changes |
+| README UI images or any UI/design change | [README screenshots](skills/readme-screenshots/SKILL.md): regenerate source-backed Home/Binders/Settings images and verify the combined preview/image freshness guard |
 
 Initialize the PR description at the start of an editing task and reconcile it
 before finishing. Keep one current change-set summary, not a growing history of
@@ -128,11 +130,12 @@ Do not start the app against the user's live database just to verify a code edit
 - **A UI/design change is not complete until the design preview is updated.**
   This applies to features, bugfixes and refactors that change markup, layout,
   components, states, role visibility, styles/tokens or visible copy. Update the
-  relevant page/demo/fixture, run `npm run design:generate`, `npm run design:check`
+  relevant page/demo/fixture, run `npm run docs:screenshots` (regenerates the UI
+  reference and README images), `npm run docs:screenshots:check` (checks both)
   and `npm run test:design` from the frontend directory, and review both roles
   and every affected style. Preserve IDs and role-comparison position. Report a
   blocked preview/check explicitly rather than calling stale previews complete.
-  The normal `npm test` command also rejects stale generated previews.
+  The normal `npm test` command also rejects stale generated previews/images.
 - Place tests beside frontend source or in existing browser/backend test
   directories. Prefer focused regression coverage over broad unrelated changes.
 - Document schema evolution explicitly; see [skills/database.md](skills/database.md).

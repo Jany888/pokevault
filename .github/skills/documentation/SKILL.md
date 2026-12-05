@@ -20,6 +20,12 @@ the relevant admin/guest states and styles. The normal frontend `npm test` also
 runs the stale-preview guard. If tools/checks are unavailable, report the preview
 as blocked/unverified instead of claiming the UI task is fully verified.
 
+Keep the concise root README linked to the detailed guide and interactive UI
+reference. For UI/design changes, also follow [README screenshots](../readme-screenshots/SKILL.md):
+`docs:screenshots` regenerates the reference and the three source-backed images;
+`docs:screenshots:check` validates both. Do not leave README images stale or
+replace user edits to the detailed guide as part of routine screenshot maintenance.
+
 ## Find impacted guidance from the actual diff
 
 Read the relevant code, schemas/configuration and tests first. Search for old

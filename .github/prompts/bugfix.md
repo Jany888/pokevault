@@ -22,6 +22,8 @@ Read [AGENTS.md](../AGENTS.md), [styles](../skills/styles.md), and
    If the fix changes any UI/design, update its preview/demo in the same task and
    run `npm run design:generate`, `npm run design:check` and `npm run test:design`
    from the frontend directory. A stale preview is not a completed UI fix.
+   Refresh README images through [the screenshot skill](../skills/readme-screenshots/SKILL.md)
+   (`docs:screenshots` / `docs:screenshots:check`) when the UI changes.
 6. Report cause, fix, regression evidence, style coverage, and unverified cases.
    Do not claim checks that were not run.
 

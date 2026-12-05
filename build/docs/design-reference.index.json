@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "version": "1.0.0",
-  "sourceHash": "d1728c54a96a2c1911b47793d7c7773fa6b8c930966a7a0bc48162e3f5795558",
+  "sourceHash": "573dc2e914b38c3f44a4039242e0ea377a68d546ac0aae7c3da44084deb94eba",
   "sourceHashes": {
     "build/VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
     "build/frontend/package-lock.json": "8e9c205e56121362105ecc86cebac2f306617f0a53986104af0c20637955175f",
-    "build/frontend/package.json": "7e13bbea4b4ca2b0312aa977ede4faa27546c60039ca194a9906f28776c4361f",
+    "build/frontend/package.json": "ba1d7ad029e81a4c97a51144037fb5dae1f5ac3e45a8d958966308bb7f28c5df",
     "build/frontend/public/fonts/inter.css": "f0237225a4034ca3bda59fea21cb35a67e2ab486bba9e312ddc3c7653dbb25af",
     "build/frontend/public/pokeball.svg": "d0ed1c9f20623c3662bc64bdbc8f2d7136c57416b80d7d1f0b53e9ed6c1ec547",
     "build/frontend/scripts/design-reference/catalog.css": "b994635a0556a79ac3a25cab6e7260101f622cd93295054d9c3faa3b6a624bca",

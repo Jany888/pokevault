@@ -57,6 +57,12 @@ comparison space, retained counter state, nested scroll and navigated routes,
 including role switches inside the larger page preview. Normal `npm test` runs
 `design:check`; any UI change must regenerate the preview before that guard passes.
 
+README image maintenance uses `npm run docs:screenshots` and
+`npm run docs:screenshots:check`. The update captures actual offline pages with
+demo data; the check invokes `design:check` and validates image/source hashes,
+dimensions and README links without launching a browser. Normal `npm test`
+uses this combined guard. See [the screenshot skill](readme-screenshots/SKILL.md).
+
 ## Backend (working directory: [build/backend/](../../build/backend/))
 
 Use Python 3.11 as in the Docker image, in a dedicated ignored virtualenv:
