@@ -1,0 +1,14 @@
+const placeholder = '<p class="ref-live-loading">Loading the actual page component with demo data…</p>'
+const previews = { admin: placeholder, guest: placeholder }
+export const pageSpecifications = [
+  { id: 'DS-VIEW-HOME', title: 'Home / portfolio overview', file: 'src/components/checklists/ChecklistHome.jsx', livePage: '/', roles: ['admin', 'guest'], description: 'The actual Home component, including Collections, Binders, Decks, Graded Collection, Saved views, Shopping cart, Card Search, Custom Entries, Pokedex and Trades tiles. Guest tiles follow the source role/visibility rules.' },
+  { id: 'DS-VIEW-BINDERS', title: 'Binders overview and binder details', file: 'src/components/checklists/ChecklistManager.jsx', livePage: '/binders', roles: ['admin', 'guest'], description: 'Actual binder tiles, progress, prices and guest-visibility controls. Open a binder, change quantities, add cards, or create a demo binder. Guests see only published binders.' },
+  { id: 'DS-VIEW-DECKS', title: 'Decks overview and deck details', file: 'src/components/checklists/ChecklistManager.jsx', livePage: '/decks', roles: ['admin'], description: 'Actual deck list, format/size controls and deck contents. New Deck opens the source form; saved changes stay in memory only.' },
+  { id: 'DS-VIEW-CUSTOM-ENTRIES', title: 'Custom Entries and the creation flow', file: 'src/components/checklists/ChecklistManager.jsx', livePage: '/custom-entries', roles: ['admin'], description: 'Actual Custom Entries page. New Custom Variant opens the real card picker, followed by the name/manual-price form. Saving adds a demo custom entry; editing/deleting is also local only.' },
+  { id: 'DS-VIEW-SETTINGS', title: 'Settings: tabs, styles and controls', file: 'src/pages/Settings.jsx', livePage: '/settings', roles: ['admin'], description: 'The actual Settings component: switch tabs, change the theme/currency and toggle supported settings. Everything uses in-memory adapters; external sync, restore, downloads and device operations are not run.' },
+  { id: 'DS-VIEW-COLLECTION', title: 'Collection / binder view', file: 'src/components/checklists/ChecklistPage.jsx', livePage: '/binders/1', roles: ['admin', 'guest'], description: 'The real binder detail page with per-variant cards, ownership borders, quantities, filters, add-card actions and role-dependent editing.' },
+  { id: 'DS-WINDOW-ADD-CARDS', title: 'Add cards: catalogue and variant selection', file: 'src/components/checklists/CataloguePicker.jsx', liveWindow: 'catalogue', roles: ['admin'], description: 'Open the actual Add Cards window for the demo binder. Search, select cards, open variant choices and add them to the in-memory binder.' },
+]
+export function makePageFixtures() {
+  return pageSpecifications.map(item => ({ group: item.liveWindow ? 'Card windows' : 'Pages & flows', fidelity: 'Interactive source component', layout: 'wide', reviewGroup: 'combined', ...item, preview: previews }))
+}

@@ -9,6 +9,17 @@
 Read [AGENTS.md](../AGENTS.md). Locate the existing frontend/backend code and
 tests under [build/](../../build/); keep unrelated changes untouched.
 
+## Reuse the existing designs
+
+Read the [design-reference skill](../skills/design-reference/SKILL.md) before
+implementing UI. Review the [HTML catalog](../../build/docs/design-reference.html)
+or [machine-readable source index](../../build/docs/design-reference.index.json),
+choose the existing design/component IDs to reuse, and note the relevant admin/
+guest context and styles. Honor any IDs supplied by the user. Inspect the mapped
+source implementation and import its shared component instead of copying generated
+preview HTML. If no existing pattern fits, show the nearest options and clarify
+the material visual/behavioral difference before inventing a new design.
+
 ## Clarify gray areas
 
 Before implementation, identify missing decisions about observable behavior,
@@ -48,6 +59,11 @@ CSS tokens and tests. Include a style/support/verification matrix in the result.
    product docs and affected AI instructions/prompts/skills together. Theme
    renames must also update the styles skill. For external fetches, consult
    [FlareSolverr](../skills/flaresolverr/SKILL.md) and reuse existing transports.
+   For UI changes, regenerate/check the design reference and add a curated
+   fixture when introducing a genuinely new design. Preserve existing IDs.
+   This is required before completion: run `design:generate`, `design:check`
+   and `test:design`; compare admin/guest without losing the review position.
+   If blocked, explicitly report the preview as stale/unverified.
 5. Add meaningful acceptance/regression tests, including per-style differences.
    Run focused checks from [skills/testing.md](../skills/testing.md).
 6. Propose a version based on the change set; update synchronized version files

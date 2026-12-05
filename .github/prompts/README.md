@@ -18,3 +18,7 @@ Change-producing tasks also use [versioning](../skills/versioning/SKILL.md) and
 [documentation maintenance](../skills/documentation/SKILL.md). Fetch-related
 work uses [FlareSolverr guidance](../skills/flaresolverr/SKILL.md). Keep the
 fixed-name [PR description](../PR_DESCRIPTION.md) ready to paste into a PR.
+
+UI work first consults the [design-reference skill](../skills/design-reference/SKILL.md)
+and [design catalog](../../build/docs/design-reference.html). Include design IDs
+in feature requests so a reviewer and agent can discuss the same exact example.

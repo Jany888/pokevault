@@ -18,6 +18,9 @@ Read [AGENTS.md](../AGENTS.md) and the relevant [skill docs](../skills/).
    paths, conventions or instructions change. Use [versioning](../skills/versioning/SKILL.md)
    for the fixed [PR description](../PR_DESCRIPTION.md) and version decision;
    a behavior-preserving refactor does not automatically require a release bump.
+   If rendered UI/design changes, update the affected preview/demo and run
+   `design:generate`, `design:check` and `test:design` before completion; preserve
+   stable IDs and in-place admin/guest comparison. Report blocked checks.
 6. Report structural changes, preserved invariants, verification results and any
    remaining risks. Treat intentional behavior changes as separate feature work.
 

@@ -25,16 +25,45 @@ Maintain **`.github/PR_DESCRIPTION.md`**. Do not generate dated/versioned summar
 filenames or a second changelog for the same purpose. Apply these rules to
 editing tasks, not read-only reviews or advice:
 
-| State at task start | Required handling |
-| --- | --- |
-| Clean worktree | Initialize the summary for the new change set before edits; if a prior PR's summary exists, start fresh rather than carry shipped changes forward. Append/reconcile actual changes as work proceeds. |
-| Dirty worktree and summary missing | Create it and describe the relevant existing changes that can be verified; explicitly exclude unrelated/unknown work. |
-| Dirty worktree and summary present | Keep the current change-set summary. Correct existing entries when behavior changes, append genuinely new changes, and remove entries for reverted work. Preserve unrelated user-authored notes. |
+**Only replace/reinitialize an existing PR description when the checked-out
+branch is exactly `main`, and a genuinely new change set is being started.**
+Being clean or keeping the same version is not a PR boundary. On every other
+branch, preserve the accumulated description and reconcile/append changes,
+including changes already committed on that branch. Treat detached HEAD or an
+unknown branch conservatively: preserve the existing summary.
 
-For this decision, inspect both index and worktree changes. A previously changed
-summary by itself does not make an otherwise clean worktree a continuing code
-change set. Do not reset a summary midway through the same active task. Ask if
-the user identifies a new PR despite an existing dirty worktree.
+Before deciding, inspect the branch and local history as well as the worktree:
+
+```sh
+git branch --show-current
+git status --short --branch
+git log --oneline main..HEAD
+```
+
+The final command assumes local `main` exists. Use the known local target/base
+reference when it does not; do not fetch or invent a base just to reset notes.
+Inspect the cumulative target-to-HEAD diff plus staged/unstaged/untracked work.
+Ahead-of-target commits are still part of the pending PR even if the working
+directory is clean or the branch is up to date with its own remote.
+
+| Branch / state at task start | Required handling |
+| --- | --- |
+| Any branch, summary missing | Create it from verified cumulative branch commits and current work; explicitly exclude unrelated/unknown changes. |
+| `main`, clean, starting a confirmed new change set | May initialize a fresh summary instead of carrying a completed PR's notes forward. Preserve notes if commits/release context show work is still pending. |
+| `main`, dirty or continuing pending work | Keep/reconcile the existing summary; append new changes without discarding valid prior entries. |
+| Any non-`main` branch, clean or dirty | Never replace/reset the existing summary. Preserve committed and uncommitted PR entries; correct changed/reverted items and append new ones. |
+| Detached HEAD, unknown branch/base or uncertain PR boundary | Preserve the summary; clarify only if needed rather than guessing that work has shipped. |
+
+Read the summary from disk even if Git ignores it (as this repository currently
+does): its absence from `git status` does not mean it is missing or disposable.
+Do not reset it midway through a task. Preserve user-authored notes and valid
+earlier changes; remove entries only when the corresponding work is actually
+reverted, superseded or outside the verified PR scope, not merely committed.
+
+Example: on `dev` with a clean worktree, unchanged version `1.0.0`, and an
+`AI integration` commit ahead of `main`, keep the AI-integration description and
+append the design-catalog work. Neither committing nor an unchanged version
+means the earlier work was merged/released.
 
 Use the existing summary's structure when useful. Otherwise include: summary,
 scope/base revision when known, baseline/proposed version and rationale,

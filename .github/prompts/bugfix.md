@@ -19,6 +19,9 @@ Read [AGENTS.md](../AGENTS.md), [styles](../skills/styles.md), and
    for affected docs and AI instructions. Use [versioning](../skills/versioning/SKILL.md)
    to initialize/update the fixed [PR description](../PR_DESCRIPTION.md), propose
    the appropriate version, and avoid duplicate bumps.
+   If the fix changes any UI/design, update its preview/demo in the same task and
+   run `npm run design:generate`, `npm run design:check` and `npm run test:design`
+   from the frontend directory. A stale preview is not a completed UI fix.
 6. Report cause, fix, regression evidence, style coverage, and unverified cases.
    Do not claim checks that were not run.
 

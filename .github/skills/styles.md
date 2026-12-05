@@ -57,3 +57,13 @@ explicitly; do not silently test only the default style.
 Treat theme renames, additions/removals and persistence changes as documentation
 changes too: refresh this table, source links, examples, affected prompts and any
 theme counts in the AI guide using [documentation maintenance](documentation/SKILL.md).
+
+Use the [design catalog](../../build/docs/design-reference.html) to review all
+styles against existing patterns. It reads the theme list and CSS from source;
+regenerate it when those change, following [design-reference guidance](design-reference/SKILL.md).
+Catalog snapshots do not replace behavioral tests of the live settings selector.
+
+Checklist ownership borders are semantic across every style: missing is red,
+partly owned is orange, and owned is green. Review `DS-CARD-OWNERSHIP-STATES` in
+the catalog. Available copies in another list are a separate hint, and the shared
+card frame's data/price/artwork fallback colors are not ownership indicators.

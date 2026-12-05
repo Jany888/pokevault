@@ -7,7 +7,7 @@ AI guidance is maintained under [.github/](.github/):
 
 - [Task prompt templates](.github/prompts/README.md)
 - [Focused skill docs](.github/skills/)
-- [Repository hygiene audit and cleanup proposal](.github/REPO_HYGIENE.md)
+- [Design-reference skill](.github/skills/design-reference/SKILL.md)
 
 This root file is only the entrypoint for agents; keep the full guidance in
 `.github/AGENTS.md` rather than duplicating it here.

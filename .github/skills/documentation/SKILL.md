@@ -11,6 +11,15 @@ When files change, check what those changes invalidate and update affected
 guidance in the same task. Do not rewrite every document for an unrelated edit.
 Read-only review requests report drift rather than fixing files.
 
+For **any UI/design change**, maintaining the design preview is a required part
+of completion, not optional documentation follow-up. This includes bugfixes,
+refactors, visible copy, role/layout changes, interactive states, themes and CSS
+tokens. Update the actual page/demo or curated fixture as needed, regenerate the
+HTML/index/ID registry, run `design:check` and `test:design`, and visually review
+the relevant admin/guest states and styles. The normal frontend `npm test` also
+runs the stale-preview guard. If tools/checks are unavailable, report the preview
+as blocked/unverified instead of claiming the UI task is fully verified.
+
 ## Find impacted guidance from the actual diff
 
 Read the relevant code, schemas/configuration and tests first. Search for old
@@ -23,6 +32,7 @@ check found no required update instead of inventing busywork.
 | Changed source or contract | Check/update |
 | --- | --- |
 | Theme IDs, labels, count, CSS tokens, persistence or settings | [Styles skill](../styles.md), AI guide theme references, feature prompt assumptions, frontend/settings docs and per-style tests |
+| UI markup, components, roles, routes or design tokens | [Design-reference skill](../design-reference/SKILL.md), HTML/source-index regeneration, stable ID registry and any affected curated examples |
 | API, schema, user-visible behavior or permissions | Relevant product docs, examples, acceptance criteria and API/test guidance |
 | Paths, modules or folder layout | AI guide folder map, prompt/skill source links, imports/commands shown in docs |
 | Test/build/install commands or dependencies | [Testing skill](../testing.md), AI guide commands and relevant prompts |

@@ -69,10 +69,16 @@ when it is not listed in a client's installed skill catalog.
 | Starting and completing a change-producing task | [Versioning](skills/versioning/SKILL.md): propose a justified version, update it when no other mechanism owns the bump, and maintain the fixed-name [PR description](PR_DESCRIPTION.md) |
 | Files, behavior, commands, settings, or architecture change | [Documentation](skills/documentation/SKILL.md): update affected product docs, AI guide, prompts and skill docs in the same change |
 | Adding/changing external fetches or diagnosing blocked pages | [FlareSolverr](skills/flaresolverr/SKILL.md): choose the existing direct transport or bounded browser fallback appropriately |
+| Implementing or changing UI / new features | [Design reference](skills/design-reference/SKILL.md): review existing designs by stable ID, inspect their source, reuse components/tokens, and regenerate the catalog for UI changes |
 
 Initialize the PR description at the start of an editing task and reconcile it
 before finishing. Keep one current change-set summary, not a growing history of
-old PRs. Do not repeatedly bump a version as work continues in the same PR.
+old PRs. Replace/reinitialize an existing summary only on `main` when starting a
+confirmed new change set. On other branches, preserve accumulated committed and
+uncommitted PR changes and reconcile/append; a clean worktree or unchanged version
+does not mean earlier branch commits have shipped. Follow the versioning skill's
+branch/base checks before deciding. Do not repeatedly bump a version as work
+continues in the same PR.
 Read-only reviews and advice do not create summaries or mutate version files.
 The presence of local bump scripts is not proof of automatic release automation.
 
@@ -87,7 +93,7 @@ Run root Docker commands from the repository root. Run frontend commands from
 | Frontend install | `npm ci` |
 | Frontend dev | `npm run dev` (Vite proxies `/api` to port 8000) |
 | Frontend build | `npm run build` |
-| Frontend checks/tests | `npm test` (translation validation, Node tests, Vitest) |
+| Frontend checks/tests | `npm test` (translations, stale-preview guard, Node tests, Vitest) |
 | Focused frontend unit tests | `npx vitest run src/path/to/file.test.js` |
 | Browser tests | `npx playwright install chromium`, then `npm run test:visual` |
 | WebKit tests | Install WebKit, then `npm run test:visual:webkit` or `npm run test:visual:mobile-webkit` |
@@ -116,6 +122,17 @@ Do not start the app against the user's live database just to verify a code edit
 - Use existing React Query/API helpers and translation conventions. Add or
   update translations when introducing user-facing copy.
 - Preserve accessibility, responsive layouts, and all selectable styles.
+- Before implementing new UI, consult the [design reference](../build/docs/design-reference.html)
+  and record the selected reference IDs, role and style in the plan/PR notes.
+  The catalog is a reference, not permission to copy a second implementation.
+- **A UI/design change is not complete until the design preview is updated.**
+  This applies to features, bugfixes and refactors that change markup, layout,
+  components, states, role visibility, styles/tokens or visible copy. Update the
+  relevant page/demo/fixture, run `npm run design:generate`, `npm run design:check`
+  and `npm run test:design` from the frontend directory, and review both roles
+  and every affected style. Preserve IDs and role-comparison position. Report a
+  blocked preview/check explicitly rather than calling stale previews complete.
+  The normal `npm test` command also rejects stale generated previews.
 - Place tests beside frontend source or in existing browser/backend test
   directories. Prefer focused regression coverage over broad unrelated changes.
 - Document schema evolution explicitly; see [skills/database.md](skills/database.md).
@@ -145,6 +162,6 @@ Do not start the app against the user's live database just to verify a code edit
   approval of the concrete paths/action. This bootstrap does not authorize them.
 - Keep `build/`, the base Compose file(s), the source-build overlay, and safe
   environment examples trackable. Generated `dist/` and test reports stay ignored.
-- See [the audit and cleanup proposal](REPO_HYGIENE.md) before any
-  commit: a normal commit would include all existing staged files, not just these
-  contributor documents.
+- Before any commit, inspect the actual index: a normal commit includes every
+  staged file, not just the current task's contributor documents. Do not rely on
+  historical audit counts to establish what is safe to commit.

@@ -2,6 +2,18 @@
 
 React 18 SPA built with Vite. Source lives under `frontend/src/`.
 
+## Design review and reuse
+
+Use the standalone [UI design reference](design-reference.html) for admin/guest
+design review, combined card/ownership states, working offline variant/detail
+windows and real Home/Binders/Decks/Custom Entries/Settings page demos. Controls
+and forms operate on a disposable in-memory dataset. All selectable styles and
+stable IDs link to source; the full JSX index
+is optional advanced lookup. Read [the catalog guide](DESIGN_REFERENCE.md) for regeneration
+and fidelity limits. New UI work follows the
+[design-reference skill](../../.github/skills/design-reference/SKILL.md) and reuses
+the mapped shared components rather than copying static preview markup.
+
 ## Browser Support
 
 The frontend uses Tailwind CSS v4, which requires Safari 16.4+, Chrome 111+, or Firefox 128+. Older browser versions are not supported by this frontend build.
@@ -43,7 +55,7 @@ profile routes return to Home. The development gallery also requires admin login
 | `/settings` | `pages/Settings.jsx` | App settings and admin tools |
 | `/fetch-logs` | `pages/FetchLogs.jsx` | Admin-only filtered fetch diagnostics, download, and clear |
 | `/migration` | `pages/CardMigration.jsx` | Custom card migration queue |
-| `/__card-system` | `pages/CardSystemGallery.jsx` | Development-only shared component gallery |
+| `/__card-system` | `components/card-system/CardSystemGallery.jsx` | Development-only live shared component gallery; requires admin login |
 
 The administrator's currency and SLSP table choice apply to both administrator
 and guest prices. `/api/settings/public-pricing` exposes only those shared

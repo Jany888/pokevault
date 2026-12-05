@@ -24,9 +24,13 @@ normal no-downgrade guard or create a release. Future version proposals are
 calculated from the relevant release baseline, not reset to `1.0.0`.
 
 Keep the fixed-name [PR description](../../.github/PR_DESCRIPTION.md) up to date
-throughout an editing task. Initialize it for a clean change set; on an ongoing
-dirty change set, correct/reconcile existing items and append new ones instead
-of generating new summary filenames. Documentation/AI guidance changes alone
+throughout an editing task. Replace/reinitialize an existing summary only on
+`main` when starting a confirmed new change set. On any other branch, preserve
+the accumulated notes for committed and uncommitted work, even with a clean
+worktree or unchanged version. Inspect commits ahead of the PR target as well
+as the current diff; correct/reconcile existing items and append new ones instead
+of generating new summary filenames. If the file is missing, create it from the
+verified cumulative scope on any branch. Documentation/AI guidance changes alone
 do not require a release bump by default. See the skill for scope and base-version
 handling when unrelated changes are already present.
 

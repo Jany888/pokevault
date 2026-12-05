@@ -1,0 +1,101 @@
+import React, { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { MemoryRouter } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ConfirmDialogProvider } from '../../src/contexts/ConfirmDialogContext'
+import VariantPicker from '../../src/components/checklists/VariantPicker'
+import PublicCardDetails from '../../src/components/checklists/PublicCardDetails'
+import CataloguePicker from '../../src/components/checklists/CataloguePicker'
+import { card, notifyDemo } from './demo-data.mjs'
+import { setDemoRole } from './demo-context.mjs'
+import { bindDemoQueryClient, demoState } from './demo-api.mjs'
+import { PagePreview } from './page-previews.jsx'
+import { CombinedReference } from './combined-fixtures.jsx'
+import { InteractivePrimitive, interactivePrimitiveIds } from './interactive-primitives.jsx'
+import { Toaster } from 'react-hot-toast'
+
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity, refetchOnWindowFocus: false }, mutations: { retry: false } } })
+bindDemoQueryClient(queryClient)
+// Source UI preferences stay volatile in this offline file, never in the app's
+// persisted settings/auth storage. Reloading the reference resets this adapter.
+for (const name of ['localStorage', 'sessionStorage']) {
+  const values = new Map()
+  Object.defineProperty(window, name, { configurable: true, value: { getItem: key => values.get(String(key)) ?? null, setItem: (key, value) => values.set(String(key), String(value)), removeItem: key => values.delete(String(key)), clear: () => values.clear(), key: i => [...values.keys()][i] ?? null, get length() { return values.size } } })
+}
+if (navigator.mediaDevices) Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => { throw new Error('Camera access is disabled in this offline reference') } })
+document.addEventListener('click', event => {
+  const control = event.target.closest('button,a')
+  if (!control?.closest('[data-reference-interactive],.ref-full-page,[data-reference-live-window]')) return
+  if (/^(Download|Export|Print|Import Backup|Restore Backup|Generate PDF)\b/i.test(control.textContent.trim()) || control.matches('a[href^="http"]')) { event.preventDefault(); event.stopPropagation(); notifyDemo('External operation disabled — preview only') }
+}, true)
+function Providers({ path = '/', children }) {
+  return <QueryClientProvider client={queryClient}><ConfirmDialogProvider><MemoryRouter initialEntries={[path]}>{children}</MemoryRouter></ConfirmDialogProvider></QueryClientProvider>
+}
+
+function DemoWindows() {
+  const [example, setExample] = useState(null)
+  useEffect(() => {
+    const open = event => { setDemoRole(event.detail.role); setExample(event.detail) }
+    const close = () => setExample(null)
+    const changeRole = event => {
+      const overlay = document.querySelector('.ref-full-page')
+      const height = overlay?.querySelector('.ref-role-page-content')?.scrollHeight || 0
+      const top = overlay?.scrollTop || 0
+      setExample(previous => previous ? { ...previous, role: event.detail, canvasMinHeight: Math.max(previous.canvasMinHeight || 0, height) } : null)
+      requestAnimationFrame(() => { const current = document.querySelector('.ref-full-page'); if (current) current.scrollTop = top })
+    }
+    window.addEventListener('reference-open-window', open)
+    window.addEventListener('reference-close-window', close)
+    window.addEventListener('reference-role-changed', changeRole)
+    return () => { window.removeEventListener('reference-open-window', open); window.removeEventListener('reference-close-window', close); window.removeEventListener('reference-role-changed', changeRole) }
+  }, [])
+  if (!example) return null
+  const close = () => setExample(null)
+  if (example.kind === 'page') return <div className="ref-full-page"><header><b>Interactive page preview · {example.role}</b><div className="ref-role-switch" role="group" aria-label="Page preview role"><button type="button" data-role="admin" aria-pressed={example.role === 'admin'}>Admin view</button><button type="button" data-role="guest" aria-pressed={example.role === 'guest'}>Guest view</button></div><button className="ref-mini-button" onClick={close}>Close page preview ×</button></header><Providers key={example.path} path={example.path}><PagePreview role={example.role} canvasMinHeight={example.canvasMinHeight} /></Providers></div>
+  return <div data-reference-live-window={example.kind}>
+    <Providers key={`${example.kind}-${example.role}`}>
+    {example.role === 'guest'
+      ? <PublicCardDetails key={`${example.kind}-guest`} card={card} onClose={close} />
+      : example.kind === 'catalogue' ? <CataloguePicker listId={1} isOpen onClose={close} /> : <VariantPicker key={`${example.kind}-admin`} card={card} listId={1} variantsOnly={example.kind === 'variants'} onShowDetails={() => setExample({ ...example, kind: 'details' })} onClose={close} onAdded={() => {}} />}
+    </Providers>
+  </div>
+}
+
+class PreviewBoundary extends React.Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(error) { console.error('Design reference window failed:', error) }
+  render() { return this.state.failed ? <div className="ref-toast" data-reference-render-error role="alert">Preview could not render. Check the mapped source and fixture.</div> : this.props.children }
+}
+
+const roots = new Map()
+const catalogueData = JSON.parse(document.getElementById('reference-data').textContent)
+function unmountPreviews(container) {
+  for (const [element, record] of roots) if (!element.isConnected || container?.contains(element)) { record.root.unmount(); roots.delete(element) }
+}
+function mountPreviews({ compare = false } = {}) {
+  setDemoRole(document.body.dataset.previewRole || 'admin')
+  const role = document.body.dataset.previewRole || 'admin'
+  demoState.settings.theme = document.documentElement.getAttribute('data-theme') || 'default'
+  const data = catalogueData
+  unmountPreviews()
+  for (const element of document.querySelectorAll('[data-reference-interactive]')) {
+    let record = roots.get(element)
+    if (record && !compare) continue
+    const id = element.dataset.referenceInteractive
+    const fixture = data.fixtures.find(item => item.id === id)
+    if (!fixture) continue
+    if (!record) { record = { root: createRoot(element, { identifierPrefix: id.toLowerCase() + '-' }), canvasMinHeight: 0, scrollTop: 0 }; roots.set(element, record) }
+    const previousScroller = element.querySelector('.ref-page-content')
+    if (compare && previousScroller) { record.canvasMinHeight = Math.max(record.canvasMinHeight, element.querySelector('.ref-role-page-content')?.scrollHeight || 0); record.scrollTop = previousScroller.scrollTop }
+    const allowed = fixture.roles.includes(role)
+    const content = !allowed ? <div className="ref-empty ref-role-empty"><h3>Not visible to guests</h3><p>This view is absent from the guest layout. Its review space is kept for comparison.</p></div> : fixture.livePage ? <PagePreview role={role} canvasMinHeight={record.canvasMinHeight} /> : interactivePrimitiveIds.includes(id) ? <InteractivePrimitive id={id} role={role} /> : <CombinedReference id={id} role={role} />
+    record.root.render(<PreviewBoundary><Providers path={fixture.livePage || '/'}>{content}</Providers></PreviewBoundary>)
+    if (compare) requestAnimationFrame(() => { const current = element.querySelector('.ref-page-content'); if (current) current.scrollTop = record.scrollTop })
+  }
+}
+window.addEventListener('reference-unmount-previews', event => unmountPreviews(event.detail))
+window.addEventListener('reference-content-rendered', mountPreviews)
+window.addEventListener('reference-role-changed', () => mountPreviews({ compare: true }))
+mountPreviews()
+createRoot(document.getElementById('reference-live-root'), { identifierPrefix: 'reference-window-' }).render(<PreviewBoundary><DemoWindows /><Toaster position="top-center" toastOptions={{ style: { background: '#1a1a2e', color: '#fff', border: '1px solid #2a2a4a' } }} /></PreviewBoundary>)

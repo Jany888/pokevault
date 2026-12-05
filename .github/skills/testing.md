@@ -32,6 +32,31 @@ tests instead of calling a live backend. Install WebKit before running
 Snapshot updates (`npm run test:visual:update`) require reviewing the resulting
 images; do not accept changes simply to make a test pass.
 
+### Offline design reference
+
+From the frontend directory, `npm run design:generate` regenerates the standalone
+catalog, source index and persistent ID registry. `npm run design:check` detects
+stale artifacts without rewriting them. Run `npm run test:design` for extraction,
+ID stability, full module coverage and offline Chromium smoke tests covering both
+roles, every source-defined style, deep links, search and mobile widths.
+The browser test uses installed Chrome/Edge on Windows or Playwright Chromium;
+set `DESIGN_BROWSER_PATH` to an explicit executable if needed. Missing Playwright
+Chromium is reported as a skip locally (a failure in CI), not as verified coverage.
+No backend, credentials, data directory or live integration is used. See
+[the catalog guide](../../build/docs/DESIGN_REFERENCE.md) for limitations.
+The focused checks also verify semantic ownership borders across all styles,
+fixed navigation/toolbars while scrolling, nested-module guest-visibility tags,
+and the real offline admin variant picker / guest card-detail dialogs. Queries and
+mutations run against the in-memory demo API only, not the application backend.
+Page-flow checks verify Home navigation tiles, creating binders/decks/custom
+variants, adding a card, ownership counters/border changes, visibility toggles,
+Settings tabs and theme switching, and reset-on-reload behavior. Check for caught
+render-boundary errors as well as browser errors and unintended API/image requests.
+The role-comparison regression checks desktop/mobile document position, equal
+comparison space, retained counter state, nested scroll and navigated routes,
+including role switches inside the larger page preview. Normal `npm test` runs
+`design:check`; any UI change must regenerate the preview before that guard passes.
+
 ## Backend (working directory: [build/backend/](../../build/backend/))
 
 Use Python 3.11 as in the Docker image, in a dedicated ignored virtualenv:
