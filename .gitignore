@@ -18,6 +18,9 @@ backups/
 *.sqlite3-wal
 *.sqlite3-shm
 
+# AI files
+.github/PR_DESCRIPTION.md
+
 # Reviewed, bundled source fixtures (not runtime data)
 !/build/backend/data/
 /build/backend/data/*

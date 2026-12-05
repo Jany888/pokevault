@@ -11,6 +11,25 @@ version to update them together. `--dry-run` prints the affected files without
 writing. Versions must satisfy SemVer and Docker image tag rules, so `+build`
 suffixes are not supported. Prereleases such as `2.0.0-rc.1` are supported.
 
+## AI-assisted version decisions and PR notes
+
+Use the repository-local [versioning skill](../../.github/skills/versioning/SKILL.md)
+for change classification, deciding whether automation already owns the bump,
+and avoiding repeated bumps within one PR. Read the current `build/VERSION` at
+task time; do not infer it from remembered historical release numbers.
+
+The user-established baseline was reconciled to `1.0.0` on 2026-12-05, replacing
+stale `1.57.9` metadata. This one-time correction does not change the scripts'
+normal no-downgrade guard or create a release. Future version proposals are
+calculated from the relevant release baseline, not reset to `1.0.0`.
+
+Keep the fixed-name [PR description](../../.github/PR_DESCRIPTION.md) up to date
+throughout an editing task. Initialize it for a clean change set; on an ongoing
+dirty change set, correct/reconcile existing items and append new ones instead
+of generating new summary filenames. Documentation/AI guidance changes alone
+do not require a release bump by default. See the skill for scope and base-version
+handling when unrelated changes are already present.
+
 ## Local Checks
 
 With Node installed, validate the version files without contacting an upstream

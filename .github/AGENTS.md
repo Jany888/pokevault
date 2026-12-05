@@ -1,0 +1,150 @@
+# AI contributor guide
+
+This is the canonical repository-wide guide. The root [AGENTS.md](../AGENTS.md)
+is a discovery entrypoint; maintain the full instructions here.
+
+## Project and layout
+
+PokeVault is a React 18 / JavaScript (ES modules) frontend using Vite 8,
+Tailwind CSS 4, React Query, and React Router, backed by Python FastAPI and
+SQLAlchemy. The current deployment uses SQLite and Docker Compose with nginx
+and the API in one app container; the base Compose file also defines FlareSolverr.
+Older PostgreSQL-related code does not mean the current app supports PostgreSQL.
+
+**`build/` is application source, not disposable build output. Keep it tracked.**
+Do not move it or recreate the former root frontend/backend layout as part of
+unrelated work.
+
+| Location | Purpose |
+| --- | --- |
+| [build/frontend/src/](../build/frontend/src/) | React pages, components, hooks, contexts, CSS, translations |
+| [build/frontend/public/](../build/frontend/public/) | Public web assets |
+| [build/frontend/tests/](../build/frontend/tests/) | Playwright browser tests; unit tests also live beside source |
+| [build/backend/](../build/backend/) | FastAPI entrypoint, models, schemas, API routes and services |
+| [build/backend/tests/](../build/backend/tests/) | Python unittest regression tests |
+| [build/backend/static/](../build/backend/static/) | Bundled catalogue/source assets; not live database storage |
+| [build/backend/data/](../build/backend/data/) | Legacy bundled JSON fixtures plus ignored local database storage |
+| [build/scripts/](../build/scripts/), [build/backend/scripts/](../build/backend/scripts/) | Existing automation and maintenance scripts |
+| [build/docs/](../build/docs/) | Architecture and domain documentation |
+| [.github/prompts/](prompts/), [.github/skills/](skills/) | Reusable task templates and focused contributor guidance |
+| [docker-compose.yml](../docker-compose.yml) | Tracked base local deployment configuration |
+| [data/](../data/), [db/](../db/), [backups/](../backups/) | Private runtime files; never commit |
+
+## Styles Rule
+
+The application settings expose multiple selectable styles. When implementing
+ANY new feature, you MUST:
+1. Locate the settings module and enumerate the available styles.
+2. Ensure the feature works correctly under EVERY style, or explicitly
+   document which styles it supports and why.
+3. Update the styles documentation if a new style-relevant option is added.
+4. Add/update tests that cover each style where behavior differs.
+
+See [skills/styles.md](skills/styles.md) for the current nine theme IDs,
+settings entrypoint, theme hook, CSS definitions, and verification guidance.
+Re-enumerate from source rather than relying on this snapshot.
+
+## Clarify feature behavior before implementing it
+
+When a new feature has gray areas that affect observable behavior, ask the user
+before implementing the ambiguous part. Check existing settings, docs, tests,
+and prior answers first; do not ask again about behavior already specified.
+
+Explain the uncertainty with a concrete example and offer plausible behaviors,
+including a recommended choice and its tradeoff. For example: "When a card is
+already in the binder, should Add increase its quantity or reject the duplicate?
+I recommend increasing quantity, with confirmation, because ..." Ask about
+meaningful edge cases, permissions, persistence and style-specific differences,
+not routine implementation details. Continue independent work while awaiting an
+answer, but do not treat silence as approval for the dependent behavior. Record
+the answer in acceptance criteria, tests, docs and the PR summary as appropriate.
+
+## Required AI workflow maintenance
+
+These are repository-local skill entrypoints; read the applicable document even
+when it is not listed in a client's installed skill catalog.
+
+| When | Skill / outcome |
+| --- | --- |
+| Starting and completing a change-producing task | [Versioning](skills/versioning/SKILL.md): propose a justified version, update it when no other mechanism owns the bump, and maintain the fixed-name [PR description](PR_DESCRIPTION.md) |
+| Files, behavior, commands, settings, or architecture change | [Documentation](skills/documentation/SKILL.md): update affected product docs, AI guide, prompts and skill docs in the same change |
+| Adding/changing external fetches or diagnosing blocked pages | [FlareSolverr](skills/flaresolverr/SKILL.md): choose the existing direct transport or bounded browser fallback appropriately |
+
+Initialize the PR description at the start of an editing task and reconcile it
+before finishing. Keep one current change-set summary, not a growing history of
+old PRs. Do not repeatedly bump a version as work continues in the same PR.
+Read-only reviews and advice do not create summaries or mutate version files.
+The presence of local bump scripts is not proof of automatic release automation.
+
+## Commands
+
+Run root Docker commands from the repository root. Run frontend commands from
+[build/frontend/](../build/frontend/) and backend commands from
+[build/backend/](../build/backend/).
+
+| Task | Command |
+| --- | --- |
+| Frontend install | `npm ci` |
+| Frontend dev | `npm run dev` (Vite proxies `/api` to port 8000) |
+| Frontend build | `npm run build` |
+| Frontend checks/tests | `npm test` (translation validation, Node tests, Vitest) |
+| Focused frontend unit tests | `npx vitest run src/path/to/file.test.js` |
+| Browser tests | `npx playwright install chromium`, then `npm run test:visual` |
+| WebKit tests | Install WebKit, then `npm run test:visual:webkit` or `npm run test:visual:mobile-webkit` |
+| Backend install | Activate a dedicated virtualenv, then `python -m pip install -r requirements.txt` |
+| Backend dev | `python -m uvicorn main:app --reload --port 8000` (use a separate disposable database and runtime directories) |
+| Focused backend tests | `python -m unittest discover -s tests -p test_sqlite_database.py -v` |
+| Backend suite | `python -m unittest discover -s tests -v` (isolated test environment only; inspect environment-dependent tests first) |
+| Compose source build/run | `docker compose -f docker-compose.yml -f build/docker-compose.build.yml up -d --build` |
+| Compose status | `docker compose ps` |
+
+No dedicated lint script/configuration was found. Do not invent `npm run lint`
+or claim lint passed; use the existing translation checks, tests, and build.
+Vite 8 requires a compatible Node release (20.19+ or 22.12+); check current
+package engine requirements before choosing a runtime.
+
+See [skills/testing.md](skills/testing.md) and [skills/docker.md](skills/docker.md).
+Do not start the app against the user's live database just to verify a code edit.
+
+## Conventions
+
+- Match neighboring JavaScript: ES module imports, functional components/hooks,
+  two-space indentation, single quotes, and generally no semicolons. Use `.jsx`
+  for components and the existing CSS/Tailwind semantic tokens.
+- Match Python's existing four-space indentation and API/service separation.
+  Keep business logic in services and use existing schemas/models.
+- Use existing React Query/API helpers and translation conventions. Add or
+  update translations when introducing user-facing copy.
+- Preserve accessibility, responsive layouts, and all selectable styles.
+- Place tests beside frontend source or in existing browser/backend test
+  directories. Prefer focused regression coverage over broad unrelated changes.
+- Document schema evolution explicitly; see [skills/database.md](skills/database.md).
+  Do not assume the Alembic dependency means an initialized migration workflow.
+- Do not add duplicate root `src/`, `tests/`, `public/`, or migration folders
+  without a concrete need.
+
+## DO NOT TOUCH without explicit task authorization
+
+- Runtime [data/](../data/), [db/](../db/), [backups/](../backups/), including auth keys,
+  uploads, image caches, sync locks, database files, WAL/SHM sidecars and dumps.
+- Real `.env*` files anywhere. Placeholder-only `.env.example` / `.env.sample`
+  files are the only exception; never copy live credentials into documentation.
+- Local `docker-compose.override.yml`, `compose.override.yml`, and `*.local.yml`.
+- The pre-existing staged/unstaged application diff. Do not discard, restage,
+  reformat wholesale, or change unrelated application files.
+- Database volumes/schemas: no resets, `docker compose down -v`, live migrations,
+  repair scripts, or database deletion without explicit authorization.
+
+## Git safety
+
+- A `.gitignore` does not untrack files already in the index. Runtime data and a
+  real environment file were already staged when this guide was added.
+- Never run `git add -A`. Inspect status and stage only explicitly reviewed
+  paths for the current task; keep unrelated changes intact.
+- Do not run `git rm --cached`, reset, clean, delete, or rewrite history without
+  approval of the concrete paths/action. This bootstrap does not authorize them.
+- Keep `build/`, the base Compose file(s), the source-build overlay, and safe
+  environment examples trackable. Generated `dist/` and test reports stay ignored.
+- See [the audit and cleanup proposal](REPO_HYGIENE.md) before any
+  commit: a normal commit would include all existing staged files, not just these
+  contributor documents.

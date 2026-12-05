@@ -1,8 +1,8 @@
 # PokeVault
 
-![Version](https://img.shields.io/badge/version-v1.57.9-red)
+![Version](https://img.shields.io/badge/version-v1.0.0-red)
 
-**Current version:** `v1.57.9`
+**Current version:** `v1.0.0`
 
 A self-hosted Pokemon card checklist app with official set Collections, custom
 Binders, and Decks. The website is English-only; card languages remain
