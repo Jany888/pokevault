@@ -44,9 +44,12 @@ export default function ScannerSettingsPanel({ helpers }) {
 
 function OcrSettings({ mode, save, saving }) {
   const client = useQueryClient()
+  const { settings } = useSettings()
   const [language, setLanguage] = useState(mode.language || 'auto')
   const [minimum, setMinimum] = useState(mode.minimum_match || 60)
   const { data, isPending, isError } = useQuery({ queryKey: ['ocr-index-status'], queryFn: () => api.get('/settings/scanner/ocr/status').then(result => result.data), refetchInterval: query => query.state.data?.status === 'running' ? 1500 : false })
+  const languages = data?.languages || mode.languages || String(settings.tcgdex_sync_languages || 'en').split(',').map(value => value.trim()).filter(Boolean)
+  const selectedLanguage = language === 'auto' || languages.includes(language) ? language : 'auto'
   const run = async cancel => {
     try {
       const result = await (cancel ? api.delete('/settings/scanner/ocr/index') : api.post('/settings/scanner/ocr/index'))
@@ -55,10 +58,11 @@ function OcrSettings({ mode, save, saving }) {
     } catch (error) { toast.error(getApiErrorMessage(error)) }
   }
   return <div className="space-y-4 rounded-2xl border border-border bg-bg-card p-4" aria-label="OCR scanner settings">
-    <h2 className="font-bold">Local OCR catalogue</h2><p className="text-xs text-text-secondary">Build an index from downloaded card images and your corrections. Unchanged images reuse their OCR text. Image replacements update the matching index after they are saved. The first build can take a long time; you can cancel and resume it.</p>
-    <div className="grid gap-3 sm:grid-cols-2"><label className="text-xs text-text-muted">Scan language<select className="select mt-1 w-full" value={language} onChange={event => setLanguage(event.target.value)}>{[['auto', 'Automatic (visible languages)'], ['en', 'English'], ['ja', 'Japanese'], ['ko', 'Korean'], ['zh-cn', 'Chinese simplified'], ['zh-tw', 'Chinese traditional'], ['id', 'Indonesian'], ['de', 'German'], ['fr', 'French'], ['es', 'Spanish'], ['it', 'Italian'], ['pt', 'Portuguese']].map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
+    <h2 className="font-bold">Local OCR catalogue</h2><p className="text-xs text-text-secondary">Build an index from downloaded card images and your corrections, only for languages selected in Data &amp; Sync. Language changes refresh an existing index; removed languages are excluded from recognition immediately. Unchanged images reuse their OCR text. The first build can take a long time; you can cancel and resume it.</p>
+    <p className="text-xs text-text-secondary">Catalogue languages (Data &amp; Sync): {languages.join(', ')}</p>
+    <div className="grid gap-3 sm:grid-cols-2"><label className="text-xs text-text-muted">Scan language<select className="select mt-1 w-full" value={selectedLanguage} onChange={event => setLanguage(event.target.value)}>{[['auto', 'Automatic (Data & Sync languages)'], ['en', 'English'], ['ja', 'Japanese'], ['ko', 'Korean'], ['zh-cn', 'Chinese simplified'], ['zh-tw', 'Chinese traditional'], ['id', 'Indonesian'], ['de', 'German'], ['fr', 'French'], ['es', 'Spanish'], ['it', 'Italian'], ['pt', 'Portuguese']].filter(([value]) => value === 'auto' || languages.includes(value)).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
       <label className="text-xs text-text-muted">Minimum match score (%)<input type="number" className="input mt-1 w-full" min="60" max="95" value={minimum} onChange={event => setMinimum(event.target.value)} /></label></div>
-    <button className="btn-secondary" disabled={saving || !Number.isInteger(Number(minimum)) || Number(minimum) < 60 || Number(minimum) > 95} onClick={() => save({ engine: 'ocr', language, minimum_match: Number(minimum) })}>Save OCR settings</button>
+    <button className="btn-secondary" disabled={saving || !Number.isInteger(Number(minimum)) || Number(minimum) < 60 || Number(minimum) > 95} onClick={() => save({ engine: 'ocr', language: selectedLanguage, minimum_match: Number(minimum) })}>Save OCR settings</button>
     {isPending ? <LoadingIndicator compact label="Loading OCR index" /> : isError ? <p role="alert">Could not read the OCR index status.</p> : <>
       <p className="text-sm font-semibold">{data.indexed_cards || 0} cards indexed · {data.status}</p>
       {data.available === false && <p role="alert" className="text-xs text-yellow">OCR is not installed in the running image. Rebuild the Docker image to install the scanner and language models.</p>}

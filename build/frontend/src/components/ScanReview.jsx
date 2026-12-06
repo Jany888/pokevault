@@ -46,7 +46,7 @@ export function useScanItemPhoto(jobId, item) {
       disposed = true
       if (objectUrl) URL.revokeObjectURL(objectUrl)
     }
-  }, [jobId, item?.id, item?.has_image])
+  }, [jobId, item?.id, item?.has_image, item?.image_revision])
 
   return url
 }
@@ -724,7 +724,7 @@ function PhotoThumb({ url, onZoom, t }) {
   )
 }
 
-export function ScanItemPanel({ jobId, item, onAdd, onCart, onRetry, onDismiss, onReview, onModalChange, retryNow, t }) {
+export function ScanItemPanel({ jobId, item, onAdd, onCart, onRetry, onRetake, onDismiss, onReview, onModalChange, retryNow, t }) {
   const photoUrl = useScanItemPhoto(jobId, item)
   // Photo-only zoom stays local. Expanding a *candidate* starts a review,
   // which the page owns because accepting can walk on into the next photo
@@ -789,7 +789,7 @@ export function ScanItemPanel({ jobId, item, onAdd, onCart, onRetry, onDismiss, 
         />
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-text-muted">
                 {t('scanner.photoNumber')} {item.position + 1}
@@ -806,7 +806,8 @@ export function ScanItemPanel({ jobId, item, onAdd, onCart, onRetry, onDismiss, 
                 </span>
               )}
             </div>
-            <div className="flex flex-shrink-0 items-center gap-1.5">
+            <div className="flex flex-shrink-0 flex-wrap items-center gap-1.5">
+              {!active && !item.resolved && onRetake && <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => onRetake(item)} aria-label={`${t('scanner.retakePhoto')} ${item.position + 1}`}><Camera size={14} />{t('scanner.retakePhoto')}</button>}
               {item.resolved && (
                 <button type="button" onClick={() => setExpanded(false)}
                   title={t('scanner.hideDetails')} aria-label={t('scanner.hideDetails')}

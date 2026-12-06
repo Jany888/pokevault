@@ -899,6 +899,42 @@ def retry_scan_item(db: Session, item: ScanJobItem) -> ScanJobItem:
     return item
 
 
+def retake_scan_item(db: Session, item: ScanJobItem, image) -> ScanJobItem:
+    """Replace one review photo and queue fresh individual recognition atomically."""
+    from sqlalchemy import func, select
+    from services.scan_storage import MAX_JOB_BYTES, store_sanitized_image
+    if item.resolved or item.status not in TERMINAL_ITEM_STATUSES:
+        raise ValueError('Only an unhandled, finished scan can be retaken.')
+    if db.query(ScanJob).filter(ScanJob.id == item.job_id).with_for_update().first() is None:
+        raise ValueError('The scan job is no longer available.')
+    total = db.query(func.sum(ScanJobItem.byte_size)).filter(ScanJobItem.job_id == item.job_id).scalar() or 0
+    if total - item.byte_size + len(image.data) > MAX_JOB_BYTES:
+        raise ScanUploadError('The scan job exceeds the 200 MB upload limit.')
+    old_path = item.image_path
+    new_path, byte_size = store_sanitized_image(item.job_id, image)
+    now = datetime.datetime.utcnow()
+    # SQLite ignores FOR UPDATE. Recheck the aggregate inside the atomic write
+    # so concurrent retakes of different items cannot exceed the job budget.
+    current_bytes = select(func.coalesce(func.sum(ScanJobItem.byte_size), 0)).where(ScanJobItem.job_id == item.job_id).correlate(None).scalar_subquery()
+    try:
+        changed = db.query(ScanJobItem).filter(ScanJobItem.id == item.id, ScanJobItem.job_id == item.job_id, ScanJobItem.user_id == item.user_id, ScanJobItem.image_path == old_path, ScanJobItem.resolved.is_(False), ScanJobItem.status.in_(TERMINAL_ITEM_STATUSES), current_bytes - ScanJobItem.byte_size + len(image.data) <= MAX_JOB_BYTES).update({
+            'image_path': new_path, 'byte_size': byte_size, 'content_type': image.content_type,
+            'status': 'pending', 'attempts': 0, 'transient_failures': 0, 'next_attempt_at': now,
+            'retry_reason': None, 'lease_token': None, 'lease_expires_at': None,
+            'recognized': None, 'matches': None, 'error': None, 'batch_mode': False, 'updated_at': now,
+        }, synchronize_session=False)
+        if changed != 1: raise ValueError('This scan changed or its upload limit was exceeded. Reload and try again.')
+        db.query(ScanJob).filter(ScanJob.id == item.job_id).update({'status': 'pending', 'finished_at': None, 'error_message': None, 'updated_at': now}, synchronize_session=False)
+        db.commit()
+    except Exception:
+        db.rollback()
+        delete_scan_image(new_path)
+        raise
+    delete_scan_image(old_path)
+    db.refresh(item)
+    return item
+
+
 def purge_expired_scan_jobs(db: Session, *, now: datetime.datetime | None = None) -> int:
     """Delete every job and review photo at its fixed 14-day expiry."""
     now = now or datetime.datetime.utcnow()

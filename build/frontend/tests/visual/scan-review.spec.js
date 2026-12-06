@@ -79,6 +79,7 @@ async function installScanReviewApi(page, { failAtomic = false } = {}) {
   ]
   const resolvedCards = []
   const addedPayloads = []
+  const retakes = [], photoReads = []
 
   const job = () => ({
     id: 7,
@@ -126,6 +127,13 @@ async function installScanReviewApi(page, { failAtomic = false } = {}) {
     if (path === '/api/cards/recognize/jobs') return route.fulfill({ json: { jobs: [job()] } })
     if (path === '/api/cards/recognize/jobs/7') return route.fulfill({ json: job() })
     if (/\/api\/cards\/recognize\/jobs\/7\/items\/\d+\/(image|candidates\/\d+\/image)$/.test(path)) {
+      const itemId = Number(path.split('/items/')[1].split('/')[0])
+      if (request.method() === 'PUT') {
+        retakes.push(itemId)
+        Object.assign(items.find(item => item.id === itemId), { status: 'pending', recognized: null, matches: [], image_revision: 'replacement' })
+        return route.fulfill({ json: items.find(item => item.id === itemId) })
+      }
+      photoReads.push(itemId)
       return route.fulfill({ body: pixel, contentType: 'image/png' })
     }
     const resolveMatch = path.match(/^\/api\/cards\/recognize\/jobs\/7\/items\/(\d+)\/resolve$/)
@@ -175,8 +183,25 @@ async function installScanReviewApi(page, { failAtomic = false } = {}) {
     return route.fulfill({ json: {} })
   })
 
-  return { items, resolvedCards, addedPayloads }
+  return { items, resolvedCards, addedPayloads, retakes, photoReads }
 }
+
+test('retaking a batch photo requeues only that item and refreshes its stored photo', async ({ page }) => {
+  const api = await installScanReviewApi(page)
+  await page.goto('/scans/7')
+  await expect(page.getByRole('button', { name: 'Retake photo 1', exact: true })).toBeVisible()
+  await expect.poll(() => api.photoReads.filter(id => id === 11).length).toBeGreaterThan(0)
+  const reads = api.photoReads.filter(id => id === 11).length
+  const chooser = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: 'Retake photo 1', exact: true }).click()
+  await (await chooser).setFiles({ name: 'retake.png', mimeType: 'image/png', buffer: pixel })
+  await expect.poll(() => api.retakes).toEqual([11])
+  await expect.poll(() => api.photoReads.filter(id => id === 11).length).toBeGreaterThan(reads)
+  expect(api.items[0].matches).toEqual([])
+  expect(api.items[1].matches[0].name).toBe('Machop')
+  await expect(page.getByRole('button', { name: 'Retake photo 1', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Retake photo 2', exact: true })).toBeVisible()
+})
 
 test('linked review is accessible, advances through a batch, and keeps resolved rows read-only', async ({ page }) => {
   const api = await installScanReviewApi(page)

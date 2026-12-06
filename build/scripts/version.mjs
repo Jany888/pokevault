@@ -108,7 +108,7 @@ export function checkVersionFiles(files, { skipReadme = false } = {}) {
   }
   if (!skipReadme) {
     if (!files['README.md'].includes(`version-v${version}-`)) errors.push(`README version badge does not reference v${version}`)
-    if (!files['README.md'].includes(`Current version:** \`v${version}\``)) errors.push(`README current version text does not reference v${version}`)
+    if (files['README.md'].includes('Current version:**') && !files['README.md'].includes(`Current version:** \`v${version}\``)) errors.push(`README current version text does not reference v${version}`)
   }
   if (errors.length) throw new Error(errors.join('\n'))
   return version

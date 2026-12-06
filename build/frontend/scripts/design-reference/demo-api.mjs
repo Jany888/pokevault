@@ -1,0 +1,166 @@
+import { art, card, variants, notifyDemo } from './demo-data.mjs'
+
+let role = 'admin', revision = 0, queryClient
+const listeners = new Set()
+export const demoCards = [card, { ...card, id: 'demo-026', name: 'Raichu', number: '026', localId: '026', images_small: art.replaceAll('Pikachu', 'Raichu'), images_large: art.replaceAll('Pikachu', 'Raichu') }, { ...card, id: 'demo-133', name: 'Eevee', number: '133', localId: '133', images_small: art.replaceAll('Pikachu', 'Eevee'), images_large: art.replaceAll('Pikachu', 'Eevee') }]
+demoCards.forEach(item => { item.image_override_url = item.images_small })
+export const demoState = {
+  settings: { language: 'en', currency: 'EUR', trainer_name: 'Demo trainer', fx_rate_type: 'exchangeRate', cross_language_price_fallback: 'true', cross_language_image_fallback: 'true', scanner_enabled: 'false', price_primary: 'market', price_display: '["market"]', debug_mode: 'false', tcgdex_sync_languages: 'en', theme: 'default' },
+  user: { id: 1, username: 'Demo trainer', role: 'admin', must_change_password: false, avatar_id: null },
+  contacts: { discord: { value: '', visible: false }, email: { value: '', visible: false }, instagram: { value: '', visible: false } },
+  scanItems: [0, 1].map(position => ({ id: position + 1, position, status: 'done', resolved: false, has_image: true, image_revision: 'initial', recognized: { name: position ? 'Raichu' : 'Pikachu', language: 'en' }, matches: [{ ...demoCards[position], image: demoCards[position].images_small, image_hd: demoCards[position].images_large, set: 'Demo collection' }] })),
+  lists: [
+    { id: 1, name: 'Favorite cards', type: 'binder', description: 'A shared binder of favorite printings', color: '#f5c842', is_public: true },
+    { id: 2, name: 'Trade binder', type: 'binder', description: 'Extra copies available for trade', color: '#4fc3f7', is_public: false, is_trade_binder: true },
+    { id: 3, name: 'Lightning deck', type: 'deck', description: 'Demo deck under construction', color: '#86cf8b', format: 'Casual', target_size: 60 },
+    { id: 4, name: 'Demo collection', type: 'collection', set_id: 'demo-set', color: '#ce93d8', is_public: true },
+  ],
+  entries: {
+    1: [{ id: 1, card_id: card.id, variant_key: 'normal', required_quantity: 1, owned_quantity: 0 }, { id: 2, card_id: card.id, variant_key: 'holo', required_quantity: 3, owned_quantity: 1 }],
+    2: [{ id: 3, card_id: 'demo-026', variant_key: 'holo', required_quantity: 2, owned_quantity: 2 }],
+    3: [{ id: 4, card_id: card.id, variant_key: 'holo', required_quantity: 4, owned_quantity: 2 }, { id: 5, card_id: 'demo-133', variant_key: 'normal', required_quantity: 2, owned_quantity: 1 }],
+    4: [{ id: 6, card_id: card.id, variant_key: 'normal', required_quantity: 1, owned_quantity: 1 }, { id: 7, card_id: 'demo-026', variant_key: 'holo', required_quantity: 1, owned_quantity: 0 }],
+  },
+  customVariants: [{ id: 11, key: 'custom:11', name: 'Gold stamp', is_custom: true, is_custom_variant: true, type: 'custom', card_id: card.id, card, price_override: 15, usage_count: 0 }],
+  cartItems: [], publicPokedex: true, nextId: 100,
+}
+const initialDemoState = structuredClone(demoState)
+export function resetDemoData() { const theme = demoState.settings.theme; Object.assign(demoState, copy(initialDemoState)); demoState.settings.theme = theme; changed(); notifyDemo('Demo data reset — application data is unchanged') }
+export const getDemoRole = () => role
+export const changeDemoRole = value => { role = value }
+export const bindDemoQueryClient = client => { queryClient = client }
+export const subscribeDemo = callback => { listeners.add(callback); return () => listeners.delete(callback) }
+export const getDemoRevision = () => revision
+const quote = amount => ({ amount, currency: demoState.settings.currency, source: 'Demo only' })
+const copy = value => structuredClone(value)
+export function updateDemoSettings(updates) { Object.assign(demoState.settings, updates); changed(); return Promise.resolve(copy(demoState.settings)) }
+export function updateDemoUser(updates) { Object.assign(demoState.user, updates); changed(); return demoState.user }
+export function changed() { revision++; listeners.forEach(callback => callback()); queueMicrotask(() => queryClient?.invalidateQueries()); }
+function enrichedEntries(id) {
+  return (demoState.entries[id] || []).map(entry => {
+    const data = demoCards.find(item => item.id === entry.card_id) || card
+    const variant = [...variants, ...demoState.customVariants].find(item => item.key === entry.variant_key) || variants[0]
+    return { ...entry, card: data, variant: variant.name, variant_details: variant, is_custom_variant: Boolean(variant.is_custom), image_url: data.images_small, price: variant.price ?? variant.price_override, currency: demoState.settings.currency, price_quote: quote(variant.price ?? variant.price_override), owned: entry.owned_quantity >= entry.required_quantity, missing_quantity: Math.max(0, entry.required_quantity - entry.owned_quantity), availability: variant.availability || [], owned_value: (variant.price || 0) * entry.owned_quantity, missing_value: (variant.price || 0) * Math.max(0, entry.required_quantity - entry.owned_quantity) }
+  })
+}
+function listSummary(list) {
+  const rows = enrichedEntries(list.id)
+  const owned = rows.reduce((sum, item) => sum + item.owned_quantity, 0), required = rows.reduce((sum, item) => sum + item.required_quantity, 0)
+  const value = rows.reduce((sum, item) => sum + item.owned_value, 0)
+  return { ...list, entry_count: rows.length, owned_quantity: owned, required_quantity: required, collected_quantity: rows.reduce((sum, item) => sum + Math.min(item.owned_quantity, item.required_quantity), 0), owned_value: value, owned_value_quote: quote(value), currency: demoState.settings.currency, hidden_count: 0, unpriced_owned_quantity: 0, complete_value: rows.reduce((sum, item) => sum + (item.price || 0), 0), missing_value: rows.reduce((sum, item) => sum + item.missing_value, 0) }
+}
+function cardOptions(id, listId) {
+  const data = demoCards.find(item => item.id === id) || card
+  const entries = demoState.entries[listId] || []
+  return { ...data, variants: [...variants, ...demoState.customVariants.filter(item => item.card_id === id)].map(variant => {
+    const entry = entries.find(item => item.card_id === id && item.variant_key === variant.key)
+    return { ...variant, image_url: data.images_small, included: Boolean(entry), entry_id: entry?.id, required_quantity: entry?.required_quantity || 1, owned_quantity: entry?.owned_quantity || 0, price: variant.price ?? variant.price_override, price_quote: quote(variant.price ?? variant.price_override) }
+  }) }
+}
+function catalogue(params = {}) {
+  const cards = demoCards.filter(item => !params.q || item.name.toLowerCase().includes(params.q.toLowerCase())).map(item => {
+    const options = cardOptions(item.id, params.list_id), included = options.variants.filter(variant => variant.included).length
+    return { ...options, inclusion: included === options.variants.length ? 'complete' : included ? 'partial' : 'none' }
+  })
+  return { cards, total: cards.length, page: 1, pages: 1, page_size: 24, currency: demoState.settings.currency }
+}
+function summary() {
+  const included = demoState.lists.filter(list => role === 'admin' || list.type === 'collection' || list.type === 'binder' && list.is_public)
+  const value = type => included.filter(list => list.type === type).reduce((sum, list) => sum + listSummary(list).owned_value, 0)
+  return { currency: demoState.settings.currency, total_value: included.reduce((sum, list) => sum + listSummary(list).owned_value, 0), collections_value: value('collection'), binders_value: value('binder'), decks_value: value('deck'), graded_value: 0, pokedex_value: 0, total_cards: included.reduce((sum, list) => sum + listSummary(list).owned_quantity, 0), unique_cards: 3, total_lists: included.length, unpriced_owned_quantity: 0 }
+}
+const scanner = { provider: 'gemini', model: 'gemini-flash-latest', providers: [], request_timeout_seconds: 30, enabled: false }
+const sync = { syncing: false, running: false, price_syncing: false, full_sync_running: false, status: 'idle', jobs: [], progress: {}, queue: [], cards_total: 3, sets_total: 1 }
+function scanJob() {
+  const active = demoState.scanItems.filter(item => item.status === 'pending').length
+  return { id: 7, total: demoState.scanItems.length, processed: demoState.scanItems.length - active, active, pending: active, processing: 0, retrying: 0, attention: demoState.scanItems.filter(item => !item.resolved).length, failed: 0, failed_attention: 0, expires_at: '2030-01-01T00:00:00Z', items: demoState.scanItems }
+}
+
+// Every exported application API function in this bundle delegates here. There
+// is no fetch/axios transport: reads and writes affect only these demo objects.
+export async function requestDemo(name, args = []) {
+  const [a, b, c] = args
+  let result, write = false
+  switch (name) {
+    case 'getChecklistSummary': return copy(summary())
+    case 'getChecklistLists': return copy(demoState.lists.filter(list => list.type !== 'collection' && (role === 'admin' || list.type === 'binder' && list.is_public)).filter(list => !a?.q || `${list.name} ${list.description}`.toLowerCase().includes(a.q.toLowerCase())).map(listSummary))
+    case 'getChecklist': { const list = demoState.lists.find(item => item.id === Number(a)); return copy({ list: listSummary(list || demoState.lists[0]), entries: enrichedEntries(list?.id || 1) }) }
+    case 'getChecklistCard': return copy(cardOptions(a, b?.list_id))
+    case 'getCartCard': return copy(cardOptions(a))
+    case 'getChecklistCatalogue': case 'getCartCatalogue': return copy(catalogue(a))
+    case 'getOfficialCollectionLanguages': return ['en', 'ja']
+    case 'getOfficialCollections': return [{ id: 'demo-set', name: 'Demo collection', lang: 'en', total: 3, checklist: listSummary(demoState.lists[3]) }]
+    case 'getOfficialCollection': case 'openOfficialCollection': return copy({ list: listSummary(demoState.lists[3]), entries: enrichedEntries(4) })
+    case 'getOfficialCollectionValue': return copy(listSummary(demoState.lists[3]))
+    case 'createChecklistList': { result = { id: demoState.nextId++, ...a, is_public: false }; demoState.lists.push(result); demoState.entries[result.id] = []; write = true; result = listSummary(result); break }
+    case 'updateChecklistList': { const list = demoState.lists.find(item => item.id === Number(a)); Object.assign(list, b); result = listSummary(list); write = true; break }
+    case 'deleteChecklistList': demoState.lists = demoState.lists.filter(item => item.id !== Number(a)); result = {}; write = true; break
+    case 'saveChecklistEntry': { const entry = (demoState.entries[a] || []).find(item => item.id === Number(b)); Object.assign(entry, c); result = enrichedEntries(a).find(item => item.id === Number(b)); write = true; break }
+    case 'deleteChecklistEntry': demoState.entries[a] = (demoState.entries[a] || []).filter(item => item.id !== Number(b)); result = {}; write = true; break
+    case 'addChecklistCards': {
+      const entries = demoState.entries[a] ||= []; let added = 0, skipped = 0
+      for (const id of b.card_ids || []) for (const variant of b.variants || [{ key: 'normal', required_quantity: 1, owned_quantity: 0 }]) {
+        if (entries.some(item => item.card_id === id && item.variant_key === variant.key)) { skipped++; continue }
+        entries.push({ id: demoState.nextId++, card_id: id, variant_key: variant.key, required_quantity: variant.required_quantity || 1, owned_quantity: variant.owned_quantity || 0 }); added++
+      }
+      result = { added, skipped }; write = true; break
+    }
+    case 'getChecklistCustomVariants': return copy(demoState.customVariants)
+    case 'createChecklistVariant': { const id = demoState.nextId++; result = { id, key: `custom:${id}`, ...a, is_custom: true, card: demoCards.find(item => item.id === a.card_id) || card, usage_count: 0 }; demoState.customVariants.push(result); write = true; break }
+    case 'updateChecklistVariant': { result = demoState.customVariants.find(item => item.id === Number(a)); Object.assign(result, b); write = true; break }
+    case 'deleteChecklistVariant': demoState.customVariants = demoState.customVariants.filter(item => item.id !== Number(a)); result = {}; write = true; break
+    case 'getSettings': return { data: copy(demoState.settings) }
+    case 'saveSettings': return updateDemoSettings(a)
+    case 'getSetting': return { key: a, value: demoState.settings[a] ?? (a === 'price_alert_threshold' ? '10' : /token|secret|chat_id|password/i.test(a) ? '' : 'false') }
+    case 'setSetting': demoState.settings[a] = b; result = { key: a, value: b }; write = true; break
+    case 'getProfile': return { ...demoState.user, is_public: false, public_show_values: false, wishlist_visibility: 'private' }
+    case 'updateProfile': case 'changeUsername': case 'changeAvatar': return updateDemoUser(typeof a === 'object' ? a : name === 'changeUsername' ? { username: a } : { avatar_id: null })
+    case 'getPokedexVisibility': return { is_public: demoState.publicPokedex }
+    case 'setPokedexVisibility': demoState.publicPokedex = Boolean(a); result = { is_public: Boolean(a) }; write = true; break
+    case 'getPublicContacts': return { contacts: Object.entries(demoState.contacts).filter(([, value]) => value.visible && value.value).map(([kind, value]) => ({ kind, value: value.value, href: kind === 'discord' && /^\d{17,20}$/.test(value.value) ? `https://discord.com/users/${value.value}` : undefined })) }
+    case 'getContacts': return copy(demoState.contacts)
+    case 'saveContacts': Object.assign(demoState.contacts, a); result = demoState.contacts; write = true; break
+    case 'getSyncStatus': return { data: copy(sync) }
+    case 'getCustomMatches': return { data: [] }
+    case 'getTelegramStatus': return { enabled: false, configured: false, token_configured: false, chat_id_configured: false }
+    case 'getScannerConfiguration': return copy(scanner)
+    case 'updateScannerConfiguration': Object.assign(scanner, a); result = scanner; write = true; break
+    case 'recognizeCard': return copy({ recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art }] })
+    case 'getScanJobs': return copy({ jobs: [scanJob()] })
+    case 'getScanJob': return copy(scanJob())
+    case 'enqueueScanJob': return copy(scanJob())
+    case 'fetchScanJobItemImage': case 'fetchScanCandidateImage': return art
+    case 'retakeScanJobItem': {
+      const item = demoState.scanItems.find(item => item.id === Number(b))
+      Object.assign(item, { status: 'pending', recognized: null, matches: [], image_revision: String(Date.now()) })
+      setTimeout(() => { Object.assign(item, { status: 'done', recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art, image_hd: art }] }); changed() }, 600)
+      result = item; write = true; break
+    }
+    case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
+    case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
+    default:
+      if (/^(download|export|restore|trigger|deleteAll|test|scan|sync|fetch)/i.test(name)) { notifyDemo('This external operation is disabled in the offline preview'); throw new Error('Offline preview: no external operation was performed') }
+      return name.startsWith('get') ? {} : { ok: true, preview: true }
+  }
+  if (write) { changed(); notifyDemo('Saved in preview only — no application data was changed') }
+  return copy(result)
+}
+
+export const demoHttp = {
+  async get(path) {
+    let data
+    if (path === '/settings/currencies') data = { currencies: [{ code: 'EUR', name: 'Euro', symbol: '€', available: true, selectable: true }, { code: 'USD', name: 'US Dollar', symbol: '$', available: true, selectable: true }, { code: 'JPY', name: 'Japanese Yen', symbol: '¥', available: true, selectable: true }] }
+    else if (path === '/settings/') data = copy(demoState.settings)
+    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', language: 'auto', minimum_match: 60, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/ocr/status') data = { status: 'idle', available: true, indexed_cards: 3, total: 3, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path.startsWith('/settings/')) data = { key: path.split('/').at(-1), value: demoState.settings[path.split('/').at(-1)] || 'false' }
+    else data = {}
+    return { data, headers: {} }
+  },
+  async post() { notifyDemo('Action simulated in preview only'); return { data: { ok: true } } },
+  async put(path, body) {
+    if (path === '/settings/scanner/mode') { await updateDemoSettings({ scanner_enabled: 'true', scanner_engine: body.engine }); return { data: { enabled: true, engine: body.engine } } }
+    notifyDemo('Action simulated in preview only'); return { data: { ok: true } }
+  },
+  async delete() { notifyDemo('Action simulated in preview only'); return { data: { ok: true } } },
+}

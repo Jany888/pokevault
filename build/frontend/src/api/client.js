@@ -119,12 +119,13 @@ export const getCustomCards = () => api.get('/cards/custom')
 export const cloneCustomCard = (cardId) => api.post(`/cards/custom/${cardId}/clone`).then(r => r.data)
 
 // Card recognition via Gemini Vision
-export const recognizeCard = (imageFile, requestTimeoutSeconds) => {
+export const recognizeCard = (imageFile, requestTimeoutSeconds, { signal } = {}) => {
   const formData = new FormData()
   formData.append('file', imageFile)
   return api.post('/cards/recognize', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
     timeout: scannerRecognitionRequestTimeoutMs(requestTimeoutSeconds),
+    signal,
   }).then(r => r.data)
 }
 
@@ -148,6 +149,11 @@ export const resolveAndAddScanJobItem = (jobId, itemId, data) =>
     .then(r => r.data)
 export const retryScanJobItem = (jobId, itemId) =>
   api.post(`/cards/recognize/jobs/${jobId}/items/${itemId}/retry`).then(r => r.data)
+export const retakeScanJobItem = (jobId, itemId, file) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  return api.put(`/cards/recognize/jobs/${jobId}/items/${itemId}/image`, formData, { headers: { 'Content-Type': 'multipart/form-data' } }).then(r => r.data)
+}
 export const deleteScanJob = jobId =>
   api.delete(`/cards/recognize/jobs/${jobId}`).then(r => r.data)
 export const fetchScanJobItemImage = (jobId, itemId) =>

@@ -26,6 +26,8 @@ def normalize(kind, value):
         if not re.fullmatch(r'[A-Za-z0-9_.]{1,30}', value):
             raise ValueError('Use an Instagram username or profile URL')
     elif kind == 'discord':
+        if re.fullmatch(r'\d{17,20}', value):
+            return 'https://discord.com/users/' + value
         if value.startswith('https://'):
             if not re.fullmatch(r'https://(?:discord\.com/users/\d+|discord\.gg/[A-Za-z0-9-]+)', value):
                 raise ValueError('Use a Discord username, profile URL, or discord.gg invite')

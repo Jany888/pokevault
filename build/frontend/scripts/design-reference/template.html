@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob: mediastream:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>PokeVault · Design reference</title>
+  <style>/* SOURCE_STYLES */</style>
+  <style>/* CATALOG_STYLES */</style>
+</head>
+<body class="ref-body">
+  <a class="ref-skip" href="#reference-main">Skip to designs</a>
+  <div class="ref-shell">
+    <aside class="ref-sidebar" aria-label="Reference navigation">
+      <a class="ref-brand" href="#"><span class="ref-brand-ball" aria-hidden="true">◓</span><span>PokeVault<small>DESIGN REFERENCE</small></span></a>
+      <p class="ref-side-caption">One visual language.<br>Every detail, addressable.</p>
+      <nav id="reference-navigation" aria-label="Catalog sections"></nav>
+      <details class="ref-advanced"><summary>Advanced source index</summary><button class="ref-nav-item" data-section="elements">Raw JSX elements <small id="reference-source-count"></small></button></details>
+      <div class="ref-side-note"><span class="ref-status-dot"></span> Offline · demo data only<p>No sign-in. No API calls.<br>No changes to your collection.</p></div>
+      <a class="ref-doc-link" href="../../.github/skills/design-reference/SKILL.md">Agent usage guide ↗</a>
+    </aside>
+    <div class="ref-workspace">
+      <header class="ref-topbar">
+        <div><span class="ref-eyebrow">CONTRIBUTOR WORKSPACE</span><p id="reference-version"></p></div>
+        <div class="ref-top-actions"><div class="ref-role-switch" role="group" aria-label="Preview role"><button type="button" data-role="admin" aria-pressed="true">Admin view</button><button type="button" data-role="guest" aria-pressed="false">Guest view</button></div><label class="ref-theme-label">Style<select id="reference-theme" aria-label="Preview style"></select></label></div>
+      </header>
+      <main id="reference-main" tabindex="-1">
+        <section class="ref-heading"><p class="ref-eyebrow">THE POKEVAULT INTERFACE</p><h1>Your UI, in one place.</h1><p>Review complete cards, ownership states and real variant windows. Point to an ID and reuse the same design.</p><div id="reference-metrics" class="ref-metrics"></div></section>
+        <div class="ref-toolbar"><label class="ref-search"><span aria-hidden="true">⌕</span><input id="reference-search" type="search" placeholder="Find a design, component, source path or ID…" aria-label="Search design reference"><kbd>/</kbd></label><label class="ref-filter-label">Group<select id="reference-group" aria-label="Filter by group"><option value="">All groups</option></select></label></div>
+        <div class="ref-section-line"><div><h2 id="reference-section-title">Design showcase</h2><p id="reference-section-description"></p></div><span id="reference-count" class="ref-count" aria-live="polite"></span></div>
+        <div id="reference-results"></div>
+        <nav id="reference-pagination" class="ref-pagination" aria-label="Catalog pagination"></nav>
+        <footer class="ref-footer">Interactive source pages and controls use disposable demo data; no application APIs or persisted settings are touched. Static compositions and extracted source slots are labeled separately. Role classifications are source hints, never authorization rules. Regenerate after UI changes.</footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="reference-detail" class="ref-dialog" aria-labelledby="reference-detail-title"><div id="reference-detail-content"></div></dialog>
+  <div id="reference-live-root"></div>
+  <div id="reference-toast" class="ref-toast" role="status" aria-live="polite" hidden></div>
+  <script id="reference-data" type="application/json">/* CATALOG_DATA */</script>
+  <script>/* CATALOG_APP */</script>
+  <script>/* LIVE_WINDOWS */</script>
+</body>
+</html>

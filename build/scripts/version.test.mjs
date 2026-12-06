@@ -98,6 +98,18 @@ test('the legacy skip-readme flag permits a checkout without README', t => {
   assert.equal(f.run('--skip-readme').status, 0)
 })
 
+test('a badge-only README is valid and stays badge-only when bumped', () => {
+  const files = readVersionFiles(root)
+  files['README.md'] = `version-v${files.VERSION.trim()}-blue\nA concise overview.\n`
+  assert.equal(checkVersionFiles(files), files.VERSION.trim())
+  const updated = bumpVersionFiles(files, nextPatch(files.VERSION.trim()))
+  assert.equal(updated['README.md'], `version-v${nextPatch(files.VERSION.trim())}-blue\nA concise overview.\n`)
+  files['README.md'] += 'Current version:** `v0.0.0`\n'
+  assert.throws(() => checkVersionFiles(files), /README current version text/)
+  files['README.md'] = 'A README without a version badge.\n'
+  assert.throws(() => checkVersionFiles(files), /README version badge/)
+})
+
 test('an unrelated README change survives a manual version bump byte-for-byte', () => {
   const files = readVersionFiles(root)
   files['README.md'] += '\nA contributor note.\n'

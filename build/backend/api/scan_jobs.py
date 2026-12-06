@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 from typing import List
 
@@ -22,6 +23,7 @@ from services.scan_queue import (
     job_progress,
     resolve_scan_item,
     retry_scan_item,
+    retake_scan_item,
 )
 from services.scan_storage import (
     ScanUploadError,
@@ -29,6 +31,9 @@ from services.scan_storage import (
     delete_scan_image,
     delete_job_directory,
     resolve_scan_path,
+    read_limited_upload,
+    sanitize_image_bytes,
+    MAX_FILE_BYTES,
 )
 
 router = APIRouter()
@@ -102,6 +107,7 @@ def _item_payload(item: ScanJobItem) -> dict:
         "matches": matches,
         "error": item.error,
         "has_image": bool(item.image_path),
+        "image_revision": hashlib.sha256(item.image_path.encode()).hexdigest()[:16] if item.image_path else None,
         "next_attempt_at": (
             item.next_attempt_at.isoformat() if item.next_attempt_at else None
         ),
@@ -404,6 +410,32 @@ async def retry_scan_job_item(
         retry_scan_item(db, item)
     except (ValueError, ScanUploadError) as exc:
         raise HTTPException(status_code=409, detail=str(exc))
+    background_tasks.add_task(drain_scan_queue, max_items=1)
+    return _item_payload(item)
+
+
+@router.put("/recognize/jobs/{job_id}/items/{item_id}/image")
+async def retake_scan_job_item(
+    job_id: int,
+    item_id: int,
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    require_scanner_enabled(db)
+    item = _get_own_item(db, job_id, item_id, current_user)
+    if item.resolved or item.status not in {'done', 'failed'}:
+        raise HTTPException(409, 'Only an unhandled, finished scan can be retaken.')
+    try:
+        raw = await read_limited_upload(file, remaining_job_bytes=MAX_FILE_BYTES)
+        image = sanitize_image_bytes(raw)
+    except ScanUploadError as error:
+        raise HTTPException(400, str(error))
+    try:
+        retake_scan_item(db, item, image)
+    except (ValueError, ScanUploadError) as error:
+        raise HTTPException(409, str(error))
     background_tasks.add_task(drain_scan_queue, max_items=1)
     return _item_payload(item)
 

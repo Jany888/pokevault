@@ -111,6 +111,10 @@ In **General → Homepage contact information**, configure Discord, email and
 Instagram. Each starts hidden. Use each eye button and **Save contacts** to
 publish independently. Only enabled, nonempty values appear under **Get in
 touch** on Home. Instagram opens the profile; email opens a mail client; Discord
-can be a profile/invite link or a copyable username. Hidden values are omitted
+can be a profile/invite link, a numeric user ID (redirecting to
+`https://discord.com/users/<id>`), or a copyable username. A username alone
+cannot reliably open a profile. Values are runtime database settings, empty and
+hidden by default; never seed real personal contact values in source, environment
+examples, screenshots or demo fixtures. Hidden values are omitted
 from the public API, rather than hidden only with styling. Open Home pages
 refresh the contact section every 30 seconds.

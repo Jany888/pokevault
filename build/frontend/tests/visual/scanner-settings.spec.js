@@ -192,6 +192,19 @@ async function stageScannerBatch(page) {
   return page.getByRole('dialog', { name: 'Scan card' })
 }
 
+test('OCR language choices are limited to Data & Sync languages', async ({ page }) => {
+  await installApi(page)
+  await page.route('**/api/settings/scanner/mode', route => route.fulfill({ json: { enabled: true, engine: 'ocr', language: 'fr', minimum_match: 60, languages: ['en', 'ja'] } }))
+  await page.route('**/api/settings/scanner/ocr/status', route => route.fulfill({ json: { available: true, status: 'idle', indexed_cards: 2, languages: ['en', 'ja'] } }))
+  await page.goto('/settings')
+  await page.getByRole('button', { name: 'Scanner', exact: true }).click()
+  const panel = page.getByLabel('OCR scanner settings', { exact: true })
+  const language = panel.getByRole('combobox')
+  await expect(language).toHaveValue('auto')
+  expect(await language.locator('option').evaluateAll(options => options.map(option => option.value))).toEqual(['auto', 'en', 'ja'])
+  await expect(panel).toContainText('en, ja')
+})
+
 test('Scanner method cards enable OCR or AI and preserve provider settings', async ({ page }) => {
   const api = await installApi(page, USER, { ...scannerConfiguration, enabled: false })
   await page.goto('/settings')
