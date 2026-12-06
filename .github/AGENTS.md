@@ -173,6 +173,20 @@ Do not start the app against the user's live database just to verify a code edit
 - Database volumes/schemas: no resets, `docker compose down -v`, live migrations,
   repair scripts, or database deletion without explicit authorization.
 
+## Scanner and contact invariants
+
+- Local OCR catalogue scope follows `tcgdex_sync_languages` in Data & Sync,
+  never catalogue display languages/pins. Language changes refresh the derived
+  index and must not expose stale matches from a disabled language.
+- Quick Scan recognizes one card, pauses on the result, and resumes the same
+  stream when dismissed; never auto-add. Batch Scan is a list of one-card photos;
+  retakes replace and re-search only the selected unresolved terminal item.
+- Keep camera cleanup, cancellation, ownership checks and upload limits intact.
+  See [scanner documentation](../build/docs/scanner-providers.md).
+- Personal contact values belong only in runtime settings, empty/hidden by
+  default. Never commit real contacts, databases or contact-filled screenshots.
+  A Discord numeric user ID can open a profile; usernames remain copyable.
+
 ## Git safety
 
 - A `.gitignore` does not untrack files already in the index. Runtime data and a

@@ -23,7 +23,7 @@ const FLASH_DURATION_MS = 400
  * exactly like a "Take Photo"/gallery pick, so this component knows nothing
  * about the scan pipeline itself.
  */
-export default function WebcamCapture({ onCapture, onExit, maxReached }) {
+export default function WebcamCapture({ onCapture, onExit, maxReached, paused = false, cropToGuide = false }) {
   const { t } = useSettings()
   const [status, setStatus] = useState('requesting') // requesting | live | denied | no-camera | error
   const [retryToken, setRetryToken] = useState(0)
@@ -60,10 +60,19 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
     const video = videoRef.current
     const canvas = captureCanvasRef.current
     const stream = streamRef.current
-    if (!video || !canvas || !video.videoWidth || !stream || encodingRef.current) return
-    canvas.width = video.videoWidth
-    canvas.height = video.videoHeight
-    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height)
+    if (!video || !canvas || !video.videoWidth || !stream || encodingRef.current || paused) return
+    let x = 0, y = 0, width = video.videoWidth, height = video.videoHeight
+    const preview = video.getBoundingClientRect(), guide = guideRef.current?.getBoundingClientRect()
+    if (cropToGuide && guide && preview.width && preview.height) {
+      const scale = Math.max(preview.width / video.videoWidth, preview.height / video.videoHeight)
+      x = Math.max(0, (guide.left - preview.left + (video.videoWidth * scale - preview.width) / 2) / scale)
+      y = Math.max(0, (guide.top - preview.top + (video.videoHeight * scale - preview.height) / 2) / scale)
+      width = Math.min(video.videoWidth - x, guide.width / scale)
+      height = Math.min(video.videoHeight - y, guide.height / scale)
+    }
+    canvas.width = Math.max(1, Math.round(width))
+    canvas.height = Math.max(1, Math.round(height))
+    canvas.getContext('2d').drawImage(video, x, y, width, height, 0, 0, canvas.width, canvas.height)
     const encoding = {}
     encodingRef.current = encoding
     canvas.toBlob(blob => {
@@ -75,12 +84,12 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
     // A capture (auto or manual) always disarms auto-capture until the scene
     // changes again, so a still-held card can't immediately re-trigger.
     stabilityRef.current = { ...stabilityRef.current, armed: false }
-  }, [onCapture, triggerFlash])
+  }, [onCapture, triggerFlash, paused, cropToGuide])
 
   const handleManualCapture = useCallback(() => {
-    if (status !== 'live' || maxReached) return
+    if (status !== 'live' || maxReached || paused) return
     captureFrame()
-  }, [status, maxReached, captureFrame])
+  }, [status, maxReached, paused, captureFrame])
 
   // Each request owns its stream, including permission grants arriving after exit.
   useEffect(() => {
@@ -185,8 +194,8 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
         now: Date.now(),
         armed: stabilityRef.current.armed,
       })
-      stabilityRef.current = result
-      if (result.shouldCapture && !maxReached) captureFrame()
+      stabilityRef.current = paused && result.shouldCapture ? { ...result, armed: true } : result
+      if (result.shouldCapture && !maxReached && !paused) captureFrame()
     }
 
     rafRef.current = requestAnimationFrame(tick)
@@ -194,7 +203,7 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
       cancelled = true
       cancelAnimationFrame(rafRef.current)
     }
-  }, [status, maxReached, captureFrame])
+  }, [status, maxReached, paused, captureFrame])
 
   useEffect(() => {
     if (status !== 'live') return undefined
@@ -216,7 +225,7 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
 
   return (
     <div className="space-y-3">
-      <div className="relative h-[clamp(6rem,calc(85dvh-16rem),34rem)] sm:aspect-video sm:h-auto sm:max-h-[calc(85dvh-16rem)] overflow-hidden rounded-2xl border border-white/10 bg-black">
+      <div className="relative h-[clamp(6rem,calc(85dvh-var(--camera-chrome-height,16rem)),34rem)] sm:aspect-video sm:h-auto sm:max-h-[calc(85dvh-var(--camera-chrome-height,16rem))] overflow-hidden rounded-2xl border border-white/10 bg-black">
         <video
           ref={videoRef}
           muted
@@ -282,7 +291,7 @@ export default function WebcamCapture({ onCapture, onExit, maxReached }) {
         <button
           type="button"
           onClick={handleManualCapture}
-          disabled={status !== 'live' || maxReached}
+          disabled={status !== 'live' || maxReached || paused}
           title={maxReached ? t('scanner.batchLimitReached') : undefined}
           className="btn-primary flex items-center justify-center gap-2"
         >

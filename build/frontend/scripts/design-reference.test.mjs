@@ -89,6 +89,41 @@ const executable = process.env.DESIGN_BROWSER_PATH || [
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ].find(existsSync)
 
+test('offline scanner: virtual camera, one-card results, batch retakes and all themes', { timeout: 90000 }, async t => {
+  let browser
+  try { browser = await chromium.launch({ headless: true, ...(executable ? { executablePath: executable } : {}) }) }
+  catch (error) { if (!process.env.CI && /Executable doesn't exist/.test(error.message)) { t.skip('Install Playwright Chromium or set DESIGN_BROWSER_PATH'); return } throw error }
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    const errors = [], requests = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+    page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()) })
+    await page.goto(pathToFileURL(output).href + '?role=admin&section=windows')
+    for (const theme of index.themes) {
+      await page.getByLabel('Preview style', { exact: true }).selectOption(theme.id)
+      await page.locator('#DS-SCANNER-QUICK').getByRole('button', { name: /^Open scanner window/ }).click()
+      await page.getByRole('button', { name: 'Quick scan', exact: true }).click()
+      await page.getByRole('button', { name: 'Capture', exact: true }).waitFor({ state: 'visible' })
+      await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
+      await page.getByRole('button', { name: 'Capture', exact: true }).click()
+      await page.getByRole('dialog', { name: 'Recognized card', exact: true }).waitFor()
+      await page.getByRole('button', { name: 'Continue scanning', exact: true }).click()
+      assert.equal(await page.locator('video').count(), 1)
+      await page.getByRole('button', { name: 'Done', exact: true }).click()
+      await page.getByRole('button', { name: 'Close', exact: true }).click()
+    }
+    await page.locator('#DS-SCANNER-BATCH').getByRole('button', { name: /^Open batch review window/ }).click()
+    const picker = page.waitForEvent('filechooser')
+    await page.getByRole('button', { name: 'Retake photo 2', exact: true }).click()
+    await (await picker).setFiles({ name: 'demo.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') })
+    await page.waitForFunction(() => [...document.querySelectorAll('[role="dialog"] article')].filter(item => item.textContent.includes('Pikachu')).length === 2)
+    assert.equal(await page.getByRole('button', { name: 'Retake photo 1', exact: true }).count(), 1)
+    assert.deepEqual(errors, [])
+    assert.deepEqual(requests, [])
+  } finally { await browser.close() }
+})
+
 test('standalone browser: combined designs, fixed chrome, real offline windows and both roles/styles', { timeout: 90000 }, async t => {
   let browser
   try { browser = await chromium.launch({ headless: true, ...(executable ? { executablePath: executable } : {}) }) }

@@ -12,6 +12,7 @@ import { isSupportedScannerImage, SCANNER_IMAGE_ACCEPT } from '../utils/scannerI
 import ConfirmDialog from './ui/ConfirmDialog'
 import Modal from './ui/Modal'
 import WebcamCapture from './WebcamCapture'
+import QuickCardScanner from './QuickCardScanner'
 
 const isWebcamSupported = () => (
   typeof window !== 'undefined'
@@ -58,6 +59,7 @@ function AdminCardScanner({ isOpen, onClose }) {
   const [photoGuidePinned, setPhotoGuidePinned] = useState(false)
   const [photoGuideHovered, setPhotoGuideHovered] = useState(false)
   const [mode, setMode] = useState('staging')
+  const [quickResultOpen, setQuickResultOpen] = useState(false)
   const [webcamSupported] = useState(isWebcamSupported)
   const cameraRef = useRef()
   const galleryRef = useRef()
@@ -202,9 +204,14 @@ function AdminCardScanner({ isOpen, onClose }) {
         onClose={closeScanner}
         title={t('scanner.title')}
         size="xl"
-        isObscured={Boolean(confirmation)}
+        isObscured={Boolean(confirmation || quickResultOpen)}
       >
         <div className="space-y-4 p-4 sm:p-5">
+          {mode !== 'webcam' && mode !== 'quick' && <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('scanner.scanMode')}>
+            <button type="button" className={mode === 'quick' ? 'btn-primary' : 'btn-secondary'} disabled={Boolean(stagedFiles.length || submitting || !webcamSupported)} aria-pressed={mode === 'quick'} onClick={() => setMode('quick')}>{t('scanner.quickScan')}</button>
+            <button type="button" className={mode === 'quick' ? 'btn-secondary' : 'btn-primary'} aria-pressed={mode !== 'quick'} onClick={() => setMode('staging')}>{t('scanner.batchScan')}</button>
+          </div>}
+          {mode === 'quick' ? <QuickCardScanner onExit={() => setMode('staging')} onObscuredChange={setQuickResultOpen} requestTimeoutSeconds={scannerConfiguration?.request_timeout_seconds} /> : <>
           {mode !== 'webcam' && <p className="text-sm text-text-secondary">{t('scanner.subtitle')}</p>}
           {mode !== 'webcam' && scannerConfiguration?.provider === 'ocr' && <div role="status" className="space-y-1 rounded-xl border border-border bg-bg-elevated p-3 text-xs text-text-secondary"><p className="font-semibold">Local OCR · {scannerConfiguration.indexed_cards || 0} catalogue cards indexed</p><p>Only matches above the configured text score are shown. Review the printing and choose its variant after scanning.</p>{!scannerConfiguration.indexed_cards && <p className="text-yellow">Build the OCR index in Settings → Scanner before starting a scan.</p>}</div>}
           {mode !== 'webcam' && scannerConfiguration?.provider !== 'ocr' && scannerConfiguration?.visual_verification === 'disabled' && (
@@ -432,6 +439,7 @@ function AdminCardScanner({ isOpen, onClose }) {
             {submitting ? <PokeBallLoader size={20} /> : <ImagePlus size={16} />}
             <span>{submitting ? t('scanner.submittingBatch') : t('scanner.startScanning')}</span>
           </button>}
+          </>}
         </div>
       </Modal>
 

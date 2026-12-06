@@ -6,6 +6,7 @@ import ChecklistPage from '../../src/components/checklists/ChecklistPage'
 import CollectionsOverview from '../../src/components/checklists/CollectionsOverview'
 import CataloguePicker from '../../src/components/checklists/CataloguePicker'
 import Settings from '../../src/pages/Settings'
+import ScanQueue from '../../src/pages/ScanQueue'
 import { resetDemoData } from './demo-api.mjs'
 
 export function PagePreview({ role, canvasMinHeight = 0 }) {
@@ -21,6 +22,8 @@ export function PagePreview({ role, canvasMinHeight = 0 }) {
       <Route path="/decks/:deckId" element={admin(<ChecklistPage />)} />
       <Route path="/custom-entries" element={admin(<ChecklistManager kind="custom" />)} />
       <Route path="/settings" element={admin(<Settings />)} />
+      <Route path="/scans" element={admin(<ScanQueue />)} />
+      <Route path="/scans/:jobId" element={admin(<ScanQueue />)} />
       <Route path="/collection" element={<CollectionsOverview />} />
       <Route path="/collection/:setId" element={<ChecklistPage />} />
       <Route path="/search" element={<CataloguePicker embedded />} />

@@ -2,7 +2,8 @@
 
 The application keeps one version in `build/VERSION`, `build/frontend/package.json`, both
 root version entries in `build/frontend/package-lock.json`, and the build README
-badge/current-version text. The runtime Compose file runs `pokevault:local`
+badge and current-version text when present. A badge-only README is supported;
+existing current-version text must match VERSION. The runtime Compose file runs `pokevault:local`
 and does not carry a release-version image tag. Version checks still accept
 matching published-image tags when inspecting historical commits.
 Run commands from the deployment directory beside Compose.

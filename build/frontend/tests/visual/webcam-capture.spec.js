@@ -12,6 +12,74 @@ async function mountCamera(page) {
   await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
 }
 
+test('quick scan pauses one-card recognition and resumes the same camera after closing the result', async ({ page }) => {
+  await openFixture(page)
+  let requests = 0
+  await page.route('**/api/cards/recognize', route => {
+    requests++
+    return route.fulfill({ json: { matches: [{ id: 'demo-025', name: 'Pikachu', number: '025', lang: 'en' }] } })
+  })
+  await page.evaluate(() => webcamTest.mount('scanner'))
+  await page.getByRole('button', { name: 'Quick scan', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Capture', exact: true })).toBeEnabled()
+  await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
+  await page.getByRole('button', { name: 'Capture', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: 'Recognized card', exact: true })).toBeVisible()
+  await page.waitForTimeout(1000)
+  expect(requests).toBe(1)
+  expect(await page.evaluate(() => webcamTest.requests.length)).toBe(1)
+  await page.getByRole('button', { name: 'Continue scanning', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Capture', exact: true })).toBeEnabled()
+  await page.getByRole('button', { name: 'Capture', exact: true }).click()
+  await expect.poll(() => requests).toBe(2)
+  await page.getByRole('button', { name: 'Continue scanning', exact: true }).click()
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  await expect(page.locator('video')).toHaveCount(0)
+  expect(await page.evaluate(() => webcamTest.stopped)).toBe(1)
+  expect(await page.evaluate(() => webcamTest.requests.length)).toBe(1)
+})
+
+test('quick scan automatically recognizes a new card but never repeats the held card', async ({ page }) => {
+  await openFixture(page)
+  let requests = 0
+  await page.route('**/api/cards/recognize', route => { requests++; return route.fulfill({ json: { matches: [{ id: 'demo-025', name: 'Pikachu', lang: 'en' }] } }) })
+  await page.evaluate(() => webcamTest.mount('scanner'))
+  await page.getByRole('button', { name: 'Quick scan', exact: true }).click()
+  await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
+  const paint = invert => {
+    const canvas = webcamTest.canvas, ctx = canvas.getContext('2d')
+    for (let x = 0; x < canvas.width; x += 10) { ctx.fillStyle = ((x / 10) % 2 === 0) !== invert ? '#000' : '#fff'; ctx.fillRect(x, 0, 10, canvas.height) }
+    webcamTest.streams.at(-1).getVideoTracks()[0].requestFrame()
+  }
+  await page.evaluate(paint, false)
+  await expect(page.getByRole('dialog', { name: 'Recognized card', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Continue scanning', exact: true }).click()
+  await page.waitForTimeout(1000)
+  expect(requests).toBe(1)
+  await page.evaluate(paint, true)
+  await expect.poll(() => requests).toBe(2)
+  expect(await page.evaluate(() => webcamTest.requests.length)).toBe(1)
+})
+
+test('closing quick scan aborts its in-flight recognition request', async ({ page }) => {
+  await openFixture(page)
+  let started = false, release
+  const pending = new Promise(resolve => { release = resolve })
+  await page.route('**/api/cards/recognize', async route => { started = true; await pending; await route.fulfill({ json: { matches: [] } }).catch(() => {}) })
+  await page.evaluate(() => webcamTest.mount('scanner'))
+  await page.getByRole('button', { name: 'Quick scan', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Capture', exact: true })).toBeEnabled()
+  await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
+  await page.getByRole('button', { name: 'Capture', exact: true }).click()
+  await expect.poll(() => started).toBe(true)
+  const failed = page.waitForEvent('requestfailed', { predicate: request => new URL(request.url()).pathname === '/api/cards/recognize' })
+  await page.getByRole('button', { name: 'Close', exact: true }).click()
+  await failed
+  release()
+  await expect(page.locator('video')).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: 'No match found', exact: true })).toHaveCount(0)
+})
+
 test('an encoded photo finishing after Done is discarded', async ({ page }) => {
   await openFixture(page)
   await page.evaluate(() => { webcamTest.delayEncoding = true })

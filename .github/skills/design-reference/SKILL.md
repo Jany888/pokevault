@@ -86,6 +86,13 @@ implemented demo routes; **Open page demo** provides a larger viewport. Preserve
 the real Home tile list and page layout by importing the source component rather
 than inventing a simplified replacement. Mark unsupported routes explicitly.
 
+Scanner references are `DS-SCANNER-QUICK` (actual scanner with virtual camera and
+pausing one-card results) and `DS-SCANNER-BATCH` (actual queue/retake flow).
+Exercise both with the admin role; guests cannot scan. The offline adapter
+generates camera pixels and simulates recognition/retakes, never accesses a real
+device, contacts a provider, or persists uploads. Contact fields start empty and
+hidden; use fictitious values only when demonstrating publication/Discord links.
+
 Interactive controls must visibly respond: counters update values, selection/
 ownership controls change state/color, tabs switch content, and demo list/custom
 entry forms update the local dataset. Demo writes reset on reload or Reset demo

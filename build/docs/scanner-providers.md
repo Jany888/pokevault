@@ -4,8 +4,8 @@ PokeVault can scan cards with Google Gemini, hosted OpenAI, or a vision server t
 
 ## Who configures what
 
-The scanner is off by default. Use **Settings → AI Scanner → Enable AI scanner**
-to enable it. Turning it off dims and disables the settings, hides scan buttons
+The scanner is off by default. Select **AI scanner** or **OCR scanner** in
+**Settings → Scanner** to enable it. Turning it off hides scan buttons
 in the cart and Card Search, rejects new scans and connection tests, and pauses
 queued scans before their next dispatch. A request already in progress can
 finish. Stored keys, provider settings, queued photos, and review results are
@@ -19,11 +19,48 @@ table and requires no database migration.
 - The administrator enables providers, sets their base URL, chooses allowed models and configures credentials in **Settings → AI Scanner**.
 - The backend URL remains deployment configuration. Administrators can test a custom model under **Advanced model**. If it handles one image but cannot compare multiple images, the administrator can explicitly acknowledge and save it in limited mode.
 
+## Quick scan and batch scan
+
+- **Quick scan** opens a live camera for one card at a time (HTTPS or localhost).
+  Hold the card in the guide; a stable image is cropped to the guide and searched.
+  Only one recognition request runs at a time. The best match opens in a result
+  window; other candidate printings can be expanded. Close that window or choose
+  **Continue scanning** to resume the same camera. Move the next card into the
+  guide, or use Capture. A still-held card is not repeatedly captured. No match
+  is added to a binder/cart automatically. Done releases the camera; leaving
+  quick scan cancels its pending browser request (an upstream request may already
+  have been dispatched).
+- **Batch scan** stages multiple photos, **one card per photo**, and submits
+  them to Scan Queue as a list. Photos can come from camera capture or files.
+  Before submission, remove/rephotograph unwanted staged images. After processing,
+  **Retake photo** replaces one unresolved, completed/failed item's image and
+  searches again without duplicating the item or changing the other results.
+  Results and retry state for that item are reset; the retake is processed
+  individually. Processing or already-resolved items cannot be replaced.
+  Mobile browsers may offer their camera; desktop browsers offer a file picker.
+  This is not a multi-card-per-photo detector.
+
+## Local OCR catalogue languages
+
+OCR indexes only non-custom cards in **Settings → Data & Sync** languages
+(`tcgdex_sync_languages`), not the separate catalogue display-language list or
+pinned cards. The OCR dropdown offers Automatic plus its supported languages
+intersected with that sync list. Automatic uses the configured sync languages;
+an old explicit selection outside that list falls back to Automatic.
+
+Changing sync languages schedules an update when an OCR index already exists.
+Removed languages are excluded immediately from indexed-card counts and match
+results, even while the background update is pruning stale derived rows. Newly
+enabled languages need their card data/images synced and indexed before they
+can match. First use still requires **Build / update OCR index** in Scanner.
+This changes the derived OCR index only, never deletes catalogue cards/images.
+
 ## Scan a card, see its price, and add it to the cart
 
-1. In **Settings → AI Scanner**, configure the chosen provider and use **Test and save**.
+1. In **Settings → Scanner**, select AI and configure/test the provider, or select
+   OCR and build the local catalogue index.
 2. Open **Scan cards** in Card Search or the shopping cart. Photograph a card or
-   upload saved images, then select **Start scanning**. Phone camera capture
+   upload saved images in **Batch scan**, then select **Start scanning**. Phone camera capture
    requires HTTPS or localhost; file upload is also available.
 3. Scan Queue shows matching printings with name, collector number, language,
    set, release date, rarity and current cached market price. The AI reads the

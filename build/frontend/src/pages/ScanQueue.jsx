@@ -1,5 +1,5 @@
 import PokeBallLoader from '../components/PokeBallLoader'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Clock3, ScanLine, Trash2 } from 'lucide-react'
@@ -10,6 +10,7 @@ import {
   getScanJobs,
   resolveScanJobItem,
   retryScanJobItem,
+  retakeScanJobItem,
 } from '../api/client'
 import VariantPicker from '../components/checklists/VariantPicker'
 import PublicCardDetails from '../components/checklists/PublicCardDetails'
@@ -141,6 +142,13 @@ function JobDetail({ jobId, onObscuredChange }) {
     onError: error => toast.error(error?.response?.data?.detail || t('scanner.actionFailed')),
   })
 
+  const retakeTarget = useRef(null), retakeInput = useRef(null)
+  const retakeMutation = useMutation({
+    mutationFn: ({ item, file }) => retakeScanJobItem(jobId, item.id, file),
+    onSuccess: invalidate,
+    onError: error => toast.error(error?.response?.data?.detail || t('scanner.actionFailed')),
+  })
+
   const deleteMutation = useMutation({
     mutationFn: () => deleteScanJob(jobId),
     onSuccess: () => {
@@ -232,6 +240,13 @@ function JobDetail({ jobId, onObscuredChange }) {
       </div>
 
       <div className="space-y-3">
+        <input ref={retakeInput} type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" capture="environment" className="hidden" aria-label={t('scanner.retakePhoto')} onChange={event => {
+          const file = event.target.files?.[0], item = retakeTarget.current
+          event.target.value = ''
+          if (file && item) retakeMutation.mutate({ item, file })
+          retakeTarget.current = null
+        }} />
+        {retakeMutation.isPending && <p role="status" className="text-xs text-text-secondary">{t('scanner.retakingPhoto')}</p>}
         {items.map(item => (
           <ScanItemPanel
             key={item.id}
@@ -240,6 +255,7 @@ function JobDetail({ jobId, onObscuredChange }) {
             onAdd={(scanItem, match) => setAddSelection({ item: scanItem, match })}
             onCart={addMatchToCart}
             onRetry={itemToRetry => retryMutation.mutate(itemToRetry)}
+            onRetake={itemToRetake => { if (!retakeMutation.isPending) { retakeTarget.current = itemToRetake; retakeInput.current?.click() } }}
             onDismiss={dismiss}
             onReview={(scanItem, matchIndex) => setReview({ itemId: scanItem.id, matchIndex })}
             onModalChange={setItemModalOpen}

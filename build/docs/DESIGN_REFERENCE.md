@@ -16,6 +16,12 @@ the full JSX source-element inventory, not just selected screenshots.
 - **Card windows:** use Open window to review the actual React variant picker
   (admin only), Add Cards catalogue or card details (admin/guest-specific
   components), with demo data.
+- `DS-SCANNER-QUICK` opens the actual scanner and Quick/Batch mode selector.
+  Quick Scan uses a generated virtual-camera stream, never physical hardware;
+  Capture opens a one-card result and Continue scanning resumes the same stream.
+  `DS-SCANNER-BATCH` opens the real queue with demo photos, results and per-item
+  Retake photo. Selecting a file simulates a fresh search in memory only.
+  Both are administrator-only. Contact fields start empty/hidden in the demo.
 - **Pages & flows:** real Home/portfolio, Binders, Decks, Custom Entries, Settings
   and binder-detail renders. Home uses its complete source-defined tile list.
   Navigate within a preview or use Open page demo for a larger canvas.

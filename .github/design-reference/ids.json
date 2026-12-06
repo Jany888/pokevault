@@ -1,5 +1,5 @@
 {
-  "next": 6907,
+  "next": 6934,
   "entries": [
     {
       "id": "EL-000001",
@@ -13384,7 +13384,7 @@
     {
       "id": "EL-002231",
       "identity": "components/ContactSettings.jsx|ContactSettings|section|aria-label:Homepage contact information",
-      "fingerprint": "48cbdb59590c821a5324886f60d5dcb529ece7ddf8a82f00590d5e01259c22a3",
+      "fingerprint": "8eb83ea8e25b5afa32284e25af8131a6c4ad9b3c14087c40d14ad0851e037444",
       "active": true
     },
     {
@@ -13397,7 +13397,7 @@
       "id": "EL-002233",
       "identity": "components/ContactSettings.jsx|ContactSettings|p|Show visitors how to contact you. Each option is hidden until you turn on its eye button a",
       "fingerprint": "49ede3877129d90bd3b949d27b1eafde66a0df701b871ce810807ffc84441612",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002234",
@@ -13408,19 +13408,19 @@
     {
       "id": "EL-002235",
       "identity": "components/ContactSettings.jsx|module|div|div",
-      "fingerprint": "268fc111651f6120390351a5fe6d96e02aa84470aa0a63dcc505d37b9168ec87",
+      "fingerprint": "d83c7fe671036c2d06215aac0845f03af3d019d98199b7ab7ab777c332cb6565",
       "active": true
     },
     {
       "id": "EL-002236",
       "identity": "components/ContactSettings.jsx|module|label|label",
-      "fingerprint": "b6cce28b14e80e932d9f5d008384ed5f8b505682ee4da57e933dc5d9cf272121",
+      "fingerprint": "939cab614506c49abfeae022edf751ae51de18ffe7507b5e5956ff2eec0ac3c7",
       "active": true
     },
     {
       "id": "EL-002237",
       "identity": "components/ContactSettings.jsx|module|input|input",
-      "fingerprint": "5dc44093bdafda55511bf0cedbc8c8625863e46c2debac8d65464142cebcc463",
+      "fingerprint": "06b61cd94c01254361c0211eb4f7387b30315e52eb62c47bdee55b4d7c1d5c96",
       "active": true
     },
     {
@@ -17524,7 +17524,7 @@
     {
       "id": "EL-002921",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|div|aria-label:OCR scanner settings",
-      "fingerprint": "2aaa050499835868c96af3c1c702ca6d7db85e0d917ca8a0b12c4346f7485ed3",
+      "fingerprint": "5846c1cf7475a273ec3674a1c70124baeadc3e6f75bc913adc84b19c3d3404b5",
       "active": true
     },
     {
@@ -17537,24 +17537,24 @@
       "id": "EL-002923",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Build an index from downloaded card images and your corrections. Unchanged images reuse th",
       "fingerprint": "9e4ef20da01c33030a657008eeaa05917f47dade2488eec032f0572c62c1b4cd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002924",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|div|Scan language Minimum match score (%)",
-      "fingerprint": "22231816a7ccd1cb6aa771126fb4bf4ac0db26a6ba33c4290093505ec86f8475",
+      "fingerprint": "9abfddb7098aac7a5e7e5e0c3fc8973eb8df51cdd95bac0f2da169fbaafbb714",
       "active": true
     },
     {
       "id": "EL-002925",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|label|Scan language",
-      "fingerprint": "89d656a0e7aeaba7aad4bd02e4e89e09da933f9142a96885466bd7cc14379ff5",
+      "fingerprint": "fa81b26c4eba59207a63fc26c9818911a74649f0acdfaa19f2e6f9977cb0a08f",
       "active": true
     },
     {
       "id": "EL-002926",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|select|select",
-      "fingerprint": "764b85453ad1dca2748d07859e88481b8576f696ca5e1723801f06c319a5b48f",
+      "fingerprint": "c83bde4713fce800823106452c87f1bd31638ede789221ca76494d04a1882fa4",
       "active": true
     },
     {
@@ -17578,7 +17578,7 @@
     {
       "id": "EL-002930",
       "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|button|Save OCR settings",
-      "fingerprint": "796fbcf434db2fc97ff6aa6df1cc963715e357f27d00cde14b1e6ae6e538263d",
+      "fingerprint": "2f4776c6d3f94a869786b4e60a3ee3f231c4f9dd7ea81fa1362646587b2f2954",
       "active": true
     },
     {
@@ -18076,7 +18076,7 @@
     {
       "id": "EL-003013",
       "identity": "components/ScanReview.jsx|ScanItemPanel|article|article",
-      "fingerprint": "2b5ac81f39cbc6a04f9d62663bfa6a3739c43380a640574e0f8145cda010234c",
+      "fingerprint": "5150c7882caca1480e031d4f6458ab3ef6f913a6a7ec3a98bbb49d0ee671b12b",
       "active": true
     },
     {
@@ -18088,7 +18088,7 @@
     {
       "id": "EL-003015",
       "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-      "fingerprint": "a83cb9797e4a65827bcf7003e0fad505003f40454ef5b1f799d5419bb2366ecc",
+      "fingerprint": "4ddca21c68b1106a7c2c280f199e224a4b149181913019924e82cab68f661e54",
       "active": true
     },
     {
@@ -18100,13 +18100,13 @@
     {
       "id": "EL-003017",
       "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-      "fingerprint": "2460ee7c45f3cab3cf6c1548999f6a4e87f022001e3dc27847333a33465bbae2",
+      "fingerprint": "b64b489906a7e14e8b7c32d5abbc7213b9ae4385defb248234abade0a9786f99",
       "active": true
     },
     {
       "id": "EL-003018",
       "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-      "fingerprint": "b5a33b53bd183acf2f201eadbdd426e981fd37bf8b74b3487a3c4fb2edb07f49",
+      "fingerprint": "8bf2c1e99267fc6e109cd6bfc6b24d2d2597619b874f3ea1db909e51cf25dc0f",
       "active": true
     },
     {
@@ -18148,7 +18148,7 @@
     {
       "id": "EL-003025",
       "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-      "fingerprint": "0d38e42bc61dc1cf0d49184ba35e0f5ce67a495ebe580728b9c169471801cd1b",
+      "fingerprint": "689818badbfffc99d102f29cde949a45886521590fd01d8983beb855c1352c37",
       "active": true
     },
     {
@@ -20075,13 +20075,13 @@
       "id": "EL-003346",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|/50",
       "fingerprint": "30bef5668376d5eac9ebb2c3b4ddf03a1e2a7cc1673e841614ff8158477d51be",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-003347",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
       "fingerprint": "5b49f56f607d81a261391e721efca6e5986a7c8d43539d517a04ee629c2acaf2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-003348",
@@ -21034,13 +21034,13 @@
     {
       "id": "EL-003506",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "a36b951b00b7e27f1d8e38c5c31232e9b1b74da1bf337dd2a5e9193baebc90e9",
+      "fingerprint": "e4a24573af0dcc8ccaf791667f59d002e2d458bf83772baa882386a32c4100f0",
       "active": true
     },
     {
       "id": "EL-003507",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "b1e30b390e5231dc0ac6f10d7587a8006fa3eaa478d4634041880f8c653b2c23",
+      "fingerprint": "3d5ca1a36044e46cf6fe37cef735a1ed856c3a8b28852b606b20efc3e51b88d3",
       "active": true
     },
     {
@@ -21154,13 +21154,13 @@
     {
       "id": "EL-003526",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "8373e19832629529ca0d4df97a607cb1bd52f78aab1eefff48345664a815d7fb",
+      "fingerprint": "da538e945acce08d1a130a505deb2bd445b107828ce1f5fe318700843d95305d",
       "active": true
     },
     {
       "id": "EL-003527",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
-      "fingerprint": "56dfd92bf538293990c25704b4165bce16840dc58db1fdaae5de3db2f8072f59",
+      "fingerprint": "c7fde66b7c3f7efa0817988ad60d1cced0a867ff9e68f78e258947e8d40b0852",
       "active": true
     },
     {
@@ -36136,7 +36136,7 @@
     {
       "id": "EL-006023",
       "identity": "pages/ScanQueue.jsx|JobDetail|div|/",
-      "fingerprint": "da5a75872bddd1a33a0bb55f9b544408fbad2ca37ed3746aed505fe2d1ae4377",
+      "fingerprint": "63be549611d76a670dd7123b0aa29e8a5f2ca92a84710dc251d72203e44a53da",
       "active": true
     },
     {
@@ -36244,13 +36244,13 @@
     {
       "id": "EL-006041",
       "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
-      "fingerprint": "585534b556fa3f2d6e8c0596d6523fad8199289dbb2c7304f4d7462437bca489",
+      "fingerprint": "5067c42d4ac57027b5014ce1c37ad1830892fdf0e677ec01b9214b96defceefd",
       "active": true
     },
     {
       "id": "EL-006042",
       "identity": "pages/ScanQueue.jsx|module|ScanItemPanel|ScanItemPanel",
-      "fingerprint": "32e175ecf2453cb400bef2d70a51762c84792f2bf4faa609f1fea7c8a5ee49d1",
+      "fingerprint": "738370a655af9844c52e1c5bc57a69d2256953af9a10a8cd1dc3accdd0f44845",
       "active": true
     },
     {
@@ -41435,6 +41435,168 @@
       "id": "EL-006906",
       "identity": "pages/Wishlist.jsx|Wishlist|CardModal|CardModal",
       "fingerprint": "08fd7db8eef58a73eab597bd3c0d07d4ebc78714a7168a946838199b4bdb0903",
+      "active": true
+    },
+    {
+      "id": "EL-006907",
+      "identity": "components/ContactSettings.jsx|ContactSettings|p|Contact values are saved in your local database, not in application source. Each option is",
+      "fingerprint": "9528bd3777210dea8449cc68fc4fc0aef5850d6aeef3f37723df90443648d4cf",
+      "active": true
+    },
+    {
+      "id": "EL-006908",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|data-testid:quick-card-scanner",
+      "fingerprint": "bcbb715a88c2069ac392128704114ae55db91f5877d1a358c7fb8c3983db3d20",
+      "active": true
+    },
+    {
+      "id": "EL-006909",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|p|p",
+      "fingerprint": "347959b05bac66638114225d9e5c5c991453c94917c9a4adf6f0f96d6e8981f3",
+      "active": true
+    },
+    {
+      "id": "EL-006910",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|WebcamCapture|WebcamCapture",
+      "fingerprint": "ef2d8fc907cb29a4f5017bbdc0cade0a96d28526cad41fb0a7d586568e97604b",
+      "active": true
+    },
+    {
+      "id": "EL-006911",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "1533e326fb022828eafe4c204ee8663a7830875c6d84c239d6be4aec8d40d617",
+      "active": true
+    },
+    {
+      "id": "EL-006912",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|Modal|Modal",
+      "fingerprint": "fcab60d5eaffc91bdd2309606c0083aae67327f09c42967ba644cbfce5891496",
+      "active": true
+    },
+    {
+      "id": "EL-006913",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+      "fingerprint": "375a6c605cb16e2da83bdc2cb030fd6d992e16366d865703a52b48a131cfd6da",
+      "active": true
+    },
+    {
+      "id": "EL-006914",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+      "fingerprint": "f2ce7f7cc74f91c24c87cad522fef63278d699486354636492bd6874086a146d",
+      "active": true
+    },
+    {
+      "id": "EL-006915",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|CardDisplay|CardDisplay",
+      "fingerprint": "2709613c77f71e383f5f6ae41af13e5a4100a2871fd33445f85802292490899a",
+      "active": true
+    },
+    {
+      "id": "EL-006916",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|p|p",
+      "fingerprint": "f408ff6dd4d5300b969fa69447bc48ef44969248fbfdd78cd4565ba06b8b1c9a",
+      "active": true
+    },
+    {
+      "id": "EL-006917",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|details|( )",
+      "fingerprint": "9f436218daaebe856043ffdaabb31d26fe4a66cfebb88120395750028dde5833",
+      "active": true
+    },
+    {
+      "id": "EL-006918",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|summary|( )",
+      "fingerprint": "b43b998e216b5e6aa51b4cff1873260191656f4e74639ed483332d87c779025e",
+      "active": true
+    },
+    {
+      "id": "EL-006919",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+      "fingerprint": "3c8fb9df72c150c3565ada1a8bd9131c778efad04ae4f18db39608cb9050be1b",
+      "active": true
+    },
+    {
+      "id": "EL-006920",
+      "identity": "components/QuickCardScanner.jsx|module|CardDisplay|CardDisplay",
+      "fingerprint": "f7782f334795019497d2c7d63d8692f93051c6aea66503d0cc2eb99e3ebd3c2f",
+      "active": true
+    },
+    {
+      "id": "EL-006921",
+      "identity": "components/QuickCardScanner.jsx|QuickCardScanner|button|button",
+      "fingerprint": "c45aabfeae9275b23580e0ee3e15fdc9a4b2620afd6d73db701b4cb4d0b07c63",
+      "active": true
+    },
+    {
+      "id": "EL-006922",
+      "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Build an index from downloaded card images and your corrections, only for languages select",
+      "fingerprint": "e2818d946f3e14242107bca1fefc495d000876704853a7266288eeee50aed454",
+      "active": true
+    },
+    {
+      "id": "EL-006923",
+      "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Catalogue languages (Data &amp; Sync):",
+      "fingerprint": "058e6776619758ebeaeac8108c4f64520211a228355011b67a4c985e49c8c1ae",
+      "active": true
+    },
+    {
+      "id": "EL-006924",
+      "identity": "components/ScanReview.jsx|ScanItemPanel|button|button",
+      "fingerprint": "419fb2d16b432d341c2d721631d483d137c71772aa68667ef284531a64c66a9f",
+      "active": true
+    },
+    {
+      "id": "EL-006925",
+      "identity": "components/ScanReview.jsx|ScanItemPanel|Camera|Camera",
+      "fingerprint": "c24ac1473d071b9502117a4777f35f45d8175a7dd9435b8aa981f988a5ddd31d",
+      "active": true
+    },
+    {
+      "id": "EL-006926",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|Modal",
+      "fingerprint": "16cfcb7fe989d6715a3222d12f25a12a387ce45e9858fec446c0a8c5270e1f6f",
+      "active": true
+    },
+    {
+      "id": "EL-006927",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
+      "fingerprint": "ac06a645ec6c7e059637c61bb5d515b450a65b049b700e1bcf67b9ffe7fa394b",
+      "active": true
+    },
+    {
+      "id": "EL-006928",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
+      "fingerprint": "0ed7171c099bdcb8f9a63b383b9b40ee4788a43c6f894b9a715bd2f42abf560e",
+      "active": true
+    },
+    {
+      "id": "EL-006929",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
+      "fingerprint": "2b069c0004eb3d4ede1b57eb6e950e5246b9ecb22b316275adc28eddb43fa53d",
+      "active": true
+    },
+    {
+      "id": "EL-006930",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
+      "fingerprint": "d619906ccded75fe88f852b0fce8dc9ec1e36db27593c14203507975537a1e83",
+      "active": true
+    },
+    {
+      "id": "EL-006931",
+      "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|QuickCardScanner|QuickCardScanner",
+      "fingerprint": "b759706d1e1d1eadfe5e7424243aa6ae5c22217e529ffb79d2b747f143de183a",
+      "active": true
+    },
+    {
+      "id": "EL-006932",
+      "identity": "pages/ScanQueue.jsx|JobDetail|input|input",
+      "fingerprint": "ba0fb26c2fc1f59a1e2d74035d6777595098ad2f8f136530ef09d95165c15f1f",
+      "active": true
+    },
+    {
+      "id": "EL-006933",
+      "identity": "pages/ScanQueue.jsx|JobDetail|p|p",
+      "fingerprint": "ee211134cb9a82fe9fedb065bf3e51f4dcce754f918538ffa4021133b0a99f8d",
       "active": true
     }
   ]

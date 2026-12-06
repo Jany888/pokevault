@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "version": "1.0.0",
-  "sourceHash": "573dc2e914b38c3f44a4039242e0ea377a68d546ac0aae7c3da44084deb94eba",
+  "version": "1.1.0",
+  "sourceHash": "74d4a8baa26f1db0e44999fa5bd7140a1777ae254be7e611109b98afb8639e07",
   "sourceHashes": {
-    "build/VERSION": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
-    "build/frontend/package-lock.json": "8e9c205e56121362105ecc86cebac2f306617f0a53986104af0c20637955175f",
-    "build/frontend/package.json": "ba1d7ad029e81a4c97a51144037fb5dae1f5ac3e45a8d958966308bb7f28c5df",
+    "build/VERSION": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+    "build/frontend/package-lock.json": "69b182396400715fb9fa46999e3cc3a18acad43c8f5194f65dfec3328101cd18",
+    "build/frontend/package.json": "89635d97c1779cb6529c003288a4c6fa432f852a35a5fa0e1387e55d76fe5c80",
     "build/frontend/public/fonts/inter.css": "f0237225a4034ca3bda59fea21cb35a67e2ab486bba9e312ddc3c7653dbb25af",
     "build/frontend/public/pokeball.svg": "d0ed1c9f20623c3662bc64bdbc8f2d7136c57416b80d7d1f0b53e9ed6c1ec547",
     "build/frontend/scripts/design-reference/catalog.css": "b994635a0556a79ac3a25cab6e7260101f622cd93295054d9c3faa3b6a624bca",
-    "build/frontend/scripts/design-reference/catalog.js": "85cdcc3660edba068081d1b15100884c979413ef3c41e81d2634890b47e2711f",
+    "build/frontend/scripts/design-reference/catalog.js": "988d10c4d1fc856ae0f1814a794eb2aaa95170cb7f9e93bf641370fe555f11fa",
     "build/frontend/scripts/design-reference/combined-fixtures.jsx": "c94a1c4966d9001febca29b3eb8a9190df2a9c8ccae5fc6d4510b39b67482722",
-    "build/frontend/scripts/design-reference/demo-api.mjs": "7501660fb1f692f17edad8d5f35558a890023c97dda18b66e6614e64117a65d5",
+    "build/frontend/scripts/design-reference/demo-api.mjs": "b43fbefd312c56ffd7dde3e8c751797faf2b75630283f627e9b4152626e8c3f5",
     "build/frontend/scripts/design-reference/demo-context.mjs": "2c6112a2fe372229da85f9327d1810122291d5082f004b2eff3c8acc8279a153",
     "build/frontend/scripts/design-reference/demo-data.mjs": "3d7668922ec67ccaf50e9ea29e911a5b1a55c6dee55ddaf6fa3e1b715988bee5",
     "build/frontend/scripts/design-reference/demo-query.mjs": "510c55960f0b5358d4e34857e208cd7ba3a6624b74af8d8c21844bc0b5b95bb2",
     "build/frontend/scripts/design-reference/demo-theme.mjs": "e7244f3b19ba96fd4a8ec61d92250c066f254db4ac8f92c1d9995ea812cfd875",
     "build/frontend/scripts/design-reference/fixtures.jsx": "41f0403037caa095e2fc0f76131ed7fb9577346d7bb6e174f1f8be1046f9ae6d",
     "build/frontend/scripts/design-reference/interactive-primitives.jsx": "94a70dbd58757f3b344dedbe164a3e61975e6c9992fa9012e04d358f5c4d299b",
-    "build/frontend/scripts/design-reference/live-windows.jsx": "dd112c93edf49ab27a56074cf34323c40b3e11e8fa04da4ed49f54e431e9b10b",
+    "build/frontend/scripts/design-reference/live-windows.jsx": "d1e4c9d2ab3274d7effdcd85a2201e974d157fb7e61ba736020b38dfe7a33dfe",
     "build/frontend/scripts/design-reference/model.mjs": "99841af19d45f14515baafa18fbd861dd6ab5db0bf403d5c338c64fcdbaa6755",
-    "build/frontend/scripts/design-reference/page-previews.jsx": "51d3943c045190467183f7446aafcbb2b1fff40c3cfb7f5851729d3a8104ad1d",
-    "build/frontend/scripts/design-reference/page-specifications.mjs": "c80128f597caa8caacb4977e4a1fab13e7a8423a298cf2acb14dda4dd9eceaf8",
-    "build/frontend/scripts/design-reference/template.html": "d2d25aaef9654eff93e657572e97807561e33d11df7081b6b0260d36b86116b1",
+    "build/frontend/scripts/design-reference/page-previews.jsx": "a475b4f1c4b93441aaee9ccae5950114378720ef257259f17f731d99771959bd",
+    "build/frontend/scripts/design-reference/page-specifications.mjs": "44683d5370bc14a4ceb3de45c02ef23fd6cbf2459cac95a7f1e7f7bc529ccbec",
+    "build/frontend/scripts/design-reference/template.html": "06bca82722c8f791e4e40efee3420359e0254605cbbf37d4a607a795ce933626",
     "build/frontend/scripts/generate-design-reference.mjs": "80a39fb047af005590a191504a0d94a7f53270d2c18084b53caa0b00aa524c51",
     "build/frontend/src/App.jsx": "73d6fcec5d543903cf7541ac123497ef6e75ce2f12097674b048fbabc52f267a",
-    "build/frontend/src/api/client.js": "2441f00bb32c8658d92bdb2459f5e9b995cf1ea47e5acdacebb76636d4c12c2b",
+    "build/frontend/src/api/client.js": "98b33f9db7d7c64a8f8b5dbb7b5a9d965b47a4d86e0210b90cc1fef31e0bc223",
     "build/frontend/src/api/publicClient.js": "87cd332200b57c62383800dbd3e6bae8574c2f8295b7c9c4ea0dfb94d41c9707",
     "build/frontend/src/components/ActionErrorNotice.jsx": "6c9fd9dc828a42a448389d939212048230e8881c985870efc1f970d29704a1c9",
     "build/frontend/src/components/AiScannerSettings.jsx": "33030b7addb36e010865ed92f9e111b1ea061ec5bc974af2107d8b5dc86713b3",
@@ -47,7 +47,7 @@
     "build/frontend/src/components/CatalogueTransfer.jsx": "006c312027d187e9929d54733922f5ec32327f6a30df8e858adb6aa9d272d37b",
     "build/frontend/src/components/ClientDiagnostics.jsx": "0e2f85fce433ac917a5300620f945e54b3cebacbdcd437cbbb96975aa12a6261",
     "build/frontend/src/components/CollectionCardImage.jsx": "aa09234774e56dea5d57ceffb65edb76019fb4c3062cfb018d7a14027b8686c2",
-    "build/frontend/src/components/ContactSettings.jsx": "ab68d92372b18e052b5850c56e6407ca15021d2e378cb1645925a65092e2a6da",
+    "build/frontend/src/components/ContactSettings.jsx": "167f7dfbd0c0acd2ed1d13b3101e692de0f8a9c7e18027520261c20f7c4708ef",
     "build/frontend/src/components/FallbackBadges.jsx": "9af39db075e8a8896d193714db6a059fb24905ec69c2142dc35bae7d01d9abb5",
     "build/frontend/src/components/FetchSchedules.jsx": "6f28cfe9a2e63540bda1209407a22e4b277650fce2240be1cb7f09aafe48267c",
     "build/frontend/src/components/FloatingPageControls.jsx": "fd36679fe3aa81e8bff46dde424f09ff2dabbba18d52d727114f80a76b226bf4",
@@ -72,8 +72,9 @@
     "build/frontend/src/components/PrintingDetailTagManager.jsx": "6cd7e016d1b46de5dfba6912fda51d55cdc5fda4e77eb8e077d47252d768d0a6",
     "build/frontend/src/components/ProductSourceList.jsx": "87da3ef34656da6e39b633aa1b8c057563565a0ad71591917091a665f2d64614",
     "build/frontend/src/components/PublicHomeButton.jsx": "a317e2cb59ad863bbfcf9ca9f68e7ee16f8a694bfe37e043e640116964b1cc02",
-    "build/frontend/src/components/ScanReview.jsx": "96d6648cb31231f41b5efa9d950cb5e4d72b6b607f7a513d5995d156f2ddfccb",
-    "build/frontend/src/components/ScannerSettingsPanel.jsx": "8c037678f6af7dff3b66ac8d1f15f5985f3b581ae2522ba2370e64e30ccc7d0d",
+    "build/frontend/src/components/QuickCardScanner.jsx": "5186d591341f4b17a39ca9f20c3f2524ea507923bc65cfc640125aa8fa765471",
+    "build/frontend/src/components/ScanReview.jsx": "9f4a7b08adfb3b5dadcda819ad18b7c82aeaa2aad8b92b3be65006c9345c7733",
+    "build/frontend/src/components/ScannerSettingsPanel.jsx": "fe8bb2f5d6c4ebb46d5c4a7eb738689edb4f8f891ec3bc5b831c79566b043b0c",
     "build/frontend/src/components/SetName.jsx": "3b4fdd07a8755f4cf27f078f3fe2045fad37de880ac238146d0150409ac09267",
     "build/frontend/src/components/SetReleaseDate.jsx": "0be1a666629bef0b20f2e439febb5e68a650f74e9e9807982159bd89b616d2c3",
     "build/frontend/src/components/Sidebar.jsx": "9d9299d9966971391bd450c33caa4aafd5fd8541d886933ba687bd71786464ac",
@@ -83,9 +84,9 @@
     "build/frontend/src/components/TcgdexLanguageSelect.jsx": "8bc049323906264849778dd07fccf6a62c1a5ccce326e72a72e1f5334c59b5b2",
     "build/frontend/src/components/TrainerCard.jsx": "c03c48458fde012b6f06369f32395da29bd09bff59f5fc92520116ec8078a3e6",
     "build/frontend/src/components/UnifiedCard.jsx": "31ca3a081a634bb549f1c1652b62b560afc041e0f4c258828d13dd256925296e",
-    "build/frontend/src/components/UnifiedCardScanner.jsx": "a0e9486fc7dbc5cd9388f6cb17a5ad4a6baf624f1065915e7cec1cd3747cedf1",
+    "build/frontend/src/components/UnifiedCardScanner.jsx": "397d8e9c7a6439ae08522e9e89ec5e8e9e8fea2f2fac85b14af5c274ffe6beba",
     "build/frontend/src/components/VariantArtworkManager.jsx": "291e04a387c3606a88de550ba08d2afd82e804290b3b5af2a8800be24a1bd216",
-    "build/frontend/src/components/WebcamCapture.jsx": "9b244244c75f3c18e9096170e6467667920d1722b1d4be038ba961012da35576",
+    "build/frontend/src/components/WebcamCapture.jsx": "2d9943baaedf461c36a7d198d7fa413c0e2884ad3cc08cbbb2fe5cd6008f99d7",
     "build/frontend/src/components/binders/BinderCsvImportModal.jsx": "4c1f8a3a0399ffbca10e64a70fcb99ae312e675b4e62aed4ee3fa12894251731",
     "build/frontend/src/components/card-lists/CardListGallery.jsx": "ffc0b817b05ea89c06aaf7daeae460db9211b44e5a48c8d24b0a0664e7d31857",
     "build/frontend/src/components/card-lists/CardListPicker.jsx": "797f78d06d28a4f890fd9b4a1ebccdf7e580824c26ca1a685184ce10f716e1e3",
@@ -191,7 +192,7 @@
     "build/frontend/src/hooks/useTilt.js": "45654bae04066a49ff37b77b1dc76fa38a5e3c260996ab4e7e8553a44fb3644c",
     "build/frontend/src/hooks/useVisibleTcgdexLanguages.js": "bf999a06457afacd5241f2dc93cc3f1da41210812953f8a8e064d9d862795a3a",
     "build/frontend/src/i18n/en.js": "e0e09dc49e053f7fe0bf2781501807f9ac3df154c32f1f05175d8c1f390a2123",
-    "build/frontend/src/i18n/locales/en.json": "dabb18ef7414bcace725a56433a23f89f4b514f7efd7f47bcf92c621399370d1",
+    "build/frontend/src/i18n/locales/en.json": "64822a552ba7b7e205c5be738c8e7cc714d28a1db727131e40589dab72631b8c",
     "build/frontend/src/index.css": "ab084e7a111d00c696320be7d10778571b189a415c1a18a0a10769863db87b20",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/Achievements.jsx": "2ce7667fceda0bdbfc240f1bbd5d4738c05fe56165fcabdecbd43dd247dabe0a",
@@ -217,7 +218,7 @@
     "build/frontend/src/pages/PublicProfile.jsx": "edea33ba323048386bc3432c819240c157a4a0935ff30c203ce7b1e49dbc81d8",
     "build/frontend/src/pages/PublicWishlistView.jsx": "06dfb3641ec6e216b556e61adc0931e3ab14436e93a57987c7ffede5f8bb3ad5",
     "build/frontend/src/pages/SavedViews.jsx": "37356c63c62250e2e56b70bf13729987e4ac12a96f37addb17b85879e1f11d82",
-    "build/frontend/src/pages/ScanQueue.jsx": "18e72457fb606941df860bd39ab2503f28d7adef60dabce074ff36b341e5efe8",
+    "build/frontend/src/pages/ScanQueue.jsx": "e8e4f464c1b5fd723d2de1dcccbf9440fa336528ca4f95210cb743802740795e",
     "build/frontend/src/pages/SetDetail.jsx": "3729348573ec529ad3bc674ee8048cbd8a98e443539f06d9b3c2d4221390c799",
     "build/frontend/src/pages/Sets.jsx": "805b073e5ef1be068fa36b668e5cd7f950d5a3ac569c67a6f4b426a3dedbd9df",
     "build/frontend/src/pages/Settings.jsx": "d14d54e1f744a4b5c82b410803f422116c03efee5bb026acd2343aa6324922ed",
@@ -965,6 +966,34 @@
       "description": "These frame colors identify fallback sources, not ownership. Checklist red/green borders are shown separately in DS-CARD-OWNERSHIP-STATES.",
       "reviewGroup": "combined",
       "interactive": true
+    },
+    {
+      "group": "Card windows",
+      "fidelity": "Interactive source component",
+      "layout": "wide",
+      "reviewGroup": "combined",
+      "id": "DS-SCANNER-QUICK",
+      "title": "Quick scan: one card at a time",
+      "file": "src/components/QuickCardScanner.jsx",
+      "liveWindow": "scanner",
+      "roles": [
+        "admin"
+      ],
+      "description": "Open the real scanner, then choose Quick scan. A virtual camera replaces physical hardware: Capture recognizes one demo card, its result pauses scanning, and Continue scanning keeps the same camera. Nothing is added automatically."
+    },
+    {
+      "group": "Card windows",
+      "fidelity": "Interactive source component",
+      "layout": "wide",
+      "reviewGroup": "combined",
+      "id": "DS-SCANNER-BATCH",
+      "title": "Batch scan: photos, results and retakes",
+      "file": "src/pages/ScanQueue.jsx",
+      "liveWindow": "scan-queue",
+      "roles": [
+        "admin"
+      ],
+      "description": "The real batch review window with two demo photos. Retake photo selects a replacement and reruns the simulated search for only that item. No uploads or recognition services are contacted."
     },
     {
       "group": "Pages & flows",
@@ -45382,7 +45411,7 @@
       "file": "components/ContactSettings.jsx",
       "name": "ContactSettings",
       "id": "SRC-components-contactsettings",
-      "hash": "ab68d92372b18e052b5850c56e6407ca15021d2e378cb1645925a65092e2a6da",
+      "hash": "167f7dfbd0c0acd2ed1d13b3101e692de0f8a9c7e18027520261c20f7c4708ef",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -45396,7 +45425,7 @@
           "owner": "ContactSettings",
           "semantic": "aria-label:Homepage contact information",
           "identity": "components/ContactSettings.jsx|ContactSettings|section|aria-label:Homepage contact information",
-          "fingerprint": "48cbdb59590c821a5324886f60d5dcb529ece7ddf8a82f00590d5e01259c22a3",
+          "fingerprint": "8eb83ea8e25b5afa32284e25af8131a6c4ad9b3c14087c40d14ad0851e037444",
           "line": 13,
           "roles": [
             "admin",
@@ -45405,7 +45434,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Homepage contact information",
-          "sourceLength": 1638,
+          "sourceLength": 1787,
           "truncated": true,
           "id": "EL-002231"
         },
@@ -45430,9 +45459,9 @@
         {
           "tag": "p",
           "owner": "ContactSettings",
-          "semantic": "Show visitors how to contact you. Each option is hidden until you turn on its eye button a",
-          "identity": "components/ContactSettings.jsx|ContactSettings|p|Show visitors how to contact you. Each option is hidden until you turn on its eye button a",
-          "fingerprint": "49ede3877129d90bd3b949d27b1eafde66a0df701b871ce810807ffc84441612",
+          "semantic": "Contact values are saved in your local database, not in application source. Each option is",
+          "identity": "components/ContactSettings.jsx|ContactSettings|p|Contact values are saved in your local database, not in application source. Each option is",
+          "fingerprint": "9528bd3777210dea8449cc68fc4fc0aef5850d6aeef3f37723df90443648d4cf",
           "line": 14,
           "roles": [
             "admin",
@@ -45440,10 +45469,10 @@
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Show visitors how to contact you. Each option is hidden until you turn on its eye button a",
-          "sourceLength": 141,
+          "label": "Contact values are saved in your local database, not in application source. Each option is",
+          "sourceLength": 281,
           "truncated": false,
-          "id": "EL-002233"
+          "id": "EL-006907"
         },
         {
           "tag": "p",
@@ -45470,7 +45499,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/ContactSettings.jsx|module|div|div",
-          "fingerprint": "268fc111651f6120390351a5fe6d96e02aa84470aa0a63dcc505d37b9168ec87",
+          "fingerprint": "d83c7fe671036c2d06215aac0845f03af3d019d98199b7ab7ab777c332cb6565",
           "line": 16,
           "roles": [
             "admin",
@@ -45481,7 +45510,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 938,
+          "sourceLength": 947,
           "truncated": false,
           "id": "EL-002235"
         },
@@ -45490,7 +45519,7 @@
           "owner": "module",
           "semantic": "label",
           "identity": "components/ContactSettings.jsx|module|label|label",
-          "fingerprint": "b6cce28b14e80e932d9f5d008384ed5f8b505682ee4da57e933dc5d9cf272121",
+          "fingerprint": "939cab614506c49abfeae022edf751ae51de18ffe7507b5e5956ff2eec0ac3c7",
           "line": 16,
           "roles": [
             "admin",
@@ -45501,7 +45530,7 @@
           ],
           "kind": "markup",
           "label": "label",
-          "sourceLength": 437,
+          "sourceLength": 446,
           "truncated": false,
           "id": "EL-002236"
         },
@@ -45510,7 +45539,7 @@
           "owner": "module",
           "semantic": "input",
           "identity": "components/ContactSettings.jsx|module|input|input",
-          "fingerprint": "5dc44093bdafda55511bf0cedbc8c8625863e46c2debac8d65464142cebcc463",
+          "fingerprint": "06b61cd94c01254361c0211eb4f7387b30315e52eb62c47bdee55b4d7c1d5c96",
           "line": 16,
           "roles": [
             "admin",
@@ -45521,7 +45550,7 @@
           ],
           "kind": "control",
           "label": "input",
-          "sourceLength": 360,
+          "sourceLength": 369,
           "truncated": false,
           "id": "EL-002237"
         },
@@ -58658,10 +58687,294 @@
       ]
     },
     {
+      "file": "components/QuickCardScanner.jsx",
+      "name": "QuickCardScanner",
+      "id": "SRC-components-quickcardscanner",
+      "hash": "5186d591341f4b17a39ca9f20c3f2524ea507923bc65cfc640125aa8fa765471",
+      "routes": [],
+      "category": "Cards",
+      "roles": [
+        "admin",
+        "guest"
+      ],
+      "previewId": "EL-006908",
+      "visibility": "guest-visible",
+      "elements": [
+        {
+          "tag": "div",
+          "owner": "QuickCardScanner",
+          "semantic": "data-testid:quick-card-scanner",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|data-testid:quick-card-scanner",
+          "fingerprint": "bcbb715a88c2069ac392128704114ae55db91f5877d1a358c7fb8c3983db3d20",
+          "line": 32,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "quick-card-scanner",
+          "sourceLength": 1289,
+          "truncated": true,
+          "id": "EL-006908"
+        },
+        {
+          "tag": "p",
+          "owner": "QuickCardScanner",
+          "semantic": "p",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|p|p",
+          "fingerprint": "347959b05bac66638114225d9e5c5c991453c94917c9a4adf6f0f96d6e8981f3",
+          "line": 33,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 82,
+          "truncated": false,
+          "id": "EL-006909"
+        },
+        {
+          "tag": "WebcamCapture",
+          "owner": "QuickCardScanner",
+          "semantic": "WebcamCapture",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|WebcamCapture|WebcamCapture",
+          "fingerprint": "ef2d8fc907cb29a4f5017bbdc0cade0a96d28526cad41fb0a7d586568e97604b",
+          "line": 34,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "WebcamCapture",
+          "sourceLength": 98,
+          "truncated": false,
+          "id": "EL-006910"
+        },
+        {
+          "tag": "LoadingIndicator",
+          "owner": "QuickCardScanner",
+          "semantic": "LoadingIndicator",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|LoadingIndicator|LoadingIndicator",
+          "fingerprint": "1533e326fb022828eafe4c204ee8663a7830875c6d84c239d6be4aec8d40d617",
+          "line": 35,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(busy)"
+          ],
+          "kind": "component",
+          "label": "LoadingIndicator",
+          "sourceLength": 66,
+          "truncated": false,
+          "id": "EL-006911"
+        },
+        {
+          "tag": "Modal",
+          "owner": "QuickCardScanner",
+          "semantic": "Modal",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|Modal|Modal",
+          "fingerprint": "fcab60d5eaffc91bdd2309606c0083aae67327f09c42967ba644cbfce5891496",
+          "line": 36,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Modal",
+          "sourceLength": 898,
+          "truncated": false,
+          "id": "EL-006912"
+        },
+        {
+          "tag": "div",
+          "owner": "QuickCardScanner",
+          "semantic": "div",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+          "fingerprint": "375a6c605cb16e2da83bdc2cb030fd6d992e16366d865703a52b48a131cfd6da",
+          "line": 37,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 749,
+          "truncated": false,
+          "id": "EL-006913"
+        },
+        {
+          "tag": "div",
+          "owner": "QuickCardScanner",
+          "semantic": "div",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+          "fingerprint": "f2ce7f7cc74f91c24c87cad522fef63278d699486354636492bd6874086a146d",
+          "line": 38,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(best)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 123,
+          "truncated": false,
+          "id": "EL-006914"
+        },
+        {
+          "tag": "CardDisplay",
+          "owner": "QuickCardScanner",
+          "semantic": "CardDisplay",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|CardDisplay|CardDisplay",
+          "fingerprint": "2709613c77f71e383f5f6ae41af13e5a4100a2871fd33445f85802292490899a",
+          "line": 38,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(best)"
+          ],
+          "kind": "component",
+          "label": "CardDisplay",
+          "sourceLength": 83,
+          "truncated": false,
+          "id": "EL-006915"
+        },
+        {
+          "tag": "p",
+          "owner": "QuickCardScanner",
+          "semantic": "p",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|p|p",
+          "fingerprint": "f408ff6dd4d5300b969fa69447bc48ef44969248fbfdd78cd4565ba06b8b1c9a",
+          "line": 38,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(best)"
+          ],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 71,
+          "truncated": false,
+          "id": "EL-006916"
+        },
+        {
+          "tag": "details",
+          "owner": "QuickCardScanner",
+          "semantic": "( )",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|details|( )",
+          "fingerprint": "9f436218daaebe856043ffdaabb31d26fe4a66cfebb88120395750028dde5833",
+          "line": 39,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(matches.length > 1)"
+          ],
+          "kind": "markup",
+          "label": "( )",
+          "sourceLength": 334,
+          "truncated": false,
+          "id": "EL-006917"
+        },
+        {
+          "tag": "summary",
+          "owner": "QuickCardScanner",
+          "semantic": "( )",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|summary|( )",
+          "fingerprint": "b43b998e216b5e6aa51b4cff1873260191656f4e74639ed483332d87c779025e",
+          "line": 39,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(matches.length > 1)"
+          ],
+          "kind": "markup",
+          "label": "( )",
+          "sourceLength": 129,
+          "truncated": false,
+          "id": "EL-006918"
+        },
+        {
+          "tag": "div",
+          "owner": "QuickCardScanner",
+          "semantic": "div",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
+          "fingerprint": "3c8fb9df72c150c3565ada1a8bd9131c778efad04ae4f18db39608cb9050be1b",
+          "line": 39,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(matches.length > 1)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 186,
+          "truncated": false,
+          "id": "EL-006919"
+        },
+        {
+          "tag": "CardDisplay",
+          "owner": "module",
+          "semantic": "CardDisplay",
+          "identity": "components/QuickCardScanner.jsx|module|CardDisplay|CardDisplay",
+          "fingerprint": "f7782f334795019497d2c7d63d8692f93051c6aea66503d0cc2eb99e3ebd3c2f",
+          "line": 39,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(matches.length > 1)"
+          ],
+          "kind": "component",
+          "label": "CardDisplay",
+          "sourceLength": 102,
+          "truncated": false,
+          "id": "EL-006920"
+        },
+        {
+          "tag": "button",
+          "owner": "QuickCardScanner",
+          "semantic": "button",
+          "identity": "components/QuickCardScanner.jsx|QuickCardScanner|button|button",
+          "fingerprint": "c45aabfeae9275b23580e0ee3e15fdc9a4b2620afd6d73db701b4cb4d0b07c63",
+          "line": 40,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "button",
+          "sourceLength": 107,
+          "truncated": false,
+          "id": "EL-006921"
+        }
+      ]
+    },
+    {
       "file": "components/ScannerSettingsPanel.jsx",
       "name": "ScannerSettingsPanel",
       "id": "SRC-components-scannersettingspanel",
-      "hash": "8c037678f6af7dff3b66ac8d1f15f5985f3b581ae2522ba2370e64e30ccc7d0d",
+      "hash": "fe8bb2f5d6c4ebb46d5c4a7eb738689edb4f8f891ec3bc5b831c79566b043b0c",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -59027,8 +59340,8 @@
           "owner": "OcrSettings",
           "semantic": "aria-label:OCR scanner settings",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|div|aria-label:OCR scanner settings",
-          "fingerprint": "2aaa050499835868c96af3c1c702ca6d7db85e0d917ca8a0b12c4346f7485ed3",
-          "line": 57,
+          "fingerprint": "5846c1cf7475a273ec3674a1c70124baeadc3e6f75bc913adc84b19c3d3404b5",
+          "line": 60,
           "roles": [
             "admin",
             "guest"
@@ -59036,7 +59349,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "OCR scanner settings",
-          "sourceLength": 3049,
+          "sourceLength": 3346,
           "truncated": true,
           "id": "EL-002921"
         },
@@ -59046,7 +59359,7 @@
           "semantic": "Local OCR catalogue",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|h2|Local OCR catalogue",
           "fingerprint": "975be240a18d9c73fd0235b67680cbe188c45eb36e508287a07121bd991028f6",
-          "line": 58,
+          "line": 61,
           "roles": [
             "admin",
             "guest"
@@ -59061,28 +59374,46 @@
         {
           "tag": "p",
           "owner": "OcrSettings",
-          "semantic": "Build an index from downloaded card images and your corrections. Unchanged images reuse th",
-          "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Build an index from downloaded card images and your corrections. Unchanged images reuse th",
-          "fingerprint": "9e4ef20da01c33030a657008eeaa05917f47dade2488eec032f0572c62c1b4cd",
-          "line": 58,
+          "semantic": "Build an index from downloaded card images and your corrections, only for languages select",
+          "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Build an index from downloaded card images and your corrections, only for languages select",
+          "fingerprint": "e2818d946f3e14242107bca1fefc495d000876704853a7266288eeee50aed454",
+          "line": 61,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Build an index from downloaded card images and your corrections. Unchanged images reuse th",
-          "sourceLength": 285,
+          "label": "Build an index from downloaded card images and your corrections, only for languages select",
+          "sourceLength": 371,
           "truncated": false,
-          "id": "EL-002923"
+          "id": "EL-006922"
+        },
+        {
+          "tag": "p",
+          "owner": "OcrSettings",
+          "semantic": "Catalogue languages (Data &amp; Sync):",
+          "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Catalogue languages (Data &amp; Sync):",
+          "fingerprint": "058e6776619758ebeaeac8108c4f64520211a228355011b67a4c985e49c8c1ae",
+          "line": 62,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Catalogue languages (Data &amp; Sync):",
+          "sourceLength": 108,
+          "truncated": false,
+          "id": "EL-006923"
         },
         {
           "tag": "div",
           "owner": "OcrSettings",
           "semantic": "Scan language Minimum match score (%)",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|div|Scan language Minimum match score (%)",
-          "fingerprint": "22231816a7ccd1cb6aa771126fb4bf4ac0db26a6ba33c4290093505ec86f8475",
-          "line": 59,
+          "fingerprint": "9abfddb7098aac7a5e7e5e0c3fc8973eb8df51cdd95bac0f2da169fbaafbb714",
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -59090,7 +59421,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Scan language Minimum match score (%)",
-          "sourceLength": 811,
+          "sourceLength": 890,
           "truncated": false,
           "id": "EL-002924"
         },
@@ -59099,8 +59430,8 @@
           "owner": "OcrSettings",
           "semantic": "Scan language",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|label|Scan language",
-          "fingerprint": "89d656a0e7aeaba7aad4bd02e4e89e09da933f9142a96885466bd7cc14379ff5",
-          "line": 59,
+          "fingerprint": "fa81b26c4eba59207a63fc26c9818911a74649f0acdfaa19f2e6f9977cb0a08f",
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -59108,7 +59439,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Scan language",
-          "sourceLength": 542,
+          "sourceLength": 621,
           "truncated": false,
           "id": "EL-002925"
         },
@@ -59117,8 +59448,8 @@
           "owner": "OcrSettings",
           "semantic": "select",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|select|select",
-          "fingerprint": "764b85453ad1dca2748d07859e88481b8576f696ca5e1723801f06c319a5b48f",
-          "line": 59,
+          "fingerprint": "c83bde4713fce800823106452c87f1bd31638ede789221ca76494d04a1882fa4",
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -59126,7 +59457,7 @@
           "conditions": [],
           "kind": "control",
           "label": "select",
-          "sourceLength": 478,
+          "sourceLength": 557,
           "truncated": false,
           "id": "EL-002926"
         },
@@ -59136,7 +59467,7 @@
           "semantic": "option",
           "identity": "components/ScannerSettingsPanel.jsx|module|option|option",
           "fingerprint": "2e5fd677331ffda88eb85180ffc084f37df9491ce743914c6ddc433e1759df87",
-          "line": 59,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -59154,7 +59485,7 @@
           "semantic": "Minimum match score (%)",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|label|Minimum match score (%)",
           "fingerprint": "0fee7c22941eac49bff0ae7fa1003cff5b45af9aea6557f57d692962d8d381c9",
-          "line": 60,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -59172,7 +59503,7 @@
           "semantic": "input",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|input|input",
           "fingerprint": "cd26d6025c88a2c9e802dd3d597265d904b5e6296217ee822ef97b3b0e580ca9",
-          "line": 60,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -59189,8 +59520,8 @@
           "owner": "OcrSettings",
           "semantic": "Save OCR settings",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|button|Save OCR settings",
-          "fingerprint": "796fbcf434db2fc97ff6aa6df1cc963715e357f27d00cde14b1e6ae6e538263d",
-          "line": 61,
+          "fingerprint": "2f4776c6d3f94a869786b4e60a3ee3f231c4f9dd7ea81fa1362646587b2f2954",
+          "line": 65,
           "roles": [
             "admin",
             "guest"
@@ -59198,7 +59529,7 @@
           "conditions": [],
           "kind": "control",
           "label": "Save OCR settings",
-          "sourceLength": 246,
+          "sourceLength": 264,
           "truncated": false,
           "id": "EL-002930"
         },
@@ -59208,7 +59539,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|LoadingIndicator|LoadingIndicator",
           "fingerprint": "fd91d6e5be72c930376c3d54cbcf6cb01ac7cf56e5d2e88a1276a42a46f670c5",
-          "line": 62,
+          "line": 66,
           "roles": [
             "admin",
             "guest"
@@ -59228,7 +59559,7 @@
           "semantic": "Could not read the OCR index status.",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Could not read the OCR index status.",
           "fingerprint": "111fa772a1f4ef5045cd4d6f21f2b0bc64fc53155f88ca896ef2f6a662765992",
-          "line": 62,
+          "line": 66,
           "roles": [
             "admin",
             "guest"
@@ -59249,7 +59580,7 @@
           "semantic": "cards indexed ·",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|cards indexed ·",
           "fingerprint": "716dbb66d3f2ef95713f87b2057727c6b4b80f41e5c447c690534bc3d2fac9ae",
-          "line": 63,
+          "line": 67,
           "roles": [
             "admin",
             "guest"
@@ -59270,7 +59601,7 @@
           "semantic": "OCR is not installed in the running image. Rebuild the Docker image to install the scanner",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|OCR is not installed in the running image. Rebuild the Docker image to install the scanner",
           "fingerprint": "5036ef79187df887fe71802d60a4e3ead3a71302ab91abaa11ec22d53141aede",
-          "line": 64,
+          "line": 68,
           "roles": [
             "admin",
             "guest"
@@ -59292,7 +59623,7 @@
           "semantic": "p",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|p",
           "fingerprint": "d6a9d7c6464ff4b0f4e50a4c77a2e34c8d850571a6426af614d45fea19eb9ba7",
-          "line": 65,
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -59314,7 +59645,7 @@
           "semantic": "aria-label:OCR indexing progress",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|progress|aria-label:OCR indexing progress",
           "fingerprint": "33b51cc7c6f927dae2d7a42210486cb9a849b9b400ef4575bbd60b48602cd861",
-          "line": 66,
+          "line": 70,
           "roles": [
             "admin",
             "guest"
@@ -59336,7 +59667,7 @@
           "semantic": "/ cards checked · updated · failed",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|/ cards checked · updated · failed",
           "fingerprint": "53ed5700a77b1fdada39279cdb987dc11e28e82b7421bc9afc5c7bee0df3f5c2",
-          "line": 66,
+          "line": 70,
           "roles": [
             "admin",
             "guest"
@@ -59358,7 +59689,7 @@
           "semantic": "Build / update OCR index",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|div|Build / update OCR index",
           "fingerprint": "b28517872e41729925fda1ba1de0648bb52a9b220183ddd17dfd8c899ccd2cdb",
-          "line": 67,
+          "line": 71,
           "roles": [
             "admin",
             "guest"
@@ -59379,7 +59710,7 @@
           "semantic": "Build / update OCR index",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|button|Build / update OCR index",
           "fingerprint": "41fc23b5bc2f1144159fe2d6980b0c9183fda8cfd3d85874f4dad8d84c37abc1",
-          "line": 67,
+          "line": 71,
           "roles": [
             "admin",
             "guest"
@@ -59400,7 +59731,7 @@
           "semantic": "Cancel indexing",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|button|Cancel indexing",
           "fingerprint": "5be40cdd2a0f48fa713b39159c340aef048f9d0f116771be18aa2f1852347ede",
-          "line": 67,
+          "line": 71,
           "roles": [
             "admin",
             "guest"
@@ -59422,7 +59753,7 @@
           "semantic": "Only matches at or above the selected score are shown. A score measures text similarity, n",
           "identity": "components/ScannerSettingsPanel.jsx|OcrSettings|p|Only matches at or above the selected score are shown. A score measures text similarity, n",
           "fingerprint": "b675e9b9db2a0793eb0bbf353288c7d7493b4cbe2d9d7fdce074b14fe18ab9b4",
-          "line": 69,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -59440,7 +59771,7 @@
       "file": "components/ScanReview.jsx",
       "name": "ScanReview",
       "id": "SRC-components-scanreview",
-      "hash": "96d6648cb31231f41b5efa9d950cb5e4d72b6b607f7a513d5995d156f2ddfccb",
+      "hash": "9f4a7b08adfb3b5dadcda819ad18b7c82aeaa2aad8b92b3be65006c9345c7733",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -60844,7 +61175,7 @@
           "owner": "ScanItemPanel",
           "semantic": "article",
           "identity": "components/ScanReview.jsx|ScanItemPanel|article|article",
-          "fingerprint": "2b5ac81f39cbc6a04f9d62663bfa6a3739c43380a640574e0f8145cda010234c",
+          "fingerprint": "5150c7882caca1480e031d4f6458ab3ef6f913a6a7ec3a98bbb49d0ee671b12b",
           "line": 773,
           "roles": [
             "admin",
@@ -60853,7 +61184,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "article",
-          "sourceLength": 4780,
+          "sourceLength": 5082,
           "truncated": true,
           "id": "EL-003013"
         },
@@ -60882,7 +61213,7 @@
           "owner": "ScanItemPanel",
           "semantic": "div",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-          "fingerprint": "a83cb9797e4a65827bcf7003e0fad505003f40454ef5b1f799d5419bb2366ecc",
+          "fingerprint": "4ddca21c68b1106a7c2c280f199e224a4b149181913019924e82cab68f661e54",
           "line": 780,
           "roles": [
             "admin",
@@ -60891,7 +61222,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3845,
+          "sourceLength": 4147,
           "truncated": true,
           "id": "EL-003015"
         },
@@ -60918,7 +61249,7 @@
           "owner": "ScanItemPanel",
           "semantic": "div",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-          "fingerprint": "2460ee7c45f3cab3cf6c1548999f6a4e87f022001e3dc27847333a33465bbae2",
+          "fingerprint": "b64b489906a7e14e8b7c32d5abbc7213b9ae4385defb248234abade0a9786f99",
           "line": 791,
           "roles": [
             "admin",
@@ -60927,7 +61258,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3568,
+          "sourceLength": 3870,
           "truncated": true,
           "id": "EL-003017"
         },
@@ -60936,7 +61267,7 @@
           "owner": "ScanItemPanel",
           "semantic": "div",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-          "fingerprint": "b5a33b53bd183acf2f201eadbdd426e981fd37bf8b74b3487a3c4fb2edb07f49",
+          "fingerprint": "8bf2c1e99267fc6e109cd6bfc6b24d2d2597619b874f3ea1db909e51cf25dc0f",
           "line": 792,
           "roles": [
             "admin",
@@ -60945,7 +61276,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1794,
+          "sourceLength": 2096,
           "truncated": true,
           "id": "EL-003018"
         },
@@ -61070,7 +61401,7 @@
           "owner": "ScanItemPanel",
           "semantic": "div",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
-          "fingerprint": "0d38e42bc61dc1cf0d49184ba35e0f5ce67a495ebe580728b9c169471801cd1b",
+          "fingerprint": "689818badbfffc99d102f29cde949a45886521590fd01d8983beb855c1352c37",
           "line": 809,
           "roles": [
             "admin",
@@ -61079,8 +61410,8 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 804,
-          "truncated": false,
+          "sourceLength": 1085,
+          "truncated": true,
           "id": "EL-003025"
         },
         {
@@ -61088,8 +61419,48 @@
           "owner": "ScanItemPanel",
           "semantic": "button",
           "identity": "components/ScanReview.jsx|ScanItemPanel|button|button",
+          "fingerprint": "419fb2d16b432d341c2d721631d483d137c71772aa68667ef284531a64c66a9f",
+          "line": 810,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!active && !item.resolved && onRetake)"
+          ],
+          "kind": "control",
+          "label": "button",
+          "sourceLength": 212,
+          "truncated": false,
+          "id": "EL-006924"
+        },
+        {
+          "tag": "Camera",
+          "owner": "ScanItemPanel",
+          "semantic": "Camera",
+          "identity": "components/ScanReview.jsx|ScanItemPanel|Camera|Camera",
+          "fingerprint": "c24ac1473d071b9502117a4777f35f45d8175a7dd9435b8aa981f988a5ddd31d",
+          "line": 810,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!active && !item.resolved && onRetake)"
+          ],
+          "kind": "component",
+          "label": "Camera",
+          "sourceLength": 20,
+          "truncated": false,
+          "id": "EL-006925"
+        },
+        {
+          "tag": "button",
+          "owner": "ScanItemPanel",
+          "semantic": "button",
+          "identity": "components/ScanReview.jsx|ScanItemPanel|button|button",
           "fingerprint": "e5a77f890b52c29b2e56c57077418df21edc78fa5ede5022045e8cf15f6fee63",
-          "line": 811,
+          "line": 812,
           "roles": [
             "admin",
             "guest"
@@ -61109,7 +61480,7 @@
           "semantic": "ChevronUp",
           "identity": "components/ScanReview.jsx|ScanItemPanel|ChevronUp|ChevronUp",
           "fingerprint": "003e20ebbf173d756f3a60efc4fc71d1ab2f0891a21ae7c438dc9943f272b935",
-          "line": 814,
+          "line": 815,
           "roles": [
             "admin",
             "guest"
@@ -61129,7 +61500,7 @@
           "semantic": "button",
           "identity": "components/ScanReview.jsx|ScanItemPanel|button|button",
           "fingerprint": "4a9f98a76d527748a96000f4100d2b1b3885c4785a6ec3b192ee1857b3405865",
-          "line": 818,
+          "line": 819,
           "roles": [
             "admin",
             "guest"
@@ -61149,7 +61520,7 @@
           "semantic": "Trash2",
           "identity": "components/ScanReview.jsx|ScanItemPanel|Trash2|Trash2",
           "fingerprint": "8293b18260125799461e29f8d418474fb42477e91251af1b14cc2a93c1a09cdc",
-          "line": 820,
+          "line": 821,
           "roles": [
             "admin",
             "guest"
@@ -61169,7 +61540,7 @@
           "semantic": "p",
           "identity": "components/ScanReview.jsx|ScanItemPanel|p|p",
           "fingerprint": "ead0e6662965e826de63ca291858dd90d09767c20937159b90207d910645d5e4",
-          "line": 827,
+          "line": 828,
           "roles": [
             "admin",
             "guest"
@@ -61189,7 +61560,7 @@
           "semantic": "PokeBallLoader",
           "identity": "components/ScanReview.jsx|ScanItemPanel|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 828,
+          "line": 829,
           "roles": [
             "admin",
             "guest"
@@ -61209,7 +61580,7 @@
           "semantic": "div",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|div",
           "fingerprint": "110cd4a81f3b9219b8e7769f8fc81c2276153806c214da4f0aeaab81d8a109e0",
-          "line": 836,
+          "line": 837,
           "roles": [
             "admin",
             "guest"
@@ -61229,7 +61600,7 @@
           "semantic": "p",
           "identity": "components/ScanReview.jsx|ScanItemPanel|p|p",
           "fingerprint": "56b7ceea476bf9b724357a51c3448a67744eae52b1f7087c19d2240ad5dfc607",
-          "line": 837,
+          "line": 838,
           "roles": [
             "admin",
             "guest"
@@ -61249,7 +61620,7 @@
           "semantic": "button",
           "identity": "components/ScanReview.jsx|ScanItemPanel|button|button",
           "fingerprint": "d30e16e4215f7aaad728c01391cca39f34b776c615f2b1887e6a1082645b9697",
-          "line": 845,
+          "line": 846,
           "roles": [
             "admin",
             "guest"
@@ -61270,7 +61641,7 @@
           "semantic": "RefreshCw",
           "identity": "components/ScanReview.jsx|ScanItemPanel|RefreshCw|RefreshCw",
           "fingerprint": "5bbf9c951450dd2949631ca9949409157a3b660bd008277823cdda70f7b414fa",
-          "line": 853,
+          "line": 854,
           "roles": [
             "admin",
             "guest"
@@ -61291,7 +61662,7 @@
           "semantic": "( )",
           "identity": "components/ScanReview.jsx|ScanItemPanel|div|( )",
           "fingerprint": "eb8fa0634d780adf653f2328ba0585af6c1a707af95893385c4f21032ea7d369",
-          "line": 862,
+          "line": 863,
           "roles": [
             "admin",
             "guest"
@@ -61311,7 +61682,7 @@
           "semantic": "( )",
           "identity": "components/ScanReview.jsx|ScanItemPanel|p|( )",
           "fingerprint": "2d14797545cd09a7e96960643e91cc1c5b5838e6db189d421b5985d405acb8ff",
-          "line": 863,
+          "line": 864,
           "roles": [
             "admin",
             "guest"
@@ -61331,7 +61702,7 @@
           "semantic": "CandidateGrid",
           "identity": "components/ScanReview.jsx|ScanItemPanel|CandidateGrid|CandidateGrid",
           "fingerprint": "d471ad9c5b9a0fb4c3ad758db7bb54d4b977d65cdac68a1333769e55d14a40f8",
-          "line": 866,
+          "line": 867,
           "roles": [
             "admin",
             "guest"
@@ -67317,14 +67688,14 @@
       "file": "components/UnifiedCardScanner.jsx",
       "name": "UnifiedCardScanner",
       "id": "SRC-components-unifiedcardscanner",
-      "hash": "a0e9486fc7dbc5cd9388f6cb17a5ad4a6baf624f1065915e7cec1cd3747cedf1",
+      "hash": "397d8e9c7a6439ae08522e9e89ec5e8e9e8fea2f2fac85b14af5c274ffe6beba",
       "routes": [],
       "category": "Cards",
       "roles": [
         "admin",
         "guest"
       ],
-      "previewId": "EL-003347",
+      "previewId": "EL-006927",
       "visibility": "guest-visible",
       "elements": [
         {
@@ -67333,7 +67704,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "7ee7486899ea5304b66c22eb29add8535a60f19ab2c2264ce42c32167a77062d",
-          "line": 25,
+          "line": 26,
           "roles": [
             "admin",
             "guest"
@@ -67351,7 +67722,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "a311712cfb38d7bd0de857dd9e8cf020e23a0fa909cb6af15503187af82beca5",
-          "line": 26,
+          "line": 27,
           "roles": [
             "admin",
             "guest"
@@ -67369,7 +67740,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "f4b47a96a9148733a043b66e5cd56959853dbcf8bba59616153fe75e3a3cd203",
-          "line": 27,
+          "line": 28,
           "roles": [
             "admin",
             "guest"
@@ -67387,7 +67758,7 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|span|span",
           "fingerprint": "b9072f601a0514626a81d127c3ba0bcfca33e4f1a8e0687104473c7c2b20ee66",
-          "line": 28,
+          "line": 29,
           "roles": [
             "admin",
             "guest"
@@ -67405,7 +67776,7 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|span|span",
           "fingerprint": "1b47290232fe8aeaef4093900522a366ad65e35bbcb5834b2aefced2a1350c17",
-          "line": 29,
+          "line": 30,
           "roles": [
             "admin",
             "guest"
@@ -67423,7 +67794,7 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|span|span",
           "fingerprint": "2fc7b1edfacb88775edfd589821251fed842d15fa7dcf051a16122945bf79231",
-          "line": 30,
+          "line": 31,
           "roles": [
             "admin",
             "guest"
@@ -67441,7 +67812,7 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|span|span",
           "fingerprint": "7f9b5a301578769266bab4be1785e022e1f89cfa9785bcb52afe2492800f5bb1",
-          "line": 31,
+          "line": 32,
           "roles": [
             "admin",
             "guest"
@@ -67459,7 +67830,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "0f4a25fade2a1113c90f7e105610d96966b6dc0ea04cae300a2c480e9e472480",
-          "line": 32,
+          "line": 33,
           "roles": [
             "admin",
             "guest"
@@ -67477,7 +67848,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "2affad012ee321da13e5317727a07b121e06393d2727dcac1105ebeb4d3fd5b4",
-          "line": 33,
+          "line": 34,
           "roles": [
             "admin",
             "guest"
@@ -67495,7 +67866,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "1c1348c6ae8d887d3ddaec54e026bc952e182f57b368304cfb3c74ab8b239783",
-          "line": 34,
+          "line": 35,
           "roles": [
             "admin",
             "guest"
@@ -67513,7 +67884,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "1c1348c6ae8d887d3ddaec54e026bc952e182f57b368304cfb3c74ab8b239783",
-          "line": 35,
+          "line": 36,
           "roles": [
             "admin",
             "guest"
@@ -67531,7 +67902,7 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|div|div",
           "fingerprint": "45c980120967bc1581d79e637f3a36643fb9d4ff5cb72ef0b1a70e40f9c3086d",
-          "line": 39,
+          "line": 40,
           "roles": [
             "admin",
             "guest"
@@ -67549,7 +67920,7 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|p|p",
           "fingerprint": "b5ac46fd3b9202e70a4211715f822404b43e633530fbb83cb54f6342c2f2accf",
-          "line": 40,
+          "line": 41,
           "roles": [
             "admin",
             "guest"
@@ -67567,7 +67938,7 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|PhotoPositionGuide|p|p",
           "fingerprint": "40606db9302f495d9432d6a8fd084fad18433877adc0c5140bb74c7ed6bd05dc",
-          "line": 41,
+          "line": 42,
           "roles": [
             "admin",
             "guest"
@@ -67585,7 +67956,7 @@
           "semantic": "AdminCardScanner",
           "identity": "components/UnifiedCardScanner.jsx|UnifiedCardScanner|AdminCardScanner|AdminCardScanner",
           "fingerprint": "34730eac95cc9e7ca7a521cabeb9e99cbbaf5a72b593db0dcfbdaa8bb22f07a7",
-          "line": 51,
+          "line": 52,
           "roles": [
             "admin"
           ],
@@ -67601,38 +67972,118 @@
         {
           "tag": "Modal",
           "owner": "AdminCardScanner",
-          "semantic": "/50",
-          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|/50",
-          "fingerprint": "30bef5668376d5eac9ebb2c3b4ddf03a1e2a7cc1673e841614ff8158477d51be",
-          "line": 200,
+          "semantic": "Modal",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|Modal",
+          "fingerprint": "16cfcb7fe989d6715a3222d12f25a12a387ce45e9858fec446c0a8c5270e1f6f",
+          "line": 202,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "component",
-          "label": "/50",
-          "sourceLength": 11559,
+          "label": "Modal",
+          "sourceLength": 12423,
           "truncated": true,
-          "id": "EL-003346"
+          "id": "EL-006926"
         },
         {
           "tag": "div",
           "owner": "AdminCardScanner",
-          "semantic": "/50",
-          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
-          "fingerprint": "5b49f56f607d81a261391e721efca6e5986a7c8d43539d517a04ee629c2acaf2",
-          "line": 207,
+          "semantic": "div",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
+          "fingerprint": "ac06a645ec6c7e059637c61bb5d515b450a65b049b700e1bcf67b9ffe7fa394b",
+          "line": 209,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "/50",
-          "sourceLength": 11362,
+          "label": "div",
+          "sourceLength": 12207,
           "truncated": true,
-          "id": "EL-003347"
+          "id": "EL-006927"
+        },
+        {
+          "tag": "div",
+          "owner": "AdminCardScanner",
+          "semantic": "div",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
+          "fingerprint": "0ed7171c099bdcb8f9a63b383b9b40ee4788a43c6f894b9a715bd2f42abf560e",
+          "line": 210,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(mode !== 'webcam' && mode !== 'quick')"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 575,
+          "truncated": false,
+          "id": "EL-006928"
+        },
+        {
+          "tag": "button",
+          "owner": "AdminCardScanner",
+          "semantic": "button",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
+          "fingerprint": "2b069c0004eb3d4ede1b57eb6e950e5246b9ecb22b316275adc28eddb43fa53d",
+          "line": 211,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(mode !== 'webcam' && mode !== 'quick')"
+          ],
+          "kind": "control",
+          "label": "button",
+          "sourceLength": 256,
+          "truncated": false,
+          "id": "EL-006929"
+        },
+        {
+          "tag": "button",
+          "owner": "AdminCardScanner",
+          "semantic": "button",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
+          "fingerprint": "d619906ccded75fe88f852b0fce8dc9ec1e36db27593c14203507975537a1e83",
+          "line": 212,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(mode !== 'webcam' && mode !== 'quick')"
+          ],
+          "kind": "control",
+          "label": "button",
+          "sourceLength": 185,
+          "truncated": false,
+          "id": "EL-006930"
+        },
+        {
+          "tag": "QuickCardScanner",
+          "owner": "AdminCardScanner",
+          "semantic": "QuickCardScanner",
+          "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|QuickCardScanner|QuickCardScanner",
+          "fingerprint": "b759706d1e1d1eadfe5e7424243aa6ae5c22217e529ffb79d2b747f143de183a",
+          "line": 214,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(mode === 'quick')"
+          ],
+          "kind": "component",
+          "label": "QuickCardScanner",
+          "sourceLength": 162,
+          "truncated": false,
+          "id": "EL-006931"
         },
         {
           "tag": "p",
@@ -67640,12 +68091,13 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|p",
           "fingerprint": "e47f4989373ec75d138cad0a1ede958d7dbb3512a0cd34dd81691db2c1ee38ff",
-          "line": 208,
+          "line": 215,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam')"
           ],
           "kind": "markup",
@@ -67660,12 +68112,13 @@
           "semantic": "Local OCR · catalogue cards indexed Only matches above the configured text score are shown",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|Local OCR · catalogue cards indexed Only matches above the configured text score are shown",
           "fingerprint": "eb0c33ee7c039da5b9cfb2a45553b78a4f4f2afeef4c4a3c31da6fb1303a7243",
-          "line": 209,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider === 'ocr')"
           ],
           "kind": "markup",
@@ -67680,12 +68133,13 @@
           "semantic": "Local OCR · catalogue cards indexed",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|Local OCR · catalogue cards indexed",
           "fingerprint": "f7f926fc710c4b449c0097b4d284358a5dd504b832abd96b987f5e53d86d7d26",
-          "line": 209,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider === 'ocr')"
           ],
           "kind": "markup",
@@ -67700,12 +68154,13 @@
           "semantic": "Only matches above the configured text score are shown. Review the printing and choose its",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|Only matches above the configured text score are shown. Review the printing and choose its",
           "fingerprint": "e79e76d104facc2a60bdbe8f65bd601d9c73e90271feab707ea080a798560c20",
-          "line": 209,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider === 'ocr')"
           ],
           "kind": "markup",
@@ -67720,12 +68175,13 @@
           "semantic": "Build the OCR index in Settings → Scanner before starting a scan.",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|Build the OCR index in Settings → Scanner before starting a scan.",
           "fingerprint": "0b6c8a2443ebf8b52357977197ac95343fb5a98c6d52c3130c607b86603cf2ea",
-          "line": 209,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider === 'ocr')",
             "(!scannerConfiguration.indexed_cards)"
           ],
@@ -67741,12 +68197,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "0363a82a182471070b617b409ec337896986cec4e6f801c586b7bc15111268b4",
-          "line": 211,
+          "line": 218,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider !== 'ocr' && scannerConfiguration?.visual_verifi)"
           ],
           "kind": "markup",
@@ -67761,12 +68218,13 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|p",
           "fingerprint": "b4a34fc2acf90bd81b653983c739e3f546d00920d773aa50cd4d783acf35eb8b",
-          "line": 212,
+          "line": 219,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider !== 'ocr' && scannerConfiguration?.visual_verifi)"
           ],
           "kind": "markup",
@@ -67781,12 +68239,13 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|p",
           "fingerprint": "7666809397bf33280b1e43b07156fbf5884344f75069591de3b8548a8a7d6de7",
-          "line": 213,
+          "line": 220,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode !== 'webcam' && scannerConfiguration?.provider !== 'ocr' && scannerConfiguration?.visual_verifi)"
           ],
           "kind": "markup",
@@ -67801,12 +68260,14 @@
           "semantic": "input",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|input|input",
           "fingerprint": "cbf3c153881d3ad3f55de9cf6a011f71598612dac531c848b718c0ca111b4677",
-          "line": 216,
+          "line": 223,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "control",
           "label": "input",
           "sourceLength": 320,
@@ -67819,12 +68280,14 @@
           "semantic": "input",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|input|input",
           "fingerprint": "094628be5e55f1cccf0010f79e1b0ab5ebe224f3909a37ab1eea0dec1c81a7e6",
-          "line": 227,
+          "line": 234,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "control",
           "label": "input",
           "sourceLength": 308,
@@ -67837,12 +68300,14 @@
           "semantic": "/50",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
           "fingerprint": "4a80caabedfa4baa52f637959cde18e10cb2e1380e00bc7f034246b2bb1e7c02",
-          "line": 239,
+          "line": 246,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "markup",
           "label": "/50",
           "sourceLength": 782,
@@ -67855,12 +68320,14 @@
           "semantic": "/50",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
           "fingerprint": "24f94f031c2ce23593009246c5df19c1c2074f47315a336b0d75c00c8d366a99",
-          "line": 240,
+          "line": 247,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "markup",
           "label": "/50",
           "sourceLength": 289,
@@ -67873,12 +68340,14 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|p",
           "fingerprint": "6a3d45ac1471c61d07c25e760f18f6aa3b9e42f7cbe0bd50f50601ab79785d18",
-          "line": 241,
+          "line": 248,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "markup",
           "label": "p",
           "sourceLength": 140,
@@ -67891,12 +68360,14 @@
           "semantic": "/50",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|/50",
           "fingerprint": "b0b44f9651c06267af39f15978f41e47a0fb9504319b19366d49f7f813c7921e",
-          "line": 244,
+          "line": 251,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "!(mode === 'quick')"
+          ],
           "kind": "markup",
           "label": "/50",
           "sourceLength": 92,
@@ -67909,12 +68380,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "e80fdda87b1949883a0d9af0824524afbbf4d05f4b7b2d17911a05f104516171",
-          "line": 247,
+          "line": 254,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(stagedFiles.length > 0)"
           ],
           "kind": "control",
@@ -67929,12 +68401,13 @@
           "semantic": "Trash2",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Trash2|Trash2",
           "fingerprint": "8293b18260125799461e29f8d418474fb42477e91251af1b14cc2a93c1a09cdc",
-          "line": 252,
+          "line": 259,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(stagedFiles.length > 0)"
           ],
           "kind": "component",
@@ -67949,12 +68422,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "ea04a06c7f5ff0dd75270913dedba60f651fd3eb136d5163580e7bbccb581181",
-          "line": 253,
+          "line": 260,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(stagedFiles.length > 0)"
           ],
           "kind": "markup",
@@ -67969,12 +68443,13 @@
           "semantic": "WebcamCapture",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|WebcamCapture|WebcamCapture",
           "fingerprint": "6f36f23c76bd67e40f66a05cacdf58ad9eac6abc4c46a4c49566f8c290be5a86",
-          "line": 259,
+          "line": 266,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'webcam')"
           ],
           "kind": "component",
@@ -67989,12 +68464,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "8beb323be661b178af320303a420be8eebc28f6dc44e66b3736f340b80d1d695",
-          "line": 265,
+          "line": 272,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68010,12 +68486,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|module|div|div",
           "fingerprint": "399c8452df9a917e4c3855edb3fd543fd750aaba5ec1032c64b483a53f1e771b",
-          "line": 267,
+          "line": 274,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68031,12 +68508,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|module|div|div",
           "fingerprint": "e9caba574773d199fd70e94d67a53e1c2b76623d79fbde469787fad8881520d0",
-          "line": 268,
+          "line": 275,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68052,12 +68530,13 @@
           "semantic": "img",
           "identity": "components/UnifiedCardScanner.jsx|module|img|img",
           "fingerprint": "a92454e185708ed187b79fb523ca98d743028614dd6e0f861621a86e440dd50e",
-          "line": 269,
+          "line": 276,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68073,12 +68552,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|module|span|span",
           "fingerprint": "9b8ffead965b3314a11145ef22c32458b05804c85857f1b9e45c0cdece7273bc",
-          "line": 270,
+          "line": 277,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68094,12 +68574,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|module|button|button",
           "fingerprint": "9a1e015147a042f46683a3164ef1aace48d5f849db0dbf3aaf16936fe3877b20",
-          "line": 273,
+          "line": 280,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68115,12 +68596,13 @@
           "semantic": "X",
           "identity": "components/UnifiedCardScanner.jsx|module|X|X",
           "fingerprint": "f75435049ec71a0871976ca6e5035f9b1b8cc6631eee2c635f7df095aac1d0a1",
-          "line": 279,
+          "line": 286,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "(stagedFiles.length > 0)"
           ],
@@ -68136,7 +68618,7 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|module|button|button",
           "fingerprint": "0baedb4a46de50705d06ce7b60f0679ec313cddaf196b9d1fc4e2ede49b74745",
-          "line": 283,
+          "line": 290,
           "roles": [
             "admin",
             "guest"
@@ -68158,7 +68640,7 @@
           "semantic": "Check",
           "identity": "components/UnifiedCardScanner.jsx|module|Check|Check",
           "fingerprint": "ce7e735c80e67f7ad8cf71bacb66d1031c3257ddd183385c7ec110065d8acae6",
-          "line": 292,
+          "line": 299,
           "roles": [
             "admin",
             "guest"
@@ -68180,7 +68662,7 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|module|span|span",
           "fingerprint": "65139737d257e8c7a25bc9bf6a33c5b6c5bed106b3fbdb6d3ace6eb8e5f04b88",
-          "line": 293,
+          "line": 300,
           "roles": [
             "admin",
             "guest"
@@ -68202,12 +68684,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "5c9c28f4c1c119c23bbd0d6c52c9962fb49b318f47f10d6cfd837319b70244f5",
-          "line": 300,
+          "line": 307,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "!(mode === 'webcam')",
             "!(stagedFiles.length > 0)"
           ],
@@ -68223,12 +68706,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "6f8118407d80d583299ea4591f350097267a6d130d0317dc733f2da42c661b63",
-          "line": 306,
+          "line": 313,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68243,12 +68727,13 @@
           "semantic": "p",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|p",
           "fingerprint": "905828aeedafb8893e97c016bc5737ef2e6a1481e1b8b42e54e5cea67f6f0488",
-          "line": 307,
+          "line": 314,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68263,12 +68748,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "fe49111d80e1033aca6edb25853927d92f62ad88b08bfc3c20cec5382f51d0fc",
-          "line": 308,
+          "line": 315,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68283,12 +68769,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "bb6cdd3346d34f0dce460d87fc1a7da3b777783f3f755c292b7e03e286b319ca",
-          "line": 309,
+          "line": 316,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68303,12 +68790,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "6c136c6638a00d8162f8d68652a7d98532c0851355756f678afb8c8ccd2357a1",
-          "line": 310,
+          "line": 317,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "control",
@@ -68323,12 +68811,13 @@
           "semantic": "Camera",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Camera|Camera",
           "fingerprint": "1ecca362e89c13883a4f5d517077980476230c1d5b39ab56aebfb558801bc7ae",
-          "line": 321,
+          "line": 328,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "component",
@@ -68343,12 +68832,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "5ab3f61718483dd87fe70b339af4308669413ef303b53f0deaf488066ab5680a",
-          "line": 322,
+          "line": 329,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68363,12 +68853,13 @@
           "semantic": "id:scanner-single-photo-help",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|id:scanner-single-photo-help",
           "fingerprint": "3e07a70ae3fb942de425ca14c4ef0398852a213dadd2136ca467b78a271bdb25",
-          "line": 324,
+          "line": 331,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68383,12 +68874,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "b6f8ba8e7d351b9f51b107a19ba2960cf1c43ba43e5ba74f5f15d59dbc951e06",
-          "line": 326,
+          "line": 333,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68403,12 +68895,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "454541d5455b190d783ef88dde964ec1eae64a927dd993cad5ea6d8e2d3f6ebc",
-          "line": 327,
+          "line": 334,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "control",
@@ -68423,12 +68916,13 @@
           "semantic": "Video",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Video|Video",
           "fingerprint": "3a00dd1cfbd954427e448c710a3e25163e8c048d554bd3fcc3aed4c1cb77a231",
-          "line": 334,
+          "line": 341,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "component",
@@ -68443,12 +68937,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "958d412ae070be5410aba0d71c1487cb0fd5b2f942eddcee727b2971692de5a0",
-          "line": 335,
+          "line": 342,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68463,12 +68958,13 @@
           "semantic": "id:scanner-continuous-help",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|p|id:scanner-continuous-help",
           "fingerprint": "197e47548e2ad95b917396df877a0f26dfd5eead2aa104428e2a758740885881",
-          "line": 337,
+          "line": 344,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "markup",
@@ -68483,12 +68979,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "bcac52e88c37c7c83cfbb0b5c4efb0825ca7e73a6ccff2593814f651032ceb40",
-          "line": 339,
+          "line": 346,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')",
             "(!webcamSupported)"
           ],
@@ -68504,12 +69001,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "af90388262bf94eb46935b733214cc2522c05dd0bf8577884638e5dd1bd52cb0",
-          "line": 343,
+          "line": 350,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'camera-choice')"
           ],
           "kind": "control",
@@ -68524,12 +69022,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "9357b4698f325f82794449afbf36cd056c7e184771c905da81fb6f04695430da",
-          "line": 351,
+          "line": 358,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68544,12 +69043,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "2e5d90711e2580ce9ec97aeec7fd529738a1a9ca37d6a1261c408cab477b5861",
-          "line": 352,
+          "line": 359,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68564,12 +69064,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "5aeb510f88641ae9cf42019553fe607ed8f260bc706db43de96105e433ee80e9",
-          "line": 353,
+          "line": 360,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "control",
@@ -68584,12 +69085,13 @@
           "semantic": "Camera",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Camera|Camera",
           "fingerprint": "1ecca362e89c13883a4f5d517077980476230c1d5b39ab56aebfb558801bc7ae",
-          "line": 360,
+          "line": 367,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "component",
@@ -68604,12 +69106,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "9d4a2f1d0a13aba0eac04f02755d7840262b70e0deee16b58ab3d7c1307008ca",
-          "line": 361,
+          "line": 368,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68624,12 +69127,13 @@
           "semantic": "div",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
           "fingerprint": "80480711297d4a2c5c6c93dad32cdf4fdc82ab5797d2127585b8c409c7bc64bf",
-          "line": 363,
+          "line": 370,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68644,12 +69148,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "476a77d24927ca2e09f291a5b51103e1edc30453a5712f29803daf1a9b64a478",
-          "line": 372,
+          "line": 379,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "control",
@@ -68664,12 +69169,13 @@
           "semantic": "HelpCircle",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|HelpCircle|HelpCircle",
           "fingerprint": "78c5d66872a14a49635995ce3e1291b41659a416b9bd04ac621bcb6228cb9e0e",
-          "line": 385,
+          "line": 392,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "component",
@@ -68684,12 +69190,13 @@
           "semantic": "id:scanner-photo-guide",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|id:scanner-photo-guide",
           "fingerprint": "63f75853591771cd5f15e33b5ffa2b66f4877fd5c9ce12ab287631c09e21590e",
-          "line": 387,
+          "line": 394,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68704,12 +69211,13 @@
           "semantic": "PhotoPositionGuide",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|PhotoPositionGuide|PhotoPositionGuide",
           "fingerprint": "9c7de4d43f7dab72761574d55a7b041030e329dd0a85e21c41d55bdf621a14a5",
-          "line": 396,
+          "line": 403,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "component",
@@ -68724,12 +69232,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "314c92b7d7c7bd3dfeea39193a31e8d3e01c0ce3c21674c49e6d0d94c3c3fd1a",
-          "line": 403,
+          "line": 410,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "control",
@@ -68744,12 +69253,13 @@
           "semantic": "Upload",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Upload|Upload",
           "fingerprint": "d6ecd6fc90ed4f21e1906d2cb59bfe07105abeae7fe6885a91fe6edd120552ce",
-          "line": 409,
+          "line": 416,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "component",
@@ -68764,12 +69274,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "e417246021c4d22a35e5092e2f1f8da4aeabb4a716433e2c89ddde6474b4bfeb",
-          "line": 410,
+          "line": 417,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68784,12 +69295,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "f7ff41851e6076a7721ceddbd07628638151268b557456095c1357db77b8b22d",
-          "line": 416,
+          "line": 423,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging' && stagedFiles.length > 1 && canComposite)"
           ],
           "kind": "control",
@@ -68804,12 +69316,13 @@
           "semantic": "ImagePlus",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|ImagePlus|ImagePlus",
           "fingerprint": "3e43e1a6ae4f262fe4e4944c1fbe5ba51887216bd9d3e0293db201757bf7c153",
-          "line": 421,
+          "line": 428,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging' && stagedFiles.length > 1 && canComposite)",
             "(allIndividual)"
           ],
@@ -68825,12 +69338,13 @@
           "semantic": "Check",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Check|Check",
           "fingerprint": "c31fb202f982178286f26727f485d12153ff20350826d7f40a3abf5646313605",
-          "line": 421,
+          "line": 428,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging' && stagedFiles.length > 1 && canComposite)",
             "!(allIndividual)"
           ],
@@ -68846,12 +69360,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "f07112d9a71de4d10aa0357f4b3f690cf69c3b8d5acbe240976689a84c64f3f3",
-          "line": 422,
+          "line": 429,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging' && stagedFiles.length > 1 && canComposite)"
           ],
           "kind": "markup",
@@ -68866,12 +69381,13 @@
           "semantic": "button",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
           "fingerprint": "d8a2e10d1030155391bc21c48ce3019ba9d8cdb8cb0c86c6b89a452835ec8b44",
-          "line": 426,
+          "line": 433,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "control",
@@ -68886,12 +69402,13 @@
           "semantic": "PokeBallLoader",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 432,
+          "line": 439,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')",
             "(submitting)"
           ],
@@ -68907,12 +69424,13 @@
           "semantic": "ImagePlus",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|ImagePlus|ImagePlus",
           "fingerprint": "3e43e1a6ae4f262fe4e4944c1fbe5ba51887216bd9d3e0293db201757bf7c153",
-          "line": 432,
+          "line": 439,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')",
             "!(submitting)"
           ],
@@ -68928,12 +69446,13 @@
           "semantic": "span",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|span|span",
           "fingerprint": "fea58a6c22c45e8f9e700917ab49d6aea084fcc6806b0dd49b8b2dbf658af496",
-          "line": 433,
+          "line": 440,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
+            "!(mode === 'quick')",
             "(mode === 'staging')"
           ],
           "kind": "markup",
@@ -68948,7 +69467,7 @@
           "semantic": "ConfirmDialog",
           "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|ConfirmDialog|ConfirmDialog",
           "fingerprint": "e67a0d9b7c1a58f22c0dc705e0ed82f769cfb19a6ebca9f3a0d5d18ca6e92461",
-          "line": 438,
+          "line": 446,
           "roles": [
             "admin",
             "guest"
@@ -70693,7 +71212,7 @@
       "file": "components/WebcamCapture.jsx",
       "name": "WebcamCapture",
       "id": "SRC-components-webcamcapture",
-      "hash": "9b244244c75f3c18e9096170e6467667920d1722b1d4be038ba961012da35576",
+      "hash": "2d9943baaedf461c36a7d198d7fa413c0e2884ad3cc08cbbb2fe5cd6008f99d7",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -70708,8 +71227,8 @@
           "owner": "WebcamCapture",
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-          "fingerprint": "a36b951b00b7e27f1d8e38c5c31232e9b1b74da1bf337dd2a5e9193baebc90e9",
-          "line": 218,
+          "fingerprint": "e4a24573af0dcc8ccaf791667f59d002e2d458bf83772baa882386a32c4100f0",
+          "line": 227,
           "roles": [
             "admin",
             "guest"
@@ -70717,7 +71236,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3565,
+          "sourceLength": 3631,
           "truncated": true,
           "id": "EL-003506"
         },
@@ -70726,8 +71245,8 @@
           "owner": "WebcamCapture",
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-          "fingerprint": "b1e30b390e5231dc0ac6f10d7587a8006fa3eaa478d4634041880f8c653b2c23",
-          "line": 219,
+          "fingerprint": "3d5ca1a36044e46cf6fe37cef735a1ed856c3a8b28852b606b20efc3e51b88d3",
+          "line": 228,
           "roles": [
             "admin",
             "guest"
@@ -70735,7 +71254,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2823,
+          "sourceLength": 2879,
           "truncated": true,
           "id": "EL-003507"
         },
@@ -70745,7 +71264,7 @@
           "semantic": "video",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|video|video",
           "fingerprint": "28855ec476e493840aa7d741decb0daa67157838d6a575ba512e964e1c9a206c",
-          "line": 220,
+          "line": 229,
           "roles": [
             "admin",
             "guest"
@@ -70763,7 +71282,7 @@
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
           "fingerprint": "0d2239ebda44ea52e1b21b4f1e8db65083e4115451c72fa53302d03392fa0e65",
-          "line": 230,
+          "line": 239,
           "roles": [
             "admin",
             "guest"
@@ -70783,7 +71302,7 @@
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
           "fingerprint": "ec2747bac8905c96e812e1a2c88bd7786ca737aad15f293c432764d3d24927de",
-          "line": 231,
+          "line": 240,
           "roles": [
             "admin",
             "guest"
@@ -70803,7 +71322,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "63b0984f4fb2bcc4c179274971949590d77a3a7cbedf27c0590244c69825267f",
-          "line": 232,
+          "line": 241,
           "roles": [
             "admin",
             "guest"
@@ -70823,7 +71342,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "080e17f981818487cdd02e32700d2aead69f1873a722685f9fcc1c8079e28075",
-          "line": 233,
+          "line": 242,
           "roles": [
             "admin",
             "guest"
@@ -70843,7 +71362,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "025ac416603434234455791d5296ac850493b39c0400c604f9c495f5d504c09e",
-          "line": 234,
+          "line": 243,
           "roles": [
             "admin",
             "guest"
@@ -70863,7 +71382,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "6e4004acb5c76c71abf114c23bac1754b948653de6d8fd264e0535d39f9c33ff",
-          "line": 235,
+          "line": 244,
           "roles": [
             "admin",
             "guest"
@@ -70883,7 +71402,7 @@
           "semantic": "p",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|p|p",
           "fingerprint": "4a1008fa3cdfc26e8b7574111dc753675ca9352b5a18276db6bb9971de9b198d",
-          "line": 238,
+          "line": 247,
           "roles": [
             "admin",
             "guest"
@@ -70903,7 +71422,7 @@
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
           "fingerprint": "587feb0a6d083d76ffcd11597023ad7266a9c10501c78c5c8d03baecf2d19f22",
-          "line": 245,
+          "line": 254,
           "roles": [
             "admin",
             "guest"
@@ -70923,7 +71442,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "5e1597756bf8446f2bc7ac4bd8e67f41d585ab24f2bdbbd2627c1744789fb422",
-          "line": 250,
+          "line": 259,
           "roles": [
             "admin",
             "guest"
@@ -70943,7 +71462,7 @@
           "semantic": "Check",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|Check|Check",
           "fingerprint": "0c821d85aa8966477c14c8902dc54b6d53c5ece55e7b160de731a22db42e9dbf",
-          "line": 251,
+          "line": 260,
           "roles": [
             "admin",
             "guest"
@@ -70963,7 +71482,7 @@
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
           "fingerprint": "aa57f4d2ae82be0434d7803f5f74eff4f2795e8a738337f83eec404c833ac9c8",
-          "line": 256,
+          "line": 265,
           "roles": [
             "admin",
             "guest"
@@ -70983,7 +71502,7 @@
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
           "fingerprint": "d902fa78e28d411fbe823dea3799b70dc203dd19aac2b7844dda1d600d7552ee",
-          "line": 262,
+          "line": 271,
           "roles": [
             "admin",
             "guest"
@@ -71003,7 +71522,7 @@
           "semantic": "AlertTriangle",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|AlertTriangle|AlertTriangle",
           "fingerprint": "8cbd0bf79ea474dcd1d07d94005b4260d2671c76ef35c5d2cc0215dfe07eaa11",
-          "line": 263,
+          "line": 272,
           "roles": [
             "admin",
             "guest"
@@ -71023,7 +71542,7 @@
           "semantic": "p",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|p|p",
           "fingerprint": "c8c0d01017e90dabdadc87ed8549a353105a15f69fcc40a7a43a307694bdf2b6",
-          "line": 264,
+          "line": 273,
           "roles": [
             "admin",
             "guest"
@@ -71043,7 +71562,7 @@
           "semantic": "button",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
           "fingerprint": "fa59f876f0b60eb48b5a1cfd54b3828c0f6d28deba4f8db9d3d414ce146953cb",
-          "line": 269,
+          "line": 278,
           "roles": [
             "admin",
             "guest"
@@ -71063,7 +71582,7 @@
           "semantic": "RefreshCw",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|RefreshCw|RefreshCw",
           "fingerprint": "5bbf9c951450dd2949631ca9949409157a3b660bd008277823cdda70f7b414fa",
-          "line": 274,
+          "line": 283,
           "roles": [
             "admin",
             "guest"
@@ -71083,7 +71602,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "82126612e1d955d6ddcfc4925d4b0a2dbed349f154ecd560efe64919ac649995",
-          "line": 275,
+          "line": 284,
           "roles": [
             "admin",
             "guest"
@@ -71102,8 +71621,8 @@
           "owner": "WebcamCapture",
           "semantic": "div",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-          "fingerprint": "8373e19832629529ca0d4df97a607cb1bd52f78aab1eefff48345664a815d7fb",
-          "line": 281,
+          "fingerprint": "da538e945acce08d1a130a505deb2bd445b107828ce1f5fe318700843d95305d",
+          "line": 290,
           "roles": [
             "admin",
             "guest"
@@ -71111,7 +71630,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 689,
+          "sourceLength": 699,
           "truncated": false,
           "id": "EL-003526"
         },
@@ -71120,8 +71639,8 @@
           "owner": "WebcamCapture",
           "semantic": "button",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
-          "fingerprint": "56dfd92bf538293990c25704b4165bce16840dc58db1fdaae5de3db2f8072f59",
-          "line": 282,
+          "fingerprint": "c7fde66b7c3f7efa0817988ad60d1cced0a867ff9e68f78e258947e8d40b0852",
+          "line": 291,
           "roles": [
             "admin",
             "guest"
@@ -71129,7 +71648,7 @@
           "conditions": [],
           "kind": "control",
           "label": "button",
-          "sourceLength": 382,
+          "sourceLength": 392,
           "truncated": false,
           "id": "EL-003527"
         },
@@ -71139,7 +71658,7 @@
           "semantic": "Camera",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|Camera|Camera",
           "fingerprint": "1ecca362e89c13883a4f5d517077980476230c1d5b39ab56aebfb558801bc7ae",
-          "line": 289,
+          "line": 298,
           "roles": [
             "admin",
             "guest"
@@ -71157,7 +71676,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "52ce1f13dabb710834ecbe039cf4f4396b80cee6ea4717a25add7d8510b8cc13",
-          "line": 290,
+          "line": 299,
           "roles": [
             "admin",
             "guest"
@@ -71175,7 +71694,7 @@
           "semantic": "button",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
           "fingerprint": "eeda1b2acb1ad0fd7c0562fb74224ad90594d7a643cbcd359b7f4eb69a969564",
-          "line": 292,
+          "line": 301,
           "roles": [
             "admin",
             "guest"
@@ -71193,7 +71712,7 @@
           "semantic": "X",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|X|X",
           "fingerprint": "602ce7fa93622432e44eefcf4145c647c96f3887a92887bda3c7f854f96df615",
-          "line": 297,
+          "line": 306,
           "roles": [
             "admin",
             "guest"
@@ -71211,7 +71730,7 @@
           "semantic": "span",
           "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
           "fingerprint": "e2c10406933012cfcea1a1293c81d74d6b279296548b2430fd14419bbaae7f03",
-          "line": 298,
+          "line": 307,
           "roles": [
             "admin",
             "guest"
@@ -120353,7 +120872,7 @@
       "file": "pages/ScanQueue.jsx",
       "name": "ScanQueue",
       "id": "SRC-pages-scanqueue",
-      "hash": "18e72457fb606941df860bd39ab2503f28d7adef60dabce074ff36b341e5efe8",
+      "hash": "e8e4f464c1b5fd723d2de1dcccbf9440fa336528ca4f95210cb743802740795e",
       "routes": [
         {
           "path": "/scans",
@@ -120385,7 +120904,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobRow|button|/",
           "fingerprint": "1c1fa437007804a2aa0adba046b62758ccf4c471ca4b69bff254d2bd8f5930af",
-          "line": 50,
+          "line": 51,
           "roles": [
             "admin",
             "guest"
@@ -120403,7 +120922,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobRow|div|/",
           "fingerprint": "6611de4af55b80da0e64e199fe4d5c38ce41385b527da8cb67f2528430e22f44",
-          "line": 52,
+          "line": 53,
           "roles": [
             "admin",
             "guest"
@@ -120421,7 +120940,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobRow|div|/",
           "fingerprint": "3b62c5231d21254f786040b1d12d73ba094b120525294db33b0d0ddfe60c9b07",
-          "line": 53,
+          "line": 54,
           "roles": [
             "admin",
             "guest"
@@ -120439,7 +120958,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobRow|p|/",
           "fingerprint": "63227ccf5a4daa99ab4eb6c15f5f99afd9c7f780064571cb14047074fcaf8994",
-          "line": 54,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -120457,7 +120976,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|JobRow|p|p",
           "fingerprint": "90cc434b7a9e952be63bcf4ea31167dc8017ff65d6c3ffc0001187f31047d9a3",
-          "line": 57,
+          "line": 58,
           "roles": [
             "admin",
             "guest"
@@ -120475,7 +120994,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|JobRow|p|p",
           "fingerprint": "9bdcf07c4b3510101849f02f8fb1ce26655d689fc0d97c51508bcc313a17cd1a",
-          "line": 62,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -120493,7 +121012,7 @@
           "semantic": "Clock3",
           "identity": "pages/ScanQueue.jsx|JobRow|Clock3|Clock3",
           "fingerprint": "eb436ae8a5c2609bee12ca4b91354019f76f9a77de29ab3638a5f12417c2d7ce",
-          "line": 63,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -120511,7 +121030,7 @@
           "semantic": "span",
           "identity": "pages/ScanQueue.jsx|JobRow|span|span",
           "fingerprint": "91564129e862e69bf49a05a09a878a7e75a1f565f2076b35449a5a6a8f5699f8",
-          "line": 67,
+          "line": 68,
           "roles": [
             "admin",
             "guest"
@@ -120531,7 +121050,7 @@
           "semantic": "Clock3",
           "identity": "pages/ScanQueue.jsx|JobRow|Clock3|Clock3",
           "fingerprint": "04dc700089a32c95cc717e4e1e8ea952621877ab75f8c22ed6dbdf6106f54f0f",
-          "line": 68,
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -120551,7 +121070,7 @@
           "semantic": "span",
           "identity": "pages/ScanQueue.jsx|JobRow|span|span",
           "fingerprint": "4f2810f66e2206df2e2352e137dbe475b9fe3978923875ba581d75884c38f0f2",
-          "line": 71,
+          "line": 72,
           "roles": [
             "admin",
             "guest"
@@ -120572,7 +121091,7 @@
           "semantic": "PokeBallLoader",
           "identity": "pages/ScanQueue.jsx|JobRow|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 72,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -120593,7 +121112,7 @@
           "semantic": "span",
           "identity": "pages/ScanQueue.jsx|JobRow|span|span",
           "fingerprint": "0ee64e2e8af53c886a4252d2879b4d99c4c39b1a23f2bea6b76243d40a036a72",
-          "line": 75,
+          "line": 76,
           "roles": [
             "admin",
             "guest"
@@ -120614,7 +121133,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
           "fingerprint": "3b85994800295d11b75f622683cd72c2e16fb813f5f6c290028a1b39d9db55b5",
-          "line": 184,
+          "line": 192,
           "roles": [
             "admin",
             "guest"
@@ -120632,7 +121151,7 @@
           "semantic": "PokeBallLoader",
           "identity": "pages/ScanQueue.jsx|JobDetail|PokeBallLoader|PokeBallLoader",
           "fingerprint": "fd3e1c2e5a6b12a0496a7198a965e602d36a20708b2e9a9a9627c43cab360c99",
-          "line": 184,
+          "line": 192,
           "roles": [
             "admin",
             "guest"
@@ -120650,7 +121169,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
           "fingerprint": "59ae436c0ec49dac42640f38fc4713a63a9a52864f8d9929902244b4f6337f88",
-          "line": 188,
+          "line": 196,
           "roles": [
             "admin",
             "guest"
@@ -120667,8 +121186,8 @@
           "owner": "JobDetail",
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|/",
-          "fingerprint": "da5a75872bddd1a33a0bb55f9b544408fbad2ca37ed3746aed505fe2d1ae4377",
-          "line": 195,
+          "fingerprint": "63be549611d76a670dd7123b0aa29e8a5f2ca92a84710dc251d72203e44a53da",
+          "line": 203,
           "roles": [
             "admin",
             "guest"
@@ -120676,7 +121195,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "/",
-          "sourceLength": 4876,
+          "sourceLength": 5592,
           "truncated": true,
           "id": "EL-006023"
         },
@@ -120686,7 +121205,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
           "fingerprint": "e1f263b4d7859135e83e78d26a4614509fcd7821c5f6c9d08924d104e0e7b498",
-          "line": 196,
+          "line": 204,
           "roles": [
             "admin",
             "guest"
@@ -120704,7 +121223,7 @@
           "semantic": "button",
           "identity": "pages/ScanQueue.jsx|JobDetail|button|button",
           "fingerprint": "200b3673340a4b0f835c679e5bceacb7d7d85af3b4ac41269c72da06a26a3e21",
-          "line": 197,
+          "line": 205,
           "roles": [
             "admin",
             "guest"
@@ -120722,7 +121241,7 @@
           "semantic": "ArrowLeft",
           "identity": "pages/ScanQueue.jsx|JobDetail|ArrowLeft|ArrowLeft",
           "fingerprint": "74adeed25cc12522cb0e6745c4ce5907caca1b831c34c0560cd465febc09a534",
-          "line": 199,
+          "line": 207,
           "roles": [
             "admin",
             "guest"
@@ -120740,7 +121259,7 @@
           "semantic": "button",
           "identity": "pages/ScanQueue.jsx|JobDetail|button|button",
           "fingerprint": "c4be45008a7a909daa07832d5af3bde556c44cdd7d1475659219469a3a17ff94",
-          "line": 201,
+          "line": 209,
           "roles": [
             "admin",
             "guest"
@@ -120758,7 +121277,7 @@
           "semantic": "Trash2",
           "identity": "pages/ScanQueue.jsx|JobDetail|Trash2|Trash2",
           "fingerprint": "7dc5668f0d9e31fbc39114175eb7c6dadc0ddd1e71403d23e7487cae26473277",
-          "line": 204,
+          "line": 212,
           "roles": [
             "admin",
             "guest"
@@ -120776,7 +121295,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|/",
           "fingerprint": "c74500204339231c981068be3b16588dc3ee016b6d59dc317b2a2154e01ad930",
-          "line": 208,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
@@ -120794,7 +121313,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|/",
           "fingerprint": "a784c91ec4f427673380b0d4100c6b869877776d93adc9a81007b8fd866bab94",
-          "line": 209,
+          "line": 217,
           "roles": [
             "admin",
             "guest"
@@ -120812,7 +121331,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|/",
           "fingerprint": "1b54fff27e682dabc0669220d76e2e26c0baaaa4d743d4e8c0755c248e131083",
-          "line": 210,
+          "line": 218,
           "roles": [
             "admin",
             "guest"
@@ -120830,7 +121349,7 @@
           "semantic": "/",
           "identity": "pages/ScanQueue.jsx|JobDetail|p|/",
           "fingerprint": "5c1699f11ce3452caddf01c541e50171d9a1999df9f14b383f6e9af456f79a67",
-          "line": 211,
+          "line": 219,
           "roles": [
             "admin",
             "guest"
@@ -120848,7 +121367,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|JobDetail|p|p",
           "fingerprint": "5d87ba0e2484cec3e8e8fe4b0a9ee4d3007d19e3de876e6c4eec1baf58733209",
-          "line": 212,
+          "line": 220,
           "roles": [
             "admin",
             "guest"
@@ -120866,7 +121385,7 @@
           "semantic": "span",
           "identity": "pages/ScanQueue.jsx|JobDetail|span|span",
           "fingerprint": "44905339185cb3c49a711620367e4a3061592756cc8a71504490087fe79690ec",
-          "line": 215,
+          "line": 223,
           "roles": [
             "admin",
             "guest"
@@ -120886,7 +121405,7 @@
           "semantic": "Clock3",
           "identity": "pages/ScanQueue.jsx|JobDetail|Clock3|Clock3",
           "fingerprint": "04dc700089a32c95cc717e4e1e8ea952621877ab75f8c22ed6dbdf6106f54f0f",
-          "line": 216,
+          "line": 224,
           "roles": [
             "admin",
             "guest"
@@ -120906,7 +121425,7 @@
           "semantic": "span",
           "identity": "pages/ScanQueue.jsx|JobDetail|span|span",
           "fingerprint": "d5aa8690293a01b4b10b2571d8005b34d8580db930baffd290c95b2d005ffee2",
-          "line": 219,
+          "line": 227,
           "roles": [
             "admin",
             "guest"
@@ -120927,7 +121446,7 @@
           "semantic": "PokeBallLoader",
           "identity": "pages/ScanQueue.jsx|JobDetail|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 220,
+          "line": 228,
           "roles": [
             "admin",
             "guest"
@@ -120948,7 +121467,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
           "fingerprint": "8a68ebc9d777b5d7fec29ea44a84eaff50dce76fe554445098717626b115ad37",
-          "line": 224,
+          "line": 232,
           "roles": [
             "admin",
             "guest"
@@ -120966,7 +121485,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
           "fingerprint": "5f44ad53f7ac3f4277cbe17360fd44eba54ca7f4a7e2dd109c55ef49ca75a399",
-          "line": 225,
+          "line": 233,
           "roles": [
             "admin",
             "guest"
@@ -120984,7 +121503,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|JobDetail|p|p",
           "fingerprint": "e050aa565f01c11b2fab286c541971ee89eddccf5ba69ebbb43f2807130060c5",
-          "line": 228,
+          "line": 236,
           "roles": [
             "admin",
             "guest"
@@ -121001,8 +121520,8 @@
           "owner": "JobDetail",
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|JobDetail|div|div",
-          "fingerprint": "585534b556fa3f2d6e8c0596d6523fad8199289dbb2c7304f4d7462437bca489",
-          "line": 234,
+          "fingerprint": "5067c42d4ac57027b5014ce1c37ad1830892fdf0e677ec01b9214b96defceefd",
+          "line": 242,
           "roles": [
             "admin",
             "guest"
@@ -121010,17 +121529,55 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 626,
-          "truncated": false,
+          "sourceLength": 1342,
+          "truncated": true,
           "id": "EL-006041"
+        },
+        {
+          "tag": "input",
+          "owner": "JobDetail",
+          "semantic": "input",
+          "identity": "pages/ScanQueue.jsx|JobDetail|input|input",
+          "fingerprint": "ba0fb26c2fc1f59a1e2d74035d6777595098ad2f8f136530ef09d95165c15f1f",
+          "line": 243,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "input",
+          "sourceLength": 432,
+          "truncated": false,
+          "id": "EL-006932"
+        },
+        {
+          "tag": "p",
+          "owner": "JobDetail",
+          "semantic": "p",
+          "identity": "pages/ScanQueue.jsx|JobDetail|p|p",
+          "fingerprint": "ee211134cb9a82fe9fedb065bf3e51f4dcce754f918538ffa4021133b0a99f8d",
+          "line": 249,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(retakeMutation.isPending)"
+          ],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 89,
+          "truncated": false,
+          "id": "EL-006933"
         },
         {
           "tag": "ScanItemPanel",
           "owner": "module",
           "semantic": "ScanItemPanel",
           "identity": "pages/ScanQueue.jsx|module|ScanItemPanel|ScanItemPanel",
-          "fingerprint": "32e175ecf2453cb400bef2d70a51762c84792f2bf4faa609f1fea7c8a5ee49d1",
-          "line": 236,
+          "fingerprint": "738370a655af9844c52e1c5bc57a69d2256953af9a10a8cd1dc3accdd0f44845",
+          "line": 251,
           "roles": [
             "admin",
             "guest"
@@ -121028,7 +121585,7 @@
           "conditions": [],
           "kind": "component",
           "label": "ScanItemPanel",
-          "sourceLength": 530,
+          "sourceLength": 675,
           "truncated": false,
           "id": "EL-006042"
         },
@@ -121038,7 +121595,7 @@
           "semantic": "PublicCardDetails",
           "identity": "pages/ScanQueue.jsx|JobDetail|PublicCardDetails|PublicCardDetails",
           "fingerprint": "9d8c649feb3a1160681065886970f972b1f241a5ed06fa15dfca2958a62cd9ad",
-          "line": 252,
+          "line": 268,
           "roles": [
             "admin",
             "guest"
@@ -121058,7 +121615,7 @@
           "semantic": "CardZoomModal",
           "identity": "pages/ScanQueue.jsx|JobDetail|CardZoomModal|CardZoomModal",
           "fingerprint": "0f238115791044d697aa512f71c0cacf2bce21ba8101733024d47bcca2067f0c",
-          "line": 254,
+          "line": 270,
           "roles": [
             "admin",
             "guest"
@@ -121078,7 +121635,7 @@
           "semantic": "VariantPicker",
           "identity": "pages/ScanQueue.jsx|JobDetail|VariantPicker|VariantPicker",
           "fingerprint": "cc9df78e29290965ab7eb96bb1be7e17dae559b9c0216739d4d78dae29b78da4",
-          "line": 272,
+          "line": 288,
           "roles": [
             "admin",
             "guest"
@@ -121098,7 +121655,7 @@
           "semantic": "ConfirmDialog",
           "identity": "pages/ScanQueue.jsx|JobDetail|ConfirmDialog|ConfirmDialog",
           "fingerprint": "d55b02bc290c4031b6d3bf0a278c9d036436562cbd743278b552501a5a5c2444",
-          "line": 290,
+          "line": 306,
           "roles": [
             "admin",
             "guest"
@@ -121116,7 +121673,7 @@
           "semantic": "Modal",
           "identity": "pages/ScanQueue.jsx|ScanQueue|Modal|Modal",
           "fingerprint": "3b4a60fc76a4ebcdf23351b7b5c2eb94d445557944a958d7837abe25add60a85",
-          "line": 322,
+          "line": 338,
           "roles": [
             "admin",
             "guest"
@@ -121134,7 +121691,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|ScanQueue|div|div",
           "fingerprint": "a0cb4ba0d1f58e14741217ed57fd9c6ecf864717abd7328ecb662cdce72f0e4a",
-          "line": 323,
+          "line": 339,
           "roles": [
             "admin",
             "guest"
@@ -121152,7 +121709,7 @@
           "semantic": "JobDetail",
           "identity": "pages/ScanQueue.jsx|ScanQueue|JobDetail|JobDetail",
           "fingerprint": "84820b61823252a487063eb82eb7b43129e7b5c7eb0bf938bc19bacd91a36d5b",
-          "line": 325,
+          "line": 341,
           "roles": [
             "admin",
             "guest"
@@ -121172,7 +121729,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|ScanQueue|p|p",
           "fingerprint": "bcb3abb47f0eb614a30904ed718ff10294939c3b95b3d3e51ced055d40eee592",
-          "line": 328,
+          "line": 344,
           "roles": [
             "admin",
             "guest"
@@ -121192,7 +121749,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|ScanQueue|div|div",
           "fingerprint": "3b85994800295d11b75f622683cd72c2e16fb813f5f6c290028a1b39d9db55b5",
-          "line": 331,
+          "line": 347,
           "roles": [
             "admin",
             "guest"
@@ -121213,7 +121770,7 @@
           "semantic": "PokeBallLoader",
           "identity": "pages/ScanQueue.jsx|ScanQueue|PokeBallLoader|PokeBallLoader",
           "fingerprint": "fd3e1c2e5a6b12a0496a7198a965e602d36a20708b2e9a9a9627c43cab360c99",
-          "line": 331,
+          "line": 347,
           "roles": [
             "admin",
             "guest"
@@ -121234,7 +121791,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|ScanQueue|div|div",
           "fingerprint": "db3ac92f90b54916590c10600c5b68157c900e45759e94182fa94ee641fa86a0",
-          "line": 333,
+          "line": 349,
           "roles": [
             "admin",
             "guest"
@@ -121256,7 +121813,7 @@
           "semantic": "ScanLine",
           "identity": "pages/ScanQueue.jsx|ScanQueue|ScanLine|ScanLine",
           "fingerprint": "6b71536eb3ccb0d319f907e5c506ec1481224774a210f32fb71cd1f77e529ca3",
-          "line": 334,
+          "line": 350,
           "roles": [
             "admin",
             "guest"
@@ -121278,7 +121835,7 @@
           "semantic": "p",
           "identity": "pages/ScanQueue.jsx|ScanQueue|p|p",
           "fingerprint": "3a9b3395207b702f9824a2b0f7ca6622d4de9ba5d08266506596af4883dabc63",
-          "line": 335,
+          "line": 351,
           "roles": [
             "admin",
             "guest"
@@ -121300,7 +121857,7 @@
           "semantic": "button",
           "identity": "pages/ScanQueue.jsx|ScanQueue|button|button",
           "fingerprint": "da99b5c0b16264db61347ea0707aa86218ae20c01e1e466856ee3d0d56201cad",
-          "line": 336,
+          "line": 352,
           "roles": [
             "admin",
             "guest"
@@ -121322,7 +121879,7 @@
           "semantic": "div",
           "identity": "pages/ScanQueue.jsx|ScanQueue|div|div",
           "fingerprint": "dca119108bf84f85b9789ae33cc8f2e734eecc56ad888fbf322ef3b344fc18d9",
-          "line": 341,
+          "line": 357,
           "roles": [
             "admin",
             "guest"
@@ -121344,7 +121901,7 @@
           "semantic": "JobRow",
           "identity": "pages/ScanQueue.jsx|module|JobRow|JobRow",
           "fingerprint": "f52cee3d390b5c100db9834ec94a3fa240937395676561c70faf91aa77338896",
-          "line": 342,
+          "line": 358,
           "roles": [
             "admin",
             "guest"

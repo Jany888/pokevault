@@ -7,6 +7,8 @@ demoCards.forEach(item => { item.image_override_url = item.images_small })
 export const demoState = {
   settings: { language: 'en', currency: 'EUR', trainer_name: 'Demo trainer', fx_rate_type: 'exchangeRate', cross_language_price_fallback: 'true', cross_language_image_fallback: 'true', scanner_enabled: 'false', price_primary: 'market', price_display: '["market"]', debug_mode: 'false', tcgdex_sync_languages: 'en', theme: 'default' },
   user: { id: 1, username: 'Demo trainer', role: 'admin', must_change_password: false, avatar_id: null },
+  contacts: { discord: { value: '', visible: false }, email: { value: '', visible: false }, instagram: { value: '', visible: false } },
+  scanItems: [0, 1].map(position => ({ id: position + 1, position, status: 'done', resolved: false, has_image: true, image_revision: 'initial', recognized: { name: position ? 'Raichu' : 'Pikachu', language: 'en' }, matches: [{ ...demoCards[position], image: demoCards[position].images_small, image_hd: demoCards[position].images_large, set: 'Demo collection' }] })),
   lists: [
     { id: 1, name: 'Favorite cards', type: 'binder', description: 'A shared binder of favorite printings', color: '#f5c842', is_public: true },
     { id: 2, name: 'Trade binder', type: 'binder', description: 'Extra copies available for trade', color: '#4fc3f7', is_public: false, is_trade_binder: true },
@@ -67,9 +69,12 @@ function summary() {
   const value = type => included.filter(list => list.type === type).reduce((sum, list) => sum + listSummary(list).owned_value, 0)
   return { currency: demoState.settings.currency, total_value: included.reduce((sum, list) => sum + listSummary(list).owned_value, 0), collections_value: value('collection'), binders_value: value('binder'), decks_value: value('deck'), graded_value: 0, pokedex_value: 0, total_cards: included.reduce((sum, list) => sum + listSummary(list).owned_quantity, 0), unique_cards: 3, total_lists: included.length, unpriced_owned_quantity: 0 }
 }
-const contacts = { discord: { value: 'Demo trainer', visible: true }, email: { value: '', visible: false }, instagram: { value: '', visible: false } }
 const scanner = { provider: 'gemini', model: 'gemini-flash-latest', providers: [], request_timeout_seconds: 30, enabled: false }
 const sync = { syncing: false, running: false, price_syncing: false, full_sync_running: false, status: 'idle', jobs: [], progress: {}, queue: [], cards_total: 3, sets_total: 1 }
+function scanJob() {
+  const active = demoState.scanItems.filter(item => item.status === 'pending').length
+  return { id: 7, total: demoState.scanItems.length, processed: demoState.scanItems.length - active, active, pending: active, processing: 0, retrying: 0, attention: demoState.scanItems.filter(item => !item.resolved).length, failed: 0, failed_attention: 0, expires_at: '2030-01-01T00:00:00Z', items: demoState.scanItems }
+}
 
 // Every exported application API function in this bundle delegates here. There
 // is no fetch/axios transport: reads and writes affect only these demo objects.
@@ -112,14 +117,26 @@ export async function requestDemo(name, args = []) {
     case 'updateProfile': case 'changeUsername': case 'changeAvatar': return updateDemoUser(typeof a === 'object' ? a : name === 'changeUsername' ? { username: a } : { avatar_id: null })
     case 'getPokedexVisibility': return { is_public: demoState.publicPokedex }
     case 'setPokedexVisibility': demoState.publicPokedex = Boolean(a); result = { is_public: Boolean(a) }; write = true; break
-    case 'getPublicContacts': return { contacts: [{ kind: 'discord', value: 'Demo trainer' }] }
-    case 'getContacts': return copy(contacts)
-    case 'saveContacts': Object.assign(contacts, a); result = contacts; write = true; break
+    case 'getPublicContacts': return { contacts: Object.entries(demoState.contacts).filter(([, value]) => value.visible && value.value).map(([kind, value]) => ({ kind, value: value.value, href: kind === 'discord' && /^\d{17,20}$/.test(value.value) ? `https://discord.com/users/${value.value}` : undefined })) }
+    case 'getContacts': return copy(demoState.contacts)
+    case 'saveContacts': Object.assign(demoState.contacts, a); result = demoState.contacts; write = true; break
     case 'getSyncStatus': return { data: copy(sync) }
     case 'getCustomMatches': return { data: [] }
     case 'getTelegramStatus': return { enabled: false, configured: false, token_configured: false, chat_id_configured: false }
     case 'getScannerConfiguration': return copy(scanner)
     case 'updateScannerConfiguration': Object.assign(scanner, a); result = scanner; write = true; break
+    case 'recognizeCard': return copy({ recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art }] })
+    case 'getScanJobs': return copy({ jobs: [scanJob()] })
+    case 'getScanJob': return copy(scanJob())
+    case 'enqueueScanJob': return copy(scanJob())
+    case 'fetchScanJobItemImage': case 'fetchScanCandidateImage': return art
+    case 'retakeScanJobItem': {
+      const item = demoState.scanItems.find(item => item.id === Number(b))
+      Object.assign(item, { status: 'pending', recognized: null, matches: [], image_revision: String(Date.now()) })
+      setTimeout(() => { Object.assign(item, { status: 'done', recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art, image_hd: art }] }); changed() }, 600)
+      result = item; write = true; break
+    }
+    case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
     case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
     default:
       if (/^(download|export|restore|trigger|deleteAll|test|scan|sync|fetch)/i.test(name)) { notifyDemo('This external operation is disabled in the offline preview'); throw new Error('Offline preview: no external operation was performed') }
@@ -134,8 +151,8 @@ export const demoHttp = {
     let data
     if (path === '/settings/currencies') data = { currencies: [{ code: 'EUR', name: 'Euro', symbol: '€', available: true, selectable: true }, { code: 'USD', name: 'US Dollar', symbol: '$', available: true, selectable: true }, { code: 'JPY', name: 'Japanese Yen', symbol: '¥', available: true, selectable: true }] }
     else if (path === '/settings/') data = copy(demoState.settings)
-    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai' }
-    else if (path === '/settings/scanner/ocr/status') data = { status: 'idle', indexed: 3, total: 3 }
+    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', language: 'auto', minimum_match: 60, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/ocr/status') data = { status: 'idle', available: true, indexed_cards: 3, total: 3, languages: demoState.settings.tcgdex_sync_languages.split(',') }
     else if (path.startsWith('/settings/')) data = { key: path.split('/').at(-1), value: demoState.settings[path.split('/').at(-1)] || 'false' }
     else data = {}
     return { data, headers: {} }

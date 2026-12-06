@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "573dc2e914b38c3f44a4039242e0ea377a68d546ac0aae7c3da44084deb94eba",
+  "sourceHash": "74d4a8baa26f1db0e44999fa5bd7140a1777ae254be7e611109b98afb8639e07",
   "specHash": "895d25f497af8d5bcf63c497cf9e02faf8d7591ee2e1d2b68d7be682fa423641",
   "renderer": "158.0.8127.38",
   "role": "admin",
@@ -12,9 +12,9 @@
       "designId": "DS-VIEW-HOME",
       "route": "/",
       "width": 1440,
-      "height": 1413,
+      "height": 1276,
       "fullPage": true,
-      "sha256": "dea6740064a61b8498f30e3380c73cd3213459ee6c427ed0a1e59e8f95c5b78d"
+      "sha256": "4c3ae730a687cedf3ac58dd577669617f91d899929adf615185655fb0c6141ff"
     },
     {
       "file": "binders.png",
@@ -32,7 +32,7 @@
       "width": 1440,
       "height": 1040,
       "fullPage": false,
-      "sha256": "af154faf5f18f01d30d985cc5e84958fbe8651aa27ca2af90f653e02ace4f5b5"
+      "sha256": "45936b5f13c3ee06b71049c4c9c7e73ccdc4f71e6165215ca00a4873cd4a6149"
     }
   ]
 }

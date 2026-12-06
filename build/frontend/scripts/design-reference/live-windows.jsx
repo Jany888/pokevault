@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ConfirmDialogProvider } from '../../src/contexts/ConfirmDialogContext'
 import VariantPicker from '../../src/components/checklists/VariantPicker'
 import PublicCardDetails from '../../src/components/checklists/PublicCardDetails'
 import CataloguePicker from '../../src/components/checklists/CataloguePicker'
+import UnifiedCardScanner from '../../src/components/UnifiedCardScanner'
+import ScanQueue from '../../src/pages/ScanQueue'
 import { card, notifyDemo } from './demo-data.mjs'
 import { setDemoRole } from './demo-context.mjs'
-import { bindDemoQueryClient, demoState } from './demo-api.mjs'
+import { bindDemoQueryClient, demoState, updateDemoSettings } from './demo-api.mjs'
 import { PagePreview } from './page-previews.jsx'
 import { CombinedReference } from './combined-fixtures.jsx'
 import { InteractivePrimitive, interactivePrimitiveIds } from './interactive-primitives.jsx'
@@ -22,7 +24,20 @@ for (const name of ['localStorage', 'sessionStorage']) {
   const values = new Map()
   Object.defineProperty(window, name, { configurable: true, value: { getItem: key => values.get(String(key)) ?? null, setItem: (key, value) => values.set(String(key), String(value)), removeItem: key => values.delete(String(key)), clear: () => values.clear(), key: i => [...values.keys()][i] ?? null, get length() { return values.size } } })
 }
-if (navigator.mediaDevices) Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => { throw new Error('Camera access is disabled in this offline reference') } })
+// Only generated pixels are streamed. Neither method delegates to a real device.
+if (navigator.mediaDevices) {
+  Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, value: async () => {
+    const canvas = document.createElement('canvas')
+    canvas.width = 640; canvas.height = 480
+    const context = canvas.getContext('2d')
+    context.fillStyle = '#777'; context.fillRect(0, 0, 640, 480)
+    context.fillStyle = '#f5c842'; context.fillRect(210, 50, 220, 360)
+    context.fillStyle = '#333'; context.font = 'bold 26px sans-serif'; context.fillText('DEMO CARD', 234, 100)
+    for (let y = 150; y < 350; y += 30) context.fillRect(230, y, 180, 10)
+    return canvas.captureStream(10)
+  } })
+  Object.defineProperty(navigator.mediaDevices, 'enumerateDevices', { configurable: true, value: async () => [] })
+}
 document.addEventListener('click', event => {
   const control = event.target.closest('button,a')
   if (!control?.closest('[data-reference-interactive],.ref-full-page,[data-reference-live-window]')) return
@@ -35,7 +50,7 @@ function Providers({ path = '/', children }) {
 function DemoWindows() {
   const [example, setExample] = useState(null)
   useEffect(() => {
-    const open = event => { setDemoRole(event.detail.role); setExample(event.detail) }
+    const open = event => { setDemoRole(event.detail.role); if (event.detail.kind === 'scanner') updateDemoSettings({ scanner_enabled: 'true' }); setExample(event.detail) }
     const close = () => setExample(null)
     const changeRole = event => {
       const overlay = document.querySelector('.ref-full-page')
@@ -53,10 +68,10 @@ function DemoWindows() {
   const close = () => setExample(null)
   if (example.kind === 'page') return <div className="ref-full-page"><header><b>Interactive page preview · {example.role}</b><div className="ref-role-switch" role="group" aria-label="Page preview role"><button type="button" data-role="admin" aria-pressed={example.role === 'admin'}>Admin view</button><button type="button" data-role="guest" aria-pressed={example.role === 'guest'}>Guest view</button></div><button className="ref-mini-button" onClick={close}>Close page preview ×</button></header><Providers key={example.path} path={example.path}><PagePreview role={example.role} canvasMinHeight={example.canvasMinHeight} /></Providers></div>
   return <div data-reference-live-window={example.kind}>
-    <Providers key={`${example.kind}-${example.role}`}>
+    <Providers key={`${example.kind}-${example.role}`} path={example.kind === 'scan-queue' ? '/scans/7' : '/'}>
     {example.role === 'guest'
       ? <PublicCardDetails key={`${example.kind}-guest`} card={card} onClose={close} />
-      : example.kind === 'catalogue' ? <CataloguePicker listId={1} isOpen onClose={close} /> : <VariantPicker key={`${example.kind}-admin`} card={card} listId={1} variantsOnly={example.kind === 'variants'} onShowDetails={() => setExample({ ...example, kind: 'details' })} onClose={close} onAdded={() => {}} />}
+      : example.kind === 'scan-queue' ? <Routes><Route path="/scans/:jobId" element={<ScanQueue />} /><Route path="*" element={<button className="btn-secondary" onClick={close}>Close batch preview</button>} /></Routes> : example.kind === 'scanner' ? <UnifiedCardScanner isOpen onClose={close} /> : example.kind === 'catalogue' ? <CataloguePicker listId={1} isOpen onClose={close} /> : <VariantPicker key={`${example.kind}-admin`} card={card} listId={1} variantsOnly={example.kind === 'variants'} onShowDetails={() => setExample({ ...example, kind: 'details' })} onClose={close} onAdded={() => {}} />}
     </Providers>
   </div>
 }

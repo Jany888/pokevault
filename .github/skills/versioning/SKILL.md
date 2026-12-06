@@ -118,7 +118,9 @@ The existing [version module](../../../build/scripts/version.mjs) synchronizes:
 - [frontend/package.json](../../../build/frontend/package.json) top-level version.
 - [frontend/package-lock.json](../../../build/frontend/package-lock.json) top-level
   version and `packages[""].version`; never rewrite dependency versions.
-- [README.md](../../../build/README.md) version badge and current-version text.
+- [README.md](../../../build/README.md) version badge and current-version text
+  when present. A badge-only README is supported; do not restore a deliberately
+  removed version sentence. Existing version text must still match VERSION.
 - Matching historical release-image tags when applicable. Current
   [Compose](../../../docker-compose.yml) uses `pokevault:local`, so do not replace
   it with a release tag or change the FlareSolverr image during an app bump.

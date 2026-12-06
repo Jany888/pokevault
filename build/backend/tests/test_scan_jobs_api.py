@@ -81,6 +81,54 @@ class ScanJobsApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         return response.json()
 
+    def test_retake_replaces_only_the_photo_and_queues_fresh_recognition(self):
+        created = self._enqueue()
+        item = self.db.query(ScanJobItem).filter_by(job_id=created['id']).one()
+        item.status = 'done'; item.matches = [{'id': 'old-result'}]; item.recognized = {'name': 'Old result'}; item.attempts = 2; item.batch_mode = True
+        self.db.commit()
+        old_path = item.image_path
+        old_revision = self.client.get(f"/api/cards/recognize/jobs/{created['id']}").json()['items'][0]['image_revision']
+        with patch('api.scan_jobs.drain_scan_queue', new=AsyncMock(return_value=0)) as drain:
+            response = self.client.put(f"/api/cards/recognize/jobs/{created['id']}/items/{item.id}/image", files={'file': ('replacement.jpg', _jpeg_bytes(), 'image/jpeg')})
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()
+        self.assertEqual(result['status'], 'pending')
+        self.assertEqual(result['attempts'], 0)
+        self.assertIsNone(result['recognized']); self.assertIsNone(result['matches'])
+        self.assertFalse(result['batch_mode'])
+        self.assertNotEqual(result['image_revision'], old_revision)
+        self.assertNotEqual(item.image_path, old_path)
+        self.assertFalse(resolve_scan_path(old_path).exists())
+        self.assertTrue(resolve_scan_path(item.image_path).is_file())
+        self.assertEqual(self.db.query(ScanJobItem).filter_by(job_id=created['id']).count(), 1)
+        drain.assert_awaited_once_with(max_items=1)
+
+    def test_retake_rejects_other_owners_processing_and_handled_items(self):
+        created = self._enqueue()
+        item = self.db.query(ScanJobItem).filter_by(job_id=created['id']).one()
+        item.status = 'done'; self.db.commit()
+        path = item.image_path
+        endpoint = f"/api/cards/recognize/jobs/{created['id']}/items/{item.id}/image"
+        self.app.dependency_overrides[get_current_user] = lambda: self.other_user
+        self.assertEqual(self.client.put(endpoint, files={'file': ('retake.jpg', _jpeg_bytes(), 'image/jpeg')}).status_code, 404)
+        self.app.dependency_overrides[get_current_user] = lambda: self.user
+        for status, resolved in [('processing', False), ('done', True)]:
+            item.status = status; item.resolved = resolved; self.db.commit()
+            response = self.client.put(endpoint, files={'file': ('retake.jpg', _jpeg_bytes(), 'image/jpeg')})
+            self.assertEqual(response.status_code, 409)
+            self.assertEqual(item.image_path, path)
+            self.assertTrue(resolve_scan_path(path).is_file())
+
+    def test_retake_bad_image_preserves_the_original_result(self):
+        created = self._enqueue()
+        item = self.db.query(ScanJobItem).filter_by(job_id=created['id']).one()
+        item.status = 'done'; item.matches = [{'id': 'keep-me'}]; self.db.commit()
+        path = item.image_path
+        response = self.client.put(f"/api/cards/recognize/jobs/{created['id']}/items/{item.id}/image", files={'file': ('bad.jpg', b'not an image', 'image/jpeg')})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(item.image_path, path)
+        self.assertEqual(item.matches, [{'id': 'keep-me'}])
+
     def test_enqueue_list_detail_and_authenticated_image(self):
         created = self._enqueue()
         job_id = created["id"]
