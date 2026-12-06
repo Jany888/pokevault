@@ -30,6 +30,8 @@ behavior with reasons. Example: "If this card already exists, should Add increas
 quantity or show a duplicate error?" Do not silently choose material product
 behavior or treat no reply as agreement. Continue work that does not depend on
 the answer, then record the decision in acceptance criteria and relevant tests.
+Defer genuinely non-blocking preference questions to the end of the final result;
+do not defer questions that determine the correctness of the implementation.
 
 ## Styles Rule
 

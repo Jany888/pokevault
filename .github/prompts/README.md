@@ -6,6 +6,7 @@ database changes, staging, or index cleanup.
 
 | Template | Use |
 | --- | --- |
+| [Initial / quiet execution](initial.md) | Start a task with minimal narration, full-quality work and optional questions last |
 | [Feature implementation](feature-implementation.md) | Add behavior with explicit acceptance criteria and all-style coverage |
 | [Bugfix](bugfix.md) | Reproduce an issue and make a focused regression fix |
 | [Refactor](refactor.md) | Improve structure while preserving behavior |

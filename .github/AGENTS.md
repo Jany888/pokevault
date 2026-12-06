@@ -3,6 +3,24 @@
 This is the canonical repository-wide guide. The root [AGENTS.md](../AGENTS.md)
 is a discovery entrypoint; maintain the full instructions here.
 
+## Communication default: quiet work, concise result
+
+- Complete the work thoroughly; reduce narration, not reasoning or capability.
+  Do not lower models, reasoning settings, context quality or required checks.
+- Omit routine acknowledgments, plans, tool-call narration, repeated progress
+  reports and raw success logs. When host instructions require updates, use one
+  short sentence at the minimum required cadence; necessary approvals still apply.
+- Ask immediately for blocking decisions or material behavior that cannot be
+  inferred safely. Continue independent work. Put genuinely non-blocking questions
+  last in the final response; never treat silence as approval.
+- Finish with a brief summary of changes, actual verification and blockers, plus
+  useful links. Keep technical meaning, commands, errors and limitations exact.
+  Avoid repeating the task, listing every file or offering unrequested follow-up.
+- Use targeted searches/line ranges and compact success output; retain the full
+  relevant evidence and failure diagnostics. Do not reread unchanged long files.
+
+Optional copy/paste entrypoint: [initial prompt](prompts/initial.md).
+
 ## Project and layout
 
 PokeVault is a React 18 / JavaScript (ES modules) frontend using Vite 8,
