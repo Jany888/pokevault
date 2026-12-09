@@ -88,10 +88,29 @@ async function installApi(page, user = USER, initialConfiguration = scannerConfi
     if (path === '/api/auth/mode') return route.fulfill({ json: { multi_user: true, locked: false } })
     if (path === '/api/auth/me') return route.fulfill({ json: user })
     if (path === '/api/settings/scanner/mode') {
-      if (request.method() === 'PUT') { currentConfiguration.enabled = true; currentConfiguration.engine = request.postDataJSON().engine; genericSettings = { ...genericSettings, scanner_enabled: 'true' } }
-      return route.fulfill({ json: { engine: currentConfiguration.engine || 'ai', enabled: currentConfiguration.enabled !== false, language: 'en', minimum_match: 60 } })
+      if (request.method() === 'PUT') {
+        const body = request.postDataJSON()
+        currentConfiguration.enabled = true
+        currentConfiguration.engine = body.engine
+        if (body.minimum_match != null) currentConfiguration.minimum_match = body.minimum_match
+        if (body.language != null) currentConfiguration.language = body.language
+        genericSettings = { ...genericSettings, scanner_enabled: 'true' }
+      }
+      return route.fulfill({
+        json: {
+          engine: currentConfiguration.engine || 'ai',
+          enabled: currentConfiguration.enabled !== false,
+          engines: ['ai', 'image_hash'],
+          language: currentConfiguration.language || 'en',
+          languages: ['en'],
+          minimum_match: currentConfiguration.minimum_match ?? 75,
+          recommended_minimum_match: 75,
+        },
+      })
     }
-    if (path === '/api/settings/scanner/ocr/status') return route.fulfill({ json: { available: true, status: 'idle', indexed_cards: 123, current: 0, total: 0 } })
+    if (path === '/api/settings/scanner/image-hash/status') {
+      return route.fulfill({ json: { available: true, opencv_available: true, status: 'idle', indexed_cards: 123, indexed_images: 140, current: 0, total: 0, languages: ['en'] } })
+    }
     if (path === '/api/settings/scanner' && request.method() === 'GET') {
       const visible = user.role === 'admin'
         ? currentConfiguration
@@ -192,28 +211,41 @@ async function stageScannerBatch(page) {
   return page.getByRole('dialog', { name: 'Scan card' })
 }
 
-test('OCR language choices are limited to Data & Sync languages', async ({ page }) => {
+test('Image hash language choices are limited to Data & Sync languages and support configurable match %', async ({ page }) => {
   await installApi(page)
-  await page.route('**/api/settings/scanner/mode', route => route.fulfill({ json: { enabled: true, engine: 'ocr', language: 'fr', minimum_match: 60, languages: ['en', 'ja'] } }))
-  await page.route('**/api/settings/scanner/ocr/status', route => route.fulfill({ json: { available: true, status: 'idle', indexed_cards: 2, languages: ['en', 'ja'] } }))
+  let savedMode = null
+  await page.route('**/api/settings/scanner/mode', route => {
+    if (route.request().method() === 'PUT') {
+      savedMode = route.request().postDataJSON()
+      return route.fulfill({ json: { enabled: true, engine: 'image_hash', engines: ['ai', 'image_hash'], language: savedMode.language, minimum_match: savedMode.minimum_match, recommended_minimum_match: 75, languages: ['en', 'ja'] } })
+    }
+    return route.fulfill({ json: { enabled: true, engine: 'image_hash', engines: ['ai', 'image_hash'], language: 'fr', minimum_match: 75, recommended_minimum_match: 75, languages: ['en', 'ja'] } })
+  })
+  await page.route('**/api/settings/scanner/image-hash/status', route => route.fulfill({ json: { available: true, opencv_available: true, status: 'idle', indexed_cards: 2, indexed_images: 3, languages: ['en', 'ja'] } }))
   await page.goto('/settings')
   await page.getByRole('button', { name: 'Scanner', exact: true }).click()
-  const panel = page.getByLabel('OCR scanner settings', { exact: true })
+  const panel = page.getByLabel('Image hash scanner settings', { exact: true })
   const language = panel.getByRole('combobox')
   await expect(language).toHaveValue('auto')
   expect(await language.locator('option').evaluateAll(options => options.map(option => option.value))).toEqual(['auto', 'en', 'ja'])
   await expect(panel).toContainText('en, ja')
+  const matchInput = panel.getByRole('spinbutton')
+  await expect(matchInput).toHaveValue('75')
+  await matchInput.fill('82')
+  await expect(panel.getByRole('button', { name: 'Use recommended (75%)', exact: true })).toBeVisible()
+  await panel.getByRole('button', { name: 'Save image hash settings', exact: true }).click()
+  await expect.poll(() => savedMode?.minimum_match).toBe(82)
 })
 
-test('Scanner method cards enable OCR or AI and preserve provider settings', async ({ page }) => {
+test('Scanner method cards enable Image hash or AI and preserve provider settings', async ({ page }) => {
   const api = await installApi(page, USER, { ...scannerConfiguration, enabled: false })
   await page.goto('/settings')
   await page.getByRole('button', { name: 'Scanner', exact: true }).click()
   const ai = page.getByRole('radio', { name: 'AI scanner', exact: true })
-  const ocr = page.getByRole('radio', { name: 'OCR scanner', exact: true })
+  const hash = page.getByRole('radio', { name: 'Image hash scanner', exact: true })
   await expect(ai).not.toBeChecked()
-  await ocr.check()
-  await expect(page.getByLabel('OCR scanner settings', { exact: true })).toContainText('123 cards indexed')
+  await hash.check()
+  await expect(page.getByLabel('Image hash scanner settings', { exact: true })).toContainText('123 cards indexed')
   await expect(page.getByLabel('Gemini model', { exact: true })).toHaveCount(0)
   await ai.check()
   await expect(page.getByLabel('Gemini model', { exact: true })).toBeEnabled()

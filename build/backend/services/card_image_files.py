@@ -105,7 +105,7 @@ def write(key, data, content_type, *, version=None, root=None, database=None):
         _atomic(_manifest(key, root), json.dumps(info).encode())
     logger.debug("Image saved on disk key=%s bytes=%s", key, len(data))
     if database is not None and hasattr(database, 'get_bind') and key.startswith('card:'):
-        from services.ocr_scanner import mark_card_changed
+        from services.image_hash_scanner import mark_card_changed
         mark_card_changed(database, key.split(':', 2)[1], immediate=True)
     return data, content_type
 

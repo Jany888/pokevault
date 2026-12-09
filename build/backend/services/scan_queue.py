@@ -488,11 +488,11 @@ async def default_scan_processor(
     if user is None or not user.is_active:
         raise PermanentScanError("The scan owner is no longer an active user.")
     from services.scanner_availability import scanner_engine
-    if scanner_engine(db) == 'ocr':
-        from services.ocr_scanner import recognize
+    if scanner_engine(db) == 'image_hash':
         from models import Setting
-        language = (db.get(Setting, 'ocr_language') or Setting(value='auto')).value
-        minimum = int((db.get(Setting, 'ocr_minimum_match') or Setting(value='60')).value)
+        from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, recognize
+        language = (db.get(Setting, 'image_hash_language') or Setting(value='auto')).value
+        minimum = clamp_minimum_match((db.get(Setting, 'image_hash_minimum_match') or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
         return await asyncio.to_thread(recognize, db, user_id, image_bytes, language, minimum)
     provider = get_provider(db, user_id)
     require_scanner_capability_mode(db, user_id, provider.name, provider.model())
@@ -587,11 +587,11 @@ async def default_composite_processor(
     if user is None or not user.is_active:
         raise PermanentScanError("The scan owner is no longer an active user.")
     from services.scanner_availability import scanner_engine
-    if scanner_engine(db) == 'ocr':
-        from services.ocr_scanner import recognize
+    if scanner_engine(db) == 'image_hash':
         from models import Setting
-        language = (db.get(Setting, 'ocr_language') or Setting(value='auto')).value
-        minimum = int((db.get(Setting, 'ocr_minimum_match') or Setting(value='60')).value)
+        from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, recognize
+        language = (db.get(Setting, 'image_hash_language') or Setting(value='auto')).value
+        minimum = clamp_minimum_match((db.get(Setting, 'image_hash_minimum_match') or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
         return [await asyncio.to_thread(recognize, db, user_id, data, language, minimum) for data in images]
     provider = get_provider(db, user_id)
     request_timeout_seconds = resolve_scanner_request_timeout(

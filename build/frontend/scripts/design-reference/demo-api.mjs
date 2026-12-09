@@ -151,15 +151,19 @@ export const demoHttp = {
     let data
     if (path === '/settings/currencies') data = { currencies: [{ code: 'EUR', name: 'Euro', symbol: '€', available: true, selectable: true }, { code: 'USD', name: 'US Dollar', symbol: '$', available: true, selectable: true }, { code: 'JPY', name: 'Japanese Yen', symbol: '¥', available: true, selectable: true }] }
     else if (path === '/settings/') data = copy(demoState.settings)
-    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', language: 'auto', minimum_match: 60, languages: demoState.settings.tcgdex_sync_languages.split(',') }
-    else if (path === '/settings/scanner/ocr/status') data = { status: 'idle', available: true, indexed_cards: 3, total: 3, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', engines: ['ai', 'image_hash'], language: 'auto', minimum_match: Number(demoState.settings.image_hash_minimum_match || 75), recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/image-hash/status') data = { status: 'idle', available: true, opencv_available: true, indexed_cards: 3, indexed_images: 3, current: 0, total: 3, changed: 0, failed: 0, languages: demoState.settings.tcgdex_sync_languages.split(',') }
     else if (path.startsWith('/settings/')) data = { key: path.split('/').at(-1), value: demoState.settings[path.split('/').at(-1)] || 'false' }
     else data = {}
     return { data, headers: {} }
   },
   async post() { notifyDemo('Action simulated in preview only'); return { data: { ok: true } } },
   async put(path, body) {
-    if (path === '/settings/scanner/mode') { await updateDemoSettings({ scanner_enabled: 'true', scanner_engine: body.engine }); return { data: { enabled: true, engine: body.engine } } }
+    if (path === '/settings/scanner/mode') {
+      const nextMin = body.minimum_match ?? Number(demoState.settings.image_hash_minimum_match || 75)
+      await updateDemoSettings({ scanner_enabled: 'true', scanner_engine: body.engine, image_hash_minimum_match: String(nextMin) })
+      return { data: { enabled: true, engine: body.engine, engines: ['ai', 'image_hash'], language: body.language || 'auto', minimum_match: nextMin, recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') } }
+    }
     notifyDemo('Action simulated in preview only'); return { data: { ok: true } }
   },
   async delete() { notifyDemo('Action simulated in preview only'); return { data: { ok: true } } },

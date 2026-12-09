@@ -1,23 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BrainCircuit, ScanText, Check } from 'lucide-react'
+import { BrainCircuit, ScanSearch, Check } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api, { getApiErrorMessage } from '../api/client'
 import { useSettings } from '../contexts/SettingsContext'
 import AiScannerSettings from './AiScannerSettings'
 import LoadingIndicator from './ui/LoadingIndicator'
 
+const RECOMMENDED_MINIMUM_MATCH = 75
+const MIN_MATCH_PERCENT = 50
+const MAX_MATCH_PERCENT = 95
+
 export default function ScannerSettingsPanel({ helpers }) {
   const client = useQueryClient()
   const { reloadSettings } = useSettings()
   const [saving, setSaving] = useState(false)
   const [selection, setSelection] = useState(null)
-  const { data: mode, isPending, isError } = useQuery({ queryKey: ['scanner-mode'], queryFn: () => api.get('/settings/scanner/mode').then(result => result.data) })
+  const { data: mode, isPending, isError } = useQuery({
+    queryKey: ['scanner-mode'],
+    queryFn: () => api.get('/settings/scanner/mode').then(result => result.data),
+  })
   const selectedEngine = selection || (mode?.enabled ? mode.engine : null)
   const save = async body => {
     setSaving(true)
     try {
-      const { data } = await api.put('/settings/scanner/mode', { ...mode, ...body, enabled: undefined })
+      const { data } = await api.put('/settings/scanner/mode', {
+        engine: body.engine ?? mode?.engine ?? 'ai',
+        language: body.language ?? mode?.language ?? 'auto',
+        minimum_match: body.minimum_match ?? mode?.minimum_match ?? RECOMMENDED_MINIMUM_MATCH,
+      })
       client.setQueryData(['scanner-mode'], data)
       await reloadSettings()
       await client.invalidateQueries({ queryKey: ['scanner-configuration'] })
@@ -30,7 +41,7 @@ export default function ScannerSettingsPanel({ helpers }) {
       <p className="text-xs text-text-muted">Selecting a method enables the administrator scanner. Your AI keys and settings are kept when switching methods.</p>
       <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Scanner method">{[
         { value: 'ai', title: 'AI scanner', detail: 'Use your configured vision provider to read and compare cards.', icon: BrainCircuit },
-        { value: 'ocr', title: 'OCR scanner', detail: 'Read text locally and match it against your indexed card images. No AI API key is used.', icon: ScanText },
+        { value: 'image_hash', title: 'Image hash scanner', detail: 'Match photos visually against your downloaded card images using perceptual hashes. No AI API key is used.', icon: ScanSearch },
       ].map(({ value, title, detail, icon: Icon }) => <label key={value} className={`relative flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors ${selectedEngine === value ? 'border-brand-red bg-brand-red/10' : 'border-border bg-bg-card hover:bg-bg-elevated'}`}>
         <input type="radio" name="scanner-method" value={value} checked={selectedEngine === value} onChange={() => { setSelection(value); save({ engine: value }) }} className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0" aria-label={title} />
         <span className="rounded-xl border border-border p-2 text-brand-red"><Icon size={22} /></span><span className="min-w-0 flex-1"><span className="font-bold">{title}</span><span className="mt-1 block text-xs text-text-secondary">{detail}</span></span>
@@ -38,38 +49,112 @@ export default function ScannerSettingsPanel({ helpers }) {
       </label>)}</div>
     </fieldset>
     {saving && <LoadingIndicator compact label="Saving scanner method" />}
-    {mode.enabled && (mode.engine === 'ocr' ? <OcrSettings mode={mode} save={save} saving={saving} /> : <AiScannerSettings {...helpers} />)}
+    {mode.enabled && (mode.engine === 'image_hash'
+      ? <ImageHashSettings mode={mode} save={save} saving={saving} />
+      : <AiScannerSettings {...helpers} />)}
   </section>
 }
 
-function OcrSettings({ mode, save, saving }) {
+function ImageHashSettings({ mode, save, saving }) {
   const client = useQueryClient()
   const { settings } = useSettings()
+  const recommended = mode.recommended_minimum_match || RECOMMENDED_MINIMUM_MATCH
   const [language, setLanguage] = useState(mode.language || 'auto')
-  const [minimum, setMinimum] = useState(mode.minimum_match || 60)
-  const { data, isPending, isError } = useQuery({ queryKey: ['ocr-index-status'], queryFn: () => api.get('/settings/scanner/ocr/status').then(result => result.data), refetchInterval: query => query.state.data?.status === 'running' ? 1500 : false })
+  const [minimum, setMinimum] = useState(String(mode.minimum_match ?? recommended))
+  useEffect(() => {
+    setLanguage(mode.language || 'auto')
+    setMinimum(String(mode.minimum_match ?? recommended))
+  }, [mode.language, mode.minimum_match, recommended])
+  const { data, isPending, isError } = useQuery({
+    queryKey: ['image-hash-index-status'],
+    queryFn: () => api.get('/settings/scanner/image-hash/status').then(result => result.data),
+    refetchInterval: query => query.state.data?.status === 'running' ? 1500 : false,
+  })
   const languages = data?.languages || mode.languages || String(settings.tcgdex_sync_languages || 'en').split(',').map(value => value.trim()).filter(Boolean)
   const selectedLanguage = language === 'auto' || languages.includes(language) ? language : 'auto'
-  const run = async cancel => {
+  const parsedMin = Number(minimum)
+  const validMin = Number.isInteger(parsedMin) && parsedMin >= MIN_MATCH_PERCENT && parsedMin <= MAX_MATCH_PERCENT
+  const run = async (action) => {
     try {
-      const result = await (cancel ? api.delete('/settings/scanner/ocr/index') : api.post('/settings/scanner/ocr/index'))
-      client.setQueryData(['ocr-index-status'], result.data)
-      client.invalidateQueries({ queryKey: ['ocr-index-status'] })
+      const result = action === 'cancel'
+        ? await api.delete('/settings/scanner/image-hash/index')
+        : await api.post(`/settings/scanner/image-hash/index${action === 'rebuild' ? '?rebuild=true' : ''}`)
+      client.setQueryData(['image-hash-index-status'], result.data)
+      client.invalidateQueries({ queryKey: ['image-hash-index-status'] })
+      client.invalidateQueries({ queryKey: ['scanner-configuration'] })
     } catch (error) { toast.error(getApiErrorMessage(error)) }
   }
-  return <div className="space-y-4 rounded-2xl border border-border bg-bg-card p-4" aria-label="OCR scanner settings">
-    <h2 className="font-bold">Local OCR catalogue</h2><p className="text-xs text-text-secondary">Build an index from downloaded card images and your corrections, only for languages selected in Data &amp; Sync. Language changes refresh an existing index; removed languages are excluded from recognition immediately. Unchanged images reuse their OCR text. The first build can take a long time; you can cancel and resume it.</p>
-    <p className="text-xs text-text-secondary">Catalogue languages (Data &amp; Sync): {languages.join(', ')}</p>
-    <div className="grid gap-3 sm:grid-cols-2"><label className="text-xs text-text-muted">Scan language<select className="select mt-1 w-full" value={selectedLanguage} onChange={event => setLanguage(event.target.value)}>{[['auto', 'Automatic (Data & Sync languages)'], ['en', 'English'], ['ja', 'Japanese'], ['ko', 'Korean'], ['zh-cn', 'Chinese simplified'], ['zh-tw', 'Chinese traditional'], ['id', 'Indonesian'], ['de', 'German'], ['fr', 'French'], ['es', 'Spanish'], ['it', 'Italian'], ['pt', 'Portuguese']].filter(([value]) => value === 'auto' || languages.includes(value)).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
-      <label className="text-xs text-text-muted">Minimum match score (%)<input type="number" className="input mt-1 w-full" min="60" max="95" value={minimum} onChange={event => setMinimum(event.target.value)} /></label></div>
-    <button className="btn-secondary" disabled={saving || !Number.isInteger(Number(minimum)) || Number(minimum) < 60 || Number(minimum) > 95} onClick={() => save({ engine: 'ocr', language: selectedLanguage, minimum_match: Number(minimum) })}>Save OCR settings</button>
-    {isPending ? <LoadingIndicator compact label="Loading OCR index" /> : isError ? <p role="alert">Could not read the OCR index status.</p> : <>
-      <p className="text-sm font-semibold">{data.indexed_cards || 0} cards indexed · {data.status}</p>
-      {data.available === false && <p role="alert" className="text-xs text-yellow">OCR is not installed in the running image. Rebuild the Docker image to install the scanner and language models.</p>}
+  return <div className="space-y-4 rounded-2xl border border-border bg-bg-card p-4" aria-label="Image hash scanner settings">
+    <div className="space-y-1">
+      <h2 className="font-bold">Local image hash catalogue</h2>
+      <p className="text-xs text-text-secondary">
+        Builds perceptual hashes (aHash, pHash, dHash, wHash) from your locally downloaded card images, uploaded card overrides and variant artwork for languages selected in Data &amp; Sync. Changing a card&apos;s image updates its hashes automatically. Unchanged images are skipped and no internet requests are made during indexing.
+      </p>
+      <p className="text-xs text-text-secondary">Catalogue languages (Data &amp; Sync): {languages.join(', ')}</p>
+    </div>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <label className="text-xs text-text-muted">Scan language
+        <select className="select mt-1 w-full" value={selectedLanguage} onChange={event => setLanguage(event.target.value)}>
+          {[
+            ['auto', 'Automatic (Data & Sync languages)'],
+            ['en', 'English'],
+            ['ja', 'Japanese'],
+            ['ko', 'Korean'],
+            ['zh-cn', 'Chinese simplified'],
+            ['zh-tw', 'Chinese traditional'],
+            ['id', 'Indonesian'],
+            ['de', 'German'],
+            ['fr', 'French'],
+            ['es', 'Spanish'],
+            ['it', 'Italian'],
+            ['pt', 'Portuguese'],
+          ].filter(([value]) => value === 'auto' || languages.includes(value)).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
+        </select>
+      </label>
+      <label className="text-xs text-text-muted">Minimum match score (%) · Recommended: {recommended}%
+        <input
+          type="number"
+          className="input mt-1 w-full"
+          min={MIN_MATCH_PERCENT}
+          max={MAX_MATCH_PERCENT}
+          value={minimum}
+          onChange={event => setMinimum(event.target.value)}
+        />
+      </label>
+    </div>
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        className="btn-secondary"
+        disabled={saving || !validMin}
+        onClick={() => save({ engine: 'image_hash', language: selectedLanguage, minimum_match: parsedMin })}
+      >
+        Save image hash settings
+      </button>
+      {parsedMin !== recommended && (
+        <button type="button" className="btn-ghost text-xs" onClick={() => setMinimum(String(recommended))}>
+          Use recommended ({recommended}%)
+        </button>
+      )}
+    </div>
+    {isPending ? <LoadingIndicator compact label="Loading image hash index" /> : isError ? <p role="alert">Could not read the image hash index status.</p> : <>
+      <p className="text-sm font-semibold">
+        {data.indexed_cards || 0} cards indexed{data.indexed_images ? ` (${data.indexed_images} images)` : ''} · {data.status}
+      </p>
+      {data.available === false && <p role="alert" className="text-xs text-yellow">ImageHash is not installed in the running image. Rebuild the Docker image to enable visual hash scanning.</p>}
       {data.error && <p role="alert" className="text-xs text-brand-red">{data.error}</p>}
-      {data.status === 'running' && <><progress aria-label="OCR indexing progress" className="h-2 w-full accent-brand-red" max={data.total || 1} value={data.current || 0} /><p className="text-xs text-text-muted">{data.current}/{data.total} cards checked · {data.changed} updated · {data.failed} failed</p></>}
-      <div className="flex flex-wrap gap-2"><button className="btn-primary" disabled={data.status === 'running' || data.available === false} onClick={() => run(false)}>Build / update OCR index</button>{data.status === 'running' && <button className="btn-ghost text-brand-red" onClick={() => run(true)}>Cancel indexing</button>}</div>
+      {data.status === 'running' && <>
+        <progress aria-label="Image hash indexing progress" className="h-2 w-full accent-brand-red" max={data.total || 1} value={data.current || 0} />
+        <p className="text-xs text-text-muted">{data.current}/{data.total} cards checked · {data.changed} updated · {data.failed} failed</p>
+      </>}
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn-primary" disabled={data.status === 'running' || data.available === false} onClick={() => run('update')}>Build / update hash index</button>
+        <button type="button" className="btn-secondary" disabled={data.status === 'running' || data.available === false} onClick={() => run('rebuild')}>Rebuild all</button>
+        {data.status === 'running' && <button type="button" className="btn-ghost text-brand-red" onClick={() => run('cancel')}>Cancel indexing</button>}
+      </div>
     </>}
-    <p className="text-xs text-text-muted">Only matches at or above the selected score are shown. A score measures text similarity, not certainty. OCR cannot identify holo finishes: review the set and choose a variant before adding it to your cart. Multiple uploaded photos are processed individually in Scan Queue.</p>
+    <p className="text-xs text-text-muted">
+      All matching cards at or above {validMin ? `${parsedMin}%` : `${recommended}%`} are returned so you can review reprints, languages and variants before adding a card. Lower the threshold if sleeved or varied lighting misses matches; raise it if too many unrelated cards appear.
+    </p>
   </div>
 }

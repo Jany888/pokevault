@@ -134,9 +134,9 @@ async def enqueue_scan_job(
     )
 
     from services.scanner_availability import scanner_engine
-    ocr_mode = scanner_engine(db) == 'ocr'
-    provider = None if ocr_mode else get_provider(db, current_user.id)
-    capability_mode = SCANNER_CAPABILITY_DEGRADED if ocr_mode else require_scanner_capability_mode(db, current_user.id, provider.name, provider.model())
+    hash_mode = scanner_engine(db) == 'image_hash'
+    provider = None if hash_mode else get_provider(db, current_user.id)
+    capability_mode = SCANNER_CAPABILITY_DEGRADED if hash_mode else require_scanner_capability_mode(db, current_user.id, provider.name, provider.model())
     if provider and provider.requires_credential() and not provider.credential(db, current_user.id):
         raise HTTPException(
             status_code=400,

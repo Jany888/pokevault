@@ -6,9 +6,10 @@ from models import Setting
 
 KEY = "scanner_enabled"
 
+
 def scanner_engine(db):
     row = db.get(Setting, 'scanner_engine')
-    return 'ocr' if getattr(row, 'value', None) == 'ocr' else 'ai'
+    return 'image_hash' if getattr(row, 'value', None) == 'image_hash' else 'ai'
 
 
 def is_enabled(db):

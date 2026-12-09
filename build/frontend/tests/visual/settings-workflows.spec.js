@@ -30,9 +30,9 @@ async function fixture(page, { admin = true } = {}) {
     if (path === '/api/settings/exchange-rate') return route.fulfill({ json: { rate: 1 } })
     if (path === '/api/settings/scanner/mode') {
       if (method === 'PUT') Object.assign(state.settings, { scanner_enabled: 'true', scanner_engine: request.postDataJSON().engine })
-      return route.fulfill({ json: { engine: state.settings.scanner_engine || 'ai', enabled: state.settings.scanner_enabled === 'true', language: 'en', minimum_match: 60 } })
+      return route.fulfill({ json: { engine: state.settings.scanner_engine || 'ai', enabled: state.settings.scanner_enabled === 'true', engines: ['ai', 'image_hash'], language: 'en', languages: ['en'], minimum_match: 75, recommended_minimum_match: 75 } })
     }
-    if (path === '/api/settings/scanner/ocr/status') return route.fulfill({ json: { available: true, status: 'idle', indexed_cards: 123, current: 0, total: 0 } })
+    if (path === '/api/settings/scanner/image-hash/status') return route.fulfill({ json: { available: true, opencv_available: true, status: 'idle', indexed_cards: 123, indexed_images: 140, current: 0, total: 0, languages: ['en'] } })
     if (path === '/api/catalogue-transfer/exports') { state.exportPolls = 0; return route.fulfill({ json: { id: 'export-job', status: 'queued', percent: 0, phase: 'Queued' } }) }
     if (path === '/api/catalogue-transfer/exports/export-job') return route.fulfill({ json: state.downloadError ? { id: 'export-job', status: 'failed', error: 'Could not export catalogue' } : { id: 'export-job', status: ++state.exportPolls > 1 ? 'ready' : 'running', phase: 'cards', percent: 50, current: 500, total: 1000, bytes: 100 } })
     if (path === '/api/catalogue-transfer/exports/export-job/download') return route.fulfill({ contentType: 'application/vnd.sqlite3', body: Buffer.from('SQLite format 3\0catalogue') })

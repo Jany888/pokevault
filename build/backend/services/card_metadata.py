@@ -22,6 +22,10 @@ METADATA_ENRICHMENT_PER_SEARCH_PAGE = 20
 METADATA_ENRICHMENT_COOLDOWN = datetime.timedelta(days=7)
 METADATA_FULL_REFRESH_COOLDOWN = datetime.timedelta(days=30)
 ELEMENTAL_SUPERTYPE_VALUES = (*POKEMON_SUPERTYPE_VALUES, "energy")
+# Cards fetched before the Collector parser stored attack/ability effects were
+# attempted without that data. Those attempts do not delay the one-time effect
+# backfill, which still goes through the normal paced enrichment queue.
+EFFECTS_PARSER_CUTOVER = datetime.datetime(2026, 12, 8)
 
 
 def _json_value_missing(column):
@@ -34,8 +38,29 @@ def _json_value_missing(column):
     return or_(column.is_(None), column == JSON.NULL)
 
 
+def _missing_collector_effects_condition():
+    """Collector Pokemon cards with neither attacks nor Abilities stored yet."""
+    return and_(
+        Card.id.like('tcgc%'),
+        func.lower(Card.supertype).in_(POKEMON_SUPERTYPE_VALUES),
+        or_(_json_value_missing(Card.attacks), Card.attacks == []),
+        or_(_json_value_missing(Card.abilities), Card.abilities == []),
+    )
+
+
+def _card_missing_collector_effects(card: Card) -> bool:
+    return bool(
+        card
+        and (card.id or '').startswith('tcgc')
+        and (card.supertype or '').casefold() in POKEMON_SUPERTYPE_VALUES
+        and not card.attacks
+        and not card.abilities
+    )
+
+
 def _metadata_missing_condition():
     return or_(
+        _missing_collector_effects_condition(),
         Card.rarity.is_(None),
         Card.supertype.is_(None),
         Card.subtypes.is_(None),
@@ -81,6 +106,8 @@ def _card_missing_key_metadata(card: Card) -> bool:
         return True
     if any(not _has_value(getattr(card, field, None)) for field in _KEY_METADATA_FIELDS):
         return True
+    if _card_missing_collector_effects(card):
+        return True
     supertype = (card.supertype or "").strip().casefold()
     if supertype in ELEMENTAL_SUPERTYPE_VALUES and not _has_value(card.types):
         return True
@@ -107,6 +134,8 @@ def _metadata_enrichment_attempt_is_due(
     if attempted_at is None:
         return True
     checked_at = _as_utc_naive(now or datetime.datetime.utcnow())
+    if _card_missing_collector_effects(card) and _as_utc_naive(attempted_at) < EFFECTS_PARSER_CUTOVER:
+        return True
     return checked_at - _as_utc_naive(attempted_at) >= cooldown
 
 
@@ -224,6 +253,8 @@ def enrich_cards_metadata(
     for card_id, observed_attempt_at in selected:
         attempted_at = datetime.datetime.utcnow()
         cooldown_cutoff = attempted_at - cooldown
+        if _card_missing_collector_effects(db.get(Card, card_id)):
+            cooldown_cutoff = max(cooldown_cutoff, EFFECTS_PARSER_CUTOVER)
         if ignore_cooldown:
             claim_filter = (
                 Card.last_metadata_enrichment_attempt_at.is_(None)
@@ -313,15 +344,17 @@ def enrich_missing_card_metadata(
     now = datetime.datetime.utcnow()
     cooldown_cutoff = now - METADATA_ENRICHMENT_COOLDOWN
     catalogue_filter = Card.tcg_card_id.startswith(provider_prefix) if provider_prefix else Card.tcg_card_id.isnot(None)
+    due = or_(
+        Card.last_metadata_enrichment_attempt_at.is_(None),
+        Card.last_metadata_enrichment_attempt_at <= cooldown_cutoff,
+        and_(_missing_collector_effects_condition(), Card.last_metadata_enrichment_attempt_at < EFFECTS_PARSER_CUTOVER),
+    )
     candidates = (
         db.query(Card)
         .filter(
             Card.is_custom == False,
             catalogue_filter,
-            or_(
-                Card.last_metadata_enrichment_attempt_at.is_(None),
-                Card.last_metadata_enrichment_attempt_at <= cooldown_cutoff,
-            ),
+            due,
             _metadata_missing_condition(),
         )
         .order_by(

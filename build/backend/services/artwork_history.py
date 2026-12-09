@@ -68,6 +68,8 @@ def restore(db, entry):
             row.value = json.dumps({**value, 'updated_at': dt.datetime.now(dt.timezone.utc).isoformat()})
         elif row:
             db.delete(row)
+    from services.image_hash_scanner import mark_card_changed
+    mark_card_changed(db, entry['card_id'])
     db.flush()
     db.commit()
     logger.debug('Artwork change undone history_id=%s card_id=%s', entry['id'], entry['card_id'])

@@ -175,9 +175,11 @@ Do not start the app against the user's live database just to verify a code edit
 
 ## Scanner and contact invariants
 
-- Local OCR catalogue scope follows `tcgdex_sync_languages` in Data & Sync,
-  never catalogue display languages/pins. Language changes refresh the derived
-  index and must not expose stale matches from a disabled language.
+- Local image-hash catalogue scope follows `tcgdex_sync_languages` in Data & Sync,
+  never catalogue display languages/pins. Derived hashes live in
+  `data/image-hash-index/catalogue.sqlite3` (never modifying card images), update
+  automatically when card/variant images or overrides change, and return ranked
+  candidates above the configured match % for manual review.
 - Quick Scan recognizes one card, pauses on the result, and resumes the same
   stream when dismissed; never auto-add. Batch Scan is a list of one-card photos;
   retakes replace and re-search only the selected unresolved terminal item.

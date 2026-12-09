@@ -1911,11 +1911,11 @@ async def recognize_card(
         raise HTTPException(status_code=400, detail=str(exc))
 
     from services.scanner_availability import scanner_engine
-    if scanner_engine(db) == 'ocr':
-        from services.ocr_scanner import recognize
+    if scanner_engine(db) == 'image_hash':
         from models import Setting
-        language = (db.get(Setting, 'ocr_language') or Setting(value='auto')).value
-        minimum = int((db.get(Setting, 'ocr_minimum_match') or Setting(value='60')).value)
+        from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, recognize
+        language = (db.get(Setting, 'image_hash_language') or Setting(value='auto')).value
+        minimum = clamp_minimum_match((db.get(Setting, 'image_hash_minimum_match') or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
         return await asyncio.to_thread(recognize, db, current_user.id, sanitized.data, language, minimum)
 
     provider = get_provider(db, current_user.id)

@@ -61,6 +61,6 @@ hidden from ordinary browsing.
 ## Scanner Label Test
 
 [frontend/src/i18n/scannerTranslations.test.js](../frontend/src/i18n/scannerTranslations.test.js)
-checks that the scanner's English UI messages exist. It is not an OCR model or
+checks that the scanner's English UI messages exist. It is not a recognition model or
 a card-translation dependency. It also checks that the requested Asian card
 languages remain supported while the website language list contains only English.

@@ -4,7 +4,7 @@ PokeVault can scan cards with Google Gemini, hosted OpenAI, or a vision server t
 
 ## Who configures what
 
-The scanner is off by default. Select **AI scanner** or **OCR scanner** in
+The scanner is off by default. Select **AI scanner** or **Image hash scanner** in
 **Settings → Scanner** to enable it. Turning it off hides scan buttons
 in the cart and Card Search, rejects new scans and connection tests, and pauses
 queued scans before their next dispatch. A request already in progress can
@@ -40,25 +40,32 @@ table and requires no database migration.
   Mobile browsers may offer their camera; desktop browsers offer a file picker.
   This is not a multi-card-per-photo detector.
 
-## Local OCR catalogue languages
+## Local image hash scanner
 
-OCR indexes only non-custom cards in **Settings → Data & Sync** languages
-(`tcgdex_sync_languages`), not the separate catalogue display-language list or
-pinned cards. The OCR dropdown offers Automatic plus its supported languages
-intersected with that sync list. Automatic uses the configured sync languages;
-an old explicit selection outside that list falls back to Automatic.
+The **Image hash scanner** identifies cards locally without an AI API key by combining
+OpenCV card contour detection / perspective flattening (with fallback to the input crop)
+and four perceptual hashes (`aHash`, `pHash`, `dHash`, `wHash`) across four orientations
+(normal, mirrored, 180°, and mirrored + 180°).
 
-Changing sync languages schedules an update when an OCR index already exists.
-Removed languages are excluded immediately from indexed-card counts and match
-results, even while the background update is pruning stale derived rows. Newly
-enabled languages need their card data/images synced and indexed before they
-can match. First use still requires **Build / update OCR index** in Scanner.
-This changes the derived OCR index only, never deletes catalogue cards/images.
+- **Scope & upcoming collections:** Indexes locally downloaded card images, uploaded card
+  overrides, and downloaded variant artwork for non-custom cards in **Settings → Data & Sync**
+  languages (`tcgdex_sync_languages`). Any synced or upcoming set works automatically once
+  its artwork is downloaded. Disabled languages are excluded immediately from counts and
+  matches. No internet requests are made during indexing.
+- **Automatic updates on image changes:** Uploading or removing a card image override,
+  saving or removing variant artwork, undoing an artwork change, or caching a refreshed
+  catalogue image automatically queues an incremental hash refresh for that card.
+- **Configurable match percentage:** Minimum match score defaults to **75%** (recommended)
+  and is configurable between **50%** and **95%**. Every candidate card at or above the
+  configured percentage (up to the top 10) is returned so you can review reprints,
+  languages, and variants before adding a card.
+- **Derived storage:** Hashes are stored in `data/image-hash-index/catalogue.sqlite3`,
+  separate from personal ownership data.
 
 ## Scan a card, see its price, and add it to the cart
 
-1. In **Settings → Scanner**, select AI and configure/test the provider, or select
-   OCR and build the local catalogue index.
+1. In **Settings → Scanner**, select **AI scanner** and configure/test the provider, or
+   select **Image hash scanner** and build the local hash index.
 2. Open **Scan cards** in Card Search or the shopping cart. Photograph a card or
    upload saved images in **Batch scan**, then select **Start scanning**. Phone camera capture
    requires HTTPS or localhost; file upload is also available.

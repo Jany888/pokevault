@@ -525,6 +525,11 @@ export function CardZoomModal({
               <CardPrice card={card} className="mt-2 text-sm font-semibold text-green" />
               <figcaption className="mt-2 w-full space-y-0.5 text-center">
                 <p className="text-base font-bold text-white">{card?.name}</p>
+                {card?.match_score != null && (
+                  <p className="text-xs font-semibold text-green">
+                    {card.match_kind === 'image_hash' ? 'Visual match' : 'Match'}: {card.match_score}%
+                  </p>
+                )}
                 <p className="text-sm font-mono font-semibold text-brand-red">
                   {`${(card?.set_abbreviation || '').toUpperCase()} ${card?.number || ''}`.trim()}
                 </p>
@@ -673,7 +678,7 @@ function CandidateGrid({ jobId, itemId, matches, onSelect, onCart, onZoom, t }) 
             <div className="flex items-start gap-1 pt-1">
               <div className="min-w-0 flex-1">
                 <button type="button" className="line-clamp-2 text-left text-[10px] font-bold leading-tight text-white hover:text-brand-red" onClick={() => onCart?.(match)} aria-label={`Details and variants for ${match.name}`}>{match.name}</button>
-                {match.match_score != null && <p className="mt-1 text-[10px] font-semibold text-green">Text match: {match.match_score}%</p>}
+                {match.match_score != null && <p className="mt-1 text-[10px] font-semibold text-green">{match.match_kind === 'image_hash' ? 'Visual match' : 'Match'}: {match.match_score}%</p>}
                 {(match.set_abbreviation || match.number) && (
                   <p className="text-[9px] font-mono font-semibold text-brand-red/80">
                     {`${(match.set_abbreviation || '').toUpperCase()} ${match.number || ''}`.trim()}

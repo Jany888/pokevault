@@ -40,7 +40,7 @@ def get_override(db, card_id, variant_id=None):
 
 
 def save_override(db, card_id, data, content_type, variant_id=None):
-    from services.ocr_scanner import mark_card_changed
+    from services.image_hash_scanner import mark_card_changed
     mark_card_changed(db, card_id)
     row = get_override(db, card_id, variant_id)
     from services.artwork_history import snapshot
@@ -64,7 +64,7 @@ def save_override(db, card_id, data, content_type, variant_id=None):
 
 
 def remove_override(db, card_id, variant_id=None):
-    from services.ocr_scanner import mark_card_changed
+    from services.image_hash_scanner import mark_card_changed
     mark_card_changed(db, card_id)
     if get_override(db, card_id, variant_id):
         from services.artwork_history import snapshot
@@ -73,6 +73,8 @@ def remove_override(db, card_id, variant_id=None):
 
 
 def remove_card_overrides(db, card_id):
+    from services.image_hash_scanner import mark_card_changed
+    mark_card_changed(db, card_id)
     db.query(ImageCache).filter(ImageCache.image_key.startswith(card_prefix(card_id))).delete(synchronize_session=False)
 
 

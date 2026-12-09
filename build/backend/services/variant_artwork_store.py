@@ -29,8 +29,8 @@ def record(db, variant_id):
 
 
 def save_record(db, variant, status, reason="", **values):
-    if 'use_catalogue_image' in values or status in {'manual', 'downloaded'}:
-        from services.ocr_scanner import mark_card_changed
+    if 'use_catalogue_image' in values or status in {'manual', 'downloaded', 'dismissed'}:
+        from services.image_hash_scanner import mark_card_changed
         mark_card_changed(db, variant.card_id)
     data = {**record(db, variant.id), "variant_id": variant.id, "card_id": variant.card_id,
             "status": status, "reason": reason, "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(), **values}
@@ -45,6 +45,8 @@ def save_record(db, variant, status, reason="", **values):
 
 
 def save_image(db, variant, data, content_type, **source):
+    from services.image_hash_scanner import mark_card_changed
+    mark_card_changed(db, variant.card_id)
     key = image_key(variant.card_id, variant.id)
     row = db.query(ImageCache).filter(ImageCache.image_key == key).first()
     if row is not None and row.data != data:
@@ -61,6 +63,8 @@ def save_image(db, variant, data, content_type, **source):
 
 
 def remove_image(db, variant):
+    from services.image_hash_scanner import mark_card_changed
+    mark_card_changed(db, variant.card_id)
     row = get_image(db, variant.card_id, variant.id)
     if row is not None:
         db.delete(row)

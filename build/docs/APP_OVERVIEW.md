@@ -26,7 +26,7 @@ checklist rules.
   Traditional, Korean, or Indonesian and use Download Selected Card Languages.
   The action saves the choice before starting synchronization; source coverage
   determines which cards, variants, images, and prices are available.
-- Scanner label tests check UI text, not OCR models. Recognition and catalog
+- Scanner label tests check UI text, not recognition models. Recognition and catalog
   language helpers are retained independently of website translation catalogs.
 
 ## Single-Container Deployment

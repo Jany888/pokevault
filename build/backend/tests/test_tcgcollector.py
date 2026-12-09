@@ -295,3 +295,27 @@ class CollectorTransportTests(unittest.TestCase):
             with tcgcollector._client():
                 pass
         self.session_factory.assert_called_once_with(impersonate='chrome', verify='/approved/ca.pem')
+
+
+class CollectorGameplayParsingTests(unittest.TestCase):
+    def test_attacks_and_descriptions_are_persisted_without_inventing_abilities(self):
+        from bs4 import BeautifulSoup
+        html = '''<div class="card-attack"><div class="card-attack-name">Sample Transfer</div>
+          <div class="card-attack-energies"><img alt="Fire"></div>
+          <p class="card-attack-description">Move counters from a benched ally. <img alt="Colorless"> symbol.</p></div>
+          <div class="card-attack"><div class="card-attack-name">Sample Flame</div><div class="card-attack-damage">70+</div></div>
+          <div class="card-effect"><div class="card-effect-badge">Ability</div><div class="card-effect-name">Bright Spark</div><p class="card-effect-description">Draw one card.</p></div>'''
+        data = tcgcollector._gameplay(BeautifulSoup(html, 'html.parser'))
+        self.assertEqual(len(data['attacks']), 2)
+        self.assertIsNone(data['attacks'][0]['damage'])
+        self.assertEqual(data['attacks'][0]['cost'], ['Fire'])
+        self.assertIn('Colorless', data['attacks'][0]['effect'])
+        self.assertEqual(data['attacks'][1]['damage'], '70+')
+        self.assertEqual(data['abilities'][0]['name'], 'Bright Spark')
+        parsed = pokemon_api.parse_card_for_db({'id': 'tcgc1', 'name': 'Sample', '_lang': 'en', **data}, lang='en')
+        self.assertEqual(parsed['attacks'][0]['effect'], data['attacks'][0]['effect'])
+        self.assertEqual(parsed['abilities'][0]['effect'], 'Draw one card.')
+
+    def test_page_without_attacks_or_abilities_yields_empty_lists(self):
+        from bs4 import BeautifulSoup
+        self.assertEqual(tcgcollector._gameplay(BeautifulSoup('<div></div>', 'html.parser')), {'attacks': [], 'abilities': []})

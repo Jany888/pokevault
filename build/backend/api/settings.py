@@ -46,9 +46,9 @@ from services.scan_providers import (
 )
 
 router = APIRouter()
-from api.ocr_scanner import router as ocr_scanner_router
+from api.scanner_mode import router as scanner_mode_router
 from api.ai_scanner_settings import router as ai_scanner_router
-router.include_router(ocr_scanner_router)
+router.include_router(scanner_mode_router)
 router.include_router(ai_scanner_router)
 logger = logging.getLogger(__name__)
 PHOTO_PREFERENCE_SETTING_KEY = "prefer_own_card_photos"
@@ -329,6 +329,9 @@ def update_settings(data: dict, db: Session = Depends(get_db), current_user: Use
         if key == SCANNER_ENABLED_KEY:
             from services.scheduler import configure_scanner
             configure_scanner(value == 'true')
+        elif key == "tcgdex_sync_languages":
+            from services.image_hash_scanner import mark_languages_changed
+            mark_languages_changed(db.get_bind())
     return _get_user_settings(db, current_user.id)
 
 
@@ -563,4 +566,7 @@ def set_setting(key: str, body: dict, db: Session = Depends(get_db), current_use
     if key == SCANNER_ENABLED_KEY:
         from services.scheduler import configure_scanner
         configure_scanner(value == 'true')
+    elif key == "tcgdex_sync_languages":
+        from services.image_hash_scanner import mark_languages_changed
+        mark_languages_changed(db.get_bind())
     return {"key": key, "value": value}

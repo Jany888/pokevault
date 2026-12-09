@@ -399,5 +399,59 @@ class CardMetadataAttemptPersistenceTests(unittest.TestCase):
         get_card.assert_called_once_with(oldest.tcg_card_id, lang="en")
 
 
+@unittest.skipUnless(API_TEST_DEPS_AVAILABLE, "SQLAlchemy is not installed in this lightweight test environment")
+class CollectorEffectsEnrichmentTests(unittest.TestCase):
+    """Attack/Ability effects are filled by the normal paced metadata sync."""
+
+    def setUp(self):
+        engine = create_engine("sqlite:///:memory:")
+        Base.metadata.create_all(engine)
+        self.db = sessionmaker(bind=engine)()
+        self.addCleanup(self.db.close)
+
+    def _card(self, attempted_at, **values):
+        card = Card(
+            id="tcgc77_en", tcg_card_id="tcgc77", name="Sample card", number="001", lang="en",
+            is_custom=False, supertype="Pokemon", rarity="Common", types=["Fire"], subtypes=["Basic"],
+            dex_ids=[1], cardmarket_products=[], hp="120", attacks=None, abilities=None,
+            last_metadata_enrichment_attempt_at=attempted_at, **values,
+        )
+        self.db.add(card)
+        self.db.commit()
+        return card
+
+    def test_missing_effects_retry_once_despite_pre_parser_attempt_and_are_stored(self):
+        from services.card_metadata import EFFECTS_PARSER_CUTOVER
+        attempted = EFFECTS_PARSER_CUTOVER - datetime.timedelta(hours=1)
+        card = self._card(attempted)
+        self.assertTrue(card_needs_metadata_enrichment(card, now=EFFECTS_PARSER_CUTOVER))
+        detail = {"id": "tcgc77", "_lang": "en", "name": "Sample card", "localId": "001", "hp": 120,
+                  "category": "Pokemon", "rarity": "Common", "types": ["Fire"],
+                  "attacks": [{"name": "Sample Transfer", "effect": "Move counters from a benched partner."}],
+                  "abilities": []}
+        with patch("services.card_metadata.pokemon_api.get_card", return_value=detail) as fetch:
+            result = enrich_cards_metadata(self.db, [card], limit=1, metadata_only=True)
+        self.assertEqual(result["updated"], 1)
+        self.db.refresh(card)
+        self.assertEqual(card.attacks[0]["name"], "Sample Transfer")
+        self.assertEqual(card.attacks[0]["effect"], "Move counters from a benched partner.")
+        fetch.assert_called_once_with("tcgc77", lang="en")
+        self.assertFalse(card_needs_metadata_enrichment(card))
+
+    def test_recent_attempt_after_parser_still_respects_cooldown(self):
+        from services.card_metadata import EFFECTS_PARSER_CUTOVER
+        attempted = EFFECTS_PARSER_CUTOVER + datetime.timedelta(days=1)
+        card = self._card(attempted)
+        self.assertFalse(card_needs_metadata_enrichment(card, now=attempted + datetime.timedelta(hours=1)))
+        self.assertTrue(card_needs_metadata_enrichment(card, now=attempted + METADATA_ENRICHMENT_COOLDOWN))
+
+    def test_cards_with_effects_are_not_queued_for_effect_backfill(self):
+        from services.card_metadata import EFFECTS_PARSER_CUTOVER
+        card = self._card(EFFECTS_PARSER_CUTOVER - datetime.timedelta(days=30))
+        card.attacks = [{"name": "Tackle", "damage": "10", "effect": None}]
+        self.db.commit()
+        self.assertFalse(card_needs_metadata_enrichment(card, now=EFFECTS_PARSER_CUTOVER))
+
+
 if __name__ == "__main__":
     unittest.main()

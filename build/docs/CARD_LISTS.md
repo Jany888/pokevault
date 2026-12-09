@@ -109,6 +109,17 @@ entries and ownership are kept. New catalogue cards or variants can still add
 missing entries on a later opening. This optimization does not disable scheduled
 catalogue discovery, metadata enrichment, image downloads, or price refreshes.
 
+## Attack and Ability data
+
+Catalogue sync stores each Collector card's attacks (energy cost, optional damage and effect
+text) and Abilities (type, name and effect text) alongside its other metadata, for every
+sync and every language in **Settings -> Data & Sync**. An attack with no damage remains an attack,
+not an Ability; when a card page lists neither, nothing is invented. Pokemon cards that still have no
+attacks or Abilities are treated as incomplete metadata and are filled by the normal paced
+metadata enrichment (the existing per-sync request limit and 7-day retry cooldown). Cards whose
+last attempt predates this parser are retried once without waiting for that cooldown. Nothing is
+bulk-rewritten and no schema change or migration is needed.
+
 ## World Championships deck collections
 
 TCG Collector's older **WC Deck** lists reuse card IDs from the original expansion.
@@ -1479,33 +1490,27 @@ no schema migration or database reset is required.
 
 ## Scanner, image adjustment, and catalogue exports
 
-The **Scanner** settings tab uses radio cards for **AI scanner** and **OCR scanner**.
-Choosing one enables the administrator-only scanner icon beside the cart icon on
-every page. AI provider, model, key, fallback and diagnostic controls are retained
-in dedicated AI settings components and API routes; switching to OCR does not change saved AI
-credentials or call an AI provider.
+The **Scanner** settings tab uses radio cards for **AI scanner** and **Image hash scanner**.
+Choosing either enables the administrator-only scanner icon beside the cart icon on every
+page, which opens the camera (Quick scan) and Batch scan options. AI provider, model, key,
+fallback and diagnostic controls live in dedicated AI settings components and API routes;
+switching to **Image hash scanner** keeps saved AI credentials intact and never calls an AI
+provider.
 
-OCR uses the Tesseract command-line engine packaged in the Docker image, including
-the language models exposed in settings. Rebuild the image when deploying this
-feature. Choose OCR, then **Build / update OCR index**. The first pass can take
-hours for a large image library. Progress, indexed-card count, failures and a
-cancel action are displayed. Restarting a build reuses fingerprinted OCR text;
-unchanged cached images do not have to run through OCR again. The derived SQLite
-index normally lives at `data/ocr-index/catalogue.sqlite3`, separate from the
-personal database. It contains official catalogue-image text, not ownership data.
-Card-image uploads, downloaded replacements and restores queue index updates after
-their image changes are saved. Uploaded corrections take priority; removing one
-returns indexing to the original cached artwork. No internet images are fetched
-while indexing.
+The **Image hash scanner** builds perceptual hashes (`aHash`, `pHash`, `dHash`, `wHash` across
+four orientations) from locally cached card images, uploaded card corrections and downloaded
+variant artwork for languages selected in **Settings → Data & Sync**. The derived SQLite index
+lives at `data/image-hash-index/catalogue.sqlite3`, separate from personal ownership tables.
+Changing a card's image (uploading or removing an override, downloading/removing variant
+artwork, undoing an artwork change, or caching a new catalogue image) automatically updates
+its hashes without modifying your stored images. A configurable minimum match percentage
+(recommended **75%**, range **50%–95%**) controls which candidates are returned so you can
+review reprints, languages and variants before adding a card.
 
-OCR supports individual photos and batches of up to 50 uploaded photos through
-Scan Queue. Automatic language mode combines visible catalogue languages; select
-one language for a faster focused scan. Results below the configured text-match
-score are omitted (default/minimum 60%). The score measures text similarity,
-not a calibrated probability. OCR does not guess holo/finish variants. Click a
-match name or **Details & variants** to inspect the full printing and choose its
-variant before adding copies to the cart. Text matching can return several
-similar reprints; review number, set and language.
+The earlier local OCR scanner (Tesseract, its catalogue index and language settings) has been
+removed. A stored `scanner_engine` value of `ocr` is ignored and falls back to the AI engine.
+Any leftover `data/ocr-index/catalogue.sqlite3` file is no longer read and can be deleted
+manually.
 
 Per-card cart actions now include a copy selector. An exact variant/condition
 already in the cart shows its count and allows decreasing it, including removing

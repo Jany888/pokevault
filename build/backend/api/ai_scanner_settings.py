@@ -320,10 +320,24 @@ def get_scanner_configuration(
     db: Session = Depends(get_db), current_user: User = Depends(get_current_user)
 ):
     from services.scanner_availability import scanner_engine
-    if scanner_engine(db) == 'ocr':
-        from services.ocr_scanner import status
+    if scanner_engine(db) == 'image_hash':
+        from models import Setting
+        from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, status
         index = status(db.get_bind())
-        return {'engine': 'ocr', 'enabled': scanner_enabled(db), 'provider': 'ocr', 'model': 'Tesseract', 'status': 'ready' if index['available'] else 'unavailable', 'indexed_cards': index['indexed_cards'], 'visual_verification': 'disabled', 'request_timeout_seconds': 60, 'providers': []}
+        minimum = clamp_minimum_match((db.get(Setting, 'image_hash_minimum_match') or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
+        return {
+            'engine': 'image_hash',
+            'enabled': scanner_enabled(db),
+            'provider': 'image_hash',
+            'model': 'ImageHash',
+            'status': 'ready' if index['available'] else 'unavailable',
+            'indexed_cards': index['indexed_cards'],
+            'indexed_images': index['indexed_images'],
+            'minimum_match': minimum,
+            'visual_verification': 'disabled',
+            'request_timeout_seconds': 60,
+            'providers': [],
+        }
     return _scanner_configuration(db, current_user.id, is_admin=current_user.role == "admin")
 
 

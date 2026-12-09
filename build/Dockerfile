@@ -16,7 +16,7 @@ WORKDIR /app
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    ca-certificates gcc nginx-light tesseract-ocr tesseract-ocr-eng tesseract-ocr-jpn tesseract-ocr-kor tesseract-ocr-chi-sim tesseract-ocr-chi-tra tesseract-ocr-ind tesseract-ocr-deu tesseract-ocr-fra tesseract-ocr-spa tesseract-ocr-ita tesseract-ocr-por \
+    ca-certificates gcc libglib2.0-0 nginx-light \
     && python3 -m venv /opt/venv \
     && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled/default
 
@@ -42,7 +42,7 @@ RUN sed -i 's|http://backend:8000|http://127.0.0.1:8000|g' /etc/nginx/conf.d/def
     && cp /usr/share/nginx/html/index.html /usr/share/nginx/html/index.html.template \
     && chmod +x /usr/local/bin/configure-public-mode /usr/local/bin/pokevault-entrypoint \
     && mkdir -p /app/db /app/backups /app/debug /app/data/auth /app/data/pokedex-images /app/data/card-images \
-    /app/data/scan-uploads /app/data/scan-traces /app/data/fetch-logs /var/cache/nginx/images \
+    /app/data/image-hash-index /app/data/scan-uploads /app/data/scan-traces /app/data/fetch-logs /var/cache/nginx/images \
     && chown -R www-data:www-data /var/cache/nginx \
     && nginx -t
 

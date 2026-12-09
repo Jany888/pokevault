@@ -213,8 +213,14 @@ function AdminCardScanner({ isOpen, onClose }) {
           </div>}
           {mode === 'quick' ? <QuickCardScanner onExit={() => setMode('staging')} onObscuredChange={setQuickResultOpen} requestTimeoutSeconds={scannerConfiguration?.request_timeout_seconds} /> : <>
           {mode !== 'webcam' && <p className="text-sm text-text-secondary">{t('scanner.subtitle')}</p>}
-          {mode !== 'webcam' && scannerConfiguration?.provider === 'ocr' && <div role="status" className="space-y-1 rounded-xl border border-border bg-bg-elevated p-3 text-xs text-text-secondary"><p className="font-semibold">Local OCR · {scannerConfiguration.indexed_cards || 0} catalogue cards indexed</p><p>Only matches above the configured text score are shown. Review the printing and choose its variant after scanning.</p>{!scannerConfiguration.indexed_cards && <p className="text-yellow">Build the OCR index in Settings → Scanner before starting a scan.</p>}</div>}
-          {mode !== 'webcam' && scannerConfiguration?.provider !== 'ocr' && scannerConfiguration?.visual_verification === 'disabled' && (
+          {mode !== 'webcam' && scannerConfiguration?.provider === 'image_hash' && (
+            <div role="status" className="space-y-1 rounded-xl border border-border bg-bg-elevated p-3 text-xs text-text-secondary">
+              <p className="font-semibold">Image hash scanner · {scannerConfiguration.indexed_cards || 0} catalogue cards indexed · {scannerConfiguration.minimum_match || 75}% minimum match</p>
+              <p>Cards at or above the configured match percentage are shown so you can review and choose the exact printing or variant.</p>
+              {!scannerConfiguration.indexed_cards && <p className="text-yellow">Build the image hash index in Settings → Scanner before starting a scan.</p>}
+            </div>
+          )}
+          {mode !== 'webcam' && scannerConfiguration?.provider !== 'image_hash' && scannerConfiguration?.visual_verification === 'disabled' && (
             <div role="status" className="rounded-xl border border-brand-yellow/35 bg-brand-yellow/10 px-3 py-2.5">
               <p className="text-xs font-semibold text-brand-yellow">{t('settings.scannerDegradedTitle')}</p>
               <p className="mt-1 text-[11px] text-text-secondary">{t('settings.scannerDegradedWarning')}</p>
@@ -433,7 +439,7 @@ function AdminCardScanner({ isOpen, onClose }) {
           {mode === 'staging' && <button
             type="button"
             onClick={startScanning}
-            disabled={!stagedFiles.length || submitting || scannerConfiguration?.provider === 'ocr' && (!scannerConfiguration.indexed_cards || scannerConfiguration.status !== 'ready')}
+            disabled={!stagedFiles.length || submitting || (scannerConfiguration?.provider === 'image_hash' && (!scannerConfiguration.indexed_cards || scannerConfiguration.status !== 'ready'))}
             className="btn-primary flex w-full items-center justify-center gap-2 py-3"
           >
             {submitting ? <PokeBallLoader size={20} /> : <ImagePlus size={16} />}

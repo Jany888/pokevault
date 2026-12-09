@@ -39,6 +39,29 @@ test('quick scan pauses one-card recognition and resumes the same camera after c
   expect(await page.evaluate(() => webcamTest.requests.length)).toBe(1)
 })
 
+test('quick scan displays multiple ranked matches with percentages and lets the user choose one to review', async ({ page }) => {
+  await openFixture(page)
+  await page.route('**/api/cards/recognize', route => route.fulfill({
+    json: {
+      matches: [
+        { id: 'base-004', name: 'Charmander Base', number: '004', lang: 'en', match_score: 92, match_kind: 'image_hash' },
+        { id: 'evo-004', name: 'Charmander Evolutions', number: '009', lang: 'en', match_score: 84, match_kind: 'image_hash' },
+      ],
+    },
+  }))
+  await page.evaluate(() => webcamTest.mount('scanner'))
+  await page.getByRole('button', { name: 'Quick scan', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Capture', exact: true })).toBeEnabled()
+  await page.waitForFunction(() => document.querySelector('video')?.videoWidth > 0)
+  await page.getByRole('button', { name: 'Capture', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Recognized card', exact: true })
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toContainText('Visual match: 92%')
+  await expect(dialog).toContainText('84% match')
+  await dialog.getByRole('button', { name: 'Choose', exact: true }).click()
+  await expect(dialog).toContainText('Visual match: 84%')
+})
+
 test('quick scan automatically recognizes a new card but never repeats the held card', async ({ page }) => {
   await openFixture(page)
   let requests = 0

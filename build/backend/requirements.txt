@@ -20,3 +20,5 @@ alembic==1.13.1
 bcrypt
 python-jose[cryptography]
 slowapi==0.1.9
+ImageHash==4.3.2
+opencv-python-headless==4.11.0.86

@@ -112,6 +112,34 @@ def _text(node):
     return node.get_text(" ", strip=True) if node else ""
 
 
+def _effect_text(node):
+    """Readable effect text; energy symbols become their alt/title names."""
+    if node is None: return None
+    copy = BeautifulSoup(str(node), 'html.parser')
+    for symbol in copy.select('img'):
+        symbol.replace_with(' ' + str(symbol.get('alt') or symbol.get('title') or '') + ' ')
+    return re.sub(r'\s+', ' ', copy.get_text(' ', strip=True)).strip() or None
+
+
+def _gameplay(soup):
+    """Attacks (cost, damage, effect) and Abilities with their descriptions.
+
+    Attacks without damage stay attacks; nothing is inferred when the page has none.
+    """
+    attacks = []
+    for node in soup.select('.card-attack'):
+        name = _text(node.select_one('.card-attack-name'))
+        if not name: continue
+        cost = [symbol.get('alt') or symbol.get('title') for symbol in node.select('.card-attack-energies img')]
+        attacks.append({'name': name, 'cost': [value for value in cost if value], 'damage': _text(node.select_one('.card-attack-damage')) or None, 'effect': _effect_text(node.select_one('.card-attack-description'))})
+    abilities = []
+    for node in soup.select('.card-effect, .card-ability'):
+        name = _text(node.select_one('.card-effect-name, .card-ability-name'))
+        if not name: continue
+        abilities.append({'type': _text(node.select_one('.card-effect-badge, .card-ability-type')) or 'Ability', 'name': name, 'effect': _effect_text(node.select_one('.card-effect-description, .card-ability-description'))})
+    return {'attacks': attacks, 'abilities': abilities}
+
+
 def _images(node):
     if node is None:
         return None, None
@@ -392,5 +420,6 @@ def card_detail(card_key, lang, *, prices=True):
             if dex_ids:
                 detail["dexId"] = dex_ids
         quotes = _prices(client, [card_id]) if prices else {}
+        detail.update(_gameplay(soup))
         detail.update(_variants(state, card_id, quotes.get(str(card_id), [])))
         return detail
