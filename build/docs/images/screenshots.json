@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "3e0cd83e4c5d31a9d62bf6fb7dfb00d09d06ac228fe3be2fa8188d7adb8c0d22",
+  "sourceHash": "0c8a63adc12df15fb55b14c8699a06a8d4cf7b26d1b7834abcd1b0470cc9d07e",
   "specHash": "207958b34d2d1758bd7028f8994df0d41dfec9813eb2b42f1fa88154a64fedf7",
   "renderer": "158.0.8127.38",
   "role": "admin",
@@ -23,7 +23,7 @@
       "width": 1440,
       "height": 820,
       "fullPage": false,
-      "sha256": "e13dd7fcec7f96d9ce3c1c9ddeee588bc51aba6098dcb031081bf1168eaba786"
+      "sha256": "e43db0592ac6a98226d4bfbf74efcb41e97b1e532fac9db0fe1bdab7eaca7d36"
     },
     {
       "file": "settings.png",
@@ -32,7 +32,7 @@
       "width": 1440,
       "height": 1040,
       "fullPage": false,
-      "sha256": "45936b5f13c3ee06b71049c4c9c7e73ccdc4f71e6165215ca00a4873cd4a6149"
+      "sha256": "9a43ed981dbd7f2a9a9984dbf797e64d00cd272ff3542c90999011e3cb5b3387"
     }
   ]
 }

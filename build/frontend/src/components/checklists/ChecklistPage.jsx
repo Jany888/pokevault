@@ -33,6 +33,7 @@ import { checklistOwnership, checklistShareUrl, hasTradeCopies, matchesChecklist
 import { CARD_SORT_OPTIONS, normalizeCardSort, sortChecklistEntries } from '../../utils/checklistSorting'
 import { useChecklistQuantitySaves } from '../../hooks/useChecklistQuantitySaves'
 import TradeBinderBadge from './TradeBinderBadge'
+import BinderPlannerView from '../binder-planner/BinderPlannerView'
 import { useCardSelection } from '../../hooks/useCardSelection'
 import SelectionToolbar from '../card-system/SelectionToolbar'
 import SelectionButton from '../ui/SelectionButton'
@@ -118,6 +119,7 @@ export default function ChecklistPage() {
   const [sharing, setSharing] = useState(false)
   const [generatingProxies, setGeneratingProxies] = useState(false)
   const [exporting, setExporting] = useState(false)
+  const [viewTab, setViewTab] = useState('list')
   const setFilter = (key, value, replace = false) => setSearchParams(previous => {
     const next = new URLSearchParams(previous)
     if (!value || key === 'status' && value === (setId ? 'collection' : 'all')) next.delete(key)
@@ -126,7 +128,7 @@ export default function ChecklistPage() {
   }, { replace })
   const [showPicker, setShowPicker] = useState(false)
   const [editingImage, setEditingImage] = useState(null)
-  useEffect(() => { setSharing(false); setGeneratingProxies(false); setExporting(false); detailSequence.close(); previewSequence.close() }, [setId, listId])
+  useEffect(() => { setSharing(false); setGeneratingProxies(false); setExporting(false); setViewTab('list'); detailSequence.close(); previewSequence.close() }, [setId, listId])
   const queryKey = ['checklists', setId ? 'official' : 'detail', setId || listId, Boolean(user), pricePrimaryField, currency, settings.fx_rate_type, settings.cross_language_price_fallback]
   const { data, isLoading, isError } = useQuery({
     queryKey,
@@ -207,9 +209,11 @@ export default function ChecklistPage() {
         }}><ArrowLeft size={16} /> {setId ? 'Collections' : deckId ? 'Decks' : 'Binders'}</button>
         <div className="flex items-center gap-4">
           {list?.image_url && <ListCoverImage list={list} className="h-16 w-16 sm:h-20 sm:w-20" />}
-          <h1 className="min-w-0 break-words text-2xl font-bold">{list?.name || (isLoading ? 'Loading...' : 'Checklist')}</h1>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <h1 className="min-w-0 break-words text-2xl font-bold">{list?.name || (isLoading ? 'Loading...' : 'Checklist')}</h1>
+            {list?.is_trade_binder && <TradeBinderBadge className="shrink-0" />}
+          </div>
         </div>
-        {list?.is_trade_binder && <TradeBinderBadge className="mt-2" />}
         {list && !trade && <CollectionProgress name={list.name} ownedQuantity={collected} requiredQuantity={required} className="mb-2 mt-3 max-w-lg" />}
         {list && <div aria-label={trade ? 'Trade Binder totals' : undefined} className="mt-2 flex flex-wrap items-center gap-2 text-sm text-text-muted"><span>{trade ? `${owned} ${owned === 1 ? 'card' : 'cards'} · ${entries.length} ${entries.length === 1 ? 'variant' : 'variants'} · Estimated value:` : setId ? `${collected}/${required} variants collected · ${owned} owned ${owned === 1 ? 'copy' : 'copies'} ·` : `${owned}/${required} owned ·`}</span><PriceValue className="card-price-highlight" amount={value} quote={list.owned_value_quote} currency={data.currency || list.currency} />{!trade && <span className="text-xs">Missing: <PriceValue amount={missingValue} quote={list.missing_value_quote} currency={data.currency || list.currency} /></span>}{trade && list.unpriced_owned_quantity > 0 && <span className="text-xs text-yellow">{list.unpriced_owned_quantity} copies unpriced</span>}</div>}
         {list?.type === 'deck' && <p className="mt-1 text-xs text-text-secondary">{list.format} · {required}/{list.target_size} cards</p>}
@@ -222,6 +226,35 @@ export default function ChecklistPage() {
         {user && list?.id && <button type="button" className="btn-primary" onClick={() => setShowPicker(true)}><Plus size={16} /> {setId ? 'Additional Variants' : 'Add Cards'}</button>}
       </div>
     </header>
+    {!deckId && (
+      <div className="flex flex-wrap gap-2 border-b border-border pb-3" role="tablist" aria-label="View mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === 'list'}
+          onClick={() => setViewTab('list')}
+          className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${viewTab === 'list' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'}`}
+        >
+          {setId ? 'Collection' : 'Card List'}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewTab === 'planner'}
+          onClick={() => setViewTab('planner')}
+          className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${viewTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'}`}
+        >
+          Binder Planner
+        </button>
+      </div>
+    )}
+    {!deckId && viewTab === 'planner' ? (
+      <BinderPlannerView
+        sourceKind={setId ? 'collection' : 'binder'}
+        sourceId={setId ? (list?.set_id || setId) : String(listId)}
+        defaultTitle={`${list?.name || (setId ? 'Collection' : 'Binder')} Binder`}
+      />
+    ) : <>
     {data?.composition && <div className="flex flex-wrap gap-4 text-xs text-text-secondary">{Object.entries(data.composition).map(([name, count]) => <span key={name}>{name}: {count}</span>)}</div>}
     <div className="flex flex-wrap gap-3">
       <label className="relative min-w-0 flex-1"><Search size={16} className="absolute left-3 top-3 text-text-muted" />
@@ -278,6 +311,7 @@ export default function ChecklistPage() {
         }} />)}
     </div>}
     {!isLoading && !filtered.length && !isError && <p className="py-10 text-center text-text-muted">No matching card variants.</p>}
+    </>}
     {showPicker && <CataloguePicker listId={list.id} setId={setId} tradeBinder={trade}
       initialLanguage={setId ? entries[0]?.card?.lang || searchParams.get('lang') || setId.split('_').pop() : 'en'}
       onClose={() => setShowPicker(false)} />}

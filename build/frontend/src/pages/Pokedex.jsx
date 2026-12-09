@@ -26,6 +26,7 @@ import { PokedexVisibilityButton } from '../components/PokedexVisibility'
 import ChecklistNav from '../components/checklists/ChecklistNav'
 import ImageZoomOverlay from '../components/ImageZoomOverlay'
 import ProxyGenerator from '../components/checklists/ProxyGenerator'
+import BinderPlannerView from '../components/binder-planner/BinderPlannerView'
 import { useImagePreview } from '../hooks/useImagePreview'
 import { getSavedListScrollPosition, isSavedPositionForLocation, useListScrollRestoration } from '../hooks/useListScrollRestoration'
 import {
@@ -127,6 +128,7 @@ export default function Pokedex() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { t, settings } = useSettings()
   const [generatingProxies, setGeneratingProxies] = useState(false)
+  const [viewTab, setViewTab] = useState('pokedex')
   const { preview, showPreview, closePreview } = useImagePreview()
   const { cardLanguage, languages, languagesLoading, languagesError, languagesFailure, retryLanguages, selectLanguage } = usePokedexLanguage()
   // Keep the URL as the source of truth so browser Back/Forward updates both
@@ -257,6 +259,42 @@ export default function Pokedex() {
           t={t}
         />
 
+        <div className="flex flex-wrap gap-2 border-t border-border pt-3" role="tablist" aria-label="Pokédex view mode">
+          {(() => {
+            const activeGen = POKEDEX_GENERATIONS.find(item => item.id === generation)
+            const pokedexTabLabel = activeGen ? `Gen ${activeGen.id} ${activeGen.region}` : t('pokedex.national')
+            return (
+              <>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewTab === 'pokedex'}
+                  onClick={() => setViewTab('pokedex')}
+                  className={clsx(
+                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
+                    viewTab === 'pokedex' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+                  )}
+                >
+                  {pokedexTabLabel}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewTab === 'planner'}
+                  onClick={() => setViewTab('planner')}
+                  className={clsx(
+                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
+                    viewTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+                  )}
+                >
+                  Binder Planner
+                </button>
+              </>
+            )
+          })()}
+        </div>
+
+        {viewTab === 'pokedex' && <>
         <div className="space-y-2">
           <p className="text-xs font-bold text-text-muted">{t('pokedex.completionMode')}</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label={t('pokedex.completionMode')}>
@@ -306,8 +344,19 @@ export default function Pokedex() {
             </button>
           ))}
         </div>
+        </>}
       </section>
 
+      {viewTab === 'planner' ? (
+        <BinderPlannerView
+          sourceKind="pokedex"
+          sourceId={generation ? `gen:${generation}` : 'national'}
+          defaultTitle={(() => {
+            const activeGen = POKEDEX_GENERATIONS.find(item => item.id === generation)
+            return activeGen ? `Gen ${activeGen.id} ${activeGen.region} Binder` : 'National Pokédex Binder'
+          })()}
+        />
+      ) : <>
       {isLoading && <div className="flex justify-center py-16"><PokeBallLoader size={48} /></div>}
       {isError && <PokedexLoadError error={languagesError ? languagesFailure : entriesFailure} busy={entriesFetching}
         onRetry={() => languagesError ? retryLanguages() : retryEntries()} />}
@@ -359,6 +408,7 @@ export default function Pokedex() {
           </section>
         )
       })}
+      </>}
       {generatingProxies && <ProxyGenerator key={`${cardLanguage}:${mode}:${formFamily}`} name={`Pokédex ${cardLanguage.toUpperCase()}`}
         selectedPokedexEntries={Array.isArray(generatingProxies) ? generatingProxies : undefined} initialScope={Array.isArray(generatingProxies) ? 'all' : 'missing'} pokedexContext={{ language: cardLanguage, generation, mode, formFamily }} onClose={() => setGeneratingProxies(false)} />}
       {preview && <ImageZoomOverlay src={preview.src} alt={preview.alt} onClose={closePreview} caption={preview.card ? <CardPrice card={preview.card} /> : null} />}

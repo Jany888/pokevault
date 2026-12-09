@@ -602,3 +602,20 @@ export const getSavedViewCartItems = definition => api.post('/saved-views/cart-i
 export const setVariantPrice = (id, body) => api.put(`/checklists/variants/${id}/price`, body).then(r => r.data)
 
 export const adoptSavedView = token => api.post(`/saved-views/shares/${encodeURIComponent(token)}/adopt`).then(r => r.data)
+
+export const getBinderPlannerSizes = () => api.get('/binder-planner/sizes').then(r => r.data.sizes || [])
+export const createBinderPlannerSize = body => api.post('/binder-planner/sizes', body).then(r => r.data)
+export const deleteBinderPlannerSize = sizeId => api.delete(`/binder-planner/sizes/${encodeURIComponent(sizeId)}`).then(r => r.data)
+export const getBinderPlannerSources = (excludePlannerId = null) => api.get('/binder-planner/sources', { params: excludePlannerId ? { exclude_planner_id: excludePlannerId } : {} }).then(r => r.data)
+export const getBinderPlannerBySource = (kind, sourceId) => api.get('/binder-planner/by-source', { params: { kind, source_id: String(sourceId) } }).then(r => r.data)
+export const createBinderPlanner = body => api.post('/binder-planner/planners', body).then(r => r.data)
+export const updateBinderPlanner = (plannerId, body) => api.put(`/binder-planner/planners/${encodeURIComponent(plannerId)}`, body).then(r => r.data)
+export const getBinderPlannerResizePreview = (plannerId, sizeId) => api.get(`/binder-planner/planners/${encodeURIComponent(plannerId)}/resize-preview`, { params: { size_id: sizeId } }).then(r => r.data)
+export const deleteBinderPlanner = plannerId => api.delete(`/binder-planner/planners/${encodeURIComponent(plannerId)}`).then(r => r.data)
+export const getBinderArtworks = () => api.get('/binder-planner/artworks').then(r => r.data.artworks || [])
+export const uploadBinderArtwork = file => {
+  const body = new FormData()
+  body.append('file', file)
+  return api.post('/binder-planner/artworks', body, { headers: { 'Content-Type': 'multipart/form-data' } }).then(r => r.data)
+}
+export const deleteBinderArtwork = artworkId => api.delete(`/binder-planner/artworks/${encodeURIComponent(artworkId)}`).then(r => r.data)

@@ -120,14 +120,16 @@ function Lists({ kind }) {
     {isLoading ? <LoadingIndicator /> : <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {lists.map(item => <article key={item.id} className="saved-list-tile min-w-0 rounded-xl border border-border bg-bg-card/30 p-3">
         {kind === 'binder' && <div className="mb-1.5 flex min-w-0 items-center justify-between gap-2">
-          <button type="button" className="min-w-0 flex-1 text-left" onClick={() => navigate(`/${route}/${item.id}`)}><h2 className="truncate text-sm font-bold" title={item.name}>{item.name}</h2></button>
+          <button type="button" className="flex min-w-0 flex-1 items-center gap-1.5 text-left" onClick={() => navigate(`/${route}/${item.id}`)}>
+            <h2 className="min-w-0 truncate text-sm font-bold" title={item.name}>{item.name}</h2>
+            {item.is_trade_binder && <TradeBinderBadge className="shrink-0" />}
+          </button>
           {editable && <div aria-label={`${item.name} binder actions`} className="binder-tile-actions flex shrink-0 items-center gap-0.5">{actions(item)}</div>}
         </div>}
         <button type="button" className="block w-full text-left" onClick={() => navigate(`/${route}/${item.id}`)}>
           <div className="flex min-w-0 items-center gap-3">
             {hasCovers ? <ListCoverImage list={item} className={kind === 'binder' ? 'saved-list-cover size-12' : 'saved-list-cover size-16 sm:size-20'}><Icon size={24} style={{ color: item.color }} /></ListCoverImage> : <Icon size={24} className="shrink-0" style={{ color: item.color }} />}
             <div className="min-w-0 flex-1">{kind !== 'binder' && <h2 className="truncate text-sm font-bold" title={item.name}>{item.name}</h2>}
-              {item.is_trade_binder && <TradeBinderBadge className="mt-1" />}
               {item.description && <p className="mt-1 line-clamp-1 text-[11px] text-text-muted" title={item.description}>{item.description}</p>}
               <p className="mt-1 text-xs text-text-secondary">{isGraded ? `${item.owned_quantity} graded cards` : item.is_trade_binder ? `${item.owned_quantity} ${item.owned_quantity === 1 ? 'card' : 'cards'} · ${item.entry_count} ${item.entry_count === 1 ? 'variant' : 'variants'}` : `${item.owned_quantity}/${item.required_quantity} owned · ${item.entry_count} variants`}</p>
               <p className="mt-1"><PriceValue className="card-price-highlight" amount={item.owned_value} quote={item.owned_value_quote} currency={item.currency} /></p>

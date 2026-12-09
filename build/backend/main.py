@@ -169,6 +169,7 @@ from api.shopping_cart import router as shopping_cart_router
 from api.prices import router as prices_router
 from api.catalogue_transfer import router as catalogue_transfer_router
 from api.saved_views import router as saved_views_router
+from api.binder_planner import router as binder_planner_router
 
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 
@@ -221,6 +222,7 @@ app.include_router(pricecharting_router, prefix="/api/pricecharting", tags=["pri
 app.include_router(graded_collections_router, prefix="/api/graded", tags=["graded"])
 app.include_router(shopping_cart_router, prefix="/api/cart", tags=["cart"])
 app.include_router(saved_views_router, prefix="/api/saved-views", tags=["saved-views"])
+app.include_router(binder_planner_router, prefix="/api/binder-planner", tags=["binder-planner"])
 app.include_router(prices_router, prefix="/api/prices", tags=["prices"])
 app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
 

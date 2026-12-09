@@ -27,6 +27,7 @@ import VariantArtworkManager from '../components/VariantArtworkManager'
 import PriceChartingSettings from '../components/PriceChartingSettings'
 import CatalogueTransfer from '../components/CatalogueTransfer'
 import ContactSettings from '../components/ContactSettings'
+import BinderPlannerSizesSettings from '../components/BinderPlannerSizesSettings'
 import { formatDistanceToNow } from 'date-fns'
 import toast from 'react-hot-toast'
 import { CARD_DOWNLOAD_LANGUAGE_CODES, TCGDEX_LANGUAGES, normalizeTcgdexLanguageCsv } from '../utils/tcgdexLanguages'
@@ -612,6 +613,7 @@ export default function Settings() {
       {activeTab === 'general' && (
         <>
           <ContactSettings />
+          <BinderPlannerSizesSettings />
           {/* ── 2. THEME ── */}
           <section className="space-y-1">
             <SectionHeader title={t('settings.sectionTheme')} />

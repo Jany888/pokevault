@@ -239,6 +239,8 @@ def require_admin_api_access(
         # Each read route independently checks publication and enabled language.
         if path in {'/api/pokedex', '/api/pokedex/visibility'} or re.fullmatch(r'/api/pokedex/[1-9]\d{0,3}(?::[a-z]+(?:-[xyz])?)?(?:/cards)?', path):
             return
+        if path in {'/api/binder-planner/sizes', '/api/binder-planner/by-source'} or re.fullmatch(r'/api/binder-planner/artworks/[A-Za-z0-9_-]+/image', path):
+            return
     return get_current_user(token=token, db=db)
 
 

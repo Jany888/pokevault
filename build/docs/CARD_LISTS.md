@@ -1488,6 +1488,30 @@ configured backup directory before quantities change. A failed backup prevents
 the conversion from writing data. Existing tables and constraints stay intact;
 no schema migration or database reset is required.
 
+## Binder Planner
+
+Collections (`Collection` | `Binder Planner`), Binders (`Card List` | `Binder Planner`), and
+the Pokédex (`National` / `Gen N <Region>` | `Binder Planner`) each include a tabbed **Binder
+Planner** view featuring a 3D flipbook spread (opening with Page 1 on the right and ending with
+the last pocket page on the left), configurable outer cover and inside page colors, and
+full-screen viewing.
+
+- **Sizes & locking:** Built-in sizes (`2×2` / 160, `3×3` / 360, `4×3` / 480, `4×3 XL` / 624,
+  and `4×4` / 1024 cards) plus admin-created custom sizes in **Settings → General**. Binder size
+  is locked by default; unlocking and shrinking displays a confirmation warning before moving
+  overflowing items back to the unplaced tray.
+- **Linked & merged sources:** Each Collection, Binder, or Pokédex scope can belong to one
+  planner, while multiple sources can merge into the same binder book so it appears across all
+  linked views. Binders start empty by default; Pokédex planners optionally include species
+  placeholders when no preferred card is set.
+- **Drag-and-drop & read-only ownership:** Drag or tap to place and swap cards or artworks.
+  The **Show owned / missing** checkbox overlays live read-only status without allowing card
+  additions or ownership edits. Guests see published planners in read-only mode.
+- **Artwork library & PDF export:** Uploaded artworks are stored in the database and can be
+  reused across binders with independent single-page (`1×1`..`cols×rows`) or 2-page spread
+  (`up to 2*cols×rows`) sizing, zoom, and pan. **Export Art PDF** slices placed artworks into
+  print-ready `63×88 mm` card tiles (A4 / US Letter).
+
 ## Scanner, image adjustment, and catalogue exports
 
 The **Scanner** settings tab uses radio cards for **AI scanner** and **Image hash scanner**.
