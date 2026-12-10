@@ -145,7 +145,47 @@ export async function requestDemo(name, args = []) {
       { id: '4x3_xl', name: '4×3 XL (624 cards)', cols: 4, rows: 3, pages: 52, capacity: 624, builtin: true },
       { id: '4x4', name: '4×4 (1024 cards)', cols: 4, rows: 4, pages: 64, capacity: 1024, builtin: true },
     ]
-    case 'getBinderPlannerBySource': return { planner: null, cards: [], sizes: [], read_only: false }
+    case 'getBinderPlannerBySource': {
+      const sizes = [
+        { id: '2x2', name: '2×2 (160 cards)', cols: 2, rows: 2, pages: 40, capacity: 160, builtin: true },
+        { id: '3x3', name: '3×3 (360 cards)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true },
+        { id: '4x3', name: '4×3 (480 cards)', cols: 4, rows: 3, pages: 40, capacity: 480, builtin: true },
+        { id: '4x3_xl', name: '4×3 XL (624 cards)', cols: 4, rows: 3, pages: 52, capacity: 624, builtin: true },
+        { id: '4x4', name: '4×4 (1024 cards)', cols: 4, rows: 4, pages: 64, capacity: 1024, builtin: true },
+      ]
+      return {
+        planner: {
+          id: 'bp_demo',
+          name: 'Demo Showcase Binder',
+          size_id: '3x3',
+          cols: 3,
+          rows: 3,
+          pages: 40,
+          size_locked: true,
+          outer_color: '#1e293b',
+          inside_color: '#0f172a',
+          linked_sources: [{ kind: 'binder', id: '1' }],
+          placements: [{
+            id: 'pl_demo_1',
+            type: 'card',
+            page: 1,
+            row: 0,
+            col: 0,
+            span_cols: 1,
+            span_rows: 1,
+            span_spread: false,
+            card_ref: { source_kind: 'binder', source_id: '1', item_key: 'binder:1:demo', name: card.name, number: card.number, image: art },
+          }],
+        },
+        cards: [{
+          source_kind: 'binder', source_id: '1', source_label: 'Demo Binder',
+          item_key: 'binder:1:demo', card_id: card.id, name: card.name, number: card.number,
+          image: art, owned: true, owned_quantity: 1, is_placeholder: false,
+        }],
+        sizes,
+        read_only: role === 'guest',
+      }
+    }
     case 'getBinderPlannerSources': return { collections: [], binders: [], pokedex: [] }
     default:
       if (/^(download|export|restore|trigger|deleteAll|test|scan|sync|fetch)/i.test(name)) { notifyDemo('This external operation is disabled in the offline preview'); throw new Error('Offline preview: no external operation was performed') }

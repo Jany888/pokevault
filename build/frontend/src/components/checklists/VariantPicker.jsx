@@ -186,7 +186,7 @@ export default function VariantPicker({ card, listId, collection = false, onClos
                   </button>}
                 </div>
                 {choice.include && !variant.included && activeListId && (
-                  <div className={`variant-picker-quantities ${collection || trade ? '' : 'grid grid-cols-2 gap-3'}`}>
+                  <div className={`variant-picker-quantities ${collection || trade ? '' : 'grid grid-cols-1 gap-3 min-[420px]:grid-cols-2'}`}>
                     {!collection && !trade && <div className="min-w-0 space-y-1 text-xs text-text-muted"><p>Copies</p>
                       <QuantityInput min={1} max={99} value={choice.required_quantity} label="Copies" disabled={addMutation.isPending}
                         onChange={required => {

@@ -66,7 +66,7 @@
     let button
     if (!item.roles?.includes(state.role)) button = `<button class="ref-open-window" disabled>Not available in ${state.role} layout</button>`
     else if (item.livePage) button = `<button class="ref-open-window" data-demo-page="${escape(item.livePage)}">Open page demo ↗</button>`
-    else button = `<button class="ref-open-window" data-demo-window="${escape(item.liveWindow)}">Open ${{ variants: 'variants', catalogue: 'add cards', scanner: 'scanner', 'scan-queue': 'batch review' }[item.liveWindow] || 'card details'} window ↗</button>`
+    else button = `<button class="ref-open-window" data-demo-window="${escape(item.liveWindow)}">Open ${{ variants: 'variants', catalogue: 'add cards', scanner: 'scanner', 'scan-queue': 'batch review', 'binder-planner': 'binder planner' }[item.liveWindow] || 'card details'} window ↗</button>`
     return `<div class="ref-role-actions">${button}</div>`
   }
   function sizeComparisonCanvases() {

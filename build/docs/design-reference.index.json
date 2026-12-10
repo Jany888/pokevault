@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.0.0",
-  "sourceHash": "0c8a63adc12df15fb55b14c8699a06a8d4cf7b26d1b7834abcd1b0470cc9d07e",
+  "sourceHash": "3b6e536e887402e4debb037cbc89de159ef34ef1f3130f5ddb0a91214e3d3461",
   "sourceHashes": {
     "build/VERSION": "c28fcca53637bc88e124af1725df13cb98c69dedefd62fb3cdbe1cdb6b760624",
     "build/frontend/package-lock.json": "a4d84c959afc3b005a45e2075c0f78d270787bb0f3075d367bfa7e0079cabd46",
@@ -9,19 +9,19 @@
     "build/frontend/public/fonts/inter.css": "f0237225a4034ca3bda59fea21cb35a67e2ab486bba9e312ddc3c7653dbb25af",
     "build/frontend/public/pokeball.svg": "d0ed1c9f20623c3662bc64bdbc8f2d7136c57416b80d7d1f0b53e9ed6c1ec547",
     "build/frontend/scripts/design-reference/catalog.css": "f19c07462f0262fa70cf1c985df0056951ee425c845482b58f3e294f22be5ab1",
-    "build/frontend/scripts/design-reference/catalog.js": "d52dde14fc97b494df55f9fef8918f2d52915baa2ec2cbdf34bf59e9f8de0301",
+    "build/frontend/scripts/design-reference/catalog.js": "a252a030f2f23d15e9d5284eae6a603374a228f10e2f535bc7324fc01b984d36",
     "build/frontend/scripts/design-reference/combined-fixtures.jsx": "3bccb4db103477cd88fc2e454cdaa8a30cf0b71a54214a4e96e184cf526facf4",
-    "build/frontend/scripts/design-reference/demo-api.mjs": "d233919e049795098c6bae727725dfedf502ae0f2f4b15b5be3a6617f1f2e172",
+    "build/frontend/scripts/design-reference/demo-api.mjs": "e3955ca2839926bb1dd057ffc8b073b1841df88cfebffc458819e38019dc6518",
     "build/frontend/scripts/design-reference/demo-context.mjs": "4daabcba255c5c3286265ff50dc72de6f5f76b3e2f05ecfd8687d71fe38dd5cf",
     "build/frontend/scripts/design-reference/demo-data.mjs": "d77d25e6f296e249a961f0fbb31293a407970aee8617342c65f96a04667e0bae",
     "build/frontend/scripts/design-reference/demo-query.mjs": "93a73a14c7d955773f4e90088215e8ef5368d1a3d942653a08ffc649cc2ccfed",
     "build/frontend/scripts/design-reference/demo-theme.mjs": "417b1727f52ae9d52d206c0e62acbf8326d913dea585a15f1bcac6d91df1a34e",
     "build/frontend/scripts/design-reference/fixtures.jsx": "c043fd615da00b86863dac2a156ff945e71c85e7cd2910b4bbe8b636f73c96f4",
     "build/frontend/scripts/design-reference/interactive-primitives.jsx": "6f3381ee14d4977245c4fba31e08ec88b0ce626bc03ca87e0f30b2a12f0fd613",
-    "build/frontend/scripts/design-reference/live-windows.jsx": "d1e4c9d2ab3274d7effdcd85a2201e974d157fb7e61ba736020b38dfe7a33dfe",
+    "build/frontend/scripts/design-reference/live-windows.jsx": "0ee11e23bf23efe8fd41e893795fe1a42c9af797388fa5d1ac1f75fcb8fd49a6",
     "build/frontend/scripts/design-reference/model.mjs": "e63378175058ef09c4c90e4e4d88f17e8e2a46900230b02caa1c46a7d061c2b6",
     "build/frontend/scripts/design-reference/page-previews.jsx": "52a88d4d12bd513dbb6582fcaba36623f774c0134ed3468743527a8fc6532d47",
-    "build/frontend/scripts/design-reference/page-specifications.mjs": "44683d5370bc14a4ceb3de45c02ef23fd6cbf2459cac95a7f1e7f7bc529ccbec",
+    "build/frontend/scripts/design-reference/page-specifications.mjs": "9cd5a25f9c41a3c1759cdadce4c7254b04b31bb08fe764b5d9851a722ae440eb",
     "build/frontend/scripts/design-reference/template.html": "8990d3c101cafbbaa88d640fee77bfef925b48a6de2347442e8cab28562f19ae",
     "build/frontend/scripts/generate-design-reference.mjs": "58a059303dc7218891e57d2fb5968c534fa54d6a0b2c7d3b40e3753e2b4ec22f",
     "build/frontend/src/App.jsx": "73d6fcec5d543903cf7541ac123497ef6e75ce2f12097674b048fbabc52f267a",
@@ -142,7 +142,7 @@
     "build/frontend/src/components/checklists/ShareChecklistLink.jsx": "3f67b524c7a383c80e2681e19d1d7e8949be0179304466f026428a8d83416281",
     "build/frontend/src/components/checklists/SlabPhotos.jsx": "4c70d2a488031725125b0564943f0ec997609855c9c1f66806e06d018e271cd9",
     "build/frontend/src/components/checklists/TradeBinderBadge.jsx": "a9ee6b9065e8dc2c340bc42c7d8f66fac3cda4077eab5c81396e0dff61b4bac3",
-    "build/frontend/src/components/checklists/VariantPicker.jsx": "3694cc280413a87f2b0e464a5941eddde77f39dca87fd4308543c6140e1cb855",
+    "build/frontend/src/components/checklists/VariantPicker.jsx": "f7489a2c6b29949fccf936ea61eba3abb5645423e71210e384c6daafa1f9845f",
     "build/frontend/src/components/checklists/VariantPriceEditor.jsx": "ad997292b86371c633350bd956d67d2e1af2d180a0c7f9c4a2dc3b614500cd8e",
     "build/frontend/src/components/decks/DeckAnalyticsPanel.jsx": "5f4e723a38a0d492d4119f7e575f1a44056e16e3976972f4e38fa63bf48a1398",
     "build/frontend/src/components/decks/DeckAnalyticsVisuals.jsx": "b90035c7d29c6f76bb747aec2cac0be7e0cec586be65b3ccc9bf364a0ac175bd",
@@ -197,7 +197,7 @@
     "build/frontend/src/hooks/useVisibleTcgdexLanguages.js": "bf999a06457afacd5241f2dc93cc3f1da41210812953f8a8e064d9d862795a3a",
     "build/frontend/src/i18n/en.js": "e0e09dc49e053f7fe0bf2781501807f9ac3df154c32f1f05175d8c1f390a2123",
     "build/frontend/src/i18n/locales/en.json": "575dba323d04b0f0471179ae05247e70aff25d4b24d1b320ae1d869c8571eb10",
-    "build/frontend/src/index.css": "6bc8a9f3ca58cf8da0fab99af5f617dcf720a7acab695ecd0ce3f73ffb16f21b",
+    "build/frontend/src/index.css": "90ae9c54a720e0ef0d2c8517bc855c8a235a56272d1fffb9cc83644977fd4481",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/Achievements.jsx": "2ce7667fceda0bdbfc240f1bbd5d4738c05fe56165fcabdecbd43dd247dabe0a",
     "build/frontend/src/pages/AdminSetup.jsx": "1a7e27673d3952c7280b07189e6e2dd3141d65407776944457dc04f4f6cc65a1",
@@ -1101,6 +1101,21 @@
         "admin"
       ],
       "description": "Open the actual Add Cards window for the demo binder. Search, select cards, open variant choices and add them to the in-memory binder."
+    },
+    {
+      "group": "Card windows",
+      "fidelity": "Interactive source component",
+      "layout": "wide",
+      "reviewGroup": "combined",
+      "id": "DS-WINDOW-BINDER-PLANNER",
+      "title": "Binder planner: 3D flipbook, spreads & artwork",
+      "file": "src/components/binder-planner/BinderPlannerView.jsx",
+      "liveWindow": "binder-planner",
+      "roles": [
+        "admin",
+        "guest"
+      ],
+      "description": "Open the real 3D Binder Planner for the demo binder. Flip through pages (Page 1 on right), toggle read-only owned/missing status, and inspect admin editing vs. guest read-only mode."
     },
     {
       "id": "DS-BTN-PRIMARY",
@@ -49185,7 +49200,7 @@
       "file": "components/checklists/VariantPicker.jsx",
       "name": "VariantPicker",
       "id": "SRC-components-checklists-variantpicker",
-      "hash": "3694cc280413a87f2b0e464a5941eddde77f39dca87fd4308543c6140e1cb855",
+      "hash": "f7489a2c6b29949fccf936ea61eba3abb5645423e71210e384c6daafa1f9845f",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -49200,7 +49215,7 @@
           "owner": "VariantPicker",
           "semantic": "Custom variant",
           "identity": "components/checklists/VariantPicker.jsx|VariantPicker|Modal|Custom variant",
-          "fingerprint": "a4f8bb59acb6b3b9518f5da842ed40e23c28b61dbbcba2437bc308cddcb3bce3",
+          "fingerprint": "875ae0982a0d2fbfb88be29fe82ebad0c7d95e0e1e2c108819da26566b5f1697",
           "line": 119,
           "roles": [
             "admin",
@@ -49209,7 +49224,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Custom variant",
-          "sourceLength": 10461,
+          "sourceLength": 10485,
           "truncated": true,
           "id": "EL-002137"
         },
@@ -49218,7 +49233,7 @@
           "owner": "VariantPicker",
           "semantic": "Custom variant",
           "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|Custom variant",
-          "fingerprint": "ccff7997c8c026af1dc555e0d04b835d647d7b92e0d45f3a1a2d1b5c625eecae",
+          "fingerprint": "a99aeb548b3b4680ad118c68efe1ef904d05871c8270234a83b9ac16b0f15947",
           "line": 120,
           "roles": [
             "admin",
@@ -49227,7 +49242,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Custom variant",
-          "sourceLength": 10231,
+          "sourceLength": 10255,
           "truncated": true,
           "id": "EL-002138"
         },
@@ -49676,7 +49691,7 @@
           "owner": "VariantPicker",
           "semantic": "div",
           "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|div",
-          "fingerprint": "6f34dcca8f46cdbe601066103183bc2847cf9b761a2272992da25e07d0161686",
+          "fingerprint": "3343491b79a460c5bd5acdc22bc7d4a9bb563e3b1126199f0fec558c4bd2b8c2",
           "line": 151,
           "roles": [
             "admin",
@@ -49685,7 +49700,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 5482,
+          "sourceLength": 5506,
           "truncated": true,
           "id": "EL-002161"
         },
@@ -49694,7 +49709,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-          "fingerprint": "6b7c8f8ba9c6d43057c3350fc6b41b13d7697888a1f4472fc5b83db57b6df8e3",
+          "fingerprint": "7285b2c3aa6216b887a42dc7374d60dc283a9530c70aa800b3ff75f77da59e41",
           "line": 155,
           "roles": [
             "admin",
@@ -49703,7 +49718,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 5207,
+          "sourceLength": 5231,
           "truncated": true,
           "id": "EL-002162"
         },
@@ -50089,7 +50104,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-          "fingerprint": "7b1a9c1fb51feeee5c2e81f5e941f2b26ef10b3421afec5fd0b758435f86bfa7",
+          "fingerprint": "23e6efc1a151dfa09e378b5ac9ad1d954f028f06dfd80c4201e10f4cbd1f394d",
           "line": 189,
           "roles": [
             "admin",
@@ -50100,7 +50115,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1209,
+          "sourceLength": 1233,
           "truncated": true,
           "id": "EL-002183"
         },

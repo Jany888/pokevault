@@ -7,6 +7,7 @@ import VariantPicker from '../../src/components/checklists/VariantPicker'
 import PublicCardDetails from '../../src/components/checklists/PublicCardDetails'
 import CataloguePicker from '../../src/components/checklists/CataloguePicker'
 import UnifiedCardScanner from '../../src/components/UnifiedCardScanner'
+import BinderPlannerView from '../../src/components/binder-planner/BinderPlannerView'
 import ScanQueue from '../../src/pages/ScanQueue'
 import { card, notifyDemo } from './demo-data.mjs'
 import { setDemoRole } from './demo-context.mjs'
@@ -69,7 +70,9 @@ function DemoWindows() {
   if (example.kind === 'page') return <div className="ref-full-page"><header><b>Interactive page preview · {example.role}</b><div className="ref-role-switch" role="group" aria-label="Page preview role"><button type="button" data-role="admin" aria-pressed={example.role === 'admin'}>Admin view</button><button type="button" data-role="guest" aria-pressed={example.role === 'guest'}>Guest view</button></div><button className="ref-mini-button" onClick={close}>Close page preview ×</button></header><Providers key={example.path} path={example.path}><PagePreview role={example.role} canvasMinHeight={example.canvasMinHeight} /></Providers></div>
   return <div data-reference-live-window={example.kind}>
     <Providers key={`${example.kind}-${example.role}`} path={example.kind === 'scan-queue' ? '/scans/7' : '/'}>
-    {example.role === 'guest'
+    {example.kind === 'binder-planner'
+      ? <div className="fixed inset-0 z-50 flex flex-col bg-bg p-3 sm:p-5"><div className="mb-2 flex items-center justify-between"><b className="text-sm text-text-primary">Binder Planner preview · {example.role}</b><button type="button" className="btn-ghost text-xs" onClick={close}>Close preview ×</button></div><div className="min-h-0 flex-1 overflow-auto"><BinderPlannerView sourceKind="binder" sourceId="1" defaultTitle="Demo Binder" /></div></div>
+      : example.role === 'guest'
       ? <PublicCardDetails key={`${example.kind}-guest`} card={card} onClose={close} />
       : example.kind === 'scan-queue' ? <Routes><Route path="/scans/:jobId" element={<ScanQueue />} /><Route path="*" element={<button className="btn-secondary" onClick={close}>Close batch preview</button>} /></Routes> : example.kind === 'scanner' ? <UnifiedCardScanner isOpen onClose={close} /> : example.kind === 'catalogue' ? <CataloguePicker listId={1} isOpen onClose={close} /> : <VariantPicker key={`${example.kind}-admin`} card={card} listId={1} variantsOnly={example.kind === 'variants'} onShowDetails={() => setExample({ ...example, kind: 'details' })} onClose={close} onAdded={() => {}} />}
     </Providers>

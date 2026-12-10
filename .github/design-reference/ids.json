@@ -12820,13 +12820,13 @@
     {
       "id": "EL-002137",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|Modal|Custom variant",
-      "fingerprint": "a4f8bb59acb6b3b9518f5da842ed40e23c28b61dbbcba2437bc308cddcb3bce3",
+      "fingerprint": "875ae0982a0d2fbfb88be29fe82ebad0c7d95e0e1e2c108819da26566b5f1697",
       "active": true
     },
     {
       "id": "EL-002138",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|Custom variant",
-      "fingerprint": "ccff7997c8c026af1dc555e0d04b835d647d7b92e0d45f3a1a2d1b5c625eecae",
+      "fingerprint": "a99aeb548b3b4680ad118c68efe1ef904d05871c8270234a83b9ac16b0f15947",
       "active": true
     },
     {
@@ -12964,13 +12964,13 @@
     {
       "id": "EL-002161",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|div",
-      "fingerprint": "6f34dcca8f46cdbe601066103183bc2847cf9b761a2272992da25e07d0161686",
+      "fingerprint": "3343491b79a460c5bd5acdc22bc7d4a9bb563e3b1126199f0fec558c4bd2b8c2",
       "active": true
     },
     {
       "id": "EL-002162",
       "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-      "fingerprint": "6b7c8f8ba9c6d43057c3350fc6b41b13d7697888a1f4472fc5b83db57b6df8e3",
+      "fingerprint": "7285b2c3aa6216b887a42dc7374d60dc283a9530c70aa800b3ff75f77da59e41",
       "active": true
     },
     {
@@ -13096,7 +13096,7 @@
     {
       "id": "EL-002183",
       "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-      "fingerprint": "7b1a9c1fb51feeee5c2e81f5e941f2b26ef10b3421afec5fd0b758435f86bfa7",
+      "fingerprint": "23e6efc1a151dfa09e378b5ac9ad1d954f028f06dfd80c4201e10f4cbd1f394d",
       "active": true
     },
     {

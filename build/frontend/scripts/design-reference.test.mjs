@@ -391,3 +391,42 @@ test('role comparison stays on the same canvas, document position, route and nes
     assert.deepEqual(errors, [])
   } finally { await browser.close() }
 })
+
+test('phone viewport: Binder Planner and Add Cards windows render cleanly with uniform +- button sizes', { skip: !executable }, async () => {
+  const browser = await chromium.launch({ executablePath: executable, headless: true })
+  const errors = []
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto(pathToFileURL(output).href)
+    await page.getByRole('button', { name: /Card windows/ }).click()
+    await page.locator('#DS-WINDOW-BINDER-PLANNER').getByRole('button', { name: /Open binder planner window/i }).click()
+    await page.getByTestId('binder-flipbook').waitFor()
+    await page.getByRole('button', { name: /Close preview/ }).click()
+
+    // Open DS-WINDOW-ADD-CARDS on phone, open Variant Picker, include Normal, and verify +- button uniformity
+    await page.locator('#DS-WINDOW-ADD-CARDS').getByRole('button', { name: /Open add cards window/i }).click()
+    const addDialog = page.getByRole('dialog', { name: 'Add Cards', exact: true })
+    await addDialog.getByRole('button', { name: /Eevee:.*variants/ }).click()
+    const variantDialog = page.getByRole('dialog', { name: 'Choose Eevee variants', exact: true })
+    await variantDialog.getByRole('button', { name: 'Include Normal', exact: true }).click()
+    const variantInputs = variantDialog.locator('.quantity-input')
+    await variantInputs.first().waitFor()
+    const count = await variantInputs.count()
+    assert.ok(count >= 2, `expected at least 2 quantity inputs in Variant Picker, got ${count}`)
+    const heights = []
+    for (let i = 0; i < count; i++) {
+      const box = await variantInputs.nth(i).boundingBox()
+      const btns = variantInputs.nth(i).locator('button')
+      const minus = await btns.nth(0).boundingBox()
+      const plus = await btns.nth(1).boundingBox()
+      assert.ok(box && minus && plus)
+      heights.push(box.height)
+      assert.ok(Math.abs(minus.width - plus.width) <= 1, `variant minus/plus width mismatch: ${minus.width} vs ${plus.width}`)
+      assert.ok(Math.abs(minus.height - plus.height) <= 1, `variant minus/plus height mismatch: ${minus.height} vs ${plus.height}`)
+    }
+    assert.ok(Math.abs(heights[0] - heights[1]) <= 1, `Copies vs Owned control height mismatch: ${heights[0]} vs ${heights[1]}`)
+    assert.equal(await page.locator('[data-reference-render-error]').count(), 0)
+    assert.deepEqual(errors, [])
+  } finally { await browser.close() }
+})

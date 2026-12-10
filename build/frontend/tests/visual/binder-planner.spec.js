@@ -56,11 +56,63 @@ async function installBinderPlannerApi(page, { user = { id: 1, username: 'admin'
       return route.fulfill({
         json: {
           list: { id: 1, name: 'My Binder', type: 'binder', is_public: true, is_trade_binder: false, currency: 'EUR' },
-          entries: [],
+          entries: [{
+            id: 101,
+            variant_key: 'normal',
+            variant: 'Normal',
+            required_quantity: 2,
+            owned_quantity: 1,
+            price: 4.5,
+            currency: 'EUR',
+            image_url: '/pokeball.svg',
+            card: { id: 'base1-4_en', name: 'Charizard', number: '4', lang: 'en', images_small: '/pokeball.svg', images_large: '/pokeball.svg' },
+          }],
           currency: 'EUR',
         },
       })
     }
+    if (path === '/api/checklists/catalogue') {
+      return route.fulfill({
+        json: {
+          total: 1,
+          page: 1,
+          page_size: 24,
+          cards: [{
+            id: 'base1-4_en',
+            name: 'Charizard',
+            number: '4',
+            lang: 'en',
+            images_small: '/pokeball.svg',
+            images_large: '/pokeball.svg',
+            inclusion: 'none',
+            variants: [
+              { key: 'normal', name: 'Normal', price: 4.5, currency: 'EUR' },
+              { key: 'holo', name: 'Holo', price: 12.0, currency: 'EUR' },
+            ],
+          }],
+        },
+      })
+    }
+    if (path === '/api/checklists/cards/base1-4_en' || path === '/api/checklists/cards/base1-4_en/variants') {
+      return route.fulfill({
+        json: {
+          id: 'base1-4_en',
+          name: 'Charizard',
+          number: '4',
+          lang: 'en',
+          images_small: '/pokeball.svg',
+          images_large: '/pokeball.svg',
+          variants: [
+            { key: 'normal', name: 'Normal', included: false, price: 4.5, currency: 'EUR', image_url: '/pokeball.svg' },
+            { key: 'holo', name: 'Holo', included: false, price: 12.0, currency: 'EUR', image_url: '/pokeball.svg' },
+          ],
+        },
+      })
+    }
+    if (path === '/api/checklists/collections') return route.fulfill({ json: [] })
+    if (path === '/api/checklists/collections/languages') return route.fulfill({ json: { languages: ['en'] } })
+    if (path === '/api/settings/tcgdex-filter-languages') return route.fulfill({ json: { languages: [{ code: 'en', name: 'English' }] } })
+    if (path === '/api/sets/') return route.fulfill({ json: [] })
     if (path === '/api/binder-planner/sizes') return route.fulfill({ json: { sizes: SIZES } })
     if (path === '/api/binder-planner/sources') {
       return route.fulfill({
@@ -176,4 +228,59 @@ test('Guests see public Binder Planner in read-only mode without editing or expo
   await expect(page.getByRole('button', { name: 'Artwork', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Export Art PDF', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Binder settings', exact: true })).toHaveCount(0)
+})
+
+test('Phone UI: binder cards, Add Cards modal, and Variant Picker have uniform +- button and control sizes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await installBinderPlannerApi(page)
+  await page.goto('/binders/1')
+
+  // 1. Check all QuantityInput controls on the binder card tile (Cart, Copies, Owned)
+  const cardInputs = page.locator('.checklist-card-actions .quantity-input')
+  await expect(cardInputs).toHaveCount(3)
+  const cardHeights = []
+  const cardWidths = []
+  for (let i = 0; i < 3; i++) {
+    const box = await cardInputs.nth(i).boundingBox()
+    const minus = await cardInputs.nth(i).locator('button').nth(0).boundingBox()
+    const plus = await cardInputs.nth(i).locator('button').nth(1).boundingBox()
+    expect(Math.abs(minus.width - plus.width)).toBeLessThanOrEqual(1)
+    expect(Math.abs(minus.height - plus.height)).toBeLessThanOrEqual(1)
+    cardHeights.push(box.height)
+    cardWidths.push(box.width)
+  }
+  expect(Math.max(...cardHeights) - Math.min(...cardHeights)).toBeLessThanOrEqual(1)
+  expect(Math.max(...cardWidths) - Math.min(...cardWidths)).toBeLessThanOrEqual(2)
+
+  // 2. Open "Add Cards" modal on phone and check +- control vs Add to cart / Add button height & width
+  await page.getByRole('button', { name: 'Add Cards', exact: true }).click()
+  const pickerInput = page.locator('.catalogue-card-actions .quantity-input').first()
+  const pickerAddBtn = page.locator('.catalogue-list-actions button').first()
+  await expect(pickerInput).toBeVisible()
+  const pickerBox = await pickerInput.boundingBox()
+  const pickerBtnBox = await pickerAddBtn.boundingBox()
+  const pMinus = await pickerInput.locator('button').nth(0).boundingBox()
+  const pPlus = await pickerInput.locator('button').nth(1).boundingBox()
+  expect(Math.abs(pMinus.width - pPlus.width)).toBeLessThanOrEqual(1)
+  expect(Math.abs(pMinus.height - pPlus.height)).toBeLessThanOrEqual(1)
+  expect(Math.abs(pickerBox.height - pickerBtnBox.height)).toBeLessThanOrEqual(2)
+  expect(Math.abs(pickerBox.width - pickerBtnBox.width)).toBeLessThanOrEqual(2)
+
+  // 3. Open VariantPicker from Add Cards on phone, select Normal, and verify Copies & Owned copies +- controls match
+  await pickerAddBtn.click()
+  await page.getByRole('button', { name: 'Include Normal', exact: true }).click()
+  const vpInputs = page.locator('.variant-picker-quantities .quantity-input')
+  await expect(vpInputs.first()).toBeVisible()
+  const vpCount = await vpInputs.count()
+  expect(vpCount).toBeGreaterThanOrEqual(2)
+  const vpBox0 = await vpInputs.nth(0).boundingBox()
+  const vpBox1 = await vpInputs.nth(1).boundingBox()
+  expect(Math.abs(vpBox0.height - vpBox1.height)).toBeLessThanOrEqual(1)
+  expect(Math.abs(vpBox0.width - vpBox1.width)).toBeLessThanOrEqual(1)
+  for (let i = 0; i < 2; i++) {
+    const m = await vpInputs.nth(i).locator('button').nth(0).boundingBox()
+    const p = await vpInputs.nth(i).locator('button').nth(1).boundingBox()
+    expect(Math.abs(m.width - p.width)).toBeLessThanOrEqual(1)
+    expect(Math.abs(m.height - p.height)).toBeLessThanOrEqual(1)
+  }
 })
