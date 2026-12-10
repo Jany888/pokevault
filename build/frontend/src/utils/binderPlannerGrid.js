@@ -188,26 +188,222 @@ export function previewResizeOverflow(placements, newCols, newRows, newPages) {
 }
 
 /**
- * Compute CSS background-style crop parameters for one tile (tileCol, tileRow)
- * inside a (spanCols x spanRows) artwork placement with zoom & offset (-100..100).
+ * Auto-add an ordered list of cards into an empty binder (no placed cards),
+ * filling non-artwork pockets in reading order (Page 1, Row 0, Col 0 -> ... -> Page N).
  */
-export function artworkTileImageStyle(placement, tileRow, tileCol) {
-  const spanCols = Math.max(1, Number(placement.span_cols || 1))
-  const spanRows = Math.max(1, Number(placement.span_rows || 1))
-  const zoom = Math.max(0.5, Math.min(5, Number(placement.zoom ?? 1)))
-  const offsetX = Number(placement.offset_x ?? 0)
-  const offsetY = Number(placement.offset_y ?? 0)
-  // Full composite is (spanCols * 100%) wide and (spanRows * 100%) tall relative to one pocket cell.
+export function autoAddCardsInOrder(existingPlacements, cards, { cols, rows, pages }) {
+  const existing = existingPlacements || []
+  if (existing.some(item => item.type === 'card')) {
+    return { ok: false, error: 'Binder already has placed cards. Remove all placed cards first to auto-add in order.' }
+  }
+  const occ = buildOccupancyMap(existing, cols, rows, pages)
+  const added = []
+  let cardIdx = 0
+  const list = cards || []
+  for (let page = 1; page <= pages && cardIdx < list.length; page++) {
+    for (let row = 0; row < rows && cardIdx < list.length; row++) {
+      for (let col = 0; col < cols && cardIdx < list.length; col++) {
+        if (occ.has(cellKey(page, row, col))) continue
+        const card = list[cardIdx++]
+        added.push({
+          id: `pl_${Date.now().toString(36)}_${cardIdx}_${Math.random().toString(36).slice(2, 6)}`,
+          type: 'card',
+          page,
+          row,
+          col,
+          span_cols: 1,
+          span_rows: 1,
+          span_spread: false,
+          card_ref: {
+            source_kind: card.source_kind,
+            source_id: card.source_id,
+            item_key: card.item_key,
+            card_id: card.card_id,
+            variant_key: card.variant_key,
+            variant_name: card.variant_name,
+            pokedex_entry_id: card.pokedex_entry_id,
+            is_placeholder: Boolean(card.is_placeholder),
+            name: card.name,
+            number: card.number,
+            image: card.image,
+          },
+        })
+      }
+    }
+  }
   return {
-    position: 'absolute',
-    width: `${spanCols * 100}%`,
-    height: `${spanRows * 100}%`,
-    left: `${-tileCol * 100}%`,
-    top: `${-tileRow * 100}%`,
-    maxWidth: 'none',
-    objectFit: 'cover',
+    ok: true,
+    placements: [...existing, ...added],
+    addedCount: added.length,
+    remainingCount: Math.max(0, list.length - added.length),
+  }
+}
+
+/**
+ * Ripple-shift cards forward ('forward') or backward ('backward') starting from a
+ * placed card up to the nearest empty pocket, skipping over anchored artworks.
+ *
+ * Example (forward on 2nd X in X X X O):
+ *   [X1, X2, X3, O] -> [X1, O, X2, X3]
+ */
+export function shiftCardsFromPlacement(placements, targetPlacementId, direction, { cols, rows, pages }) {
+  const existing = placements || []
+  const target = existing.find(item => item.id === targetPlacementId && item.type === 'card')
+  if (!target) {
+    return { ok: false, error: 'Select a placed card to shift.' }
+  }
+
+  const occ = buildOccupancyMap(existing, cols, rows, pages)
+  // Build ordered sequence of non-artwork single pockets across the book.
+  const sequence = []
+  let startIdx = -1
+  for (let page = 1; page <= pages; page++) {
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const hit = occ.get(cellKey(page, row, col))
+        if (hit && hit.placement.type === 'artwork') continue
+        const cardPlacement = hit?.placement?.type === 'card' ? hit.placement : null
+        const idx = sequence.length
+        if (cardPlacement?.id === targetPlacementId) startIdx = idx
+        sequence.push({ page, row, col, placement: cardPlacement })
+      }
+    }
+  }
+
+  if (startIdx < 0) {
+    return { ok: false, error: 'Selected card was not found in the binder grid.' }
+  }
+
+  const movedById = new Map()
+  if (direction === 'backward') {
+    let emptyIdx = -1
+    for (let i = startIdx - 1; i >= 0; i--) {
+      if (!sequence[i].placement) {
+        emptyIdx = i
+        break
+      }
+    }
+    if (emptyIdx < 0) {
+      return { ok: false, error: 'No empty pocket before this card — unlock/resize binder or remove a card first.' }
+    }
+    for (let k = emptyIdx; k < startIdx; k++) {
+      const movingCard = sequence[k + 1].placement
+      if (movingCard) {
+        movedById.set(movingCard.id, {
+          ...movingCard,
+          page: sequence[k].page,
+          row: sequence[k].row,
+          col: sequence[k].col,
+        })
+      }
+    }
+  } else {
+    let emptyIdx = -1
+    for (let i = startIdx + 1; i < sequence.length; i++) {
+      if (!sequence[i].placement) {
+        emptyIdx = i
+        break
+      }
+    }
+    if (emptyIdx < 0) {
+      return { ok: false, error: 'No empty pocket ahead — unlock/resize binder or remove a card first.' }
+    }
+    for (let k = emptyIdx; k > startIdx; k--) {
+      const movingCard = sequence[k - 1].placement
+      if (movingCard) {
+        movedById.set(movingCard.id, {
+          ...movingCard,
+          page: sequence[k].page,
+          row: sequence[k].row,
+          col: sequence[k].col,
+        })
+      }
+    }
+  }
+
+  const nextPlacements = existing.map(item => movedById.get(item.id) || item)
+  return {
+    ok: true,
+    placements: nextPlacements,
+    movedTarget: movedById.get(targetPlacementId) || target,
+  }
+}
+
+/**
+ * Compute unclipped composite stage, transform wrapper, and natural-aspect image styles
+ * for one tile (tileCol, tileRow) of a (spanCols x spanRows) artwork placement.
+ *
+ * Avoids `object-fit: cover` on `<img>` so zooming out (< 1) or panning reveals the full
+ * unclipped source artwork identically in the modal editor, binder pockets, and 300-DPI PDF.
+ */
+export function artworkTileLayoutStyles(
+  placement,
+  tileRow = 0,
+  tileCol = 0,
+  measuredAspectRatio = null,
+  { fullComposite = false } = {},
+) {
+  const spanCols = Math.max(1, Number(placement?.span_cols || 1))
+  const spanRows = Math.max(1, Number(placement?.span_rows || 1))
+  const zoom = Math.max(0.2, Math.min(5, Number(placement?.zoom ?? 1)))
+  const offsetX = Number(placement?.offset_x ?? 0)
+  const offsetY = Number(placement?.offset_y ?? 0)
+  const boxRatio = (spanCols * 63) / (spanRows * 88)
+  const rawAspect = Number(measuredAspectRatio || placement?.aspect_ratio || 0)
+  const imgRatio = rawAspect > 0.05 ? rawAspect : boxRatio
+
+  const stageStyle = fullComposite
+    ? {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        left: '0%',
+        top: '0%',
+        overflow: 'visible',
+        pointerEvents: 'none',
+      }
+    : {
+        position: 'absolute',
+        width: `${spanCols * 100}%`,
+        height: `${spanRows * 100}%`,
+        left: `${-tileCol * 100}%`,
+        top: `${-tileRow * 100}%`,
+        overflow: 'visible',
+        pointerEvents: 'none',
+      }
+
+  const transformStyle = {
+    position: 'relative',
+    width: '100%',
+    height: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'visible',
     transform: `translate(${offsetX}%, ${offsetY}%) scale(${zoom})`,
     transformOrigin: 'center center',
-    pointerEvents: 'none',
   }
+
+  const imageStyle =
+    imgRatio >= boxRatio
+      ? {
+          width: `${(imgRatio / boxRatio) * 100}%`,
+          height: '100%',
+          maxWidth: 'none',
+          maxHeight: 'none',
+          flexShrink: 0,
+          display: 'block',
+          pointerEvents: 'none',
+        }
+      : {
+          width: '100%',
+          height: `${(boxRatio / imgRatio) * 100}%`,
+          maxWidth: 'none',
+          maxHeight: 'none',
+          flexShrink: 0,
+          display: 'block',
+          pointerEvents: 'none',
+        }
+
+  return { stageStyle, transformStyle, imageStyle }
 }

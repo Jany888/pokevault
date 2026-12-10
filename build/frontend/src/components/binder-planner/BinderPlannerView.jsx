@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -11,9 +14,12 @@ import {
   Lock,
   Maximize2,
   Minimize2,
+  Pencil,
   Settings2,
+  Sparkles,
   Trash2,
   Unlock,
+  Upload,
   X,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -21,18 +27,24 @@ import {
   createBinderPlanner,
   deleteBinderPlanner,
   getApiErrorMessage,
+  getBinderArtworks,
   getBinderPlannerBySource,
   getBinderPlannerResizePreview,
   getBinderPlannerSources,
   updateBinderPlanner,
+  uploadBinderArtwork,
 } from '../../api/client'
 import {
+  autoAddCardsInOrder,
   placeOrSwapPlacement,
+  shiftCardsFromPlacement,
   spreadForPage,
   spreadPages,
   totalSpreads,
 } from '../../utils/binderPlannerGrid'
+import { useConfirmDialog } from '../../contexts/ConfirmDialogContext'
 import { downloadBinderArtworkPdf } from '../../utils/binderArtworkPdf'
+import Checkbox from '../ui/Checkbox'
 import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
 import BinderFlipBook from './BinderFlipBook'
@@ -42,13 +54,17 @@ const COLOR_SWATCHES = ['#1e293b', '#0f172a', '#7f1d1d', '#14532d', '#1e3a8a', '
 
 export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle = 'Binder Planner' }) {
   const queryClient = useQueryClient()
-  const [spreadIndex, setSpreadIndex] = useState(1) // Opens with Page 1 on the right by default
+  const confirmDialog = useConfirmDialog()
+  const [spreadIndex, setSpreadIndex] = useState(0) // Starts closed on front cover; auto-opens after 2s
+  const autoOpenHandledRef = useRef(null)
+  const autoOpenTimerRef = useRef(null)
   const [fullscreen, setFullscreen] = useState(false)
   const [showOwnership, setShowOwnership] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [cardSearch, setCardSearch] = useState('')
   const [sourceFilter, setSourceFilter] = useState('all')
   const [includePlaceholders, setIncludePlaceholders] = useState(false)
+  const [trayLimit, setTrayLimit] = useState(240)
   const [pendingPlacement, setPendingPlacement] = useState(null)
 
   // Modals
@@ -58,7 +74,6 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const [exportOpen, setExportOpen] = useState(false)
   const [exportPaper, setExportPaper] = useState('a4')
   const [exportCutLines, setExportCutLines] = useState(true)
-  const [exportLabels, setExportLabels] = useState(true)
   const [exporting, setExporting] = useState(false)
   const [exportProgress, setExportProgress] = useState(null)
   const exportAbortRef = useRef(null)
@@ -68,11 +83,15 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const [newSizeId, setNewSizeId] = useState('3x3')
   const [newOuterColor, setNewOuterColor] = useState('#1e293b')
   const [newInsideColor, setNewInsideColor] = useState('#0f172a')
+  const [newCoverArtworkId, setNewCoverArtworkId] = useState('')
+  const [newShowCoverTitle, setNewShowCoverTitle] = useState(true)
 
   // Settings form state
   const [editName, setEditName] = useState('')
   const [editOuterColor, setEditOuterColor] = useState('#1e293b')
   const [editInsideColor, setEditInsideColor] = useState('#0f172a')
+  const [editCoverArtworkId, setEditCoverArtworkId] = useState('')
+  const [editShowCoverTitle, setEditShowCoverTitle] = useState(true)
   const [resizeWarning, setResizeWarning] = useState(null)
 
   useEffect(() => {
@@ -97,14 +116,71 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
     enabled: settingsOpen && !readOnly && Boolean(planner),
   })
 
+  const { data: artworks = [] } = useQuery({
+    queryKey: ['binder-planner-artworks'],
+    queryFn: getBinderArtworks,
+    enabled: !readOnly && (!planner || settingsOpen),
+  })
+
+  const uploadCoverMutation = useMutation({
+    mutationFn: uploadBinderArtwork,
+    onSuccess: uploaded => {
+      queryClient.setQueryData(['binder-planner-artworks'], prev => [
+        uploaded,
+        ...(Array.isArray(prev) ? prev.filter(item => item.id !== uploaded.id) : []),
+      ])
+      queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
+      if (planner) {
+        setEditCoverArtworkId(uploaded.id)
+        updateMutation.mutate(
+          { cover_artwork_id: uploaded.id, show_cover_title: editShowCoverTitle },
+          { onSuccess: () => toast.success('Front cover artwork uploaded and applied') },
+        )
+      } else {
+        setNewCoverArtworkId(uploaded.id)
+        toast.success('Cover image uploaded to Artwork Library')
+      }
+    },
+    onError: error => toast.error(getApiErrorMessage(error)),
+  })
+
+  const setSpreadManually = nextOrUpdater => {
+    if (autoOpenTimerRef.current) {
+      window.clearTimeout(autoOpenTimerRef.current)
+      autoOpenTimerRef.current = null
+    }
+    if (planner?.id) autoOpenHandledRef.current = planner.id
+    setSpreadIndex(nextOrUpdater)
+  }
+
   useEffect(() => {
     if (!planner) return
     setEditName(planner.name || defaultTitle)
     setEditOuterColor(planner.outer_color || '#1e293b')
     setEditInsideColor(planner.inside_color || '#0f172a')
+    setEditCoverArtworkId(planner.cover_artwork_id || '')
+    setEditShowCoverTitle(planner.show_cover_title !== false)
     const maxSpread = totalSpreads(planner.pages) - 1
     setSpreadIndex(prev => Math.min(prev, maxSpread))
-  }, [planner?.id, planner?.pages, planner?.name, planner?.outer_color, planner?.inside_color, defaultTitle])
+  }, [planner?.id, planner?.pages, planner?.name, planner?.outer_color, planner?.inside_color, planner?.cover_artwork_id, planner?.show_cover_title, defaultTitle])
+
+  // Start closed on the front cover and auto-flip to Page 1 after 2 seconds (once per loaded binder).
+  useEffect(() => {
+    if (!planner?.id) return undefined
+    if (autoOpenHandledRef.current === planner.id) return undefined
+    setSpreadIndex(0)
+    autoOpenTimerRef.current = window.setTimeout(() => {
+      autoOpenHandledRef.current = planner.id
+      autoOpenTimerRef.current = null
+      setSpreadIndex(prev => (prev === 0 ? 1 : prev))
+    }, 2000)
+    return () => {
+      if (autoOpenTimerRef.current) {
+        window.clearTimeout(autoOpenTimerRef.current)
+        autoOpenTimerRef.current = null
+      }
+    }
+  }, [planner?.id])
 
   // Keyboard navigation (Left/Right arrows, Escape to exit fullscreen)
   useEffect(() => {
@@ -117,8 +193,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       }
       if (artworkModalOpen || settingsOpen || exportOpen) return
       const maxSpread = totalSpreads(planner.pages) - 1
-      if (event.key === 'ArrowRight') setSpreadIndex(prev => Math.min(maxSpread, prev + 1))
-      else if (event.key === 'ArrowLeft') setSpreadIndex(prev => Math.max(0, prev - 1))
+      if (event.key === 'ArrowRight') setSpreadManually(prev => Math.min(maxSpread, prev + 1))
+      else if (event.key === 'ArrowLeft') setSpreadManually(prev => Math.max(0, prev - 1))
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -130,11 +206,14 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       size_id: newSizeId,
       outer_color: newOuterColor,
       inside_color: newInsideColor,
+      cover_artwork_id: newCoverArtworkId || null,
+      show_cover_title: newShowCoverTitle,
       linked_sources: [{ kind: sourceKind, id: String(sourceId) }],
     }),
     onSuccess: created => {
+      autoOpenHandledRef.current = null
       queryClient.setQueryData(queryKey, created)
-      setSpreadIndex(1)
+      setSpreadIndex(0)
       toast.success('Binder planner created')
     },
     onError: error => toast.error(getApiErrorMessage(error)),
@@ -162,17 +241,26 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
 
   const ownershipByKey = useMemo(() => {
     const map = new Map()
-    for (const card of cards) map.set(card.item_key, card)
+    for (const card of cards) {
+      map.set(card.item_key, card)
+      if (card.legacy_item_key && !map.has(card.legacy_item_key)) {
+        map.set(card.legacy_item_key, card)
+      }
+    }
     return map
   }, [cards])
 
   const placedCardKeys = useMemo(() => {
     const set = new Set()
     for (const item of planner?.placements || []) {
-      if (item.type === 'card' && item.card_ref?.item_key) set.add(item.card_ref.item_key)
+      const key = item.type === 'card' ? item.card_ref?.item_key : null
+      if (!key) continue
+      set.add(key)
+      const matched = ownershipByKey.get(key)
+      if (matched?.item_key) set.add(matched.item_key)
     }
     return set
-  }, [planner?.placements])
+  }, [planner?.placements, ownershipByKey])
 
   const hasPokedexSource = useMemo(
     () => (planner?.linked_sources || []).some(src => src.kind === 'pokedex'),
@@ -188,9 +276,14 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
     return Array.from(map.entries())
   }, [cards])
 
+  useEffect(() => {
+    setTrayLimit(240)
+  }, [cardSearch, sourceFilter, includePlaceholders, planner?.id])
+
   const unplacedCards = useMemo(() => {
     const needle = cardSearch.trim().toLowerCase()
     return cards.filter(card => {
+      if (card.is_hidden) return false
       if (placedCardKeys.has(card.item_key)) return false
       if (card.is_placeholder && !includePlaceholders) return false
       if (sourceFilter !== 'all' && `${card.source_kind}:${card.source_id}` !== sourceFilter) return false
@@ -198,10 +291,16 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       return (
         String(card.name || '').toLowerCase().includes(needle) ||
         String(card.number || '').toLowerCase().includes(needle) ||
+        String(card.variant_name || '').toLowerCase().includes(needle) ||
         String(card.source_label || '').toLowerCase().includes(needle)
       )
     })
   }, [cards, placedCardKeys, includePlaceholders, sourceFilter, cardSearch])
+
+  const placedCardCount = useMemo(
+    () => (planner?.placements || []).filter(item => item.type === 'card').length,
+    [planner?.placements],
+  )
 
   const artworkCount = useMemo(
     () => (planner?.placements || []).filter(item => item.type === 'artwork').length,
@@ -210,6 +309,71 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
 
   const commitPlacements = nextPlacements => {
     updateMutation.mutate({ placements: nextPlacements })
+  }
+
+  const handleAutoAdd = () => {
+    if (!planner || readOnly) return
+    const result = autoAddCardsInOrder(planner.placements, unplacedCards, {
+      cols: planner.cols,
+      rows: planner.rows,
+      pages: planner.pages,
+    })
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    if (!result.addedCount) {
+      toast('No unplaced cards available to auto-add')
+      return
+    }
+    setPendingPlacement(null)
+    if (spreadIndex === 0) setSpreadManually(1)
+    updateMutation.mutate(
+      { placements: result.placements },
+      {
+        onSuccess: () => {
+          toast.success(
+            result.remainingCount > 0
+              ? `Auto-added ${result.addedCount} cards in order (${result.remainingCount} remaining in tray)`
+              : `Auto-added ${result.addedCount} card${result.addedCount === 1 ? '' : 's'} in order`,
+          )
+        },
+      },
+    )
+  }
+
+  const handleClearAllCards = async () => {
+    if (!planner || readOnly || !placedCardCount) return
+    const confirmed = await confirmDialog({
+      title: 'Remove all placed cards',
+      message: `Move all ${placedCardCount} placed card${placedCardCount === 1 ? '' : 's'} back to the unplaced tray?${artworkCount ? ' Placed artworks will stay in place.' : ''}`,
+      confirmLabel: 'Remove all cards',
+      destructive: true,
+    })
+    if (!confirmed) return
+    setPendingPlacement(null)
+    const remaining = (planner.placements || []).filter(item => item.type !== 'card')
+    updateMutation.mutate(
+      { placements: remaining },
+      { onSuccess: () => toast.success('Removed all placed cards') },
+    )
+  }
+
+  const handleShiftSelected = direction => {
+    if (!planner || readOnly || !pendingPlacement?.id || pendingPlacement.type !== 'card') return
+    const result = shiftCardsFromPlacement(planner.placements, pendingPlacement.id, direction, {
+      cols: planner.cols,
+      rows: planner.rows,
+      pages: planner.pages,
+    })
+    if (!result.ok) {
+      toast.error(result.error)
+      return
+    }
+    setPendingPlacement(result.movedTarget)
+    const nextSpread = spreadForPage(result.movedTarget.page, planner.pages)
+    if (nextSpread !== spreadIndex) setSpreadManually(nextSpread)
+    commitPlacements(result.placements)
   }
 
   const handlePlaceItem = (incoming, target) => {
@@ -268,13 +432,15 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const handleSlotClick = (target, existingPlacement) => {
     if (readOnly) return
     if (pendingPlacement) {
+      if (existingPlacement && pendingPlacement.id && existingPlacement.id === pendingPlacement.id) {
+        setPendingPlacement(null)
+        return
+      }
       handlePlaceItem(pendingPlacement, target)
       return
     }
     if (existingPlacement) {
-      // Allow tap-to-swap on mobile/touch by selecting an already-placed item.
       setPendingPlacement(existingPlacement)
-      toast('Tap another pocket to move or swap', { duration: 2000 })
     }
   }
 
@@ -358,7 +524,6 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         planner,
         paper: exportPaper,
         cutLines: exportCutLines,
-        slotLabels: exportLabels,
         signal: controller.signal,
         onProgress: setExportProgress,
       })
@@ -429,6 +594,52 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               <input className="input flex-1 font-mono text-xs" value={newInsideColor} onChange={event => setNewInsideColor(event.target.value)} />
             </div>
           </label>
+          <div className="space-y-2 sm:col-span-2">
+            <span className="text-xs text-text-muted">Front cover image (optional)</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Front cover image"
+                className="select min-w-0 flex-1 text-xs"
+                value={newCoverArtworkId}
+                onChange={event => setNewCoverArtworkId(event.target.value)}
+              >
+                <option value="">None (solid color cover)</option>
+                {artworks.map(art => (
+                  <option key={art.id} value={art.id}>{art.name}</option>
+                ))}
+              </select>
+              <label className="btn-secondary cursor-pointer py-1.5 text-xs">
+                <Upload size={13} aria-hidden="true" />
+                {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={event => {
+                    const file = event.target.files?.[0]
+                    if (file) uploadCoverMutation.mutate(file)
+                    event.target.value = ''
+                  }}
+                />
+              </label>
+            </div>
+            {newCoverArtworkId && (
+              <div className="flex items-center gap-3">
+                <img
+                  src={`/api/binder-planner/artworks/${encodeURIComponent(newCoverArtworkId)}/image`}
+                  alt="Selected front cover preview"
+                  className="h-14 w-11 rounded border border-border object-cover"
+                />
+                <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                  <Checkbox
+                    checked={newShowCoverTitle}
+                    onChange={event => setNewShowCoverTitle(event.target.checked)}
+                  />
+                  Show title & pocket count over cover image
+                </label>
+              </div>
+            )}
+          </div>
         </div>
         <button type="button" className="btn-primary w-full" disabled={createMutation.isPending} onClick={() => createMutation.mutate()}>
           {createMutation.isPending ? 'Creating…' : 'Create empty binder planner'}
@@ -464,7 +675,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             className="btn-ghost px-2 py-1.5"
             aria-label="Previous spread"
             disabled={spreadIndex <= 0}
-            onClick={() => setSpreadIndex(prev => Math.max(0, prev - 1))}
+            onClick={() => setSpreadManually(prev => Math.max(0, prev - 1))}
           >
             <ChevronLeft size={16} aria-hidden="true" />
           </button>
@@ -474,7 +685,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             className="btn-ghost px-2 py-1.5"
             aria-label="Next spread"
             disabled={spreadIndex >= maxSpread}
-            onClick={() => setSpreadIndex(prev => Math.min(maxSpread, prev + 1))}
+            onClick={() => setSpreadManually(prev => Math.min(maxSpread, prev + 1))}
           >
             <ChevronRight size={16} aria-hidden="true" />
           </button>
@@ -488,7 +699,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               placeholder="1"
               onChange={event => {
                 const value = Number(event.target.value)
-                if (value >= 1 && value <= planner.pages) setSpreadIndex(spreadForPage(value, planner.pages))
+                if (value >= 1 && value <= planner.pages) setSpreadManually(spreadForPage(value, planner.pages))
               }}
             />
           </label>
@@ -496,8 +707,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
 
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-2.5 py-1.5 text-xs font-medium text-text-secondary">
-            <input
-              type="checkbox"
+            <Checkbox
               checked={showOwnership}
               onChange={event => setShowOwnership(event.target.checked)}
             />
@@ -513,6 +723,27 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               >
                 <Layers size={14} aria-hidden="true" /> Cards ({unplacedCards.length})
               </button>
+              {placedCardCount === 0 ? (
+                <button
+                  type="button"
+                  className="btn-secondary py-1.5 text-xs"
+                  disabled={!unplacedCards.length || updateMutation.isPending}
+                  onClick={handleAutoAdd}
+                  title="Automatically fill the empty binder with cards in order"
+                >
+                  <Sparkles size={14} aria-hidden="true" /> Auto-add
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn-secondary py-1.5 text-xs"
+                  disabled={updateMutation.isPending}
+                  onClick={handleClearAllCards}
+                  title="Remove all placed cards back to the unplaced tray"
+                >
+                  <Trash2 size={14} aria-hidden="true" /> Clear cards
+                </button>
+              )}
               <button
                 type="button"
                 className="btn-secondary py-1.5 text-xs"
@@ -556,22 +787,86 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-red/40 bg-brand-red/10 px-3 py-2 text-xs text-text-primary">
           <span>
             {pendingPlacement.type === 'artwork'
-              ? `Ready to place ${pendingPlacement.span_cols}×${pendingPlacement.span_rows}${pendingPlacement.span_spread ? ' (2-page spread)' : ''} artwork — click a target pocket.`
-              : `Selected "${pendingPlacement.card_ref?.name || 'card'}" — click a pocket to place or swap.`}
+              ? pendingPlacement.id
+                ? `Selected ${pendingPlacement.span_cols}×${pendingPlacement.span_rows} artwork — click a pocket to move, or:`
+                : `Ready to place ${pendingPlacement.span_cols}×${pendingPlacement.span_rows}${pendingPlacement.span_spread ? ' (2-page spread)' : ''} artwork — click a target pocket.`
+              : pendingPlacement.id
+                ? `Selected "${pendingPlacement.card_ref?.name || 'card'}" (Page ${pendingPlacement.page} · R${pendingPlacement.row + 1}C${pendingPlacement.col + 1}) — click a pocket to move/swap, or shift:`
+                : `Selected "${pendingPlacement.card_ref?.name || 'card'}" — click a pocket to place or swap.`}
           </span>
-          <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => setPendingPlacement(null)}>
-            <X size={13} aria-hidden="true" /> Cancel
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {pendingPlacement.id && pendingPlacement.type === 'artwork' && (
+              <>
+                <button
+                  type="button"
+                  className="btn-secondary px-2.5 py-1 text-xs"
+                  onClick={() => {
+                    setEditingArtwork(pendingPlacement)
+                    setArtworkModalOpen(true)
+                  }}
+                >
+                  <Pencil size={13} aria-hidden="true" /> Edit framing
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs text-brand-red hover:bg-brand-red/10"
+                  disabled={updateMutation.isPending}
+                  onClick={() => {
+                    handleRemovePlacement(pendingPlacement.id)
+                    setPendingPlacement(null)
+                  }}
+                >
+                  <Trash2 size={13} aria-hidden="true" /> Remove artwork
+                </button>
+              </>
+            )}
+            {pendingPlacement.id && pendingPlacement.type === 'card' && (
+              <>
+                <button
+                  type="button"
+                  className="btn-secondary px-2.5 py-1 text-xs"
+                  disabled={updateMutation.isPending}
+                  onClick={() => handleShiftSelected('backward')}
+                  title="Shift cards backward into the nearest empty pocket before this slot"
+                >
+                  <ArrowLeft size={13} aria-hidden="true" /> Shift back
+                </button>
+                <button
+                  type="button"
+                  className="btn-secondary px-2.5 py-1 text-xs"
+                  disabled={updateMutation.isPending}
+                  onClick={() => handleShiftSelected('forward')}
+                  title="Shift this card and following cards forward into the next empty pocket"
+                >
+                  Shift forward <ArrowRight size={13} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs text-brand-red hover:bg-brand-red/10"
+                  disabled={updateMutation.isPending}
+                  onClick={() => {
+                    handleRemovePlacement(pendingPlacement.id)
+                    setPendingPlacement(null)
+                  }}
+                >
+                  <Trash2 size={13} aria-hidden="true" /> Remove card
+                </button>
+              </>
+            )}
+            <button type="button" className="btn-ghost px-2 py-1 text-xs" onClick={() => setPendingPlacement(null)}>
+              <X size={13} aria-hidden="true" /> Cancel
+            </button>
+          </div>
         </div>
       )}
 
       {/* Main stage: Flipbook + optional collapsible Card Tray */}
-      <div className={`relative flex min-h-0 flex-1 flex-col gap-3 lg:flex-row ${fullscreen ? 'overflow-hidden' : 'min-h-[520px]'}`}>
-        <div className="flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-border/60 bg-black/25 p-2">
+      <div className={`relative flex min-h-0 flex-col gap-3 lg:flex-row ${fullscreen ? 'flex-1 overflow-hidden' : 'flex-none lg:h-[min(78vh,780px)] lg:max-h-[min(78vh,780px)] lg:overflow-hidden'}`}>
+        <div className={`relative min-w-0 overflow-hidden rounded-xl border border-border/60 bg-black/25 ${fullscreen ? 'min-h-[320px] flex-1' : 'h-[380px] w-full flex-none sm:h-[480px] lg:h-full lg:w-auto lg:flex-1'}`}>
           <BinderFlipBook
             planner={planner}
             spreadIndex={spreadIndex}
-            onChangeSpread={setSpreadIndex}
+            onChangeSpread={setSpreadManually}
             ownershipByKey={ownershipByKey}
             showOwnership={showOwnership}
             readOnly={readOnly}
@@ -587,7 +882,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         {!readOnly && drawerOpen && (
           <aside
             aria-label="Unplaced cards tray"
-            className="flex max-h-64 w-full shrink-0 flex-col gap-2.5 overflow-hidden rounded-xl border border-border bg-bg-card p-3 lg:max-h-none lg:w-80"
+            className="flex max-h-72 w-full shrink-0 flex-col gap-2.5 overflow-hidden rounded-xl border border-border bg-bg-card p-3 lg:h-full lg:max-h-full lg:w-80"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold uppercase tracking-wider text-text-secondary">
@@ -613,8 +908,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             )}
             {hasPokedexSource && (
               <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={includePlaceholders}
                   onChange={event => setIncludePlaceholders(event.target.checked)}
                 />
@@ -622,8 +916,16 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               </label>
             )}
             <p className="text-[11px] text-text-muted">Drag a card onto a pocket, or click a card then click a pocket.</p>
-            <div className="grid flex-1 grid-cols-2 gap-2 overflow-y-auto pr-1 content-start">
-              {unplacedCards.slice(0, 120).map(card => (
+            <div
+              className="grid min-h-0 flex-1 grid-cols-2 gap-2 overflow-y-auto pr-1 content-start"
+              onScroll={event => {
+                const el = event.currentTarget
+                if (unplacedCards.length > trayLimit && el.scrollTop + el.clientHeight >= el.scrollHeight - 240) {
+                  setTrayLimit(prev => Math.min(unplacedCards.length, prev + 240))
+                }
+              }}
+            >
+              {unplacedCards.slice(0, trayLimit).map(card => (
                 <div
                   key={card.item_key}
                   draggable
@@ -657,20 +959,34 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                       src={card.image || '/pokeball.svg'}
                       alt={card.name}
                       loading="lazy"
-                      className={`h-full w-full ${card.is_placeholder ? 'object-contain p-2' : 'object-cover'}`}
+                      className="h-full w-full object-contain"
                     />
                     {showOwnership && (
-                      <span className={`absolute right-1 top-1 rounded-full px-1 py-0.5 text-[8px] font-black text-black ${card.owned ? 'bg-green' : 'bg-yellow'}`}>
-                        {card.owned ? 'In' : 'Missing'}
+                      <span
+                        aria-label={card.owned ? `${card.name} owned` : `${card.name} missing`}
+                        className={`absolute right-1 top-1 inline-flex items-center rounded-full font-black text-black shadow ${
+                          card.owned ? 'bg-green p-0.5' : 'bg-yellow px-1 py-0.5 text-[8px]'
+                        }`}
+                      >
+                        {card.owned ? <Check size={9} strokeWidth={3} aria-hidden="true" /> : 'Missing'}
                       </span>
                     )}
                   </div>
                   <p className="mt-1 truncate text-[10px] font-semibold text-text-primary" title={card.name}>{card.name}</p>
-                  <p className="truncate text-[9px] text-text-muted">
-                    {card.number ? `#${card.number}` : ''}{card.is_placeholder ? ' · Placeholder' : ''}
+                  <p className="truncate text-[9px] text-text-muted" title={[card.number ? `#${card.number}` : '', card.variant_name || ''].filter(Boolean).join(' · ')}>
+                    {[card.number ? `#${card.number}` : '', card.variant_name || '', card.is_placeholder ? 'Placeholder' : ''].filter(Boolean).join(' · ')}
                   </p>
                 </div>
               ))}
+              {unplacedCards.length > trayLimit && (
+                <button
+                  type="button"
+                  className="btn-secondary col-span-2 py-1.5 text-xs"
+                  onClick={() => setTrayLimit(unplacedCards.length)}
+                >
+                  Show all {unplacedCards.length} cards
+                </button>
+              )}
               {!unplacedCards.length && (
                 <p className="col-span-2 py-8 text-center text-xs text-text-muted">No matching unplaced cards.</p>
               )}
@@ -726,13 +1042,69 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 </div>
               </div>
 
+              <div className="space-y-2 sm:col-span-2">
+                <span className="text-xs text-text-muted">Front cover image</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    aria-label="Front cover image"
+                    className="select min-w-0 flex-1 text-xs"
+                    value={editCoverArtworkId}
+                    onChange={event => setEditCoverArtworkId(event.target.value)}
+                  >
+                    <option value="">None (solid color cover)</option>
+                    {artworks.map(art => (
+                      <option key={art.id} value={art.id}>{art.name}</option>
+                    ))}
+                  </select>
+                  <label className="btn-secondary cursor-pointer py-1.5 text-xs">
+                    <Upload size={13} aria-hidden="true" />
+                    {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={event => {
+                        const file = event.target.files?.[0]
+                        if (file) uploadCoverMutation.mutate(file)
+                        event.target.value = ''
+                      }}
+                    />
+                  </label>
+                </div>
+                {editCoverArtworkId && (
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={`/api/binder-planner/artworks/${encodeURIComponent(editCoverArtworkId)}/image`}
+                      alt="Selected front cover preview"
+                      className="h-14 w-11 rounded border border-border object-cover"
+                    />
+                    <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                      <Checkbox
+                        checked={editShowCoverTitle}
+                        onChange={event => setEditShowCoverTitle(event.target.checked)}
+                      />
+                      Show title & pocket count over cover image
+                    </label>
+                  </div>
+                )}
+              </div>
+
               <div className="sm:col-span-2">
                 <button
                   type="button"
                   className="btn-secondary text-xs"
-                  onClick={() => updateMutation.mutate({ name: editName, outer_color: editOuterColor, inside_color: editInsideColor }, { onSuccess: () => toast.success('Binder appearance saved') })}
+                  onClick={() => updateMutation.mutate(
+                    {
+                      name: editName,
+                      outer_color: editOuterColor,
+                      inside_color: editInsideColor,
+                      cover_artwork_id: editCoverArtworkId || null,
+                      show_cover_title: editShowCoverTitle,
+                    },
+                    { onSuccess: () => toast.success('Binder appearance saved') },
+                  )}
                 >
-                  Save title & colors
+                  Save appearance
                 </button>
               </div>
             </div>
@@ -829,15 +1201,13 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                         return (
                           <label
                             key={`${item.kind}:${item.id}`}
-                            className={`flex items-start gap-1.5 rounded-lg p-1 text-xs ${claimed ? 'opacity-50' : 'cursor-pointer hover:bg-bg-card'}`}
+                            className={`flex items-start gap-2 rounded-lg p-1 text-xs ${claimed ? 'opacity-50' : 'cursor-pointer hover:bg-bg-card'}`}
                             title={claimed ? `Already linked to ${item.claimed_by.name}` : item.name}
                           >
-                            <input
-                              type="checkbox"
+                            <Checkbox
                               checked={checked}
                               disabled={claimed || updateMutation.isPending}
                               onChange={() => handleToggleLinkedSource(item.kind, item.id)}
-                              className="mt-0.5"
                             />
                             <span className="min-w-0 truncate text-text-secondary">
                               {item.name}
@@ -886,12 +1256,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               </select>
             </label>
             <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-              <input type="checkbox" checked={exportCutLines} onChange={event => setExportCutLines(event.target.checked)} disabled={exporting} />
-              Draw cut guide borders
-            </label>
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-              <input type="checkbox" checked={exportLabels} onChange={event => setExportLabels(event.target.checked)} disabled={exporting} />
-              Print page & slot labels (e.g. P2 · R1C1)
+              <Checkbox checked={exportCutLines} onChange={event => setExportCutLines(event.target.checked)} disabled={exporting} />
+              Draw rounded card cut guides (63×88 mm)
             </label>
             {exportProgress && (
               <p className="text-xs font-semibold text-text-primary">

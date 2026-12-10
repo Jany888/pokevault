@@ -8,6 +8,8 @@ import {
   getBinderArtworks,
   uploadBinderArtwork,
 } from '../../api/client'
+import { artworkTileLayoutStyles } from '../../utils/binderPlannerGrid'
+import Checkbox from '../ui/Checkbox'
 import Modal from '../ui/Modal'
 
 export default function ArtworkToolModal({
@@ -31,6 +33,7 @@ export default function ArtworkToolModal({
   const [zoom, setZoom] = useState(Number(editingPlacement?.zoom ?? 1))
   const [offsetX, setOffsetX] = useState(Number(editingPlacement?.offset_x ?? 0))
   const [offsetY, setOffsetY] = useState(Number(editingPlacement?.offset_y ?? 0))
+  const [measuredRatio, setMeasuredRatio] = useState(Number(editingPlacement?.aspect_ratio || 0) || null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -41,6 +44,7 @@ export default function ArtworkToolModal({
     setZoom(Number(editingPlacement?.zoom ?? 1))
     setOffsetX(Number(editingPlacement?.offset_x ?? 0))
     setOffsetY(Number(editingPlacement?.offset_y ?? 0))
+    setMeasuredRatio(Number(editingPlacement?.aspect_ratio || 0) || null)
   }, [isOpen, editingPlacement])
 
   const { data: artworks = [], isLoading } = useQuery({
@@ -58,6 +62,10 @@ export default function ArtworkToolModal({
   const uploadMutation = useMutation({
     mutationFn: uploadBinderArtwork,
     onSuccess: created => {
+      queryClient.setQueryData(['binder-planner-artworks'], prev => [
+        created,
+        ...(Array.isArray(prev) ? prev.filter(item => item.id !== created.id) : []),
+      ])
       queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
       setSelectedArtworkId(created.id)
       toast.success('Artwork uploaded to library')
@@ -81,6 +89,37 @@ export default function ArtworkToolModal({
   const effectiveRows = Math.max(1, Math.min(maxRows, spanRows))
 
   const selectedArtwork = artworks.find(item => item.id === selectedArtworkId) || null
+  const knownAspectRatio =
+    (selectedArtwork?.width > 0 && selectedArtwork?.height > 0
+      ? selectedArtwork.width / selectedArtwork.height
+      : null) || measuredRatio || null
+
+  const previewBoxRatio = (effectiveCols * 63) / (effectiveRows * 88)
+  const PREVIEW_MAX_W = 380
+  const PREVIEW_MAX_H = 264
+  const previewW =
+    previewBoxRatio >= PREVIEW_MAX_W / PREVIEW_MAX_H
+      ? PREVIEW_MAX_W
+      : Math.max(64, Math.round(PREVIEW_MAX_H * previewBoxRatio))
+  const previewH =
+    previewBoxRatio >= PREVIEW_MAX_W / PREVIEW_MAX_H
+      ? Math.max(88, Math.round(PREVIEW_MAX_W / previewBoxRatio))
+      : PREVIEW_MAX_H
+
+  const previewLayout = artworkTileLayoutStyles(
+    {
+      span_cols: effectiveCols,
+      span_rows: effectiveRows,
+      zoom,
+      offset_x: offsetX,
+      offset_y: offsetY,
+      aspect_ratio: knownAspectRatio,
+    },
+    0,
+    0,
+    knownAspectRatio,
+    { fullComposite: true },
+  )
 
   const applyPreset = (w, h, spread = false) => {
     setSpanSpread(spread)
@@ -118,6 +157,7 @@ export default function ArtworkToolModal({
       zoom,
       offset_x: offsetX,
       offset_y: offsetY,
+      ...(knownAspectRatio ? { aspect_ratio: Number(knownAspectRatio.toFixed(5)) } : {}),
     })
     onClose()
   }
@@ -201,8 +241,7 @@ export default function ArtworkToolModal({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-text-primary">Card Grid Size</span>
               <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={spanSpread}
                   onChange={event => {
                     const checked = event.target.checked
@@ -256,37 +295,48 @@ export default function ArtworkToolModal({
           {/* Interactive zoom & drag-to-pan preview */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-text-muted">
-              <span className="inline-flex items-center gap-1"><Move size={13} aria-hidden="true" /> Drag preview to pan</span>
+              <span className="inline-flex items-center gap-1"><Move size={13} aria-hidden="true" /> Drag or scroll preview to frame</span>
               <span className="inline-flex items-center gap-1"><ZoomIn size={13} aria-hidden="true" /> {Math.round(zoom * 100)}%</span>
             </div>
             <div className="flex justify-center rounded-xl border border-border bg-black/40 p-3">
               <div
+                data-testid="artwork-crop-preview"
                 onPointerDown={selectedArtwork ? startPan : undefined}
-                className="relative overflow-hidden rounded-lg border border-white/25 bg-black/50 cursor-grab active:cursor-grabbing"
+                onWheel={selectedArtwork ? event => {
+                  event.preventDefault()
+                  const delta = event.deltaY < 0 ? 0.08 : -0.08
+                  setZoom(prev => Math.max(0.2, Math.min(4, Math.round((prev + delta) * 100) / 100)))
+                } : undefined}
+                className="relative overflow-hidden border border-white/30 bg-slate-950 shadow-lg cursor-grab active:cursor-grabbing"
                 style={{
-                  aspectRatio: `${effectiveCols * 63} / ${effectiveRows * 88}`,
-                  width: '100%',
-                  maxWidth: effectiveCols >= effectiveRows ? '380px' : '220px',
-                  maxHeight: '260px',
+                  width: `${previewW}px`,
+                  height: `${previewH}px`,
+                  borderRadius: effectiveCols === 1 && effectiveRows === 1 ? '4.76% / 3.41%' : '10px',
                 }}
               >
                 {selectedArtwork ? (
-                  <img
-                    src={selectedArtwork.image_url}
-                    alt={selectedArtwork.name}
-                    draggable={false}
-                    className="h-full w-full object-cover pointer-events-none"
-                    style={{
-                      transform: `translate(${offsetX}%, ${offsetY}%) scale(${zoom})`,
-                      transformOrigin: 'center center',
-                    }}
-                  />
+                  <div style={previewLayout.stageStyle}>
+                    <div style={previewLayout.transformStyle}>
+                      <img
+                        src={selectedArtwork.image_url}
+                        alt={selectedArtwork.name}
+                        draggable={false}
+                        style={previewLayout.imageStyle}
+                        onLoad={event => {
+                          const img = event.currentTarget
+                          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                            setMeasuredRatio(img.naturalWidth / img.naturalHeight)
+                          }
+                        }}
+                      />
+                    </div>
+                  </div>
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-xs text-text-muted">
                     Select or upload an artwork
                   </div>
                 )}
-                {/* Card tile cut/pocket grid overlay */}
+                {/* Card-shaped tile cut/pocket grid overlay */}
                 <div
                   className="pointer-events-none absolute inset-0 grid"
                   style={{
@@ -295,7 +345,11 @@ export default function ArtworkToolModal({
                   }}
                 >
                   {Array.from({ length: effectiveCols * effectiveRows }).map((_, idx) => (
-                    <div key={idx} className="border border-white/35" />
+                    <div
+                      key={idx}
+                      className="border border-white/40"
+                      style={{ borderRadius: '4.76% / 3.41%' }}
+                    />
                   ))}
                 </div>
               </div>
@@ -306,8 +360,9 @@ export default function ArtworkToolModal({
                 Zoom ({Math.round(zoom * 100)}%)
                 <input
                   type="range"
-                  min="0.8"
-                  max="3"
+                  aria-label="Artwork zoom"
+                  min="0.2"
+                  max="4"
                   step="0.05"
                   value={zoom}
                   onChange={event => setZoom(Number(event.target.value))}
@@ -318,8 +373,9 @@ export default function ArtworkToolModal({
                 Horizontal ({offsetX}%)
                 <input
                   type="range"
-                  min="-60"
-                  max="60"
+                  aria-label="Artwork horizontal offset"
+                  min="-100"
+                  max="100"
                   step="1"
                   value={offsetX}
                   onChange={event => setOffsetX(Number(event.target.value))}
@@ -330,8 +386,9 @@ export default function ArtworkToolModal({
                 Vertical ({offsetY}%)
                 <input
                   type="range"
-                  min="-60"
-                  max="60"
+                  aria-label="Artwork vertical offset"
+                  min="-100"
+                  max="100"
                   step="1"
                   value={offsetY}
                   onChange={event => setOffsetY(Number(event.target.value))}

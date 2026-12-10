@@ -138,6 +138,7 @@ export async function requestDemo(name, args = []) {
     }
     case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
     case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': case 'getBinderArtworks': return []
+    case 'getPokedexBinderMode': return demoState.settings.pokedex_binder_mode || 'per_generation'
     case 'getBinderPlannerSizes': return [
       { id: '2x2', name: '2×2 (160 cards)', cols: 2, rows: 2, pages: 40, capacity: 160, builtin: true },
       { id: '3x3', name: '3×3 (360 cards)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true },

@@ -603,6 +603,7 @@ export const setVariantPrice = (id, body) => api.put(`/checklists/variants/${id}
 
 export const adoptSavedView = token => api.post(`/saved-views/shares/${encodeURIComponent(token)}/adopt`).then(r => r.data)
 
+export const getPokedexBinderMode = () => api.get('/binder-planner/pokedex-mode').then(r => r.data.mode || 'per_generation')
 export const getBinderPlannerSizes = () => api.get('/binder-planner/sizes').then(r => r.data.sizes || [])
 export const createBinderPlannerSize = body => api.post('/binder-planner/sizes', body).then(r => r.data)
 export const deleteBinderPlannerSize = sizeId => api.delete(`/binder-planner/sizes/${encodeURIComponent(sizeId)}`).then(r => r.data)

@@ -174,10 +174,11 @@ test('Binder view shows Card List and Binder Planner tabs, creates empty binder,
   await plannerTab.click()
   await expect(plannerTab).toHaveAttribute('aria-selected', 'true')
 
-  // Create an empty binder planner
+  // Create an empty binder planner (starts closed on Front Cover, then auto-opens after 2s)
   await page.getByRole('button', { name: 'Create empty binder planner', exact: true }).click()
   await expect(page.getByTestId('binder-flipbook')).toBeVisible()
-  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible()
+  await expect(page.getByText('Front Cover', { exact: true })).toBeVisible()
+  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible({ timeout: 5000 })
 
   // Open Cards drawer and place a card into Page 1 Row 1 Col 3
   await page.getByRole('button', { name: /Cards \(2\)/ }).click()
@@ -283,4 +284,627 @@ test('Phone UI: binder cards, Add Cards modal, and Variant Picker have uniform +
     expect(Math.abs(m.width - p.width)).toBeLessThanOrEqual(1)
     expect(Math.abs(m.height - p.height)).toBeLessThanOrEqual(1)
   }
+})
+
+test('Binder Planner: tray scrolls internally while binder stays visible, and mouse drag flips pages', async ({ page }) => {
+  await installBinderPlannerApi(page, {
+    initialPlanner: {
+      id: 'bp_scroll_1',
+      name: 'Scroll & Drag Binder',
+      size_id: '3x3',
+      cols: 3,
+      rows: 3,
+      pages: 40,
+      size_locked: true,
+      outer_color: '#1e293b',
+      inside_color: '#0f172a',
+      linked_sources: [{ kind: 'binder', id: '1' }],
+      placements: [],
+    },
+  })
+  // Override /api/binder-planner/by-source to return 40 cards so the tray must scroll internally
+  await page.route('**/api/binder-planner/by-source**', route => {
+    const manyCards = Array.from({ length: 40 }, (_, i) => ({
+      source_kind: 'binder',
+      source_id: '1',
+      source_label: 'Favorite Binder',
+      item_key: `binder:1:${i + 1}`,
+      card_id: `base1-${i + 1}`,
+      name: `Demo Card ${i + 1}`,
+      number: String(i + 1),
+      image: '/pokeball.svg',
+      owned: i % 2 === 0,
+      owned_quantity: i % 2 === 0 ? 1 : 0,
+    }))
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        planner: {
+          id: 'bp_scroll_1',
+          name: 'Scroll & Drag Binder',
+          size_id: '3x3',
+          cols: 3,
+          rows: 3,
+          pages: 40,
+          size_locked: true,
+          outer_color: '#1e293b',
+          inside_color: '#0f172a',
+          linked_sources: [{ kind: 'binder', id: '1' }],
+          placements: [],
+        },
+        cards: manyCards,
+        sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+        read_only: false,
+      }),
+    })
+  })
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+  const flipbook = page.getByTestId('binder-flipbook')
+  await expect(flipbook).toBeVisible()
+  // Starts closed on Front Cover and auto-opens to Page 1 after 2s
+  await expect(page.getByText('Front Cover', { exact: true })).toBeVisible()
+  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible({ timeout: 5000 })
+
+  // Open the 40-card tray: tray must stay bounded and scroll internally without shifting the flipbook
+  const flipBoxBefore = await flipbook.boundingBox()
+  await page.getByRole('button', { name: /Cards \(40\)/ }).click()
+  const tray = page.getByRole('complementary', { name: 'Unplaced cards tray' })
+  await expect(tray).toBeVisible()
+  const flipBox = await flipbook.boundingBox()
+  const trayBox = await tray.boundingBox()
+  expect(Math.abs(flipBox.y - flipBoxBefore.y)).toBeLessThanOrEqual(4)
+  expect(trayBox.height).toBeLessThanOrEqual(820)
+  const scrollInfo = await tray.locator('.overflow-y-auto').evaluate(el => ({
+    scrollHeight: el.scrollHeight,
+    clientHeight: el.clientHeight,
+  }))
+  expect(scrollInfo.scrollHeight).toBeGreaterThan(scrollInfo.clientHeight)
+
+  // Drag mouse right-to-left on flipbook to flip forward, then left-to-right to flip back
+  await flipbook.scrollIntoViewIfNeeded()
+  const activeFlipBox = await flipbook.boundingBox()
+  const startRight = activeFlipBox.x + activeFlipBox.width * 0.75
+  const startLeft = activeFlipBox.x + activeFlipBox.width * 0.25
+  const cy = activeFlipBox.y + activeFlipBox.height * 0.5
+  await page.mouse.move(startRight, cy)
+  await page.mouse.down()
+  await page.mouse.move(startLeft, cy, { steps: 6 })
+  await page.mouse.up()
+  await expect(page.getByText('Pages 2 – 3 of 40')).toBeVisible()
+
+  await page.mouse.move(startLeft, cy)
+  await page.mouse.down()
+  await page.mouse.move(startRight, cy, { steps: 6 })
+  await page.mouse.up()
+  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible()
+})
+
+test('Collection Binder Planner shows non-hidden variants, hides hidden ones from tray, and keeps placed hidden cards with indicator', async ({ page }) => {
+  await installBinderPlannerApi(page)
+  await page.route('**/api/binder-planner/by-source**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      planner: {
+        id: 'bp_variants_1',
+        name: 'Collection Variants Binder',
+        size_id: '3x3',
+        cols: 3,
+        rows: 3,
+        pages: 40,
+        size_locked: true,
+        outer_color: '#1e293b',
+        inside_color: '#0f172a',
+        linked_sources: [{ kind: 'collection', id: 'sv2_en' }],
+        placements: [
+          {
+            id: 'pl_hidden',
+            type: 'card',
+            page: 1,
+            row: 0,
+            col: 0,
+            span_cols: 1,
+            span_rows: 1,
+            span_spread: false,
+            card_ref: {
+              source_kind: 'collection',
+              source_id: 'sv2_en',
+              item_key: 'collection:sv2_en:sv2-1_en:reverse holo',
+              card_id: 'sv2-1_en',
+              variant_key: 'reverse holo',
+              variant_name: 'Reverse Holo',
+              name: 'Hoppip',
+              number: '1',
+              image: '/pokeball.svg',
+            },
+          },
+          {
+            id: 'pl_legacy',
+            type: 'card',
+            page: 1,
+            row: 0,
+            col: 1,
+            span_cols: 1,
+            span_rows: 1,
+            span_spread: false,
+            card_ref: {
+              source_kind: 'collection',
+              source_id: 'sv2_en',
+              item_key: 'collection:sv2_en:sv2-1_en',
+              card_id: 'sv2-1_en',
+              name: 'Hoppip',
+              number: '1',
+              image: '/pokeball.svg',
+            },
+          },
+        ],
+      },
+      cards: [
+        {
+          source_kind: 'collection',
+          source_id: 'sv2_en',
+          source_label: 'Paldea Evolved (EN)',
+          item_key: 'collection:sv2_en:sv2-1_en:normal',
+          legacy_item_key: 'collection:sv2_en:sv2-1_en',
+          card_id: 'sv2-1_en',
+          variant_key: 'normal',
+          variant_name: 'Normal',
+          is_hidden: false,
+          name: 'Hoppip',
+          number: '1',
+          image: '/pokeball.svg',
+          owned: true,
+          owned_quantity: 1,
+        },
+        {
+          source_kind: 'collection',
+          source_id: 'sv2_en',
+          source_label: 'Paldea Evolved (EN)',
+          item_key: 'collection:sv2_en:sv2-1_en:reverse holo',
+          card_id: 'sv2-1_en',
+          variant_key: 'reverse holo',
+          variant_name: 'Reverse Holo',
+          is_hidden: true,
+          name: 'Hoppip',
+          number: '1',
+          image: '/pokeball.svg',
+          owned: false,
+          owned_quantity: 0,
+        },
+        {
+          source_kind: 'collection',
+          source_id: 'sv2_en',
+          source_label: 'Paldea Evolved (EN)',
+          item_key: 'collection:sv2_en:sv2-1_en:stamped promo',
+          card_id: 'sv2-1_en',
+          variant_key: 'stamped promo',
+          variant_name: 'Stamped Promo',
+          is_custom_variant: true,
+          is_hidden: false,
+          name: 'Hoppip',
+          number: '1',
+          image: '/pokeball.svg',
+          owned: false,
+          owned_quantity: 0,
+        },
+        {
+          source_kind: 'collection',
+          source_id: 'sv2_en',
+          source_label: 'Paldea Evolved (EN)',
+          item_key: 'collection:sv2_en:sv2-2_en:holo',
+          card_id: 'sv2-2_en',
+          variant_key: 'holo',
+          variant_name: 'Holo',
+          is_hidden: true,
+          name: 'Skiploom',
+          number: '2',
+          image: '/pokeball.svg',
+          owned: false,
+          owned_quantity: 0,
+        },
+      ],
+      sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+      read_only: false,
+    }),
+  }))
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+  await expect(page.getByTestId('binder-flipbook')).toBeVisible()
+  // Click front cover to open immediately (cancels the 2s auto-open timer)
+  await page.getByRole('button', { name: /Open Collection Variants Binder front cover/i }).click()
+  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible()
+
+  // Placed hidden variant stays in its slot with subtle Hidden badge
+  await expect(page.locator('[data-slot="1:0:0"]').getByText('Hidden', { exact: true })).toBeVisible()
+  // Only the 1 unplaced non-hidden variant (Stamped Promo) appears in the tray; Normal is matched via legacy_item_key and Skiploom Holo is hidden
+  await expect(page.getByRole('button', { name: /Cards \(1\)/ })).toBeVisible()
+  await page.getByRole('button', { name: /Cards \(1\)/ }).click()
+  const tray = page.getByRole('complementary', { name: 'Unplaced cards tray' })
+  await expect(tray.getByText('#1 · Stamped Promo')).toBeVisible()
+  await expect(tray.getByText('Skiploom')).toHaveCount(0)
+})
+
+test('Pokédex: collapsible generations default collapsed with per-generation Binder Planner switch and National mode support', async ({ page }) => {
+  await installBinderPlannerApi(page)
+  const pokedexPayload = {
+    entries: [
+      { entry_id: 'dex-1', dex_number: 1, display_number: '0001', generation: 1, name_en: 'Bulbasaur', owned_cards: 1, preferred_card_owned: true, artwork_url: '/pokeball.svg', sprite_url: '/pokeball.svg' },
+      { entry_id: 'dex-152', dex_number: 152, display_number: '0152', generation: 2, name_en: 'Chikorita', owned_cards: 0, preferred_card_owned: false, artwork_url: '/pokeball.svg', sprite_url: '/pokeball.svg' },
+    ],
+    total: 2,
+    owned: 1,
+    missing: 1,
+    missing_preferred: 0,
+  }
+  await page.route('**/api/pokedex**', route => {
+    const url = new URL(route.request().url())
+    if (url.pathname.endsWith('/languages')) {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ languages: [{ code: 'en', label: 'English' }], default_language: 'en' }) })
+    }
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(pokedexPayload) })
+  })
+  await page.route('**/api/binder-planner/pokedex-mode', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ mode: 'per_generation' }),
+  }))
+
+  await page.goto('/pokedex')
+  // Generations start collapsed by default (Bulbasaur tile hidden until Kanto is expanded)
+  const kantoHeader = page.getByRole('button', { name: /Kanto Gen 1/i })
+  await expect(kantoHeader).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByText('Bulbasaur')).toHaveCount(0)
+
+  // Clicking Binder Planner next to Kanto expands Kanto and shows its inline Binder Planner
+  const kantoTabs = page.getByRole('tablist', { name: 'Gen 1 Kanto view' })
+  await kantoTabs.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+  await expect(kantoHeader).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Create empty binder planner', exact: true })).toBeVisible()
+
+  // Switching to Pokémon tab shows Bulbasaur inside Kanto
+  await kantoTabs.getByRole('tab', { name: 'Pokémon', exact: true }).click()
+  await expect(page.getByText('Bulbasaur')).toBeVisible()
+})
+
+test('Binder Planner: 68x97mm pocket centers 63x88mm card, removes In text, shows >120 special cards, uniform checkboxes, and loads artworks', async ({ page }) => {
+  await installBinderPlannerApi(page)
+  const samplePngBase64 = 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAADklEQVQI12NgYGBgYAAAAAUAAf8X0XEAAAAASUVORK5CYII='
+
+  await page.route('**/api/binder-planner/artworks/art_demo_1/image**', route => route.fulfill({
+    status: 200,
+    contentType: 'image/png',
+    body: Buffer.from(samplePngBase64, 'base64'),
+  }))
+  await page.route('**/api/binder-planner/artworks', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      artworks: [{ id: 'art_demo_1', name: 'Charizard Cover Art', image_url: '/api/binder-planner/artworks/art_demo_1/image' }],
+    }),
+  }))
+  await page.route('**/api/binder-planner/sources**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      collections: [
+        { kind: 'collection', id: 'sv1_en', name: 'Scarlet & Violet — Very Long Special Edition Expansion Name (EN)', claimed_by: null },
+        { kind: 'collection', id: 'sv2_en', name: 'SV2', claimed_by: null },
+      ],
+      binders: [{ kind: 'binder', id: '1', name: 'Main Trade & Showcase Collection Binder With Long Title', claimed_by: null }],
+      pokedex: [{ kind: 'pokedex', id: 'gen:1', name: 'Gen 1 · Kanto', claimed_by: null }],
+    }),
+  }))
+  await page.route('**/api/binder-planner/by-source**', route => {
+    // 180 cards including special cards beyond index 120 (#223 SIR and #TG01)
+    const allCards = Array.from({ length: 180 }, (_, idx) => ({
+      source_kind: 'collection',
+      source_id: 'sv3_en',
+      source_label: 'Obsidian Flames (EN)',
+      item_key: `collection:sv3_en:sv3-${idx + 1}:normal`,
+      card_id: `sv3-${idx + 1}`,
+      variant_key: 'normal',
+      variant_name: idx === 178 ? 'Special Illustration Rare' : idx === 179 ? 'Trainer Gallery' : 'Normal',
+      is_hidden: false,
+      name: idx === 178 ? 'Charizard ex SIR' : idx === 179 ? 'Eevee TG' : `Set Card ${idx + 1}`,
+      number: idx === 178 ? '223' : idx === 179 ? 'TG01' : String(idx + 1),
+      image: '/pokeball.svg',
+      owned: true,
+      owned_quantity: 1,
+    }))
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        planner: {
+          id: 'bp_geom_1',
+          name: 'Geometry & Art Binder',
+          size_id: '3x3',
+          cols: 3,
+          rows: 3,
+          pages: 40,
+          size_locked: true,
+          outer_color: '#1e293b',
+          inside_color: '#0f172a',
+          cover_artwork_id: 'art_demo_1',
+          show_cover_title: true,
+          linked_sources: [{ kind: 'binder', id: '1' }],
+          placements: [
+            {
+              id: 'pl_card_1',
+              type: 'card',
+              page: 1,
+              row: 0,
+              col: 0,
+              span_cols: 1,
+              span_rows: 1,
+              span_spread: false,
+              card_ref: {
+                source_kind: 'collection',
+                source_id: 'sv3_en',
+                item_key: 'collection:sv3_en:sv3-1:normal',
+                card_id: 'sv3-1',
+                variant_key: 'normal',
+                variant_name: 'Normal',
+                name: 'Set Card 1',
+                number: '1',
+                image: '/pokeball.svg',
+              },
+            },
+            {
+              id: 'pl_art_1',
+              type: 'artwork',
+              artwork_id: 'art_demo_1',
+              page: 1,
+              row: 0,
+              col: 1,
+              span_cols: 1,
+              span_rows: 1,
+              span_spread: false,
+              zoom: 1,
+              offset_x: 0,
+              offset_y: 0,
+            },
+          ],
+        },
+        cards: allCards,
+        sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+        read_only: false,
+      }),
+    })
+  })
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+
+  // 1. Front cover artwork loads cleanly before opening
+  const coverImg = page.locator('img[alt="Geometry & Art Binder front cover"]')
+  await expect(coverImg).toBeVisible()
+  expect(await coverImg.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+
+  // Open cover immediately
+  await page.getByRole('button', { name: /Open Geometry & Art Binder front cover/i }).click()
+  await expect(page.getByText('Inside Cover | Page 1 of 40')).toBeVisible()
+
+  // 2. Placed artwork inside pocket loads cleanly
+  const slotArtImg = page.locator('[data-slot="1:0:1"] img[alt="Binder artwork"]')
+  await expect(slotArtImg).toBeVisible()
+  expect(await slotArtImg.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+
+  // 3. Pocket is 68:97 and card inside is 63:88 of inner pocket centered horizontally & vertically (same frame)
+  const { pocketBox, innerWidth, innerHeight, cardBox } = await page.locator('[data-slot="1:0:0"]').evaluate(pocketEl => {
+    const cardEl = pocketEl.querySelector('[data-pocket-card]')
+    const p = pocketEl.getBoundingClientRect()
+    const c = cardEl.getBoundingClientRect()
+    return {
+      pocketBox: { x: p.x, y: p.y, width: p.width, height: p.height },
+      innerWidth: pocketEl.clientWidth,
+      innerHeight: pocketEl.clientHeight,
+      cardBox: { x: c.x, y: c.y, width: c.width, height: c.height },
+    }
+  })
+  expect(Math.abs(pocketBox.width / pocketBox.height - 68 / 97)).toBeLessThan(0.025)
+  expect(Math.abs(cardBox.width / innerWidth - 63 / 68)).toBeLessThan(0.025)
+  expect(Math.abs(cardBox.height / innerHeight - 88 / 97)).toBeLessThan(0.025)
+  const leftMargin = cardBox.x - pocketBox.x
+  const rightMargin = (pocketBox.x + pocketBox.width) - (cardBox.x + cardBox.width)
+  const topMargin = cardBox.y - pocketBox.y
+  const bottomMargin = (pocketBox.y + pocketBox.height) - (cardBox.y + cardBox.height)
+  expect(Math.abs(leftMargin - rightMargin)).toBeLessThanOrEqual(1.5)
+  expect(Math.abs(topMargin - bottomMargin)).toBeLessThanOrEqual(1.5)
+
+  // 4. Show owned / missing displays checkmark without "In" text
+  await page.getByLabel('Show owned / missing', { exact: true }).check()
+  const ownedBadge = page.getByLabel('Set Card 1 owned', { exact: true })
+  await expect(ownedBadge).toBeVisible()
+  expect((await ownedBadge.textContent()).trim()).toBe('')
+
+  // 5. Special cards past index 120 (#223 SIR and #TG01) are visible in the Unplaced Cards tray
+  await page.getByRole('button', { name: /Cards \(179\)/ }).click()
+  const tray = page.getByRole('complementary', { name: 'Unplaced cards tray' })
+  await expect(tray.getByText('Charizard ex SIR')).toBeVisible()
+  await expect(tray.getByText('#TG01 · Trainer Gallery')).toBeVisible()
+
+  // 6. Checkboxes in Linked & Merged Sources all have identical width & height regardless of label length
+  await page.getByRole('button', { name: 'Binder settings', exact: true }).click()
+  const sourceCheckboxes = page.getByRole('dialog', { name: 'Binder Planner Settings' }).locator('input[type="checkbox"]')
+  const cbCount = await sourceCheckboxes.count()
+  expect(cbCount).toBeGreaterThanOrEqual(4)
+  const firstCb = await sourceCheckboxes.nth(0).boundingBox()
+  for (let i = 1; i < cbCount; i++) {
+    const box = await sourceCheckboxes.nth(i).boundingBox()
+    expect(Math.abs(box.width - firstCb.width)).toBeLessThanOrEqual(1)
+    expect(Math.abs(box.height - firstCb.height)).toBeLessThanOrEqual(1)
+  }
+})
+
+test('Binder Planner: Auto-add fills empty binder in order, Shift turns X X X O into X O X X, and Clear cards / Remove card work', async ({ page }) => {
+  let currentPlanner = {
+    id: 'bp_autoadd_1',
+    name: 'Auto-Add & Shift Binder',
+    size_id: '3x3',
+    cols: 3,
+    rows: 3,
+    pages: 40,
+    size_locked: true,
+    outer_color: '#1e293b',
+    inside_color: '#0f172a',
+    linked_sources: [{ kind: 'binder', id: '1' }],
+    placements: [],
+  }
+  const threeCards = [
+    { source_kind: 'binder', source_id: '1', source_label: 'Binder', item_key: 'binder:1:1', card_id: 'base1-1', name: 'Bulbasaur', number: '1', image: '/pokeball.svg', owned: true, owned_quantity: 1 },
+    { source_kind: 'binder', source_id: '1', source_label: 'Binder', item_key: 'binder:1:2', card_id: 'base1-2', name: 'Ivysaur', number: '2', image: '/pokeball.svg', owned: true, owned_quantity: 1 },
+    { source_kind: 'binder', source_id: '1', source_label: 'Binder', item_key: 'binder:1:3', card_id: 'base1-3', name: 'Venusaur', number: '3', image: '/pokeball.svg', owned: false, owned_quantity: 0 },
+  ]
+  await installBinderPlannerApi(page, { initialPlanner: currentPlanner })
+  await page.route('**/api/binder-planner/by-source**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      planner: currentPlanner,
+      cards: threeCards,
+      sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+      read_only: false,
+    }),
+  }))
+  await page.route('**/api/binder-planner/planners/bp_autoadd_1', route => {
+    const body = route.request().postDataJSON() || {}
+    if (Array.isArray(body.placements)) currentPlanner = { ...currentPlanner, placements: body.placements }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        planner: currentPlanner,
+        cards: threeCards,
+        sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+        read_only: false,
+      }),
+    })
+  })
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+
+  // 1. Empty binder offers Auto-add; clicking it places Bulbasaur, Ivysaur, Venusaur into 1:0:0, 1:0:1, 1:0:2 (X X X O)
+  await page.getByRole('button', { name: 'Auto-add', exact: true }).click()
+  await expect(page.locator('[data-slot="1:0:0"] img[alt="Bulbasaur"]')).toBeVisible()
+  await expect(page.locator('[data-slot="1:0:1"] img[alt="Ivysaur"]')).toBeVisible()
+  await expect(page.locator('[data-slot="1:0:2"] img[alt="Venusaur"]')).toBeVisible()
+  await expect(page.locator('[data-slot="1:1:0"] img')).toHaveCount(0)
+  // Auto-add is no longer shown when binder is not empty; Clear cards is shown instead
+  await expect(page.getByRole('button', { name: 'Auto-add', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Clear cards', exact: true })).toBeVisible()
+
+  // 2. Click second X (Ivysaur at 1:0:1) and click "Shift forward" -> becomes X O X X (1:0:0=Bulbasaur, 1:0:1=empty, 1:0:2=Ivysaur, 1:1:0=Venusaur)
+  await page.locator('[data-slot="1:0:1"]').click()
+  await page.getByRole('button', { name: 'Shift forward', exact: true }).click()
+  await expect(page.locator('[data-slot="1:0:0"] img[alt="Bulbasaur"]')).toBeVisible()
+  await expect(page.locator('[data-slot="1:0:1"] img')).toHaveCount(0)
+  await expect(page.locator('[data-slot="1:0:2"] img[alt="Ivysaur"]')).toBeVisible()
+  await expect(page.locator('[data-slot="1:1:0"] img[alt="Venusaur"]')).toBeVisible()
+
+  // 3. One-by-one removal from selected card action bar removes Ivysaur
+  await page.getByRole('button', { name: 'Remove card', exact: true }).click()
+  await expect(page.locator('[data-slot="1:0:2"] img')).toHaveCount(0)
+
+  // 4. Clear cards returns all remaining placed cards to tray and re-enables Auto-add
+  await page.getByRole('button', { name: 'Clear cards', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Remove all placed cards', exact: true }).getByRole('button', { name: 'Remove all cards', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Cards \(3\)/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Auto-add', exact: true })).toBeVisible()
+})
+
+test('Artwork Tool: zooming out/in adjusts unclipped crop, shapes artwork like a card, and Export PDF has no bottom-left label', async ({ page }) => {
+  let currentPlanner = {
+    id: 'bp_artcrop_1',
+    name: 'Artwork Crop Binder',
+    size_id: '3x3',
+    cols: 3,
+    rows: 3,
+    pages: 40,
+    size_locked: true,
+    outer_color: '#1e293b',
+    inside_color: '#0f172a',
+    linked_sources: [{ kind: 'binder', id: '1' }],
+    placements: [],
+  }
+  const wideSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160"><rect width="320" height="160" fill="#2563eb"/></svg>'
+  await installBinderPlannerApi(page, { initialPlanner: currentPlanner })
+  await page.route('**/api/binder-planner/artworks/art_wide_1/image**', route => route.fulfill({
+    status: 200,
+    contentType: 'image/svg+xml',
+    body: wideSvg,
+  }))
+  await page.route('**/api/binder-planner/artworks', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      artworks: [{ id: 'art_wide_1', name: 'Wide Panorama', width: 320, height: 160, image_url: '/api/binder-planner/artworks/art_wide_1/image' }],
+    }),
+  }))
+  await page.route('**/api/binder-planner/by-source**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      planner: currentPlanner,
+      cards: [],
+      sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+      read_only: false,
+    }),
+  }))
+  await page.route('**/api/binder-planner/planners/bp_artcrop_1', route => {
+    const body = route.request().postDataJSON() || {}
+    if (Array.isArray(body.placements)) currentPlanner = { ...currentPlanner, placements: body.placements }
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        planner: currentPlanner,
+        cards: [],
+        sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+        read_only: false,
+      }),
+    })
+  })
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+  await page.getByRole('button', { name: /Open Artwork Crop Binder front cover/i }).click()
+
+  // Open Artwork modal: preview frame must have 63:88 card shape with rounded card corners
+  await page.getByRole('button', { name: 'Artwork', exact: true }).click()
+  const preview = page.getByTestId('artwork-crop-preview')
+  await expect(preview).toBeVisible()
+  const previewBox = await preview.boundingBox()
+  expect(Math.abs(previewBox.width / previewBox.height - 63 / 88)).toBeLessThan(0.02)
+  const borderRadius = await preview.evaluate(el => getComputedStyle(el).borderTopLeftRadius)
+  expect(parseFloat(borderRadius)).toBeGreaterThan(4)
+
+  // Measure unclipped image width at zoom=1 vs zoom=0.4: zooming out shrinks rendered width smoothly without object-cover clipping
+  const imgInPreview = preview.locator('img')
+  const widthAt100 = (await imgInPreview.boundingBox()).width
+  expect(widthAt100).toBeGreaterThan(previewBox.width * 2.5) // Wide 2:1 image unclipped inside 63:88 frame
+  await page.getByLabel('Artwork zoom', { exact: true }).fill('0.4')
+  const widthAt40 = (await imgInPreview.boundingBox()).width
+  expect(Math.abs(widthAt40 / widthAt100 - 0.4)).toBeLessThan(0.05)
+
+  // Place into Page 1 Row 1 Col 1 and verify placed pocket artwork preserves zoom=0.4 and rounded card shape
+  await page.getByRole('button', { name: 'Select & place in binder', exact: true }).click()
+  await page.locator('[data-slot="1:0:0"]').click()
+  const placedCardFrame = page.locator('[data-slot="1:0:0"] [data-pocket-artwork]')
+  await expect(placedCardFrame).toBeVisible()
+  const placedRadius = await placedCardFrame.evaluate(el => getComputedStyle(el).borderTopLeftRadius)
+  expect(parseFloat(placedRadius)).toBeGreaterThan(1.5)
+  const appliedTransform = await placedCardFrame.evaluate(el => el.firstElementChild.firstElementChild.style.transform)
+  expect(appliedTransform).toContain('scale(0.4)')
+
+  // Open Export Art PDF modal: verify slot/page bottom-left label option is completely gone
+  await page.getByRole('button', { name: 'Export Art PDF', exact: true }).click()
+  const exportDialog = page.getByRole('dialog', { name: 'Export Artwork Cards PDF', exact: true })
+  await expect(exportDialog).toBeVisible()
+  await expect(exportDialog.getByText(/slot labels/i)).toHaveCount(0)
 })
