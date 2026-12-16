@@ -9,7 +9,9 @@ from sqlalchemy.orm import sessionmaker
 
 from database import Base
 from models import Binder, Card, CardVariant, ChecklistEntry, Set, Setting, User, UserSetting
+from models import Binder, Card, CardVariant, ChecklistEntry, Set, Setting, User, UserSetting
 from services import binder_planner as service
+from services.collection_hidden_cards import hidden_key
 from services.collection_hidden_cards import hidden_key
 from services.sqlite_database import create_sqlite_engine, initialize_schema
 

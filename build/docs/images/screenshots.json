@@ -3,6 +3,7 @@
   "sourceHash": "ad1987feaea214515ac4f4cef82d4fbf364a09d5cd158780cb453844b42beb21",
   "specHash": "207958b34d2d1758bd7028f8994df0d41dfec9813eb2b42f1fa88154a64fedf7",
   "renderer": "158.0.8127.108",
+  "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
   "data": "offline demo fixtures",
@@ -23,7 +24,7 @@
       "width": 1440,
       "height": 820,
       "fullPage": false,
-      "sha256": "e43db0592ac6a98226d4bfbf74efcb41e97b1e532fac9db0fe1bdab7eaca7d36"
+      "sha256": "9eb6bd8e15b2ac8f799822bd74708aa3914516cb9f5a02e094bf1c20b9c7659d"
     },
     {
       "file": "settings.png",
@@ -32,6 +33,7 @@
       "width": 1440,
       "height": 1040,
       "fullPage": false,
+      "sha256": "c91ce4a4d5eeb7231ead13ad0da2e30923f41cbe4c3ede29dba45945b43cc0bc"
       "sha256": "c91ce4a4d5eeb7231ead13ad0da2e30923f41cbe4c3ede29dba45945b43cc0bc"
     }
   ]
