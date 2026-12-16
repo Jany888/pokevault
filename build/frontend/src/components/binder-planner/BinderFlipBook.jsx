@@ -47,7 +47,8 @@ function PocketPage({
             const isArtwork = placement?.type === 'artwork'
             const isAnchor = isArtwork && entry.tileRow === 0 && entry.tileCol === 0
             const ownedInfo = isCard ? ownershipByKey.get(placement.card_ref?.item_key) : null
-            const isOwned = Boolean(ownedInfo?.owned)
+            const isPlaceholder = Boolean(ownedInfo ? ownedInfo.is_placeholder : placement?.card_ref?.is_placeholder)
+            const isOwned = !isPlaceholder && Boolean(ownedInfo?.owned)
             const isHiddenVariant = Boolean(ownedInfo?.is_hidden)
             const displayVariantName = ownedInfo?.variant_name || placement?.card_ref?.variant_name || null
             const isDropHighlight = hoverCell === key
@@ -108,12 +109,12 @@ function PocketPage({
                           decoding="async"
                           className={[
                             'h-full w-full object-contain transition-opacity',
-                            placement.card_ref?.is_placeholder ? 'bg-black/40 p-2' : '',
+                            isPlaceholder ? 'bg-black/40 p-2' : '',
                             showOwnership && !isOwned ? 'opacity-45 grayscale-[35%]' : '',
                             isHiddenVariant ? 'opacity-75' : '',
                           ].filter(Boolean).join(' ')}
                         />
-                        {placement.card_ref?.is_placeholder && (
+                        {isPlaceholder && (
                           <span className="pointer-events-none absolute inset-x-1 bottom-1 truncate rounded bg-black/75 px-1 py-0.5 text-center text-[9px] font-semibold text-white">
                             {placement.card_ref.name}
                           </span>

@@ -1,5 +1,5 @@
 {
-  "next": 7369,
+  "next": 7526,
   "entries": [
     {
       "id": "EL-000001",
@@ -42196,25 +42196,25 @@
     {
       "id": "EL-007033",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|Page ×",
-      "fingerprint": "e7ed113a7c9fe835141f0f31e780bd8fbfaac53fb78c75c2f11fe5049290a9d1",
+      "fingerprint": "206a97a6e36bd25a0241a1a1089a7423618db0b611012ca8af1918787da84c1e",
       "active": true
     },
     {
       "id": "EL-007034",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|div",
-      "fingerprint": "ab3a94c0090e556e244b85dc746478833dba497f25e99fead54781636a955c64",
+      "fingerprint": "8404a7f39258feca00dcb8374f61a6d79eae62dd3871ea02de4a6198c5b88b4c",
       "active": true
     },
     {
       "id": "EL-007035",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "804c16a62c9a7baae044c71d5aa202444830a61dac0c2edf3841e13aaff4b991",
+      "fingerprint": "71222aa4da7bb96b50913f07c4934eb521cff55c592cb1214a684616066c74b8",
       "active": true
     },
     {
       "id": "EL-007036",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
-      "fingerprint": "fe026962ebc698b246f5d25067f25287f7500a5417f2619ae76b9d91200a99e9",
+      "fingerprint": "85e2860cddef26d65b42967d67dfbe75130f8f257e1df7f1e436807310f6df63",
       "active": true
     },
     {
@@ -42244,7 +42244,7 @@
     {
       "id": "EL-007041",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "ae89fce8174e9960456e2c2eaaf451b5e8e96b786e22904cc4ca230ae6c52716",
+      "fingerprint": "e9dd6c7da1de83f071034e8fd0139c830b275a87d7da2623db0968136f2ea017",
       "active": true
     },
     {
@@ -42616,7 +42616,7 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "173b0dc0b4c8f3074283aaf1a9b5bffc079b1db283cff0f884b15ad9e0facf24",
+      "fingerprint": "ff0f69d189ed6e6bc410454a50c16267dc9f33ac709f24bd2356bd6ea38e66ff",
       "active": true
     },
     {
@@ -42796,7 +42796,7 @@
     {
       "id": "EL-007133",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "5fce384dde528b8c652187a00442b022b17ddc795969faab80e8f93fcbcbcf3d",
+      "fingerprint": "47de00519b926be8c18b1389d013c389fc5a309ef342d683bd7a1fb55bc8be9a",
       "active": true
     },
     {
@@ -42814,7 +42814,7 @@
     {
       "id": "EL-007136",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|aside|aria-label:Unplaced cards tray",
-      "fingerprint": "a778f4dba0fd69bd16b4fe8cc86de590e54aa03ab1166582227e3318c9b416e9",
+      "fingerprint": "fbae405f0850a75ed10bb2d7667e23c44dcac38cc64c8b699f0a849bd5eecb2e",
       "active": true
     },
     {
@@ -42886,19 +42886,19 @@
     {
       "id": "EL-007148",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "2cb7902f5122a62c2b07b6d058c6b82ca787f81a14d3bdc3cd31baf6355aecfc",
+      "fingerprint": "335aca48dde7d409e3088b51a7f88d97da42fdef51cb484f053ced3f73bedf13",
       "active": true
     },
     {
       "id": "EL-007149",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-      "fingerprint": "3a45e6a879971fca6de944ff437f14c5e954c0900d51626b5ded19f30e380787",
+      "fingerprint": "f3ae384306d446014ed0905001de1b253979041e1e79eb273c97813820faeb2f",
       "active": true
     },
     {
       "id": "EL-007150",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-      "fingerprint": "0036f4d46dcabba6ec3651ed9ab40067ed855cc7b36fd9fba9db508734d07f38",
+      "fingerprint": "fea503ca876681fdc3feefa4cd40d65d5134def7373e8a3408ebc4009341f099",
       "active": true
     },
     {
@@ -42910,7 +42910,7 @@
     {
       "id": "EL-007152",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|span|span",
-      "fingerprint": "81e15463689ec07f8c3b3501bcbad9e014aaae7eee5da2f7d203795373a3f6cd",
+      "fingerprint": "0a0f17e06559d525e4c30fe9787d962efe096057b2bbaa47f9790d8b0fe361b8",
       "active": true
     },
     {
@@ -43990,7 +43990,7 @@
     {
       "id": "EL-007332",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "d6a9b84b1a5bc93538f20665874ffb9c19edaccd802fd0da2beea78cc3139576",
+      "fingerprint": "f0c975769c0950fd40aa82bfe7ec41d0b56786fcafd3d01754d49a2ab318b78a",
       "active": true
     },
     {
@@ -44207,6 +44207,948 @@
       "id": "EL-007368",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Draw rounded card cut guides (63×88 mm)",
       "fingerprint": "7fc2f6a2fbd471656476190c963e354bcda0746195c2397f7c93e46ea3cdbaad",
+      "active": true
+    },
+    {
+      "id": "EL-007369",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
+      "fingerprint": "4d02e0e86b4ba0f1cefd5d48a9b558026e03ba377d4ee46841b9255d684e33c0",
+      "active": true
+    },
+    {
+      "id": "EL-007370",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
+      "fingerprint": "a4b2a6e99fce8e5cfa26637bcba3c2d9a277bbf3ed0211e894a13d52f7f11a45",
+      "active": true
+    },
+    {
+      "id": "EL-007371",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
+      "fingerprint": "94d5a80c5778fbff8327bcfdd24e630a3dd888054d64515c80922ddb144b1f2e",
+      "active": true
+    },
+    {
+      "id": "EL-007372",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
+      "fingerprint": "ab1823d378c12229735aba10ec528286a35cfa7ffa68c405d486f190c3d26d59",
+      "active": true
+    },
+    {
+      "id": "EL-007373",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|%",
+      "fingerprint": "68ca53ba3031c32c4ceffa1e354f59c57c16d5be132976766ad66cc1736984d4",
+      "active": true
+    },
+    {
+      "id": "EL-007374",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
+      "fingerprint": "7b27fca081b2355a53054ae24dfa3172c8cb69aaace1bb22036f9591ff9e026c",
+      "active": true
+    },
+    {
+      "id": "EL-007375",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
+      "fingerprint": "411a57dcdf72bd6f4a84e895ef78c944443fc92e89d96ed7bafbd7cc3ec63f8e",
+      "active": true
+    },
+    {
+      "id": "EL-007376",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|section|aria-label:Expected card diagnosis",
+      "fingerprint": "5190cb455495df41b28b03234b754ee5d1f231e7995bbbf3a4f45c1d67df3fb4",
+      "active": true
+    },
+    {
+      "id": "EL-007377",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "bb2c050eca657d710361d659ddba9ea54240e01d413259e34bf27b2643c9420c",
+      "active": true
+    },
+    {
+      "id": "EL-007378",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "a8137d271767b0e59df75022701418f89cb0f57d100c308798ee0f03bdab52a4",
+      "active": true
+    },
+    {
+      "id": "EL-007379",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|img|img",
+      "fingerprint": "4982cb9517db3ab8c9e1d68f94e04eadbc3643e4883c3f6b79f55b48218d8815",
+      "active": true
+    },
+    {
+      "id": "EL-007380",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "af7a6f907807cdd1581b3116f7d5be8cb4644e75e8e14980bc4cb0a1d6ecd4ed",
+      "active": true
+    },
+    {
+      "id": "EL-007381",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
+      "fingerprint": "597cb0859f4a0366a099caada2ad98402ea6bddc947495e73bd48de661e45fb5",
+      "active": true
+    },
+    {
+      "id": "EL-007382",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|#1 Match ( %)",
+      "fingerprint": "4f2960459717cf99ecc35a6cc0e684f7485bc08e93ffaec8c79580ec93abd571",
+      "active": true
+    },
+    {
+      "id": "EL-007383",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|CheckCircle2|CheckCircle2",
+      "fingerprint": "5b625d81acc2fb99329fc2df4dc043b9024073e64a2af8eaf40102783820b65c",
+      "active": true
+    },
+    {
+      "id": "EL-007384",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Ranked # of ( %)",
+      "fingerprint": "a7e8da58e08ebd631e87962346f5bd44ead904567f6211166a1dd5554e7453d5",
+      "active": true
+    },
+    {
+      "id": "EL-007385",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Not indexed",
+      "fingerprint": "7a8ae65ef9a11da60d6da44ff6d761d34437fe47e93caeb54844f96b28f86939",
+      "active": true
+    },
+    {
+      "id": "EL-007386",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|AlertTriangle|AlertTriangle",
+      "fingerprint": "bb26880386cdc930aa9551b01186ef96711dcd9b67d282ccedd5c6065566f85e",
+      "active": true
+    },
+    {
+      "id": "EL-007387",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Badge",
+      "fingerprint": "a638cd2f229ced9efcb78910ea00fd08476a4778a0c8cf2b52a272b490a73e8e",
+      "active": true
+    },
+    {
+      "id": "EL-007388",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
+      "fingerprint": "b6758b7a1d8503b550a85665b0826638ace404663a39a7f0cc07f5bdcf65677f",
+      "active": true
+    },
+    {
+      "id": "EL-007389",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|· ID:",
+      "fingerprint": "6457cbda5c5eb5bbdd93b9c3664fbf2a5ebccda9da2b729b560b97a6755b5ad6",
+      "active": true
+    },
+    {
+      "id": "EL-007390",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|code|code",
+      "fingerprint": "e7d4301bd403f3510b26180b20a94c14792b7e0b20c74d897b17d0b540a54030",
+      "active": true
+    },
+    {
+      "id": "EL-007391",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
+      "fingerprint": "3bf21edbdbb28ab4f31e09bc10ecffecdec11e956ff66279f03e22112143339f",
+      "active": true
+    },
+    {
+      "id": "EL-007392",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|Winning view: Orientation: Hamming distance: /",
+      "fingerprint": "ebbf30009968b12c5ce2b1529990bb16ba8955f3c02eacdb0e0f7eceaf03d8ff",
+      "active": true
+    },
+    {
+      "id": "EL-007393",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
+      "fingerprint": "670eb8eb904d957ef0310c6025b974547a916a54cabdf7642b9d6d957e0a745d",
+      "active": true
+    },
+    {
+      "id": "EL-007394",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
+      "fingerprint": "c657b96a4e803041941421c162adb848b95c3282b75ceb9b58da6853c8cf9c09",
+      "active": true
+    },
+    {
+      "id": "EL-007395",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|/",
+      "fingerprint": "9476ea4a3c71383c5812b7da5e3e13e0bc4fbae0ec8ee7e93c5f69fdde0447ce",
+      "active": true
+    },
+    {
+      "id": "EL-007396",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
+      "fingerprint": "a26e6df27c7f78ee707bff450763dfb7cc131df367fdd30c8f1fcb43ce4c3722",
+      "active": true
+    },
+    {
+      "id": "EL-007397",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "e26076d757e946c7629c502f846a0c4ad998d2e041b23d5d6e8f3d9709b347a5",
+      "active": true
+    },
+    {
+      "id": "EL-007398",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "fc3e50ff3c263908f1c43836c2a87c63803c0d8af808e5eb35363a223e92be1d",
+      "active": true
+    },
+    {
+      "id": "EL-007399",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "7fb047af9648a879612beceaa30534856e7cd2d5e361b6fb63d753dc53c20aed",
+      "active": true
+    },
+    {
+      "id": "EL-007400",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "3e1d550731192f36905ec42610260c40fa7e378811b18ecb640a2c47df0d194a",
+      "active": true
+    },
+    {
+      "id": "EL-007401",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Modal|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "f0267d73cf6aedcfcd23897fee9bc210bc0135288ee45d868263a65bf9204ea5",
+      "active": true
+    },
+    {
+      "id": "EL-007402",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "89f67abd89aca02d24e12ab8906c4b5692e7ef40838f1eb9185f20ea24dda924",
+      "active": true
+    },
+    {
+      "id": "EL-007403",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "2d97406547058bbea5c2dbcab3088239ca05b90133b715fa579607eebf2e0b4f",
+      "active": true
+    },
+    {
+      "id": "EL-007404",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "1e7c8e5afda776f8947e32798803368cb9939d8f027a1bf03087b18f31c1c600",
+      "active": true
+    },
+    {
+      "id": "EL-007405",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "bec5fa9abdfeedc5e60c30702d528c7d49015c3e3ef604a2f98b1ccb83d4dcaa",
+      "active": true
+    },
+    {
+      "id": "EL-007406",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "3a93b111b6b21b16533a8793b1a8f529bb3ce28536b2292533e00648ba71d9d8",
+      "active": true
+    },
+    {
+      "id": "EL-007407",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|aria-label:Upload test photo",
+      "fingerprint": "7873c4f4b76c061159f82541a442b74c5aff34d9a727537ac81dfe81d18cae98",
+      "active": true
+    },
+    {
+      "id": "EL-007408",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Upload photo",
+      "fingerprint": "10791a6954ecf2d0c5c08068f68583d16c3bade9edda433fedcb3d0b811e6f46",
+      "active": true
+    },
+    {
+      "id": "EL-007409",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Upload|Upload",
+      "fingerprint": "9ba803bc44b5194f87f854f8c10d9405f62ec4d97eb1d0598745124a70896057",
+      "active": true
+    },
+    {
+      "id": "EL-007410",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "9d3745f6fdcdc2a431ff0a118eaa76c53d25f84fcb0b97639674f4eff1d68ad2",
+      "active": true
+    },
+    {
+      "id": "EL-007411",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Camera|Camera",
+      "fingerprint": "c24ac1473d071b9502117a4777f35f45d8175a7dd9435b8aa981f988a5ddd31d",
+      "active": true
+    },
+    {
+      "id": "EL-007412",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "fb6221e67378ba6c2453f5247e0405dfe3b4ac61f246a458e3cd29b568439e4b",
+      "active": true
+    },
+    {
+      "id": "EL-007413",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|History|History",
+      "fingerprint": "1301728052c47cb4f6cc48f131338702350fa660c74caded57dd388d62ab04d1",
+      "active": true
+    },
+    {
+      "id": "EL-007414",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Export JSON report",
+      "fingerprint": "548f8aead258d3c2df7b02c3fabea4a53e6084ac26d3597afffb59843bb48185",
+      "active": true
+    },
+    {
+      "id": "EL-007415",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Download|Download",
+      "fingerprint": "73722248eba2609d3a6768bf1fceadca1dc85cf04becf6918f94aa5b2faf4bbd",
+      "active": true
+    },
+    {
+      "id": "EL-007416",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "4efb5301f68d92bac963d4846c91451ffc15fb261fca994720ffa027f7dffecd",
+      "active": true
+    },
+    {
+      "id": "EL-007417",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "510765672e18a4c80926f86c4d0a69ef1e78b275b0348b497ef4e04dc191e326",
+      "active": true
+    },
+    {
+      "id": "EL-007418",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
+      "fingerprint": "498d40ad2c2ea322574f3cc48ba69733f06dcc3e2551c88afe2a0bf051fdd7d0",
+      "active": true
+    },
+    {
+      "id": "EL-007419",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "ed8555f8eebafb7e7a7632e2a23f81de14420baf80ad09b8ccd3aae49c287da4",
+      "active": true
+    },
+    {
+      "id": "EL-007420",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "b23cfe06f8f728c63bc0f2367539f6f547ef9f33ebdc0edf5cfb5c51cc8a0292",
+      "active": true
+    },
+    {
+      "id": "EL-007421",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|WebcamCapture|WebcamCapture",
+      "fingerprint": "350e4493dcae08ad0c10dce635c12f1390cf52a6ff0937579c5f5511e5b044c2",
+      "active": true
+    },
+    {
+      "id": "EL-007422",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "591b55c53471b63836bd259ed8ca519ac3874be3bc605fdd04a9404700a7771f",
+      "active": true
+    },
+    {
+      "id": "EL-007423",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "9eac06e20781e62e2224e44884cca095d84c64f7a40c90175c90a132141d2f7a",
+      "active": true
+    },
+    {
+      "id": "EL-007424",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "f8c4578e85e74e8603c983589b108ec6ddfda1ead3b368f2b10c481bf0f8b7cd",
+      "active": true
+    },
+    {
+      "id": "EL-007425",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "3c3c51d618bfc110d408c7130981cceb652a9a4acf7b55647a3b6f5b7dd7b709",
+      "active": true
+    },
+    {
+      "id": "EL-007426",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|p",
+      "fingerprint": "dbb0d113700f8d0b7e66a1f05ff6521c2804684f3bc1b347d39393dcb8813d0e",
+      "active": true
+    },
+    {
+      "id": "EL-007427",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|KB staged",
+      "fingerprint": "97c58bb35ab482c7842aabcfc8dd2d83a7112946199342be5d2cc557e46d5145",
+      "active": true
+    },
+    {
+      "id": "EL-007428",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear staged photo",
+      "fingerprint": "e51a29d2aa88abc377146b0ef9876beaca6a92092c5b5d8fd546ca8312edd213",
+      "active": true
+    },
+    {
+      "id": "EL-007429",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
+      "fingerprint": "602ce7fa93622432e44eefcf4145c647c96f3887a92887bda3c7f854f96df615",
+      "active": true
+    },
+    {
+      "id": "EL-007430",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional) Scan language Minimum match score (%)",
+      "fingerprint": "2f400f83950609a4b27f028018f8bb627c6158b1d1174e00e35fe1b6022cde5e",
+      "active": true
+    },
+    {
+      "id": "EL-007431",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional)",
+      "fingerprint": "dc178db7eb5889de50900447de4aef10ac0867cb89b6a528a2bdff9af3fdf263",
+      "active": true
+    },
+    {
+      "id": "EL-007432",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Expected card (optional)",
+      "fingerprint": "636cd54e954fbb2c74a7b7b9ef99348e8a633e2c4739ac86133b7c1bba2ad235",
+      "active": true
+    },
+    {
+      "id": "EL-007433",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|( )",
+      "fingerprint": "d2073114bb892de65a499621814b98871843b69bea7f55a5cf7b2bf71c5cd9ea",
+      "active": true
+    },
+    {
+      "id": "EL-007434",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|( )",
+      "fingerprint": "db31b0dc57cf4013f79f779eed5555fa24d498d4f7c15670907f3d683b4ec540",
+      "active": true
+    },
+    {
+      "id": "EL-007435",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear expected card",
+      "fingerprint": "f67fcc92396f9b6e0f62b1ad869f0ff9e2f4f276050663c9ab13615eaf462ab4",
+      "active": true
+    },
+    {
+      "id": "EL-007436",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
+      "fingerprint": "5ff97423bbedac340ec4a040494eb8234fe468ca0b80ce4595ad5798b2c967ca",
+      "active": true
+    },
+    {
+      "id": "EL-007437",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "286fec7e9af6ee98bfe587283f3f01e22cbda41d7a7d9cc4f250bc09c798a713",
+      "active": true
+    },
+    {
+      "id": "EL-007438",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Search|Search",
+      "fingerprint": "465e6088eea83090af2569080c4fe059d1a343f2d2367d44405a7e734020f345",
+      "active": true
+    },
+    {
+      "id": "EL-007439",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
+      "fingerprint": "017416354f73d527e30ce43c2a0d0e58df977aaabf674c0096d4c232254d5e95",
+      "active": true
+    },
+    {
+      "id": "EL-007440",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Expected card matches",
+      "fingerprint": "1cd3d9f1ad5668f0e1dde2a120c18c17df59ec6104dbf3f8017b8da7f5364459",
+      "active": true
+    },
+    {
+      "id": "EL-007441",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Searching local catalogue…",
+      "fingerprint": "7cec8e848c975eaf17932a1dd8b1d67da64e3852da71246f962fc52d25222247",
+      "active": true
+    },
+    {
+      "id": "EL-007442",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|No matching catalogue cards (raw ID will be checked if entered).",
+      "fingerprint": "a6bdbd249e2733649e820619801e95155ba420831675fb05beb290435c4c2c87",
+      "active": true
+    },
+    {
+      "id": "EL-007443",
+      "identity": "components/ImageHashLabModal.jsx|module|button|·",
+      "fingerprint": "fc4a08b8a588269656388b7c0ef6ca714f0c48d55ccc81187bc6d146534d2f5d",
+      "active": true
+    },
+    {
+      "id": "EL-007444",
+      "identity": "components/ImageHashLabModal.jsx|module|img|img",
+      "fingerprint": "d451ca7524ab57f354f3f5a741f10310b1d046dd8f764e8ad3b37b00fca5707f",
+      "active": true
+    },
+    {
+      "id": "EL-007445",
+      "identity": "components/ImageHashLabModal.jsx|module|span|·",
+      "fingerprint": "a9922b72a7c1bdfdc38d9fd0f5c1a64b14e51b5e89592deb3581bb9554080d8b",
+      "active": true
+    },
+    {
+      "id": "EL-007446",
+      "identity": "components/ImageHashLabModal.jsx|module|span|span",
+      "fingerprint": "0fb73d487f9b5e8bb32c06e8344950ac0b332aef65fc57ffd53e4f1ffdb33c35",
+      "active": true
+    },
+    {
+      "id": "EL-007447",
+      "identity": "components/ImageHashLabModal.jsx|module|span|·",
+      "fingerprint": "9dba3d2d9d375dcbdbb3a442a2f8d87e10d77fc1ff971d94728d77313be5d21c",
+      "active": true
+    },
+    {
+      "id": "EL-007448",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Scan language",
+      "fingerprint": "d42cc0726411574ff973b400499da007d0122a5653d7163388a47fd3ef82d07e",
+      "active": true
+    },
+    {
+      "id": "EL-007449",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|select|select",
+      "fingerprint": "45ca3768e17294ddae20ef778c88ada50f368f866247744108271063f8e203ad",
+      "active": true
+    },
+    {
+      "id": "EL-007450",
+      "identity": "components/ImageHashLabModal.jsx|module|option|option",
+      "fingerprint": "e47c4e737877065ac250d36418f451c6241767f73a2166be1570aa701bd31111",
+      "active": true
+    },
+    {
+      "id": "EL-007451",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Minimum match score (%)",
+      "fingerprint": "0aa61719f7b281a699a4c074a0ebd373c857d024fd9cbefc0022666606f4025b",
+      "active": true
+    },
+    {
+      "id": "EL-007452",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
+      "fingerprint": "66084bc8942b62d9b9b09efff6c10590e146eb6be2dc840c5defefd194234563",
+      "active": true
+    },
+    {
+      "id": "EL-007453",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "d7843b19fb52376d74eb72aa1903f3235e10f8aa62f2f3f71c60cd7ecb2b04e0",
+      "active": true
+    },
+    {
+      "id": "EL-007454",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "12865775cd2d01d6ae1a910f49bbc065aa81b4bc41e52b08d2a0f4610f8b2cd6",
+      "active": true
+    },
+    {
+      "id": "EL-007455",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
+      "fingerprint": "ec0edb3ee6de5a9c1924b6854a2e224c930e0fa783c7622b9ffa47d499d3f0ed",
+      "active": true
+    },
+    {
+      "id": "EL-007456",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "776f05a9ce264a4122debb4bd7b075bd67861b513f159dfd87800b76b0993aaf",
+      "active": true
+    },
+    {
+      "id": "EL-007457",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|code|last-lab-run.json",
+      "fingerprint": "9f02529c540cd2e8f6365254137255b7bc80fb5fca2f2bcd962a23b64ab44900",
+      "active": true
+    },
+    {
+      "id": "EL-007458",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "1889bd7f97b79e850f099157927e59a082d9d01d2679708c4fc20200a6aec3e4",
+      "active": true
+    },
+    {
+      "id": "EL-007459",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|FlaskConical|FlaskConical",
+      "fingerprint": "89970c524468ea47540f25eca1ffc9f3d7b060fa2d15d3934e8dead20264ffc5",
+      "active": true
+    },
+    {
+      "id": "EL-007460",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "3b9ab40fce027e20b726049ccef61bcf756f4a26af3cd31bdba2bd4ad0bb0019",
+      "active": true
+    },
+    {
+      "id": "EL-007461",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Image hash lab results",
+      "fingerprint": "e4edc38352abc8bc3d23be2a69da32dee18006e64e3907af957c96d6182dcae0",
+      "active": true
+    },
+    {
+      "id": "EL-007462",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Winning view: Indexed: cards ms",
+      "fingerprint": "3de3356989c79144a1e5920697d20183f8e23fc390f261ac18a93c3b33c8a6b9",
+      "active": true
+    },
+    {
+      "id": "EL-007463",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Badge",
+      "fingerprint": "d2b605222ea72da232faa09e8819600f51f7da62b3b5ea14df83b2f33f4a4c3a",
+      "active": true
+    },
+    {
+      "id": "EL-007464",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Winning view:",
+      "fingerprint": "5c476a865e4e2b54ada6053e8ecbd6ec5eaeaad023ff0998cdd167942c138d2b",
+      "active": true
+    },
+    {
+      "id": "EL-007465",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Indexed: cards",
+      "fingerprint": "ffc5935b3afddbc826e1cade1cfa8870d1e2274f944b85720eef3126f14cf7b6",
+      "active": true
+    },
+    {
+      "id": "EL-007466",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|ms",
+      "fingerprint": "c31b48f89e42885c9653290c422c615bd92cbcf4e7dde33bdb57401595752241",
+      "active": true
+    },
+    {
+      "id": "EL-007467",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Input ×",
+      "fingerprint": "f3ffe632ffc66f4bde4ec59bdf40d889939627cca068f1744d3ab61e6a17eba7",
+      "active": true
+    },
+    {
+      "id": "EL-007468",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No cards are indexed in active scan languages yet. Close this lab and click Build / update",
+      "fingerprint": "8a4c7fabc25d3b3a9bce25f1816979e527e7738549f2da16c07284df369e3f0b",
+      "active": true
+    },
+    {
+      "id": "EL-007469",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|b|Build / update hash index",
+      "fingerprint": "aa32a282815ff6a5cee61e8fe9c278395c79f012156fabbff29e7ae26277bba5",
+      "active": true
+    },
+    {
+      "id": "EL-007470",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad 2. Normalized View &amp; Regions Cyan: illustration window · ",
+      "fingerprint": "9b4573f34cd917df6023df6911bef82a67891f8c43c8a2804e82379cb565f1ef",
+      "active": true
+    },
+    {
+      "id": "EL-007471",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
+      "fingerprint": "6470e9c22bce91e5d34e9cf071f4f59d273582c1b811bb78e7b9cebed94b5daa",
+      "active": true
+    },
+    {
+      "id": "EL-007472",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
+      "fingerprint": "8ba2bf83f9e344977064029e3bb2b207ed6dc74005a260446d82d83687fdfd73",
+      "active": true
+    },
+    {
+      "id": "EL-007473",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|1. Input &amp; Detected Quad",
+      "fingerprint": "99cdd17beb13fb7aba392bf078b692ca8a55e257358cc97cd4986afc3ce1e6dc",
+      "active": true
+    },
+    {
+      "id": "EL-007474",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
+      "fingerprint": "43302984765a4986db9a60503f28437d25fb6d2cb6ae02977a4c353a3760ebea",
+      "active": true
+    },
+    {
+      "id": "EL-007475",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "e9e95ab45b303f386c00ad51834229e1b81c4dd9f817e67f41306aabaf6f856f",
+      "active": true
+    },
+    {
+      "id": "EL-007476",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions Cyan: illustration window · Amber: center subject",
+      "fingerprint": "3b8bd4f1b16c163df1487091dea0935422a5a025b3be0a9544df11172cc8e3e4",
+      "active": true
+    },
+    {
+      "id": "EL-007477",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions",
+      "fingerprint": "bae9918e596c38cedd861c6de5ceeee0c25384da31efeec4a6ed074f266d1f41",
+      "active": true
+    },
+    {
+      "id": "EL-007478",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|2. Normalized View &amp; Regions",
+      "fingerprint": "00f0563e4d6a79a4f2b89c4261afd0c8148c034b6c9a25a0323ce89e47df0ad1",
+      "active": true
+    },
+    {
+      "id": "EL-007479",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
+      "fingerprint": "b26df4125d75927f75a4962275c9625d0d77ec6df7901aa488085196edf9ef77",
+      "active": true
+    },
+    {
+      "id": "EL-007480",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "c9729de5dc530598aeea8e615c52748954c01572bc5ed69d9c2001918554e9db",
+      "active": true
+    },
+    {
+      "id": "EL-007481",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Cyan: illustration window · Amber: center subject",
+      "fingerprint": "fbe954d34c12ad4a137355b652d370cf313cbcc50bcb10d3fbce1bc70fe6b162",
+      "active": true
+    },
+    {
+      "id": "EL-007482",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
+      "fingerprint": "4510bad6548902e860a7c42c589cde4c67df8018677ade40cd329e0646c3a73c",
+      "active": true
+    },
+    {
+      "id": "EL-007483",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
+      "fingerprint": "f2ad147032bf4dd21184d3d567df9752966da6d9346ce30a9f536d300814eb76",
+      "active": true
+    },
+    {
+      "id": "EL-007484",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|3. Illustration Window",
+      "fingerprint": "50b7c4b9b41b0183784d83ef2727263d2973b309c1b7bec965135a3cf1098b5c",
+      "active": true
+    },
+    {
+      "id": "EL-007485",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|192 / 512 bits",
+      "fingerprint": "51f60754ea96e6cd5a4d41396329e3100269f3b827a3c9b801997bffdaff2383",
+      "active": true
+    },
+    {
+      "id": "EL-007486",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "052dcb8e774fc27daca6874e0c0f43e41d293bb498b78c492b83faeb8748d51b",
+      "active": true
+    },
+    {
+      "id": "EL-007487",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|ExpectedCardBanner|ExpectedCardBanner",
+      "fingerprint": "2a45d64fad17ed3085f0cb618e5263f2d2ad70097b33610d171a740dc44a15b4",
+      "active": true
+    },
+    {
+      "id": "EL-007488",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
+      "fingerprint": "5c0c148305a7b45654ddeb4b370b191b69f8f219e95f6dfe681c84080f192ee7",
+      "active": true
+    },
+    {
+      "id": "EL-007489",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
+      "fingerprint": "11a729cc0e7910c0f256c1ce98f74ab507efb17bffd5036589a427cf25da5541",
+      "active": true
+    },
+    {
+      "id": "EL-007490",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|Top ranked candidates ( )",
+      "fingerprint": "2391ef95cbafd773c340da6a4f2b6078c64837dc22e58b3dc7c911e73b712ee8",
+      "active": true
+    },
+    {
+      "id": "EL-007491",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Threshold: % (showing top candidates including below-threshold printings)",
+      "fingerprint": "6b128c7222e11a6c01f553395ca62bc5fadfba48dbd8387e576a8309b6ec1494",
+      "active": true
+    },
+    {
+      "id": "EL-007492",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No indexed candidates available for the selected language scope.",
+      "fingerprint": "c50950850fe0ae58d5a50007166ef9a06987232a70a86dd475f055764d7c2752",
+      "active": true
+    },
+    {
+      "id": "EL-007493",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "aa9dc46a5b845829cd77ac11c28f9727bf6b0dd552abd10f00f3fd9d1d36e6c2",
+      "active": true
+    },
+    {
+      "id": "EL-007494",
+      "identity": "components/ImageHashLabModal.jsx|module|div|# % Art: % Color: % Struct: % Center: % · · dist /512",
+      "fingerprint": "8a865248a9a6904d8532a0fd308c3229904284c63d9340e05beff53c20caff38",
+      "active": true
+    },
+    {
+      "id": "EL-007495",
+      "identity": "components/ImageHashLabModal.jsx|module|div|#",
+      "fingerprint": "659a1c7eff961d8f09a7545c9137902612c4093150a334ec20f2a71b5d0dbb92",
+      "active": true
+    },
+    {
+      "id": "EL-007496",
+      "identity": "components/ImageHashLabModal.jsx|module|img|img",
+      "fingerprint": "4784897a79637e57c98903ce41651c89349006d7886bee42d2e2d9a64ec88a1d",
+      "active": true
+    },
+    {
+      "id": "EL-007497",
+      "identity": "components/ImageHashLabModal.jsx|module|div|No art",
+      "fingerprint": "9d48facdedcff76c7aabf0af1b728884aac51d064efa12bbe896ec3f9a65bf98",
+      "active": true
+    },
+    {
+      "id": "EL-007498",
+      "identity": "components/ImageHashLabModal.jsx|module|span|#",
+      "fingerprint": "3982ee241c88257dd3a4da1e7cbd51bb295ce83f4e1c8b29616918bc3213115c",
+      "active": true
+    },
+    {
+      "id": "EL-007499",
+      "identity": "components/ImageHashLabModal.jsx|module|div|% Art: % Color: % Struct: % Center: % · · dist /512",
+      "fingerprint": "b2c4430ae04a71626cfeaa546d59de5d6624817aab36c8363a9b0851b4b18f3d",
+      "active": true
+    },
+    {
+      "id": "EL-007500",
+      "identity": "components/ImageHashLabModal.jsx|module|div|%",
+      "fingerprint": "253233ed7f48bf233391129134eb47bb2feebea17e590194ece3276cb1515838",
+      "active": true
+    },
+    {
+      "id": "EL-007501",
+      "identity": "components/ImageHashLabModal.jsx|module|p|p",
+      "fingerprint": "ef0fd200c7edbf69d7339f17f87cd0ef34037c4c8d210d62e5f7f14efc28cd91",
+      "active": true
+    },
+    {
+      "id": "EL-007502",
+      "identity": "components/ImageHashLabModal.jsx|module|Badge|%",
+      "fingerprint": "f86011d3914586f6e7cc01739327e5a554679950d06af01d4332082de244c107",
+      "active": true
+    },
+    {
+      "id": "EL-007503",
+      "identity": "components/ImageHashLabModal.jsx|module|p|p",
+      "fingerprint": "ffea23d9e92b23d9c65b426ba44685a662e06dfa2e5ae49dee0c882b90425ba9",
+      "active": true
+    },
+    {
+      "id": "EL-007504",
+      "identity": "components/ImageHashLabModal.jsx|module|div|Art: % Color: % Struct: % Center: %",
+      "fingerprint": "d4148b6c0f2f8a4af36a80e265cdc26ebd21c3005782a45b91830cf09d88ad4d",
+      "active": true
+    },
+    {
+      "id": "EL-007505",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Art: %",
+      "fingerprint": "cfb04a06609ee456df21e929ef9850e1bd41ff8f6425f4f2c79281f284c0ddbd",
+      "active": true
+    },
+    {
+      "id": "EL-007506",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "4e6afd21ef6555040099196349e6681334c782fd706d2ef3b3aee5438ef54259",
+      "active": true
+    },
+    {
+      "id": "EL-007507",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Color: %",
+      "fingerprint": "55cee90aac82fdfb5623dba8873d6e2b83f42f8109e519af9cee58ddb508dc26",
+      "active": true
+    },
+    {
+      "id": "EL-007508",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "da7acb78e3c541b6ef9682887501dfca3ad1e12d24502d4c85c6e2510990ef22",
+      "active": true
+    },
+    {
+      "id": "EL-007509",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Struct: %",
+      "fingerprint": "dfeebb89651e9ebdf7b381362c3be6e6a1277a727438e51ce324f719e8c48382",
+      "active": true
+    },
+    {
+      "id": "EL-007510",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "0dbbceae77b7a91a7b22c289a310fec6c3bf8b93ba1fde9f55a40d63232d850a",
+      "active": true
+    },
+    {
+      "id": "EL-007511",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Center: %",
+      "fingerprint": "023e69d1bc289b6995d6ee5a66cccd9ac3ea14dc5ad754620f8420e357de881a",
+      "active": true
+    },
+    {
+      "id": "EL-007512",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "a28f546d735838a06e4bb5c82c6610df79685fd6fe57a835d5b533d7dac98d4d",
+      "active": true
+    },
+    {
+      "id": "EL-007513",
+      "identity": "components/ImageHashLabModal.jsx|module|p|· · dist /512",
+      "fingerprint": "6c029b8b66fa71b7eb0c52121870127dd60aaa1b8eaa4a4668405315d6a213b4",
+      "active": true
+    },
+    {
+      "id": "EL-007514",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Local image hash catalogue Builds 512-bit multi-region perceptual and color hashes (illust",
+      "fingerprint": "61133154d6b0af60aec0ad9bfcd103ed52a046b8cb1cddc8f2a2d58990123524",
+      "active": true
+    },
+    {
+      "id": "EL-007515",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|Builds 512-bit multi-region perceptual and color hashes (illustration window, center subje",
+      "fingerprint": "df385c055219ec9dd23586b7f131dadaf96a47be2f717404bceb84977f4fa709",
+      "active": true
+    },
+    {
+      "id": "EL-007516",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|No cards are indexed yet ( catalogue cards in active languages). Click Build / update hash",
+      "fingerprint": "f8d22bc5e4e6eeb38b8d0a6592ca966dbd3644573527f324aa75db59f7bd25d4",
+      "active": true
+    },
+    {
+      "id": "EL-007517",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|b|Build / update hash index",
+      "fingerprint": "aa32a282815ff6a5cee61e8fe9c278395c79f012156fabbff29e7ae26277bba5",
+      "active": true
+    },
+    {
+      "id": "EL-007518",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|catalogue cards do not have downloaded local artwork yet or are awaiting an index update.",
+      "fingerprint": "b5f67b66b0f5a10067f38322767c6003e133a5417b32660fa9e26e8d8e236116",
+      "active": true
+    },
+    {
+      "id": "EL-007519",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Build / update hash index Rebuild all Open Image Hash Lab",
+      "fingerprint": "87873b697fd284406ff02c5569df8ffd389d676d978bd43d0a075481d71dbed2",
+      "active": true
+    },
+    {
+      "id": "EL-007520",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|button|Open Image Hash Lab",
+      "fingerprint": "8fd200b9ba074ea3d4ac4c4acb3978321bd9d81fb2c64226d4ded9b9e5e6d208",
+      "active": true
+    },
+    {
+      "id": "EL-007521",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|FlaskConical|FlaskConical",
+      "fingerprint": "89970c524468ea47540f25eca1ffc9f3d7b060fa2d15d3934e8dead20264ffc5",
+      "active": true
+    },
+    {
+      "id": "EL-007522",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|ImageHashLabModal|ImageHashLabModal",
+      "fingerprint": "3ca7648dd3c5245495940702b012bb9e61e76d43870783b8483a905c1607c39e",
+      "active": true
+    },
+    {
+      "id": "EL-007523",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
+      "fingerprint": "eb5e5e82d26da4c1fcc4b806db141fe748671f2701ca2ad57d19a5761ccb3d4b",
+      "active": true
+    },
+    {
+      "id": "EL-007524",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
+      "fingerprint": "8b05e75daaec4873c083e6b513da38de01b12e7d21b16e798a37f8a4c1c4e2a6",
+      "active": true
+    },
+    {
+      "id": "EL-007525",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
+      "fingerprint": "29acbb13ae0755c58b6520ba76ba5d07881d101077ab51342961d1fbc4302cd5",
       "active": true
     }
   ]

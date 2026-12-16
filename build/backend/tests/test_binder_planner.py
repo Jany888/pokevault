@@ -347,6 +347,59 @@ class BinderPlannerServiceTests(unittest.TestCase):
         self.assertTrue(trade_item["owned"])
         self.assertEqual(std_owned_item["variant_name"], "Holo")
 
+    def test_pokedex_placeholders_are_never_owned_even_when_species_cards_owned(self):
+        from unittest.mock import patch
+
+        fake_pokedex = {
+            "entries": [
+                {
+                    "entry_id": "1",
+                    "name_en": "Bulbasaur",
+                    "display_number": "#001",
+                    "artwork_url": "/api/pokedex/images/artwork/1.png",
+                    "sprite_url": "/api/pokedex/images/sprites/1.png",
+                    "preferred_card": None,
+                    "owned": False,
+                    "owned_cards": 3,
+                },
+                {
+                    "entry_id": "4",
+                    "name_en": "Charmander",
+                    "display_number": "#004",
+                    "artwork_url": "/api/pokedex/images/artwork/4.png",
+                    "sprite_url": "/api/pokedex/images/sprites/4.png",
+                    "preferred_card": {"id": "c1_en", "lang": "en", "variant": "Holo"},
+                    "owned": True,
+                    "owned_cards": 1,
+                },
+                {
+                    "entry_id": "7",
+                    "name_en": "Squirtle",
+                    "display_number": "#007",
+                    "artwork_url": "/api/pokedex/images/artwork/7.png",
+                    "sprite_url": "/api/pokedex/images/sprites/7.png",
+                    "preferred_card": {"id": "c1_ja", "lang": "en", "variant": "Normal"},
+                    "owned": False,
+                    "owned_cards": 2,
+                },
+            ],
+        }
+        with patch("services.pokedex.aggregate_pokedex", return_value=fake_pokedex):
+            loaded = service.load_source_cards(self.db, [{"kind": "pokedex", "id": "gen:1"}], is_admin=True)
+
+        by_id = {item["pokedex_entry_id"]: item for item in loaded}
+        self.assertTrue(by_id["1"]["is_placeholder"])
+        self.assertFalse(by_id["1"]["owned"])
+        self.assertEqual(by_id["1"]["owned_quantity"], 0)
+
+        self.assertFalse(by_id["4"]["is_placeholder"])
+        self.assertTrue(by_id["4"]["owned"])
+        self.assertEqual(by_id["4"]["owned_quantity"], 1)
+
+        self.assertFalse(by_id["7"]["is_placeholder"])
+        self.assertFalse(by_id["7"]["owned"])
+        self.assertEqual(by_id["7"]["owned_quantity"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "2.2.0",
-  "sourceHash": "ad1987feaea214515ac4f4cef82d4fbf364a09d5cd158780cb453844b42beb21",
+  "version": "2.2.1",
+  "sourceHash": "d67d03f239d6c21c0ac2bd7fde50673e4e2d35f33682408d2782e8d20fa180c8",
   "sourceHashes": {
-    "build/VERSION": "c4a2383a03bdb6739d16a0e24058e4b9c7da4e63d203e0be2f448868cc03c530",
-    "build/frontend/package-lock.json": "d5d27cf6477329ff453975b03b9bf6252578d3ff22e1ffa699554ae4d5a64511",
-    "build/frontend/package.json": "cef723b527c91e9ff0637dee737e81f66924199ba2deb08b671b42601ba043ab",
+    "build/VERSION": "fe650098093fad42070e8a2cacfb216a6c416af57bd26dd6ff479fef69f8bc71",
+    "build/frontend/package-lock.json": "c961c9b768e9a26ba4f1d870c50cc8432c70829808d16ee7038f34e3f691facb",
+    "build/frontend/package.json": "0cc216a015b786f7815fc9459f4e6d65636d9cf3da302782b57075586264ddd9",
     "build/frontend/public/fonts/inter.css": "f0237225a4034ca3bda59fea21cb35a67e2ab486bba9e312ddc3c7653dbb25af",
     "build/frontend/public/pokeball.svg": "d0ed1c9f20623c3662bc64bdbc8f2d7136c57416b80d7d1f0b53e9ed6c1ec547",
     "build/frontend/scripts/design-reference/catalog.css": "f19c07462f0262fa70cf1c985df0056951ee425c845482b58f3e294f22be5ab1",
@@ -90,8 +90,8 @@
     "build/frontend/src/components/VariantArtworkManager.jsx": "291e04a387c3606a88de550ba08d2afd82e804290b3b5af2a8800be24a1bd216",
     "build/frontend/src/components/WebcamCapture.jsx": "504ab949cbe699f5d7eb45df2a9dd9b1856b10d575148f61c7a0cb5cf24d35f2",
     "build/frontend/src/components/binder-planner/ArtworkToolModal.jsx": "fe8798e492b25b133f1c493f747353166d916b3819333fed760cacbd82a2f39c",
-    "build/frontend/src/components/binder-planner/BinderFlipBook.jsx": "0deb510d9feae9db9bbe2cb327a0150d4839320bb6744f271e42776ea9137afa",
-    "build/frontend/src/components/binder-planner/BinderPlannerView.jsx": "3023d9e41603471bdff1df58d66b0a9476615534ffd4376ce5d91cc4962ddbf1",
+    "build/frontend/src/components/binder-planner/BinderFlipBook.jsx": "9bdd1624fb81137334a913ef3acb721b20ab423c1d2aed6ef0d7d74c7e64abb9",
+    "build/frontend/src/components/binder-planner/BinderPlannerView.jsx": "b4737a8d60afec6f4e018bfe81eb1a4e528477ed42ac28b0c5a3abfa3e622029",
     "build/frontend/src/components/binders/BinderCsvImportModal.jsx": "4c1f8a3a0399ffbca10e64a70fcb99ae312e675b4e62aed4ee3fa12894251731",
     "build/frontend/src/components/card-lists/CardListGallery.jsx": "ffc0b817b05ea89c06aaf7daeae460db9211b44e5a48c8d24b0a0664e7d31857",
     "build/frontend/src/components/card-lists/CardListPicker.jsx": "797f78d06d28a4f890fd9b4a1ebccdf7e580824c26ca1a685184ce10f716e1e3",
@@ -7560,7 +7560,7 @@
       "file": "components/binder-planner/BinderFlipBook.jsx",
       "name": "BinderFlipBook",
       "id": "SRC-components-binder-planner-binderflipbook",
-      "hash": "0deb510d9feae9db9bbe2cb327a0150d4839320bb6744f271e42776ea9137afa",
+      "hash": "9bdd1624fb81137334a913ef3acb721b20ab423c1d2aed6ef0d7d74c7e64abb9",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -7575,7 +7575,7 @@
           "owner": "PocketPage",
           "semantic": "Page ×",
           "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|Page ×",
-          "fingerprint": "e7ed113a7c9fe835141f0f31e780bd8fbfaac53fb78c75c2f11fe5049290a9d1",
+          "fingerprint": "206a97a6e36bd25a0241a1a1089a7423618db0b611012ca8af1918787da84c1e",
           "line": 29,
           "roles": [
             "admin",
@@ -7584,7 +7584,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Page ×",
-          "sourceLength": 10263,
+          "sourceLength": 10357,
           "truncated": true,
           "id": "EL-007033"
         },
@@ -7593,7 +7593,7 @@
           "owner": "PocketPage",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|div",
-          "fingerprint": "ab3a94c0090e556e244b85dc746478833dba497f25e99fead54781636a955c64",
+          "fingerprint": "8404a7f39258feca00dcb8374f61a6d79eae62dd3871ea02de4a6198c5b88b4c",
           "line": 34,
           "roles": [
             "admin",
@@ -7602,7 +7602,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 9896,
+          "sourceLength": 9990,
           "truncated": true,
           "id": "EL-007034"
         },
@@ -7611,25 +7611,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "804c16a62c9a7baae044c71d5aa202444830a61dac0c2edf3841e13aaff4b991",
-          "line": 57,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [],
-          "kind": "markup",
-          "label": "div",
-          "sourceLength": 8656,
-          "truncated": true,
-          "id": "EL-007035"
-        },
-        {
-          "tag": "div",
-          "owner": "module",
-          "semantic": "div",
-          "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "ae89fce8174e9960456e2c2eaaf451b5e8e96b786e22904cc4ca230ae6c52716",
+          "fingerprint": "71222aa4da7bb96b50913f07c4934eb521cff55c592cb1214a684616066c74b8",
           "line": 58,
           "roles": [
             "admin",
@@ -7638,7 +7620,25 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 8572,
+          "sourceLength": 8614,
+          "truncated": true,
+          "id": "EL-007035"
+        },
+        {
+          "tag": "div",
+          "owner": "module",
+          "semantic": "div",
+          "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
+          "fingerprint": "e9dd6c7da1de83f071034e8fd0139c830b275a87d7da2623db0968136f2ea017",
+          "line": 59,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 8530,
           "truncated": true,
           "id": "EL-007041"
         },
@@ -7647,27 +7647,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "d6a9b84b1a5bc93538f20665874ffb9c19edaccd802fd0da2beea78cc3139576",
-          "line": 103,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(isCard)"
-          ],
-          "kind": "markup",
-          "label": "div",
-          "sourceLength": 1166,
-          "truncated": true,
-          "id": "EL-007332"
-        },
-        {
-          "tag": "img",
-          "owner": "module",
-          "semantic": "img",
-          "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
-          "fingerprint": "fe026962ebc698b246f5d25067f25287f7500a5417f2619ae76b9d91200a99e9",
+          "fingerprint": "f0c975769c0950fd40aa82bfe7ec41d0b56786fcafd3d01754d49a2ab318b78a",
           "line": 104,
           "roles": [
             "admin",
@@ -7677,8 +7657,28 @@
             "(isCard)"
           ],
           "kind": "markup",
+          "label": "div",
+          "sourceLength": 1124,
+          "truncated": true,
+          "id": "EL-007332"
+        },
+        {
+          "tag": "img",
+          "owner": "module",
+          "semantic": "img",
+          "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
+          "fingerprint": "85e2860cddef26d65b42967d67dfbe75130f8f257e1df7f1e436807310f6df63",
+          "line": 105,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(isCard)"
+          ],
+          "kind": "markup",
           "label": "img",
-          "sourceLength": 697,
+          "sourceLength": 676,
           "truncated": false,
           "id": "EL-007036"
         },
@@ -7688,14 +7688,14 @@
           "semantic": "span",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|span",
           "fingerprint": "7a44b56f71a16e01bca320209145637aade7e494f11d84f82482bf9b16f4aa9e",
-          "line": 117,
+          "line": 118,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
             "(isCard)",
-            "(placement.card_ref?.is_placeholder)"
+            "(isPlaceholder)"
           ],
           "kind": "markup",
           "label": "span",
@@ -7709,7 +7709,7 @@
           "semantic": "Hidden",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|Hidden",
           "fingerprint": "17db9f35e798d620fc490c0339648061002d355470279d80f6cd12177008cad8",
-          "line": 123,
+          "line": 124,
           "roles": [
             "admin",
             "guest"
@@ -7730,7 +7730,7 @@
           "semantic": "span",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|span",
           "fingerprint": "ebe3c3030bdffecf5fc25a7f0d3c1d4a728f52feac3aeb4281035028a9be720e",
-          "line": 131,
+          "line": 132,
           "roles": [
             "admin",
             "guest"
@@ -7751,7 +7751,7 @@
           "semantic": "Check",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|Check|Check",
           "fingerprint": "924b66e1e34a15ffb8fa84f7f14fd8c74bd402ae64dee629e64fd132c71efa33",
-          "line": 138,
+          "line": 139,
           "roles": [
             "admin",
             "guest"
@@ -7773,7 +7773,7 @@
           "semantic": "HelpCircle",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|HelpCircle|HelpCircle",
           "fingerprint": "c723f045165a57402b58be0b60b1959884354de2364be176e229a35dfc7d97e8",
-          "line": 141,
+          "line": 142,
           "roles": [
             "admin",
             "guest"
@@ -7795,7 +7795,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "061acfce37276c752abff1c6f9a11aa5f7be1c5e670c0971e6ab022e3b4d21d3",
-          "line": 158,
+          "line": 159,
           "roles": [
             "admin",
             "guest"
@@ -7815,7 +7815,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "f96497ba42b9ac4ede307d92cf4f89245036c56c8a18417ae050daae47fefde2",
-          "line": 159,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -7835,7 +7835,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "0ac7f41ecbca7a5e97903b84d5722d91e47efffd10a069aa272c7e4848f6e48c",
-          "line": 160,
+          "line": 161,
           "roles": [
             "admin",
             "guest"
@@ -7855,7 +7855,7 @@
           "semantic": "img",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
           "fingerprint": "e5a32ae199231d71cd714833396b7f6a61b4e0a5c6ab0c530831431f36f39290",
-          "line": 161,
+          "line": 162,
           "roles": [
             "admin",
             "guest"
@@ -7875,7 +7875,7 @@
           "semantic": ",",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|,",
           "fingerprint": "e1ba5d77e770ca52267febc45e371fa138acb9083c51621c1af4fd94859acdbe",
-          "line": 184,
+          "line": 185,
           "roles": [
             "admin",
             "guest"
@@ -7895,7 +7895,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "96f06b950d9a9f7c84308455a9879b518e2cb46c1c5b810b7a67ff7d523ee785",
-          "line": 190,
+          "line": 191,
           "roles": [
             "admin"
           ],
@@ -7914,7 +7914,7 @@
           "semantic": "aria-label:Edit artwork framing",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|aria-label:Edit artwork framing",
           "fingerprint": "185ac8633c54d8f5739d85388b7d1451b2da9f3026318e060a58a334c80590c0",
-          "line": 192,
+          "line": 193,
           "roles": [
             "admin"
           ],
@@ -7934,7 +7934,7 @@
           "semantic": "Pencil",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|Pencil|Pencil",
           "fingerprint": "5dc7f8c4179b86310544456bfeb63f0d515d56bebc844f96acc60fccbf508405",
-          "line": 201,
+          "line": 202,
           "roles": [
             "admin"
           ],
@@ -7954,7 +7954,7 @@
           "semantic": "button",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|button",
           "fingerprint": "10a5999eb4697bf733174f46ba890f43731873618f01cad11a3e413a7cd9c68f",
-          "line": 204,
+          "line": 205,
           "roles": [
             "admin"
           ],
@@ -7973,7 +7973,7 @@
           "semantic": "Trash2",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|Trash2|Trash2",
           "fingerprint": "b440de8b763f642ee5db7a574ead243d51a68d687067efa437dc07c5757af3c3",
-          "line": 213,
+          "line": 214,
           "roles": [
             "admin"
           ],
@@ -7992,7 +7992,7 @@
           "semantic": "Page ×",
           "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|Page ×",
           "fingerprint": "553c0cb2db98f14658dbcdee49d410c497d3ead768b79d2c74ae44a304948b3b",
-          "line": 223,
+          "line": 224,
           "roles": [
             "admin",
             "guest"
@@ -8010,7 +8010,7 @@
           "semantic": "Page",
           "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|span|Page",
           "fingerprint": "ca4f5573c3af6f2825d3f73c3ce2493293ef48a829f64da40b2dc6a1ca47d4be",
-          "line": 224,
+          "line": 225,
           "roles": [
             "admin",
             "guest"
@@ -8028,7 +8028,7 @@
           "semantic": "×",
           "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|span|×",
           "fingerprint": "984f6fa9371b137d311ea51149f31f9c265ef95b537281958e57bc649c21d7fa",
-          "line": 225,
+          "line": 226,
           "roles": [
             "admin",
             "guest"
@@ -8046,7 +8046,7 @@
           "semantic": "data-testid:binder-flipbook",
           "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|data-testid:binder-flipbook",
           "fingerprint": "c1304bb197dc6602d08b3134476c58c45871a2521701b1f6b71181492688c489",
-          "line": 345,
+          "line": 346,
           "roles": [
             "admin",
             "guest"
@@ -8064,7 +8064,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|div",
           "fingerprint": "4e75326243e2fb655ea970362455e4aea4bf6be14fe3ecb4b3460fc3b2c5e319",
-          "line": 354,
+          "line": 355,
           "roles": [
             "admin",
             "guest"
@@ -8082,7 +8082,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|div",
           "fingerprint": "06159aeca1c7a131add38fceff1c247b991114e89b62fb8a6120458cf33ee7ff",
-          "line": 358,
+          "line": 359,
           "roles": [
             "admin",
             "guest"
@@ -8102,7 +8102,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "bfc9f3e302264ca590deba63251e085d7fd35c125ae289209ed9f0489d400b51",
-          "line": 370,
+          "line": 371,
           "roles": [
             "admin",
             "guest"
@@ -8120,7 +8120,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "5e7f2bcd3a6fe20647a79602dd4e45fe72908865b4aa6dbee22da0d033991b0b",
-          "line": 376,
+          "line": 377,
           "roles": [
             "admin",
             "guest"
@@ -8138,7 +8138,7 @@
           "semantic": "button",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|button",
           "fingerprint": "51c0e26d47709a1872965c8f0b5f5749207041e9a381abb30f9ceae6bd524346",
-          "line": 378,
+          "line": 379,
           "roles": [
             "admin",
             "guest"
@@ -8158,7 +8158,7 @@
           "semantic": "img",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
           "fingerprint": "26d69de38e8f16b7fee6e1e2c6713957823fe526a466cbe10788e536927817d4",
-          "line": 386,
+          "line": 387,
           "roles": [
             "admin",
             "guest"
@@ -8179,7 +8179,7 @@
           "semantic": "× · Pockets Click or drag to open binder (Page 1 on right)",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|× · Pockets Click or drag to open binder (Page 1 on right)",
           "fingerprint": "7ce1a2de4fdb548d81e7a858571b92d86765db45ffb7c74b9b4792196873ed55",
-          "line": 393,
+          "line": 394,
           "roles": [
             "admin",
             "guest"
@@ -8200,7 +8200,7 @@
           "semantic": "× · Pockets",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|× · Pockets",
           "fingerprint": "58d0beecec4a42a3b40bf7e13d0e74519abd43e99a824f426407ca1cfab24fe7",
-          "line": 398,
+          "line": 399,
           "roles": [
             "admin",
             "guest"
@@ -8221,7 +8221,7 @@
           "semantic": "h2",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|h2|h2",
           "fingerprint": "fe68d249a2d5402f58ccc977d9ac09899fcd6a3eb7b4bf7be1b5daa7a5a93724",
-          "line": 401,
+          "line": 402,
           "roles": [
             "admin",
             "guest"
@@ -8242,7 +8242,7 @@
           "semantic": "Click or drag to open binder (Page 1 on right)",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Click or drag to open binder (Page 1 on right)",
           "fingerprint": "28a4cc968296aad87d146928346d3fc4f507b2de5a62232f40e005c783a258c5",
-          "line": 402,
+          "line": 403,
           "roles": [
             "admin",
             "guest"
@@ -8263,7 +8263,7 @@
           "semantic": "Inside Back Cover Close binder",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|Inside Back Cover Close binder",
           "fingerprint": "515fe7c740cc1fc0a1633287755ffe82a99f8539a6def3f9904b14e13c8c9720",
-          "line": 407,
+          "line": 408,
           "roles": [
             "admin",
             "guest"
@@ -8284,7 +8284,7 @@
           "semantic": "ImageIcon",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|ImageIcon|ImageIcon",
           "fingerprint": "0e07766d81a63240257318a9b5e865e78daf03b7eab61fbaf7f9984285f07688",
-          "line": 411,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
@@ -8305,7 +8305,7 @@
           "semantic": "Inside Back Cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Inside Back Cover",
           "fingerprint": "d69aa2801ad4642593846f2fd3e58267386201624397b7da0b7ae257cda7d7f7",
-          "line": 412,
+          "line": 413,
           "roles": [
             "admin",
             "guest"
@@ -8326,7 +8326,7 @@
           "semantic": "Close binder",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Close binder",
           "fingerprint": "e97680944a65f6d09d451b7079de533543bd28da28561ebec443d08a0f581734",
-          "line": 413,
+          "line": 414,
           "roles": [
             "admin",
             "guest"
@@ -8347,7 +8347,7 @@
           "semantic": "PocketPage",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|PocketPage|PocketPage",
           "fingerprint": "702d8f2888af8647d257ee4d201ebf19d198a77f5735564b545d14e5024fc8d6",
-          "line": 422,
+          "line": 423,
           "roles": [
             "admin",
             "guest"
@@ -8368,7 +8368,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
           "fingerprint": "9b4698313adca5d66c62d4a8205686d5a90f3218c2c126865a2f71591eddaae4",
-          "line": 440,
+          "line": 441,
           "roles": [
             "admin",
             "guest"
@@ -8386,7 +8386,7 @@
           "semantic": "Inside Front Cover Page 1 starts on the right. Flip forward for double-page spreads. Close",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|Inside Front Cover Page 1 starts on the right. Flip forward for double-page spreads. Close",
           "fingerprint": "9c523b0c52ba84cdd1a5f4605d5646e4903eb48bfd2e1774b733b4a7dfac1951",
-          "line": 442,
+          "line": 443,
           "roles": [
             "admin",
             "guest"
@@ -8406,7 +8406,7 @@
           "semantic": "Inside Front Cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Inside Front Cover",
           "fingerprint": "7385484d4b43c313a5dd54ab4a4bcab703109da80c5c53c68fa4bf735c031425",
-          "line": 446,
+          "line": 447,
           "roles": [
             "admin",
             "guest"
@@ -8426,7 +8426,7 @@
           "semantic": "Page 1 starts on the right. Flip forward for double-page spreads.",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Page 1 starts on the right. Flip forward for double-page spreads.",
           "fingerprint": "62f44b5d2b0313c4fba67b13b6b9003cc2dc9e752739507016e533cf6fd56195",
-          "line": 447,
+          "line": 448,
           "roles": [
             "admin",
             "guest"
@@ -8446,7 +8446,7 @@
           "semantic": "Close cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Close cover",
           "fingerprint": "27608b1eb81964b0f438de583a0668c8fdb9c8a1a7487afeb4cf8ce3f846cb54",
-          "line": 450,
+          "line": 451,
           "roles": [
             "admin",
             "guest"
@@ -8466,7 +8466,7 @@
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Back cover · Click to reopen",
           "fingerprint": "d737bf2dd36fa96e1cc33900d416cc61cf62dc8a1ff687ddc4f7849e9a454a75",
-          "line": 459,
+          "line": 460,
           "roles": [
             "admin",
             "guest"
@@ -8487,7 +8487,7 @@
           "semantic": "h3",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|h3|h3",
           "fingerprint": "53340e7402cd5ff683b48def2112aed356629d15497bff487c7bd559c0a61f2b",
-          "line": 465,
+          "line": 466,
           "roles": [
             "admin",
             "guest"
@@ -8508,7 +8508,7 @@
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Back cover · Click to reopen",
           "fingerprint": "99c42e4eb4d76f7387e9523a1ac17204e0450f37c2d83cee50da862253f3d422",
-          "line": 466,
+          "line": 467,
           "roles": [
             "admin",
             "guest"
@@ -8529,7 +8529,7 @@
           "semantic": "PocketPage",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|PocketPage|PocketPage",
           "fingerprint": "bb0176c78321fff8d03d44bbff0f004b4a233471c389acd81c1fec5aa833cc11",
-          "line": 469,
+          "line": 470,
           "roles": [
             "admin",
             "guest"
@@ -8550,7 +8550,7 @@
       "file": "components/binder-planner/BinderPlannerView.jsx",
       "name": "BinderPlannerView",
       "id": "SRC-components-binder-planner-binderplannerview",
-      "hash": "3023d9e41603471bdff1df58d66b0a9476615534ffd4376ce5d91cc4962ddbf1",
+      "hash": "b4737a8d60afec6f4e018bfe81eb1a4e528477ed42ac28b0c5a3abfa3e622029",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -9311,7 +9311,7 @@
           "owner": "BinderPlannerView",
           "semantic": "aria-label:Binder Planner workspace",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-          "fingerprint": "173b0dc0b4c8f3074283aaf1a9b5bffc079b1db283cff0f884b15ad9e0facf24",
+          "fingerprint": "ff0f69d189ed6e6bc410454a50c16267dc9f33ac709f24bd2356bd6ea38e66ff",
           "line": 669,
           "roles": [
             "admin",
@@ -9320,7 +9320,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Binder Planner workspace",
-          "sourceLength": 30730,
+          "sourceLength": 30848,
           "truncated": true,
           "id": "EL-007103"
         },
@@ -10181,7 +10181,7 @@
           "owner": "BinderPlannerView",
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-          "fingerprint": "5fce384dde528b8c652187a00442b022b17ddc795969faab80e8f93fcbcbcf3d",
+          "fingerprint": "47de00519b926be8c18b1389d013c389fc5a309ef342d683bd7a1fb55bc8be9a",
           "line": 864,
           "roles": [
             "admin",
@@ -10190,7 +10190,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 6946,
+          "sourceLength": 7064,
           "truncated": true,
           "id": "EL-007133"
         },
@@ -10235,7 +10235,7 @@
           "owner": "BinderPlannerView",
           "semantic": "aria-label:Unplaced cards tray",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|aside|aria-label:Unplaced cards tray",
-          "fingerprint": "a778f4dba0fd69bd16b4fe8cc86de590e54aa03ab1166582227e3318c9b416e9",
+          "fingerprint": "fbae405f0850a75ed10bb2d7667e23c44dcac38cc64c8b699f0a849bd5eecb2e",
           "line": 883,
           "roles": [
             "admin"
@@ -10245,7 +10245,7 @@
           ],
           "kind": "markup",
           "label": "Unplaced cards tray",
-          "sourceLength": 5855,
+          "sourceLength": 5973,
           "truncated": true,
           "id": "EL-007136"
         },
@@ -10468,7 +10468,7 @@
           "owner": "BinderPlannerView",
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-          "fingerprint": "2cb7902f5122a62c2b07b6d058c6b82ca787f81a14d3bdc3cd31baf6355aecfc",
+          "fingerprint": "335aca48dde7d409e3088b51a7f88d97da42fdef51cb484f053ced3f73bedf13",
           "line": 919,
           "roles": [
             "admin"
@@ -10478,7 +10478,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3886,
+          "sourceLength": 4004,
           "truncated": true,
           "id": "EL-007148"
         },
@@ -10487,8 +10487,8 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-          "fingerprint": "3a45e6a879971fca6de944ff437f14c5e954c0900d51626b5ded19f30e380787",
-          "line": 929,
+          "fingerprint": "f3ae384306d446014ed0905001de1b253979041e1e79eb273c97813820faeb2f",
+          "line": 931,
           "roles": [
             "admin"
           ],
@@ -10497,7 +10497,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2798,
+          "sourceLength": 2795,
           "truncated": true,
           "id": "EL-007149"
         },
@@ -10506,8 +10506,8 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-          "fingerprint": "0036f4d46dcabba6ec3651ed9ab40067ed855cc7b36fd9fba9db508734d07f38",
-          "line": 957,
+          "fingerprint": "fea503ca876681fdc3feefa4cd40d65d5134def7373e8a3408ebc4009341f099",
+          "line": 959,
           "roles": [
             "admin"
           ],
@@ -10516,7 +10516,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 949,
+          "sourceLength": 946,
           "truncated": false,
           "id": "EL-007150"
         },
@@ -10526,7 +10526,7 @@
           "semantic": "img",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|img|img",
           "fingerprint": "846f3eaeba392c7b1542f6253ce859e18a0bfa8a9643c40e21b72a8515213e30",
-          "line": 958,
+          "line": 960,
           "roles": [
             "admin"
           ],
@@ -10544,8 +10544,8 @@
           "owner": "module",
           "semantic": "span",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|span|span",
-          "fingerprint": "81e15463689ec07f8c3b3501bcbad9e014aaae7eee5da2f7d203795373a3f6cd",
-          "line": 965,
+          "fingerprint": "0a0f17e06559d525e4c30fe9787d962efe096057b2bbaa47f9790d8b0fe361b8",
+          "line": 967,
           "roles": [
             "admin"
           ],
@@ -10555,7 +10555,7 @@
           ],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 510,
+          "sourceLength": 507,
           "truncated": false,
           "id": "EL-007152"
         },
@@ -10565,14 +10565,14 @@
           "semantic": "Check",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|Check|Check",
           "fingerprint": "f0a5920869a9dd4e96ef194b28a8c6f3d9441c9a7b494dfaec367e5d48a6e22d",
-          "line": 971,
+          "line": 973,
           "roles": [
             "admin"
           ],
           "conditions": [
             "(!readOnly && drawerOpen)",
             "(showOwnership)",
-            "(card.owned)"
+            "(cardOwned)"
           ],
           "kind": "component",
           "label": "Check",
@@ -10586,7 +10586,7 @@
           "semantic": "p",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|p|p",
           "fingerprint": "4b84ee7793dec47826d0a7b02e931b1c24e81f787583fae0474d3afa112d248d",
-          "line": 975,
+          "line": 977,
           "roles": [
             "admin"
           ],
@@ -10605,7 +10605,7 @@
           "semantic": "p",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|p|p",
           "fingerprint": "c5d767117d5b221d15c5b54dbdcb7f9e30b3580dc001b489fa9188d92248e7e7",
-          "line": 976,
+          "line": 978,
           "roles": [
             "admin"
           ],
@@ -10624,7 +10624,7 @@
           "semantic": "Show all cards",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Show all cards",
           "fingerprint": "cfee8f6571db6b8e8794adc411309071b16643720d2b718b13f572f6784772ed",
-          "line": 982,
+          "line": 985,
           "roles": [
             "admin"
           ],
@@ -10644,7 +10644,7 @@
           "semantic": "No matching unplaced cards.",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|No matching unplaced cards.",
           "fingerprint": "965955b411a450e258a2fe218ec1823365090797b6c854367ef787a2985fac6a",
-          "line": 991,
+          "line": 994,
           "roles": [
             "admin"
           ],
@@ -10664,7 +10664,7 @@
           "semantic": "ArtworkToolModal",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|ArtworkToolModal|ArtworkToolModal",
           "fingerprint": "7e3eae29732676c669501ba8fb3449fc142e5c37aa5ae7c1e15917c0ecf36049",
-          "line": 1000,
+          "line": 1003,
           "roles": [
             "admin"
           ],
@@ -10683,7 +10683,7 @@
           "semantic": "Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "fingerprint": "c6669d7414d98c84e38630c2ced9457cb9b258db5205d73e0a0595e53a76d629",
-          "line": 1011,
+          "line": 1014,
           "roles": [
             "admin"
           ],
@@ -10702,7 +10702,7 @@
           "semantic": "Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "fingerprint": "dfabdb7c1c372166e14a1661b0fcf4364af1f979b7bceeb8c8c84a31d9732588",
-          "line": 1012,
+          "line": 1015,
           "roles": [
             "admin"
           ],
@@ -10721,7 +10721,7 @@
           "semantic": "Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
           "fingerprint": "477d548ec90bfa655a24b0f5c44413b3092336bedd3df43a07352fa0f0c3c8bd",
-          "line": 1013,
+          "line": 1016,
           "roles": [
             "admin"
           ],
@@ -10740,7 +10740,7 @@
           "semantic": "Binder title",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Binder title",
           "fingerprint": "14682c3ac3461fdfc634654cf31020263fb14d7fdd1794df6e8e8d044dbe1563",
-          "line": 1014,
+          "line": 1017,
           "roles": [
             "admin"
           ],
@@ -10759,7 +10759,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "1727848b37222e7231421ac6309b1cad330e2a921c14d7c017714bf89a1471fc",
-          "line": 1016,
+          "line": 1019,
           "roles": [
             "admin"
           ],
@@ -10778,7 +10778,7 @@
           "semantic": "Outer cover color",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Outer cover color",
           "fingerprint": "ecf1fbd029287a429fa8993609365cc648ca163ac7847c94614bb3eed23f8f0e",
-          "line": 1019,
+          "line": 1022,
           "roles": [
             "admin"
           ],
@@ -10797,7 +10797,7 @@
           "semantic": "Outer cover color",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Outer cover color",
           "fingerprint": "bbe0d677396155308a6c6871f9d62be0a60cffad2b00cf4f5c7b0b7d1d7794ce",
-          "line": 1020,
+          "line": 1023,
           "roles": [
             "admin"
           ],
@@ -10816,7 +10816,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "ff1203052949783c5d0d511735c8465f636dea22504a172dd9d9c5c4c823b1c0",
-          "line": 1021,
+          "line": 1024,
           "roles": [
             "admin"
           ],
@@ -10835,7 +10835,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "ae506ff44cb15328bd478e312646ef528ec976467aaf4caba9b0e0afe7489e06",
-          "line": 1022,
+          "line": 1025,
           "roles": [
             "admin"
           ],
@@ -10854,7 +10854,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "47100cacec400700240e303c401b86e8d70e3580ff0da3541a1279e55aa25ebc",
-          "line": 1023,
+          "line": 1026,
           "roles": [
             "admin"
           ],
@@ -10873,7 +10873,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "027fe38e878258237f486e061982cbe67a043e2dda363c4c1a289c2da78301ce",
-          "line": 1025,
+          "line": 1028,
           "roles": [
             "admin"
           ],
@@ -10892,7 +10892,7 @@
           "semantic": "button",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|button|button",
           "fingerprint": "39f62958b42191290d5c550d8c943b4ef3dfd8b2cab2f03eb9326c419d366f88",
-          "line": 1027,
+          "line": 1030,
           "roles": [
             "admin"
           ],
@@ -10911,7 +10911,7 @@
           "semantic": "Inside page color",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Inside page color",
           "fingerprint": "02da9ecd87fd9570c76169a5d365c3af66cc422d60534883728925b0a0052904",
-          "line": 1032,
+          "line": 1035,
           "roles": [
             "admin"
           ],
@@ -10930,7 +10930,7 @@
           "semantic": "Inside page color",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Inside page color",
           "fingerprint": "b24b10519b11691dd206ada7675323fbfce40220b8aee3af339317111223958d",
-          "line": 1033,
+          "line": 1036,
           "roles": [
             "admin"
           ],
@@ -10949,7 +10949,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "4cfe22f512e3a9676d7b9f38f78ecf53009c01db546ac469f9a884cf41b8fa33",
-          "line": 1034,
+          "line": 1037,
           "roles": [
             "admin"
           ],
@@ -10968,7 +10968,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "e5135e99754b3ba37293cf516e6b40d7dbff06b4573f048c76b477219e1fb838",
-          "line": 1035,
+          "line": 1038,
           "roles": [
             "admin"
           ],
@@ -10987,7 +10987,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "13391b6d067c258882a5166a0be4409229b52fe6e5a4e3b87cd98d27d46c74a2",
-          "line": 1036,
+          "line": 1039,
           "roles": [
             "admin"
           ],
@@ -11006,7 +11006,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "b7bc8db44fde12efec63e7f74502ab3bb72d02527f3c161270b351932f989924",
-          "line": 1038,
+          "line": 1041,
           "roles": [
             "admin"
           ],
@@ -11025,7 +11025,7 @@
           "semantic": "button",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|button|button",
           "fingerprint": "a866bb31dd9f12104ee972197cad1b122498487dbd3de447df1cfa5680767c7b",
-          "line": 1040,
+          "line": 1043,
           "roles": [
             "admin"
           ],
@@ -11044,7 +11044,7 @@
           "semantic": "Front cover image None (solid color cover)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image None (solid color cover)",
           "fingerprint": "e921b4fad9eb7550002856f2a9467abe32b0747d4c4e32b138fa8177a165eb6c",
-          "line": 1045,
+          "line": 1048,
           "roles": [
             "admin"
           ],
@@ -11063,7 +11063,7 @@
           "semantic": "Front cover image",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Front cover image",
           "fingerprint": "38407c1ce004237fe31c2e3bc1a0ee759c229a4a187b1b794d3efc32fc871163",
-          "line": 1046,
+          "line": 1049,
           "roles": [
             "admin"
           ],
@@ -11082,7 +11082,7 @@
           "semantic": "None (solid color cover)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|None (solid color cover)",
           "fingerprint": "e20c10383f0889eaeb99aeec02e54ffda22859cc36a3b7e3304930e5e4351a80",
-          "line": 1047,
+          "line": 1050,
           "roles": [
             "admin"
           ],
@@ -11101,7 +11101,7 @@
           "semantic": "aria-label:Front cover image",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Front cover image",
           "fingerprint": "cfa2fd88a3c07933cf7a82c632c9304a63057bd4dde73b4666a87f27613ec6c5",
-          "line": 1048,
+          "line": 1051,
           "roles": [
             "admin"
           ],
@@ -11120,7 +11120,7 @@
           "semantic": "None (solid color cover)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|option|None (solid color cover)",
           "fingerprint": "3c48327f1863935dd761b073c904118d1fef8ca18b7bd3669fb326099c9f4635",
-          "line": 1054,
+          "line": 1057,
           "roles": [
             "admin"
           ],
@@ -11139,7 +11139,7 @@
           "semantic": "option",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
           "fingerprint": "4cfab876ec5c0c6fe7127e1a3965229e73e7d8cb90a3a5d8be9e0b16ffb1e1f6",
-          "line": 1056,
+          "line": 1059,
           "roles": [
             "admin"
           ],
@@ -11158,7 +11158,7 @@
           "semantic": "label",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|label",
           "fingerprint": "b40380149f9c48d435808bc3d23a050a09cd55178ff7cb4c0a871b01b02fe72f",
-          "line": 1059,
+          "line": 1062,
           "roles": [
             "admin"
           ],
@@ -11177,7 +11177,7 @@
           "semantic": "Upload",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Upload|Upload",
           "fingerprint": "f6ff7b256c05fee4b02f1f8819e69009ec6b009d3cfe12bd78de90e87ddc8a97",
-          "line": 1060,
+          "line": 1063,
           "roles": [
             "admin"
           ],
@@ -11196,7 +11196,7 @@
           "semantic": "input",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
           "fingerprint": "674ac94b8c76b5009b12cacc3cbca4d2b876a942ff3511d8319093746e944964",
-          "line": 1062,
+          "line": 1065,
           "roles": [
             "admin"
           ],
@@ -11215,7 +11215,7 @@
           "semantic": "Show title & pocket count over cover image",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Show title & pocket count over cover image",
           "fingerprint": "1138ed792c255f09393c0aa16d9ceb5d938bfe99851064c785f48431b3597a8b",
-          "line": 1075,
+          "line": 1078,
           "roles": [
             "admin"
           ],
@@ -11235,7 +11235,7 @@
           "semantic": "img",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|img|img",
           "fingerprint": "2ff9b196881c3557bcca0a4a01cca3c6619a0bafcc2d85a1ea43f8a994694154",
-          "line": 1076,
+          "line": 1079,
           "roles": [
             "admin"
           ],
@@ -11255,7 +11255,7 @@
           "semantic": "Show title & pocket count over cover image",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Show title & pocket count over cover image",
           "fingerprint": "b9058bb35900c55d5b5bacbbc84681479bf99e4e11f4f2355c9200e0f9b607ff",
-          "line": 1081,
+          "line": 1084,
           "roles": [
             "admin"
           ],
@@ -11275,7 +11275,7 @@
           "semantic": "Checkbox",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
           "fingerprint": "7503722c9fd8e6f49528cbe42193edd575c34e6b9f4f5bbdaa40a84e92d8ab68",
-          "line": 1082,
+          "line": 1085,
           "roles": [
             "admin"
           ],
@@ -11295,7 +11295,7 @@
           "semantic": "Save appearance",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Save appearance",
           "fingerprint": "d182b4252f02fccf8018f3babe83e5233fd49a9be430c90a8bd0f50c9c545049",
-          "line": 1092,
+          "line": 1095,
           "roles": [
             "admin"
           ],
@@ -11314,7 +11314,7 @@
           "semantic": "Save appearance",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Save appearance",
           "fingerprint": "bf7bb113a00a52c2bf885cb967e9345fa7a21bbc7ccf32dd5e6c90b22b6c1a8d",
-          "line": 1093,
+          "line": 1096,
           "roles": [
             "admin"
           ],
@@ -11333,7 +11333,7 @@
           "semantic": "Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "fingerprint": "47de8008abd7e8aaf4d14596f028c159b9771ab298561f2723aa94d1060d8d73",
-          "line": 1113,
+          "line": 1116,
           "roles": [
             "admin"
           ],
@@ -11352,7 +11352,7 @@
           "semantic": "Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "fingerprint": "a3539056a96bb4932037543e71b6bdf779a23bedca69d81f32edda48e3371d27",
-          "line": 1114,
+          "line": 1117,
           "roles": [
             "admin"
           ],
@@ -11371,7 +11371,7 @@
           "semantic": "Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder Size Size is locked to protect placed cards. Unlock before changing dimensions.",
           "fingerprint": "59c0c38738dd523ffc684d09999cdd00343d2708b85486958ff1557a859bad97",
-          "line": 1115,
+          "line": 1118,
           "roles": [
             "admin"
           ],
@@ -11390,7 +11390,7 @@
           "semantic": "Binder Size",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|h3|Binder Size",
           "fingerprint": "e7ece76e7789deaf58e39c5e968177e2d5930ca234086adb00e0a9b8238632f6",
-          "line": 1116,
+          "line": 1119,
           "roles": [
             "admin"
           ],
@@ -11409,7 +11409,7 @@
           "semantic": "Size is locked to protect placed cards. Unlock before changing dimensions.",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Size is locked to protect placed cards. Unlock before changing dimensions.",
           "fingerprint": "48764040f37820ac47b17782d5d6659b24b3264bb2d01c764352d0b52d3388b9",
-          "line": 1117,
+          "line": 1120,
           "roles": [
             "admin"
           ],
@@ -11428,7 +11428,7 @@
           "semantic": "button",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|button",
           "fingerprint": "20213b85d2639d5932ed11b823c917f18c2434c2357b857ede6752af987c37d7",
-          "line": 1121,
+          "line": 1124,
           "roles": [
             "admin"
           ],
@@ -11447,7 +11447,7 @@
           "semantic": "Lock",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Lock|Lock",
           "fingerprint": "871c2e0d7bcb324b723af5a116bf8cb463c319292234a291227f6f7fdb1fd883",
-          "line": 1126,
+          "line": 1129,
           "roles": [
             "admin"
           ],
@@ -11467,7 +11467,7 @@
           "semantic": "Unlock",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Unlock|Unlock",
           "fingerprint": "2c4789d21b842786eccfdd61f94a816a0f83cbb4317c6342675a5201d858124f",
-          "line": 1126,
+          "line": 1129,
           "roles": [
             "admin"
           ],
@@ -11487,7 +11487,7 @@
           "semantic": "aria-label:Binder size",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Binder size",
           "fingerprint": "28762d5400ee89578861fd598f2fdc43615340041db4e0587158ff1ee0e243fa",
-          "line": 1130,
+          "line": 1133,
           "roles": [
             "admin"
           ],
@@ -11506,7 +11506,7 @@
           "semantic": "· × · pages",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|· × · pages",
           "fingerprint": "4957e7a8bbbe637a9ac75cc5c267ceb808d9ae6515aa269ea54abc8654e6c3cd",
-          "line": 1138,
+          "line": 1141,
           "roles": [
             "admin"
           ],
@@ -11525,7 +11525,7 @@
           "semantic": "Resize warning Changing to will move placed item(s) ( card(s), artwork(s)) that no longer ",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Resize warning Changing to will move placed item(s) ( card(s), artwork(s)) that no longer ",
           "fingerprint": "b77feb0a6a032ec2a2f9b35b5ca657b1fc15dc60f8481e0137488bd39335915e",
-          "line": 1145,
+          "line": 1148,
           "roles": [
             "admin"
           ],
@@ -11545,7 +11545,7 @@
           "semantic": "Resize warning",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Resize warning",
           "fingerprint": "36e344039102cdd2fa533c898e32bb35ead94772c8711bf99f664a500d152df1",
-          "line": 1146,
+          "line": 1149,
           "roles": [
             "admin"
           ],
@@ -11565,7 +11565,7 @@
           "semantic": "Changing to will move placed item(s) ( card(s), artwork(s)) that no longer fit back to the",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Changing to will move placed item(s) ( card(s), artwork(s)) that no longer fit back to the",
           "fingerprint": "998446431474122e05193423ef1c98b54a3a17366dc51ff8892fa3cc41777f51",
-          "line": 1147,
+          "line": 1150,
           "roles": [
             "admin"
           ],
@@ -11585,7 +11585,7 @@
           "semantic": "strong",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|strong|strong",
           "fingerprint": "7d619fd294ab4f21eed59bb61123b3e88be456caee14034278c651644070f4eb",
-          "line": 1148,
+          "line": 1151,
           "roles": [
             "admin"
           ],
@@ -11605,7 +11605,7 @@
           "semantic": "strong",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|strong|strong",
           "fingerprint": "f4cd07bc60a29a751a0c892fcf8928d0cb091b4532c305c5c10608444f04ac3b",
-          "line": 1149,
+          "line": 1152,
           "roles": [
             "admin"
           ],
@@ -11625,7 +11625,7 @@
           "semantic": "Confirm resize & move to tray Cancel",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Confirm resize & move to tray Cancel",
           "fingerprint": "2f5249397dae6b4309bb709e6b129b6a2fc0d458d8c74f1e53cd615df57c442d",
-          "line": 1151,
+          "line": 1154,
           "roles": [
             "admin"
           ],
@@ -11645,7 +11645,7 @@
           "semantic": "Confirm resize & move to tray",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Confirm resize & move to tray",
           "fingerprint": "7acc0c4eb4dd9ae97e213622b567042ed7354d8c50f6f6664da7ecd53e925f35",
-          "line": 1152,
+          "line": 1155,
           "roles": [
             "admin"
           ],
@@ -11665,7 +11665,7 @@
           "semantic": "Cancel",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Cancel",
           "fingerprint": "60eee73fbe94d5095278f9ae80e5d4e697e319b29a8c98ce50305ffb573ae744",
-          "line": 1169,
+          "line": 1172,
           "roles": [
             "admin"
           ],
@@ -11685,7 +11685,7 @@
           "semantic": "Linked & Merged Sources Merge multiple Collections, Binders, or Pokédex generations into t",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Linked & Merged Sources Merge multiple Collections, Binders, or Pokédex generations into t",
           "fingerprint": "1557f22d413a4596ee0f98239eb73ba0aef1265f67fd5f64cb0de8ab00537147",
-          "line": 1178,
+          "line": 1181,
           "roles": [
             "admin"
           ],
@@ -11704,7 +11704,7 @@
           "semantic": "Linked & Merged Sources",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Linked & Merged Sources",
           "fingerprint": "25f5caddaf4247e7a53bca559e812ca362567740428e3a7beddcd0fe3f1e4f39",
-          "line": 1179,
+          "line": 1182,
           "roles": [
             "admin"
           ],
@@ -11723,7 +11723,7 @@
           "semantic": "Link2",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Link2|Link2",
           "fingerprint": "c2cbc422554f35569bd3a52426b2f32444c6deb9ae61733240f51b7019012e72",
-          "line": 1180,
+          "line": 1183,
           "roles": [
             "admin"
           ],
@@ -11742,7 +11742,7 @@
           "semantic": "Linked & Merged Sources",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|h3|Linked & Merged Sources",
           "fingerprint": "6c8f135b9221d407561a7d21c1cf2a40cb129844d4e8df8b7920379bdbf72096",
-          "line": 1181,
+          "line": 1184,
           "roles": [
             "admin"
           ],
@@ -11761,7 +11761,7 @@
           "semantic": "Merge multiple Collections, Binders, or Pokédex generations into this single binder book. ",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Merge multiple Collections, Binders, or Pokédex generations into this single binder book. ",
           "fingerprint": "9c311150603207d3efc272e711c6de7172a4624f517ab85b34a4d596d36b137a",
-          "line": 1183,
+          "line": 1186,
           "roles": [
             "admin"
           ],
@@ -11780,7 +11780,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "4fbdeacbb2d55d7c09e13ecc4f79d022b98a378be442b287069eb1cf5cd8030f",
-          "line": 1188,
+          "line": 1191,
           "roles": [
             "admin"
           ],
@@ -11800,7 +11800,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
           "fingerprint": "a6764e4cc32be9dd76d8cc0cc5cbe8a036361959ef03d76bb2250764d99e33a3",
-          "line": 1194,
+          "line": 1197,
           "roles": [
             "admin"
           ],
@@ -11820,7 +11820,7 @@
           "semantic": "p",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|p|p",
           "fingerprint": "1a86bc30aa8e47173e4f2d32ff04d9834c7f15983d47f4ff3f4095887aa4e3b3",
-          "line": 1195,
+          "line": 1198,
           "roles": [
             "admin"
           ],
@@ -11840,7 +11840,7 @@
           "semantic": "label",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|label|label",
           "fingerprint": "b35ac9e616dc7d6633864a86c9dbe86610c36c58d3bfc64db4a5fc3a74105888",
-          "line": 1202,
+          "line": 1205,
           "roles": [
             "admin"
           ],
@@ -11860,7 +11860,7 @@
           "semantic": "Checkbox",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|Checkbox|Checkbox",
           "fingerprint": "2a17da1274c264d36669493f8777b5740886449ccc4a7770fbc3c1c9fbd75417",
-          "line": 1207,
+          "line": 1210,
           "roles": [
             "admin"
           ],
@@ -11880,7 +11880,7 @@
           "semantic": "span",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|span|span",
           "fingerprint": "ee6bb47e92e9aeaf5d2c237320ce9d721a55778e451ef5ea54b0e7a715192906",
-          "line": 1212,
+          "line": 1215,
           "roles": [
             "admin"
           ],
@@ -11900,7 +11900,7 @@
           "semantic": "In:",
           "identity": "components/binder-planner/BinderPlannerView.jsx|module|span|In:",
           "fingerprint": "60e75e5cbbbb4b1cd71f35643924807774496a0cae491d32b6cde435d3d06d8a",
-          "line": 1214,
+          "line": 1217,
           "roles": [
             "admin"
           ],
@@ -11921,7 +11921,7 @@
           "semantic": "Delete binder planner Done",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Delete binder planner Done",
           "fingerprint": "2d04ac2695aa67530b035309186a8910bfd35912117ef29f0e0cca06c13ba8b1",
-          "line": 1225,
+          "line": 1228,
           "roles": [
             "admin"
           ],
@@ -11940,7 +11940,7 @@
           "semantic": "Delete binder planner",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Delete binder planner",
           "fingerprint": "71092560224ebb32d8d2742b4cdbf4c96987adb9266d1ef4ef87f317eaf46c57",
-          "line": 1226,
+          "line": 1229,
           "roles": [
             "admin"
           ],
@@ -11959,7 +11959,7 @@
           "semantic": "Trash2",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Trash2|Trash2",
           "fingerprint": "f9a90ec45a8dc6b416c3aa91ac7bee66b38eae91e494db9aaa10dcecccffadda",
-          "line": 1236,
+          "line": 1239,
           "roles": [
             "admin"
           ],
@@ -11978,7 +11978,7 @@
           "semantic": "Done",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Done",
           "fingerprint": "eec22958d65093d76b3c2c2b53d036237b1a9daa2731314e7be426afdc1b7144",
-          "line": 1238,
+          "line": 1241,
           "roles": [
             "admin"
           ],
@@ -11997,7 +11997,7 @@
           "semantic": "Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "fingerprint": "3bcad638711dece2dc8a9d5651ab8456014112dcd2bd546c0b22a73d988970cd",
-          "line": 1246,
+          "line": 1249,
           "roles": [
             "admin"
           ],
@@ -12016,7 +12016,7 @@
           "semantic": "Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "fingerprint": "34f5036976443f580a142068fd5df31edd32c1f7b351cc0a2ab0e72a70489fd0",
-          "line": 1247,
+          "line": 1250,
           "roles": [
             "admin"
           ],
@@ -12035,7 +12035,7 @@
           "semantic": "Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
           "fingerprint": "688adbe44f1758edd32cf427e719b2fc364c25d3f2cbeaa75f90b9d617d6560a",
-          "line": 1248,
+          "line": 1251,
           "roles": [
             "admin"
           ],
@@ -12054,7 +12054,7 @@
           "semantic": "63×88 mm",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|strong|63×88 mm",
           "fingerprint": "7c38584752a0adab34fa975bc5d69d2ce928b66b42841dfb059ed7cf7de83ec4",
-          "line": 1249,
+          "line": 1252,
           "roles": [
             "admin"
           ],
@@ -12073,7 +12073,7 @@
           "semantic": "Paper size A4 (3×3 cards per page) US Letter (3×3 cards per page)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Paper size A4 (3×3 cards per page) US Letter (3×3 cards per page)",
           "fingerprint": "b6d82d784a63e9fe7047a40be74f5bf032baa5aeaa974c3c17e04a654d23d714",
-          "line": 1251,
+          "line": 1254,
           "roles": [
             "admin"
           ],
@@ -12092,7 +12092,7 @@
           "semantic": "A4 (3×3 cards per page) US Letter (3×3 cards per page)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|A4 (3×3 cards per page) US Letter (3×3 cards per page)",
           "fingerprint": "72ec34439ab79f5775eb1c0bedeab2edbb4ba2e5a618ce99cf3e3d34f06e4878",
-          "line": 1253,
+          "line": 1256,
           "roles": [
             "admin"
           ],
@@ -12111,7 +12111,7 @@
           "semantic": "A4 (3×3 cards per page)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|option|A4 (3×3 cards per page)",
           "fingerprint": "59c523ae0dfedfac0a86fc1b4f22664dfd6e46d591474b26fbdf1f9392d199ef",
-          "line": 1254,
+          "line": 1257,
           "roles": [
             "admin"
           ],
@@ -12130,7 +12130,7 @@
           "semantic": "US Letter (3×3 cards per page)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|option|US Letter (3×3 cards per page)",
           "fingerprint": "0e9efeb0a52b652352ab9d34eb1b73b2ed9c5be0b032cf0dae9985c3834a0bb0",
-          "line": 1255,
+          "line": 1258,
           "roles": [
             "admin"
           ],
@@ -12149,7 +12149,7 @@
           "semantic": "Draw rounded card cut guides (63×88 mm)",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Draw rounded card cut guides (63×88 mm)",
           "fingerprint": "7fc2f6a2fbd471656476190c963e354bcda0746195c2397f7c93e46ea3cdbaad",
-          "line": 1258,
+          "line": 1261,
           "roles": [
             "admin"
           ],
@@ -12168,7 +12168,7 @@
           "semantic": "Checkbox",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
           "fingerprint": "b3344536a91fe45dac5ae101bfd2eed099a306504a5d630bc9b02786fd70ef2c",
-          "line": 1259,
+          "line": 1262,
           "roles": [
             "admin"
           ],
@@ -12187,7 +12187,7 @@
           "semantic": "Rendering tile / …",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Rendering tile / …",
           "fingerprint": "da5f97c51bdafdaa0888b9d5b0acfbde55dadef71335402519576c40034c0d05",
-          "line": 1263,
+          "line": 1266,
           "roles": [
             "admin"
           ],
@@ -12207,7 +12207,7 @@
           "semantic": "div",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
           "fingerprint": "bd89a141e6c708ab43590cdf13f75cabfb01f0a2134d658f46fdfd1c3da53f89",
-          "line": 1267,
+          "line": 1270,
           "roles": [
             "admin"
           ],
@@ -12226,7 +12226,7 @@
           "semantic": "Cancel export",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Cancel export",
           "fingerprint": "752f5eb49c36c4b8a81663abca0d9435015c52320e3c92c2ce7c5cb07de53e58",
-          "line": 1269,
+          "line": 1272,
           "roles": [
             "admin"
           ],
@@ -12246,7 +12246,7 @@
           "semantic": "Cancel",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Cancel",
           "fingerprint": "619e3395bbcbfcfebb4ede7cfefa1504e8d1dad69265309f4910c71740350cbf",
-          "line": 1274,
+          "line": 1277,
           "roles": [
             "admin"
           ],
@@ -12266,7 +12266,7 @@
           "semantic": "Download PDF",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Download PDF",
           "fingerprint": "011978e4ef21f406e5c467c6cf694f18c0c693729fc2286554a2cb4dd6d7cbe1",
-          "line": 1275,
+          "line": 1278,
           "roles": [
             "admin"
           ],
@@ -12286,7 +12286,7 @@
           "semantic": "Download",
           "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Download|Download",
           "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
-          "line": 1276,
+          "line": 1279,
           "roles": [
             "admin"
           ],
@@ -60206,7 +60206,7 @@
           "label": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "sourceLength": 832,
           "truncated": false,
-          "id": "EL-007523"
+          "id": "EL-007416"
         },
         {
           "tag": "label",
@@ -60226,7 +60226,7 @@
           "label": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "sourceLength": 384,
           "truncated": false,
-          "id": "EL-007524"
+          "id": "EL-007417"
         },
         {
           "tag": "Checkbox",
@@ -60266,7 +60266,7 @@
           "label": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "sourceLength": 91,
           "truncated": false,
-          "id": "EL-007525"
+          "id": "EL-007419"
         },
         {
           "tag": "div",
@@ -81626,7 +81626,7 @@
           "label": "div",
           "sourceLength": 821,
           "truncated": false,
-          "id": "EL-007526"
+          "id": "EL-007523"
         },
         {
           "tag": "button",
@@ -81644,7 +81644,7 @@
           "label": "button",
           "sourceLength": 542,
           "truncated": false,
-          "id": "EL-007527"
+          "id": "EL-007524"
         },
         {
           "tag": "span",
@@ -81662,7 +81662,7 @@
           "label": "span",
           "sourceLength": 191,
           "truncated": false,
-          "id": "EL-007528"
+          "id": "EL-007525"
         },
         {
           "tag": "div",

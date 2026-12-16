@@ -925,7 +925,9 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 }
               }}
             >
-              {unplacedCards.slice(0, trayLimit).map(card => (
+              {unplacedCards.slice(0, trayLimit).map(card => {
+                const cardOwned = !card.is_placeholder && Boolean(card.owned)
+                return (
                 <div
                   key={card.item_key}
                   draggable
@@ -963,12 +965,12 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                     />
                     {showOwnership && (
                       <span
-                        aria-label={card.owned ? `${card.name} owned` : `${card.name} missing`}
+                        aria-label={cardOwned ? `${card.name} owned` : `${card.name} missing`}
                         className={`absolute right-1 top-1 inline-flex items-center rounded-full font-black text-black shadow ${
-                          card.owned ? 'bg-green p-0.5' : 'bg-yellow px-1 py-0.5 text-[8px]'
+                          cardOwned ? 'bg-green p-0.5' : 'bg-yellow px-1 py-0.5 text-[8px]'
                         }`}
                       >
-                        {card.owned ? <Check size={9} strokeWidth={3} aria-hidden="true" /> : 'Missing'}
+                        {cardOwned ? <Check size={9} strokeWidth={3} aria-hidden="true" /> : 'Missing'}
                       </span>
                     )}
                   </div>
@@ -977,7 +979,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                     {[card.number ? `#${card.number}` : '', card.variant_name || '', card.is_placeholder ? 'Placeholder' : ''].filter(Boolean).join(' · ')}
                   </p>
                 </div>
-              ))}
+                )
+              })}
               {unplacedCards.length > trayLimit && (
                 <button
                   type="button"

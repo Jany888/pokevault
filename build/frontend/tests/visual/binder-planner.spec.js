@@ -908,3 +908,142 @@ test('Artwork Tool: zooming out/in adjusts unclipped crop, shapes artwork like a
   await expect(exportDialog).toBeVisible()
   await expect(exportDialog.getByText(/slot labels/i)).toHaveCount(0)
 })
+
+test('Binder Planner: Pokédex placeholder proxy images are never marked owned and are treated as missing', async ({ page }) => {
+  const planner = {
+    id: 'bp_proxy_1',
+    name: 'Gen 1 Pokédex Binder',
+    size_id: '3x3',
+    cols: 3,
+    rows: 3,
+    pages: 40,
+    size_locked: true,
+    outer_color: '#1e293b',
+    inside_color: '#0f172a',
+    linked_sources: [{ kind: 'pokedex', id: 'gen:1' }],
+    placements: [
+      {
+        id: 'p_placeholder_1',
+        type: 'card',
+        page: 1,
+        row: 0,
+        col: 0,
+        span_cols: 1,
+        span_rows: 1,
+        span_spread: false,
+        card_ref: {
+          source_kind: 'pokedex',
+          source_id: 'gen:1',
+          item_key: 'pokedex:gen:1:1',
+          card_id: null,
+          pokedex_entry_id: '1',
+          is_placeholder: true,
+          name: 'Bulbasaur',
+          number: '#001',
+          image: '/pokeball.svg',
+        },
+      },
+      {
+        id: 'p_owned_1',
+        type: 'card',
+        page: 1,
+        row: 0,
+        col: 1,
+        span_cols: 1,
+        span_rows: 1,
+        span_spread: false,
+        card_ref: {
+          source_kind: 'pokedex',
+          source_id: 'gen:1',
+          item_key: 'pokedex:gen:1:4',
+          card_id: 'base1-46_en',
+          pokedex_entry_id: '4',
+          is_placeholder: false,
+          name: 'Charmander',
+          number: '#004',
+          image: '/pokeball.svg',
+        },
+      },
+    ],
+  }
+  const cards = [
+    {
+      source_kind: 'pokedex',
+      source_id: 'gen:1',
+      source_label: 'Gen 1 Pokédex',
+      item_key: 'pokedex:gen:1:1',
+      card_id: null,
+      pokedex_entry_id: '1',
+      is_placeholder: true,
+      name: 'Bulbasaur',
+      number: '#001',
+      image: '/pokeball.svg',
+      owned: true, // Defensive check: even if stale payload marks a placeholder owned, UI treats it as missing
+      owned_quantity: 2,
+    },
+    {
+      source_kind: 'pokedex',
+      source_id: 'gen:1',
+      source_label: 'Gen 1 Pokédex',
+      item_key: 'pokedex:gen:1:4',
+      card_id: 'base1-46_en',
+      pokedex_entry_id: '4',
+      is_placeholder: false,
+      name: 'Charmander',
+      number: '#004',
+      image: '/pokeball.svg',
+      owned: true,
+      owned_quantity: 1,
+    },
+    {
+      source_kind: 'pokedex',
+      source_id: 'gen:1',
+      source_label: 'Gen 1 Pokédex',
+      item_key: 'pokedex:gen:1:7',
+      card_id: null,
+      pokedex_entry_id: '7',
+      is_placeholder: true,
+      name: 'Squirtle',
+      number: '#007',
+      image: '/pokeball.svg',
+      owned: true,
+      owned_quantity: 1,
+    },
+  ]
+
+  await installBinderPlannerApi(page, { initialPlanner: planner })
+  await page.route('**/api/binder-planner/by-source**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      planner,
+      cards,
+      sizes: [{ id: '3x3', name: '3×3 Standard (360)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true }],
+      read_only: false,
+    }),
+  }))
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+  const placeholderSlot = page.locator('[data-slot="1:0:0"]')
+  await expect(placeholderSlot).toBeVisible()
+
+  await page.getByLabel('Show owned / missing', { exact: true }).check()
+
+  // Placed placeholder (Bulbasaur) is treated as missing, never owned
+  await expect(placeholderSlot).toHaveClass(/binder-pocket--missing/)
+  await expect(placeholderSlot).not.toHaveClass(/binder-pocket--owned/)
+  await expect(page.getByLabel('Bulbasaur owned', { exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('Bulbasaur missing', { exact: true })).toBeVisible()
+
+  // Placed owned preferred card (Charmander) is still marked owned
+  const ownedSlot = page.locator('[data-slot="1:0:1"]')
+  await expect(ownedSlot).toHaveClass(/binder-pocket--owned/)
+  await expect(page.getByLabel('Charmander owned', { exact: true })).toBeVisible()
+
+  // Unplaced placeholder (Squirtle) in Cards drawer is also treated as missing, never owned
+  await page.getByRole('button', { name: /Cards \(/ }).click()
+  await page.getByLabel('Show Pokédex placeholders (no preferred card)', { exact: true }).check()
+  await expect(page.getByLabel('Squirtle owned', { exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('Squirtle missing', { exact: true })).toBeVisible()
+})
