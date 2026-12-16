@@ -890,3 +890,180 @@ test('keeps administrator-only server details away from normal users', async ({ 
   await expect(page.getByText('http://ollama:11434', { exact: false })).toHaveCount(0)
   await expect(page.getByText('Advanced model', { exact: true })).toHaveCount(0)
 })
+
+test('Image Hash Lab inspects detection previews, expected card diagnosis and candidate breakdowns on desktop and mobile', async ({ page }) => {
+  await installApi(page, USER, { ...scannerConfiguration, engine: 'image_hash', enabled: true })
+  const tinySvg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="168"><rect width="120" height="168" fill="#1e293b"/></svg>')}`
+  let labPosts = 0
+
+  await page.route('**/api/settings/scanner/image-hash/status', route => route.fulfill({
+    json: {
+      available: true,
+      opencv_available: true,
+      schema_version: 2,
+      status: 'idle',
+      indexed_cards: 0,
+      indexed_images: 0,
+      total_catalogue_cards: 95079,
+      missing_local_images: 95079,
+      languages: ['en', 'ja'],
+    },
+  }))
+
+  await page.route('**/api/checklists/catalogue**', route => route.fulfill({
+    json: {
+      cards: [
+        {
+          id: 'sv1-198_en',
+          name: 'Miraidon ex',
+          number: '198',
+          lang: 'en',
+          set_id: 'sv1',
+          set_ref: { name: 'Scarlet & Violet' },
+          images_small: tinySvg,
+        },
+      ],
+      total: 1,
+      page: 1,
+      page_size: 8,
+    },
+  }))
+
+  const mockReport = {
+    created_at: '2026-12-13T15:30:00Z',
+    schema_version: 2,
+    elapsed_ms: 9.2,
+    input_dimensions: { width: 1200, height: 1600 },
+    detection: {
+      warped: true,
+      primary_view: 'warped_quad',
+      winning_view: 'warped_quad',
+      evaluated_views: ['warped_quad', 'original'],
+      quad_corners: [[210, 250], [880, 260], [870, 1210], [205, 1200]],
+    },
+    index: {
+      indexed_cards: 95079,
+      indexed_images: 113716,
+      total_catalogue_cards: 95079,
+      missing_local_images: 0,
+      active_languages: ['en', 'ja'],
+      minimum_match: 75,
+    },
+    expected_card: {
+      card_id: 'sv1-198_en',
+      name: 'Miraidon ex',
+      number: '198',
+      set_id: 'sv1',
+      set_name: 'Scarlet & Violet',
+      lang: 'en',
+      image: tinySvg,
+      found_in_db: true,
+      in_active_languages: true,
+      has_local_image: true,
+      is_indexed: true,
+      total_ranked_cards: 95079,
+      rank: 1,
+      overall_score: 93,
+      artwork_structure: 96,
+      color_layout: 94,
+      full_structure: 90,
+      center_subject: 92,
+      total_distance: 36,
+      max_bits: 512,
+      best_orientation: 'normal',
+      winning_view: 'warped_quad',
+      passes_threshold: true,
+    },
+    candidates: [
+      {
+        id: 'sv1-198_en',
+        card_id: 'sv1-198_en',
+        rank: 1,
+        name: 'Miraidon ex',
+        number: '198',
+        set_name: 'Scarlet & Violet',
+        lang: 'en',
+        image: tinySvg,
+        overall_score: 93,
+        match_score: 93,
+        artwork_structure: 96,
+        color_layout: 94,
+        full_structure: 90,
+        center_subject: 92,
+        total_distance: 36,
+        max_bits: 512,
+        best_orientation: 'normal',
+        winning_view: 'warped_quad',
+        passes_threshold: true,
+      },
+      {
+        id: 'sv1-081_en',
+        card_id: 'sv1-081_en',
+        rank: 2,
+        name: 'Miraidon ex',
+        number: '081',
+        set_name: 'Scarlet & Violet',
+        lang: 'en',
+        image: tinySvg,
+        overall_score: 68,
+        match_score: 68,
+        artwork_structure: 70,
+        color_layout: 69,
+        full_structure: 66,
+        center_subject: 65,
+        total_distance: 164,
+        max_bits: 512,
+        best_orientation: 'normal',
+        winning_view: 'warped_quad',
+        passes_threshold: false,
+      },
+    ],
+    previews: {
+      overlay_preview: tinySvg,
+      warped_preview: tinySvg,
+      artwork_preview: tinySvg,
+    },
+  }
+
+  await page.route('**/api/settings/scanner/image-hash/lab/latest', route => route.fulfill({ json: { report: mockReport } }))
+  await page.route('**/api/settings/scanner/image-hash/lab', route => {
+    labPosts += 1
+    return route.fulfill({ json: mockReport })
+  })
+
+  await page.goto('/settings')
+  await page.getByRole('button', { name: 'Scanner', exact: true }).click()
+  const panel = page.getByLabel('Image hash scanner settings', { exact: true })
+  await expect(panel).toContainText('0 cards indexed of 95079')
+  await expect(panel).toContainText('No cards are indexed yet (95079 catalogue cards in active languages).')
+
+  await panel.getByRole('button', { name: 'Open Image Hash Lab', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Image Hash Lab', exact: true })
+  await expect(dialog).toBeVisible()
+
+  await dialog.getByPlaceholder('Search name, #number or paste card ID…').fill('Miraidon')
+  await dialog.getByRole('option', { name: /Miraidon ex #198/ }).click()
+  await dialog.getByLabel('Upload test photo').setInputFiles({
+    name: 'desk-card.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from([0xff, 0xd8, 0xff, 0xd9]),
+  })
+  await dialog.getByRole('button', { name: 'Run hash analysis', exact: true }).click()
+  await expect.poll(() => labPosts).toBe(1)
+
+  const results = dialog.getByLabel('Image hash lab results', { exact: true })
+  await expect(results).toContainText('Quad warped')
+  await expect(results).toContainText('1. Input & Detected Quad')
+  await expect(results).toContainText('2. Normalized View & Regions')
+  await expect(results).toContainText('3. Illustration Window')
+  await expect(results.getByLabel('Expected card diagnosis')).toContainText('#1 Match (93%)')
+  await expect(results).toContainText('Below threshold')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+
+  // Verify layout without horizontal overflow across selectable themes
+  for (const theme of ['water', 'electric', 'fairy']) {
+    await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme)
+    await expect(page.getByRole('dialog', { name: 'Image Hash Lab', exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  }
+})

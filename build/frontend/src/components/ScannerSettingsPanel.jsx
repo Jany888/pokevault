@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BrainCircuit, ScanSearch, Check } from 'lucide-react'
+import { BrainCircuit, FlaskConical, ScanSearch, Check } from 'lucide-react'
 import toast from 'react-hot-toast'
 import api, { getApiErrorMessage } from '../api/client'
 import { useSettings } from '../contexts/SettingsContext'
 import AiScannerSettings from './AiScannerSettings'
+import ImageHashLabModal from './ImageHashLabModal'
 import LoadingIndicator from './ui/LoadingIndicator'
 
 const RECOMMENDED_MINIMUM_MATCH = 75
@@ -61,6 +62,7 @@ function ImageHashSettings({ mode, save, saving }) {
   const recommended = mode.recommended_minimum_match || RECOMMENDED_MINIMUM_MATCH
   const [language, setLanguage] = useState(mode.language || 'auto')
   const [minimum, setMinimum] = useState(String(mode.minimum_match ?? recommended))
+  const [labOpen, setLabOpen] = useState(false)
   useEffect(() => {
     setLanguage(mode.language || 'auto')
     setMinimum(String(mode.minimum_match ?? recommended))
@@ -88,7 +90,7 @@ function ImageHashSettings({ mode, save, saving }) {
     <div className="space-y-1">
       <h2 className="font-bold">Local image hash catalogue</h2>
       <p className="text-xs text-text-secondary">
-        Builds perceptual hashes (aHash, pHash, dHash, wHash) from your locally downloaded card images, uploaded card overrides and variant artwork for languages selected in Data &amp; Sync. Changing a card&apos;s image updates its hashes automatically. Unchanged images are skipped and no internet requests are made during indexing.
+        Builds 512-bit multi-region perceptual and color hashes (illustration window, center subject, full card structure and CIE Lab chroma) from your locally downloaded card images, uploaded card overrides and variant artwork for languages selected in Data &amp; Sync. Changing a card&apos;s image updates its hashes automatically. Unchanged images are skipped and no internet requests are made during indexing.
       </p>
       <p className="text-xs text-text-secondary">Catalogue languages (Data &amp; Sync): {languages.join(', ')}</p>
     </div>
@@ -139,8 +141,18 @@ function ImageHashSettings({ mode, save, saving }) {
     </div>
     {isPending ? <LoadingIndicator compact label="Loading image hash index" /> : isError ? <p role="alert">Could not read the image hash index status.</p> : <>
       <p className="text-sm font-semibold">
-        {data.indexed_cards || 0} cards indexed{data.indexed_images ? ` (${data.indexed_images} images)` : ''} · {data.status}
+        {data.indexed_cards || 0} cards indexed{data.total_catalogue_cards ? ` of ${data.total_catalogue_cards}` : ''}{data.indexed_images ? ` (${data.indexed_images} images)` : ''} · {data.status}
       </p>
+      {data.status !== 'running' && (data.total_catalogue_cards || 0) > 0 && (data.indexed_cards || 0) === 0 && (
+        <p role="status" className="rounded-xl border border-yellow/30 bg-yellow/10 p-3 text-xs text-yellow">
+          No cards are indexed yet ({data.total_catalogue_cards} catalogue cards in active languages). Click <b>Build / update hash index</b> after importing or syncing a database so visual scanning can match your local card images.
+        </p>
+      )}
+      {data.status !== 'running' && (data.indexed_cards || 0) > 0 && (data.missing_local_images || 0) > 0 && (
+        <p className="text-xs text-text-muted">
+          {data.missing_local_images} catalogue cards do not have downloaded local artwork yet or are awaiting an index update.
+        </p>
+      )}
       {data.available === false && <p role="alert" className="text-xs text-yellow">ImageHash is not installed in the running image. Rebuild the Docker image to enable visual hash scanning.</p>}
       {data.error && <p role="alert" className="text-xs text-brand-red">{data.error}</p>}
       {data.status === 'running' && <>
@@ -150,11 +162,23 @@ function ImageHashSettings({ mode, save, saving }) {
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn-primary" disabled={data.status === 'running' || data.available === false} onClick={() => run('update')}>Build / update hash index</button>
         <button type="button" className="btn-secondary" disabled={data.status === 'running' || data.available === false} onClick={() => run('rebuild')}>Rebuild all</button>
+        <button type="button" className="btn-secondary inline-flex items-center gap-1.5" disabled={data.available === false} onClick={() => setLabOpen(true)}>
+          <FlaskConical size={16} /> Open Image Hash Lab
+        </button>
         {data.status === 'running' && <button type="button" className="btn-ghost text-brand-red" onClick={() => run('cancel')}>Cancel indexing</button>}
       </div>
     </>}
     <p className="text-xs text-text-muted">
       All matching cards at or above {validMin ? `${parsedMin}%` : `${recommended}%`} are returned so you can review reprints, languages and variants before adding a card. Lower the threshold if sleeved or varied lighting misses matches; raise it if too many unrelated cards appear.
     </p>
+    <ImageHashLabModal
+      isOpen={labOpen}
+      onClose={() => setLabOpen(false)}
+      languages={languages}
+      initialLanguage={selectedLanguage}
+      initialMinimum={validMin ? parsedMin : recommended}
+      minPercent={MIN_MATCH_PERCENT}
+      maxPercent={MAX_MATCH_PERCENT}
+    />
   </div>
 }

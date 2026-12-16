@@ -138,6 +138,7 @@ export async function requestDemo(name, args = []) {
     }
     case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
     case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': case 'getBinderArtworks': return []
+    case 'getPokedexBinderMode': return demoState.settings.pokedex_binder_mode || 'per_generation'
     case 'getBinderPlannerSizes': return [
       { id: '2x2', name: '2×2 (160 cards)', cols: 2, rows: 2, pages: 40, capacity: 160, builtin: true },
       { id: '3x3', name: '3×3 (360 cards)', cols: 3, rows: 3, pages: 40, capacity: 360, builtin: true },
@@ -187,6 +188,78 @@ export async function requestDemo(name, args = []) {
       }
     }
     case 'getBinderPlannerSources': return { collections: [], binders: [], pokedex: [] }
+    case 'getLatestImageHashLab': case 'runImageHashLab': {
+      const demoReport = {
+        created_at: '2026-12-13T15:00:00Z',
+        schema_version: 2,
+        elapsed_ms: 8.4,
+        input_dimensions: { width: 900, height: 1200 },
+        detection: {
+          warped: true,
+          primary_view: 'warped_quad',
+          winning_view: 'warped_quad',
+          evaluated_views: ['warped_quad', 'original'],
+          quad_corners: [[180, 190], [720, 195], [715, 990], [175, 985]],
+        },
+        index: {
+          indexed_cards: 3,
+          indexed_images: 3,
+          total_catalogue_cards: 3,
+          missing_local_images: 0,
+          active_languages: ['en'],
+          minimum_match: 75,
+        },
+        expected_card: {
+          card_id: card.id,
+          name: card.name,
+          number: card.number,
+          set_id: 'demo-set',
+          set_name: 'Demo collection',
+          lang: 'en',
+          image: art,
+          found_in_db: true,
+          in_active_languages: true,
+          has_local_image: true,
+          is_indexed: true,
+          total_ranked_cards: 3,
+          rank: 1,
+          overall_score: 94,
+          artwork_structure: 96,
+          color_layout: 95,
+          full_structure: 91,
+          center_subject: 93,
+          total_distance: 31,
+          max_bits: 512,
+          best_orientation: 'normal',
+          winning_view: 'warped_quad',
+          passes_threshold: true,
+        },
+        candidates: demoCards.map((item, idx) => ({
+          ...item,
+          card_id: item.id,
+          rank: idx + 1,
+          set_name: 'Demo collection',
+          image: item.images_small,
+          overall_score: idx === 0 ? 94 : idx === 1 ? 76 : 61,
+          match_score: idx === 0 ? 94 : idx === 1 ? 76 : 61,
+          artwork_structure: idx === 0 ? 96 : idx === 1 ? 78 : 58,
+          color_layout: idx === 0 ? 95 : idx === 1 ? 74 : 62,
+          full_structure: idx === 0 ? 91 : idx === 1 ? 75 : 64,
+          center_subject: idx === 0 ? 93 : idx === 1 ? 77 : 60,
+          total_distance: idx === 0 ? 31 : idx === 1 ? 123 : 200,
+          max_bits: 512,
+          best_orientation: 'normal',
+          winning_view: 'warped_quad',
+          passes_threshold: idx < 2,
+        })),
+        previews: {
+          overlay_preview: art,
+          warped_preview: art,
+          artwork_preview: art,
+        },
+      }
+      return name === 'getLatestImageHashLab' ? { report: demoReport } : demoReport
+    }
     default:
       if (/^(download|export|restore|trigger|deleteAll|test|scan|sync|fetch)/i.test(name)) { notifyDemo('This external operation is disabled in the offline preview'); throw new Error('Offline preview: no external operation was performed') }
       return name.startsWith('get') ? {} : { ok: true, preview: true }
@@ -201,7 +274,7 @@ export const demoHttp = {
     if (path === '/settings/currencies') data = { currencies: [{ code: 'EUR', name: 'Euro', symbol: '€', available: true, selectable: true }, { code: 'USD', name: 'US Dollar', symbol: '$', available: true, selectable: true }, { code: 'JPY', name: 'Japanese Yen', symbol: '¥', available: true, selectable: true }] }
     else if (path === '/settings/') data = copy(demoState.settings)
     else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', engines: ['ai', 'image_hash'], language: 'auto', minimum_match: Number(demoState.settings.image_hash_minimum_match || 75), recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') }
-    else if (path === '/settings/scanner/image-hash/status') data = { status: 'idle', available: true, opencv_available: true, indexed_cards: 3, indexed_images: 3, current: 0, total: 3, changed: 0, failed: 0, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/image-hash/status') data = { status: 'idle', available: true, opencv_available: true, schema_version: 2, indexed_cards: 3, indexed_images: 3, total_catalogue_cards: 3, missing_local_images: 0, current: 0, total: 3, changed: 0, failed: 0, languages: demoState.settings.tcgdex_sync_languages.split(',') }
     else if (path.startsWith('/settings/')) data = { key: path.split('/').at(-1), value: demoState.settings[path.split('/').at(-1)] || 'false' }
     else data = {}
     return { data, headers: {} }

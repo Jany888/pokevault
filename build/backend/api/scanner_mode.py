@@ -1,9 +1,11 @@
+import asyncio
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
 from database import get_db
 from api.auth import get_current_user
 from models import Setting
+from services.scan_storage import MAX_FILE_BYTES, ScanUploadError, read_limited_upload, sanitize_image_bytes
 from services.scanner_availability import is_enabled, scanner_engine
 from services import image_hash_scanner as hash_scanner
 from services.tcgdex_languages import normalize_tcgdex_language
@@ -81,3 +83,41 @@ def build_image_hash_index(rebuild: bool = Query(False), db=Depends(get_db), use
 @router.delete('/scanner/image-hash/index')
 def cancel_image_hash_index(db=Depends(get_db), user=Depends(get_current_user)):
     return hash_scanner.cancel(db.get_bind())
+
+
+@router.get('/scanner/image-hash/lab/latest')
+def get_latest_image_hash_lab(db=Depends(get_db), user=Depends(get_current_user)):
+    if getattr(user, 'role', None) != 'admin':
+        raise HTTPException(403, 'Admin access required')
+    return {'report': hash_scanner.get_last_lab_report(db.get_bind())}
+
+
+@router.post('/scanner/image-hash/lab')
+async def run_image_hash_lab(
+    file: UploadFile = File(...),
+    expected_card_id: str | None = Form(None),
+    language: str = Form('auto'),
+    minimum_match: int = Form(hash_scanner.DEFAULT_MINIMUM_MATCH),
+    save_last: bool = Form(True),
+    db=Depends(get_db),
+    user=Depends(get_current_user),
+):
+    if getattr(user, 'role', None) != 'admin':
+        raise HTTPException(403, 'Admin access required')
+    try:
+        raw_image = await read_limited_upload(file, remaining_job_bytes=MAX_FILE_BYTES)
+        sanitized = sanitize_image_bytes(raw_image)
+    except ScanUploadError as exc:
+        raise HTTPException(400, str(exc)) from None
+    try:
+        return await asyncio.to_thread(
+            hash_scanner.analyze_lab,
+            db,
+            sanitized.data,
+            expected_card_id=expected_card_id,
+            language=language,
+            minimum=minimum_match,
+            save_last=save_last,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from None

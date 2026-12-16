@@ -1,5 +1,5 @@
 {
-  "next": 7271,
+  "next": 7529,
   "entries": [
     {
       "id": "EL-000001",
@@ -20188,7 +20188,7 @@
     {
       "id": "EL-003365",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|WebcamCapture|WebcamCapture",
-      "fingerprint": "6f36f23c76bd67e40f66a05cacdf58ad9eac6abc4c46a4c49566f8c290be5a86",
+      "fingerprint": "62a2a22af1b8ee858e4060ae8e177ceaadfbcc1218d4616826d25fdda8b1f6d8",
       "active": true
     },
     {
@@ -21034,13 +21034,13 @@
     {
       "id": "EL-003506",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "e4a24573af0dcc8ccaf791667f59d002e2d458bf83772baa882386a32c4100f0",
+      "fingerprint": "fc12d663bf90656f290525575caca5949796e4b8b35c23bc5ae7e970231b4d81",
       "active": true
     },
     {
       "id": "EL-003507",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "3d5ca1a36044e46cf6fe37cef735a1ed856c3a8b28852b606b20efc3e51b88d3",
+      "fingerprint": "073fc1dc77f0d860aac9417a34adf49dca7ccd5c6def0284a183ab50872e7995",
       "active": true
     },
     {
@@ -21052,13 +21052,13 @@
     {
       "id": "EL-003509",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "0d2239ebda44ea52e1b21b4f1e8db65083e4115451c72fa53302d03392fa0e65",
+      "fingerprint": "e34a75a4b2c6356cbbeba514be40445e44e6e8178db48ca1dcd405407deff783",
       "active": true
     },
     {
       "id": "EL-003510",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "ec2747bac8905c96e812e1a2c88bd7786ca737aad15f293c432764d3d24927de",
+      "fingerprint": "adf3767069061459cc079a8afe3fec6f6034d3218424782927d4b62e0d61c26e",
       "active": true
     },
     {
@@ -21088,7 +21088,7 @@
     {
       "id": "EL-003515",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|p|p",
-      "fingerprint": "4a1008fa3cdfc26e8b7574111dc753675ca9352b5a18276db6bb9971de9b198d",
+      "fingerprint": "bc0bdc8a79fa436572afe8d9f1c107cb5d5a19968469807e2c01f06f062bd90e",
       "active": true
     },
     {
@@ -31264,7 +31264,7 @@
     {
       "id": "EL-005211",
       "identity": "pages/Pokedex.jsx|Pokedex|div|PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
-      "fingerprint": "4c751a149e8387f3c68a6b5d86701d8e777d73d34c5e393b32c8e4f10664136a",
+      "fingerprint": "ab0260936773cfc7ec4c8c1514fc53ce9b84885e5cae406a189ebaedb5c2b740",
       "active": true
     },
     {
@@ -31372,7 +31372,7 @@
     {
       "id": "EL-005229",
       "identity": "pages/Pokedex.jsx|Pokedex|section|Pokédex collection language Each language has its own progress, preferred cards, and owner",
-      "fingerprint": "b8ca853f9e06850052c4f1d6095e6c37d649f527fa830b6934b782f30fdd993e",
+      "fingerprint": "ae81d7c48ed6429b2310b31de90c30e89c646ed8baf4855b9665d68ceb4066ed",
       "active": true
     },
     {
@@ -31552,32 +31552,32 @@
     {
       "id": "EL-005259",
       "identity": "pages/Pokedex.jsx|module|section|section",
-      "fingerprint": "82184bb0041a8041dfa338cd85eada70f08b95633e3de01b19a957d2bceca7ef",
+      "fingerprint": "4af9163c2a7364efc8634ada3cf1b4826ac8a34b0ba958b76e9e4fd8081b92d5",
       "active": true
     },
     {
       "id": "EL-005260",
       "identity": "pages/Pokedex.jsx|module|div|Gen ·",
       "fingerprint": "553cc4ff62c3a6583eb40b0d9b4ec74ecdad9e00f8d7fbcc2246a945469d99fd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005261",
       "identity": "pages/Pokedex.jsx|module|div|Gen ·",
       "fingerprint": "4e1d9258b38e44e9e3e5d95c617cfbdb228645c1ab640808a1aa07486a9fa618",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005262",
       "identity": "pages/Pokedex.jsx|module|h2|h2",
-      "fingerprint": "cf75fa455d192cab170e0ff9ee1c4f3f833ff6c2947579b571a2824ceadcf4f2",
+      "fingerprint": "e0345d6cffbd427f8203f1a5f0b0b53b51da941b645189ae758c1af644bd23a4",
       "active": true
     },
     {
       "id": "EL-005263",
       "identity": "pages/Pokedex.jsx|module|p|Gen ·",
       "fingerprint": "e3d1204cbe667700433b861f2f456366968301246387b81b103f9863004e4594",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005264",
@@ -41446,7 +41446,7 @@
     {
       "id": "EL-006908",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|data-testid:quick-card-scanner",
-      "fingerprint": "c13fa1b9b2b309e3c9daebfc705f3ffb56031db3feaf7a94fe48e270d4e64528",
+      "fingerprint": "addd4b8ebcb8be28ee81a9c3006e301493b59655d5a725435e8f663fbaf66cca",
       "active": true
     },
     {
@@ -41458,7 +41458,7 @@
     {
       "id": "EL-006910",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|WebcamCapture|WebcamCapture",
-      "fingerprint": "ef2d8fc907cb29a4f5017bbdc0cade0a96d28526cad41fb0a7d586568e97604b",
+      "fingerprint": "f8fb9909ea1d4d17583ebdd27f16bd5fc994a0c65f1883f061a2205b15107fc0",
       "active": true
     },
     {
@@ -41554,13 +41554,13 @@
     {
       "id": "EL-006926",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|Modal",
-      "fingerprint": "020c7d50f24e5aeb5c93132459bd730686161c7896d4530980f8ff25cdd29984",
+      "fingerprint": "11c17ebcda3be4529b09531ab5ee50ba19be35383344cffdf7c32facb96b1359",
       "active": true
     },
     {
       "id": "EL-006927",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
-      "fingerprint": "95622dbe17cf4f50a1b7f30d99f50f296e4ecd083025ccfdc28750d7d7977a4a",
+      "fingerprint": "d79dbece47d9e5e86fa1b2efa2845ad967fe054b613b63282a5b3fd02178f856",
       "active": true
     },
     {
@@ -41650,14 +41650,14 @@
     {
       "id": "EL-006942",
       "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|aria-label:Image hash scanner settings",
-      "fingerprint": "2b0f9de1482c8f599ac99b8e96356fcc69af4ebc75e6b1af080f1af5f00df878",
+      "fingerprint": "39a5b52c96c4ed3bd6ebe12d4e0b57399bdfa1f9f9c85c3563afb7eb3568d74e",
       "active": true
     },
     {
       "id": "EL-006943",
       "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Local image hash catalogue Builds perceptual hashes (aHash, pHash, dHash, wHash) from your",
       "fingerprint": "c688cc5777a28ba5314192b6c2279227049761663b2c58613c6e9c062cd723ba",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006944",
@@ -41669,7 +41669,7 @@
       "id": "EL-006945",
       "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|Builds perceptual hashes (aHash, pHash, dHash, wHash) from your locally downloaded card im",
       "fingerprint": "cd7b94bf2f27c5b6a2905124bfe1341905dcd848108bed10a99ad49bd38e3578",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006946",
@@ -41740,7 +41740,7 @@
     {
       "id": "EL-006957",
       "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|cards indexed ·",
-      "fingerprint": "5acd8235bf7878d1077650567bab9ddf99f9656edbaf6da57cfb72625624e67b",
+      "fingerprint": "e15fa4d90e6020f50a72d68ce6a2596dfe1c500b59582afad8aa003fc53312d0",
       "active": true
     },
     {
@@ -41771,7 +41771,7 @@
       "id": "EL-006962",
       "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Build / update hash index Rebuild all",
       "fingerprint": "8462e620c04e44a7ebde9db86dfb8d4d9ba701472c730cdeb01a52abe37b87c6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006963",
@@ -41842,13 +41842,13 @@
     {
       "id": "EL-006974",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|Modal|Artwork Library Uploaded artworks are saved in the database and can be reused with differe",
-      "fingerprint": "7caa6301257bb04c08642549d633311ba03298d01e9cfb5d49d29ed5ded6700b",
+      "fingerprint": "2a8ed639b243c2d56f95cbf24efe5ddf3f53672c06f888fc01f5cd0381e5fa96",
       "active": true
     },
     {
       "id": "EL-006975",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Uploaded artworks are saved in the database and can be reused with differe",
-      "fingerprint": "95ff0d3f87f4bea2b07800ebb0ae06cb7587d12e7aae2afd5365f16c12f24145",
+      "fingerprint": "833e54a270acac126a98e76475e98ef38ecb9338fb5e1e0da481ad1d8914c33e",
       "active": true
     },
     {
@@ -41950,19 +41950,19 @@
     {
       "id": "EL-006992",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Card Grid Size Span across 2 pages (up to × ) 1×1 1×2 2×1 2×2 Full Page ( × ) 2-Page Sprea",
-      "fingerprint": "fbb7462fb79843f1882c80aefb4b9d69a230979b78607b5860aaaa850cf0c99c",
+      "fingerprint": "c37c69f7317009e83695e8d1358b551cae544bed94f87fbd917c9b4a98a0f612",
       "active": true
     },
     {
       "id": "EL-006993",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Card Grid Size Span across 2 pages (up to × ) 1×1 1×2 2×1 2×2 Full Page ( × ) 2-Page Sprea",
-      "fingerprint": "89358a01f30baac600e2d01add75056ac8de201a600ac926abbfab3b5b259bbc",
+      "fingerprint": "af64a2ab7fb93eb07488e4c44a59653334216a70ff8c838be3e4be2bc10ae13b",
       "active": true
     },
     {
       "id": "EL-006994",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Card Grid Size Span across 2 pages (up to × )",
-      "fingerprint": "856b547e642d664fea3246631b924160593682d075001fd4dec6db9ec0aee0b5",
+      "fingerprint": "4aa3c12a0a2f576f9ce436dddb8889244b031b09723c4ee4881922dc8c97055a",
       "active": true
     },
     {
@@ -41974,14 +41974,14 @@
     {
       "id": "EL-006996",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|label|Span across 2 pages (up to × )",
-      "fingerprint": "a4439933f38541476421de4a4a9e71549fbf45516576bd47c4ddf62b1c19620c",
+      "fingerprint": "476fc8420c01b7c17e54e4e96583e9b297b5ff041a16c9fc8456eb8999235d5c",
       "active": true
     },
     {
       "id": "EL-006997",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|input",
       "fingerprint": "880999db62b6220e26ec128781924ea663ad51faf8a9ac78c3c3d9a46b58e0ed",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006998",
@@ -42059,19 +42059,19 @@
       "id": "EL-007010",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Drag preview to pan % Zoom ( %) Horizontal ( %) Vertical ( %)",
       "fingerprint": "278e198a2638c1ad680dca8851d2832130c06c6adc22da339e596a0f22f4ee79",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007011",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Drag preview to pan %",
       "fingerprint": "fdf86bedffac7196ed52a324a2b049fa4700a9077bd68f4e0fdc59710b85ef77",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007012",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|span|Drag preview to pan",
       "fingerprint": "ab6a246afddf60848034589f38199357a185825da30926c2cb54313ef34c64f5",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007013",
@@ -42094,19 +42094,19 @@
     {
       "id": "EL-007016",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
-      "fingerprint": "337a54440d55b817758eb1ff53052531a9a6ce83c7d2d8d1c51b9f585a51b87c",
+      "fingerprint": "219ec72ced6393e18d27f735faaab37042cdd305be6642b4a8178ca0f795f395",
       "active": true
     },
     {
       "id": "EL-007017",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
-      "fingerprint": "3fd7e8621fea2ee993e0eb6c8663a8e6590f827227fff9e2087240914ac66497",
+      "fingerprint": "15106ea226356c5128a0201011422e1ae8b8a814f774cf1b509f967c8cdce93e",
       "active": true
     },
     {
       "id": "EL-007018",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|img|img",
-      "fingerprint": "140469c1853816ffeba25d311bd19f0ef02e03b9b673c532a5914e5ed97b4dde",
+      "fingerprint": "af925b1bf59237a76648b6866dc5ca0ac5a92c7df1655edb20d9d58c0fd5799d",
       "active": true
     },
     {
@@ -42118,56 +42118,56 @@
     {
       "id": "EL-007020",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
-      "fingerprint": "df4ed920c75ea00709daf325912f51e1d2f6c67fcf25b7841bb54ea36b9c0f33",
+      "fingerprint": "4b006b81acb046be4793da083477fb181eb8fa9207e83c9501235c5006398d1e",
       "active": true
     },
     {
       "id": "EL-007021",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|module|div|div",
-      "fingerprint": "edf738d333bd8dfe5e88d49e13c5b6798d1748a49338dd3cc117ac49977b2c3c",
+      "fingerprint": "9da926d34c3ad1aab5cb4cc34609e290a52657916a5ef6e8fae78383661fca42",
       "active": true
     },
     {
       "id": "EL-007022",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Zoom ( %) Horizontal ( %) Vertical ( %)",
-      "fingerprint": "b8b5cbccd9df87c940abb3bc5cda70372586bb8360ee028a203f04893fdc5d92",
+      "fingerprint": "e8662a8ff499eac596d1cb80ab4e8154be93b28d42a02318b938381ba1cd1a75",
       "active": true
     },
     {
       "id": "EL-007023",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|label|Zoom ( %)",
-      "fingerprint": "1d0ccb516508a8e132946c8312f27264173e2eda880b4fe3fe2f03dd5e879ad2",
+      "fingerprint": "42932de8048a875d2f1efcab739146fb17867981b48b26ea264aad0eb9c56cfa",
       "active": true
     },
     {
       "id": "EL-007024",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|input",
       "fingerprint": "4e43b2ac410454f750cc42d0d3bab1df8cabd5c913c1ef8e51257a08a5be32b7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007025",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|label|Horizontal ( %)",
-      "fingerprint": "eb2ca7a7d95e351d3ddbab407d874f8a0459ccb2e5f9c8f3591405b8aff9f1b9",
+      "fingerprint": "0886be1f17503591284ce87ac5a4135af26727f6a79bc6ff9e562588ef52d1e2",
       "active": true
     },
     {
       "id": "EL-007026",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|input",
       "fingerprint": "a185da307d27ab645a4724915aa95840e9cdae899e2886f1db4c3432f39162b8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007027",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|label|Vertical ( %)",
-      "fingerprint": "78bdd0e8b1e09f5aefc79b49bbce173331fa3357aa9b88ec16e1bad11f194ad6",
+      "fingerprint": "6fb5144a7642c05f13e6fc93188ff3de04fa7d08dab996de1805bd578d530177",
       "active": true
     },
     {
       "id": "EL-007028",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|input",
       "fingerprint": "973928a94295ff37b7f1157f78a58c7ba0a31e534a2be43fbc8ba2e58dd43cee",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007029",
@@ -42196,25 +42196,25 @@
     {
       "id": "EL-007033",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|Page ×",
-      "fingerprint": "86ae10b9a0d0df473088dbcdcd2c85bc338a1ba25704c3473a7d2dcc12cf7885",
+      "fingerprint": "e7ed113a7c9fe835141f0f31e780bd8fbfaac53fb78c75c2f11fe5049290a9d1",
       "active": true
     },
     {
       "id": "EL-007034",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|div",
-      "fingerprint": "f7b3690dd81b2743b1ef12e905191dfe3e821036204384ccc73a906ec730c869",
+      "fingerprint": "ab3a94c0090e556e244b85dc746478833dba497f25e99fead54781636a955c64",
       "active": true
     },
     {
       "id": "EL-007035",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "01396202df465607355d9a30b5a0966d515b6340dc8ebad01fe633ef4f6554c0",
+      "fingerprint": "804c16a62c9a7baae044c71d5aa202444830a61dac0c2edf3841e13aaff4b991",
       "active": true
     },
     {
       "id": "EL-007036",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
-      "fingerprint": "dcad6b94bdc08e2f7b170648075ffa2017354013b31e7f0cacbf450db8bf6144",
+      "fingerprint": "fe026962ebc698b246f5d25067f25287f7500a5417f2619ae76b9d91200a99e9",
       "active": true
     },
     {
@@ -42226,7 +42226,7 @@
     {
       "id": "EL-007038",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|span",
-      "fingerprint": "6f5c82275b191a5694b0231d13b18188a6d7f5f1c643be42d771f082335caa68",
+      "fingerprint": "ebe3c3030bdffecf5fc25a7f0d3c1d4a728f52feac3aeb4281035028a9be720e",
       "active": true
     },
     {
@@ -42244,13 +42244,13 @@
     {
       "id": "EL-007041",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "57477d060ea0af6985c6ad4b05055950079db60e0f1d654f9aaaa8efc1e5e17c",
+      "fingerprint": "ae89fce8174e9960456e2c2eaaf451b5e8e96b786e22904cc4ca230ae6c52716",
       "active": true
     },
     {
       "id": "EL-007042",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
-      "fingerprint": "43b8656090072092abfedceca5adef1e2f1f76918c09b857f6ce9f78426957e5",
+      "fingerprint": "e5a32ae199231d71cd714833396b7f6a61b4e0a5c6ab0c530831431f36f39290",
       "active": true
     },
     {
@@ -42262,7 +42262,7 @@
     {
       "id": "EL-007044",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "92e06baf1d0f52f5a80231bb229186735b4b95725b309c2214047f30c7448c80",
+      "fingerprint": "96f06b950d9a9f7c84308455a9879b518e2cb46c1c5b810b7a67ff7d523ee785",
       "active": true
     },
     {
@@ -42310,13 +42310,13 @@
     {
       "id": "EL-007052",
       "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|data-testid:binder-flipbook",
-      "fingerprint": "907b2837f5c4ffb513ef5f1e94ece13632e6be1f5336cb7f1f7e6d79eb0f80a7",
+      "fingerprint": "c1304bb197dc6602d08b3134476c58c45871a2521701b1f6b71181492688c489",
       "active": true
     },
     {
       "id": "EL-007053",
       "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|div",
-      "fingerprint": "08375cbfe7578b9a6a99ac20b112ed0953cf71dc4f14049d7fb894c5752a7511",
+      "fingerprint": "4e75326243e2fb655ea970362455e4aea4bf6be14fe3ecb4b3460fc3b2c5e319",
       "active": true
     },
     {
@@ -42328,20 +42328,20 @@
     {
       "id": "EL-007055",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "fa697b7a4f07d7be091be3e8c5187083c46d49d8ba0a6ad34fcf1a907ff862b4",
+      "fingerprint": "bfc9f3e302264ca590deba63251e085d7fd35c125ae289209ed9f0489d400b51",
       "active": true
     },
     {
       "id": "EL-007056",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "31046264b68278cd37d8407865b91c396c931d204f3b0977783dd27dea49d36d",
+      "fingerprint": "5e7f2bcd3a6fe20647a79602dd4e45fe72908865b4aa6dbee22da0d033991b0b",
       "active": true
     },
     {
       "id": "EL-007057",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|× · Pockets Click to open binder (Page 1 on right)",
       "fingerprint": "b02023c4eca902bd3f7c8417d65d08988f29bf829ac2e21f5a751580672c0683",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007058",
@@ -42359,7 +42359,7 @@
       "id": "EL-007060",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Click to open binder (Page 1 on right)",
       "fingerprint": "0dcbcf530637bfc63ca9891760e02adb3e8be21106f8f0c4eeef7894a89e5602",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007061",
@@ -42484,7 +42484,7 @@
     {
       "id": "EL-007081",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Create binder planner",
-      "fingerprint": "4f4f8d9383d8d388d8241357f21efdbb542b73eb6bbed2fbb0ac00e9d3742ab5",
+      "fingerprint": "5e1cd37adb10e9e2c80b366c05e92fae6cb89ac7d0cdba18f97beef40a0da5f4",
       "active": true
     },
     {
@@ -42527,7 +42527,7 @@
       "id": "EL-007088",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Binder size Outer cover color Inside page color",
       "fingerprint": "198fbcedbea26e16888fa408a090cc5aa77dbabe8ea7b54c0f04bafd1262adba",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007089",
@@ -42616,25 +42616,25 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "017d25df0cdca57e6d7c1bf2be2a881356a868a23948bba2033497885bfb838b",
+      "fingerprint": "173b0dc0b4c8f3074283aaf1a9b5bffc079b1db283cff0f884b15ad9e0facf24",
       "active": true
     },
     {
       "id": "EL-007104",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Go to page Show owned / missing",
-      "fingerprint": "0b7877fcfa3959d3ea0ec37d8d0a4cb1aa00add36932d9dba5b91b8cebe1de7c",
+      "fingerprint": "c75d4caad3090f0b81a40cdb0a927eba3a063d1de7e9332348231105db4a6e41",
       "active": true
     },
     {
       "id": "EL-007105",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Go to page",
-      "fingerprint": "bc1ce2589315e47a3ceb75f22ce0db16f13b45ba3c9ef5cf43f444ca0fe3be8a",
+      "fingerprint": "b63429a2b9b6940f99f342ffcfa0bfde700b449c8b69ef23c4ca65929e772d38",
       "active": true
     },
     {
       "id": "EL-007106",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|aria-label:Previous spread",
-      "fingerprint": "36b724a6be52ab5ca47a3e053e932987d015460a6f5620cb195b7814d832a1f6",
+      "fingerprint": "e32c986568cf02c456cf7aeba57273076058dcf72e8d51c188205282593e6794",
       "active": true
     },
     {
@@ -42652,7 +42652,7 @@
     {
       "id": "EL-007109",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|aria-label:Next spread",
-      "fingerprint": "fd5c60fb31e813279d38d5a1d76eeba3f730660f262934846dffb395d29dc912",
+      "fingerprint": "5b69f250839aa26a9436c427aefa3bb3e0842340b48d6dcc28f8acd23b2dc609",
       "active": true
     },
     {
@@ -42664,7 +42664,7 @@
     {
       "id": "EL-007111",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Go to page",
-      "fingerprint": "8546669332c6f9f8d53b095c70109882a8fc6c8fe52579c8cdf97ace1f9efaa3",
+      "fingerprint": "ec5e0080308471d0adb885081577ba624a2c6e178f7a400b2f9bb78ec9dc28cc",
       "active": true
     },
     {
@@ -42676,26 +42676,26 @@
     {
       "id": "EL-007113",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
-      "fingerprint": "fc81bb585d84fa671b54ad54a9a6ec90c7717a39973f1cbb7077a6ac047545e8",
+      "fingerprint": "674ac94b8c76b5009b12cacc3cbca4d2b876a942ff3511d8319093746e944964",
       "active": true
     },
     {
       "id": "EL-007114",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Show owned / missing",
-      "fingerprint": "c89b4ed0ec8f422e832dffd312b918db0c1bdca74355a98efab0ebde49e69abc",
+      "fingerprint": "62cdbe0bb3cb09f39705df5abeca1c80126bcee10355f1c0c07b318efcaf65c9",
       "active": true
     },
     {
       "id": "EL-007115",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Show owned / missing",
-      "fingerprint": "9fb99cfc41d08b29e76f2980bbd4191e03ce47d99cf8301cb733372408fec840",
+      "fingerprint": "6df8e815baf77b4daa4e576e9ce093d6c8d58f7457def82a912cb76b9ffd1024",
       "active": true
     },
     {
       "id": "EL-007116",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
       "fingerprint": "4bb0463ae6409693eea49f8a0c1ace44936ea9b8176e021ef49516f9276dab44",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007117",
@@ -42772,13 +42772,13 @@
     {
       "id": "EL-007129",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Cancel",
-      "fingerprint": "1a62ddc55dde700abaadff3fa05970cd063e8a9f11fa385e27b8123e4c5e70b2",
+      "fingerprint": "797cd7f68cafeb360587706d7e503c5bf019a5a605d7c56f1013bacf4fd55a60",
       "active": true
     },
     {
       "id": "EL-007130",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|span",
-      "fingerprint": "d7c05c9e9c4db4aac78c00b602f68b09b4a8f77109cd3686fa05d16c7ead85ef",
+      "fingerprint": "5c2dcc3eccc47c0e6957b35b8ea026b25818d293ecf267177703f5d33905134f",
       "active": true
     },
     {
@@ -42796,25 +42796,25 @@
     {
       "id": "EL-007133",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "2d0bbe0dd4bf71fd8e85a81589e41eeeb1e96d94c2b4de076ed280d888f9e988",
+      "fingerprint": "5fce384dde528b8c652187a00442b022b17ddc795969faab80e8f93fcbcbcf3d",
       "active": true
     },
     {
       "id": "EL-007134",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "056ceef02af1c81df762d709a7372df8a03e219e54b407e7d5d19f98cc3650db",
+      "fingerprint": "8cb2a4a0c68b9ed5c640f5ee44bb48a148f577ad7b858122fc4289c2905a25a0",
       "active": true
     },
     {
       "id": "EL-007135",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|BinderFlipBook|BinderFlipBook",
-      "fingerprint": "ac34ff040e0df6c4485fa321565cb7a0a77cedea528280c147c2972d1f94a21c",
+      "fingerprint": "41a2acb412b94f18d53a42b2fe21a4f21d52ae149dc59433eea1e643d0d73ffd",
       "active": true
     },
     {
       "id": "EL-007136",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|aside|aria-label:Unplaced cards tray",
-      "fingerprint": "7e2af0a1774aee833eb1a34aad7fba766735b73685141651a22775c1b3dfce26",
+      "fingerprint": "a778f4dba0fd69bd16b4fe8cc86de590e54aa03ab1166582227e3318c9b416e9",
       "active": true
     },
     {
@@ -42868,14 +42868,14 @@
     {
       "id": "EL-007145",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Show Pokédex placeholders (no preferred card)",
-      "fingerprint": "86d71db2debba3731f59d521f83e17b451274f8fb6dd476ef98b9e7c5a5071e1",
+      "fingerprint": "cf5c8f7788ce7db8632a48eade541944fcf326aefe9eaa7a3f0b769250065f90",
       "active": true
     },
     {
       "id": "EL-007146",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
       "fingerprint": "e4ec3ccdb85df1a6586172c01ad509438bfbe9b4f8a331af49c9b722b78115d7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007147",
@@ -42886,31 +42886,31 @@
     {
       "id": "EL-007148",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "229c8b50ad24f110ae4245bcc9aee707434ad8e3b5660450c7ff67be98290613",
+      "fingerprint": "2cb7902f5122a62c2b07b6d058c6b82ca787f81a14d3bdc3cd31baf6355aecfc",
       "active": true
     },
     {
       "id": "EL-007149",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-      "fingerprint": "04edfd53bbd4d0b5fd25169cf10bca336bac565318867a04b4bb8162627c9d6b",
+      "fingerprint": "3a45e6a879971fca6de944ff437f14c5e954c0900d51626b5ded19f30e380787",
       "active": true
     },
     {
       "id": "EL-007150",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-      "fingerprint": "0e905c4b0a3046b77a21a1403f39725856dce59b49c7d70d7aa70866ab3463ff",
+      "fingerprint": "0036f4d46dcabba6ec3651ed9ab40067ed855cc7b36fd9fba9db508734d07f38",
       "active": true
     },
     {
       "id": "EL-007151",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|img|img",
-      "fingerprint": "1f47dd4e4b50440b9f69773db4f50961d59740886d9b5f81be161d20a79a08ed",
+      "fingerprint": "846f3eaeba392c7b1542f6253ce859e18a0bfa8a9643c40e21b72a8515213e30",
       "active": true
     },
     {
       "id": "EL-007152",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|span|span",
-      "fingerprint": "ddd8549ab7342e2974b0d3716e9f4ea5ef7cbaa15714b6fcef0bdef9f469d958",
+      "fingerprint": "81e15463689ec07f8c3b3501bcbad9e014aaae7eee5da2f7d203795373a3f6cd",
       "active": true
     },
     {
@@ -42922,7 +42922,7 @@
     {
       "id": "EL-007154",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|p|p",
-      "fingerprint": "81e96e6305d283da75de52eed610e002fd92ba3fb849936d1282f5170009fb75",
+      "fingerprint": "c5d767117d5b221d15c5b54dbdcb7f9e30b3580dc001b489fa9188d92248e7e7",
       "active": true
     },
     {
@@ -42941,19 +42941,19 @@
       "id": "EL-007157",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Save title & colors Binder Size Size is l",
       "fingerprint": "2c7f94a34ae7e2dd03863551d459da080fef3c065c69d6d47e139867556560a1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007158",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Save title & colors Binder Size Size is l",
       "fingerprint": "3d8193f4df490eba3b22a0332c3a8ef2facf3cba00f7a79b6f84a06de9ca000d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007159",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Save title & colors",
       "fingerprint": "dbe462dc3227ee0a0455bc226e402b7d75ac6fa0a50d56afcf47ed26541dc2ee",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007160",
@@ -43055,13 +43055,13 @@
       "id": "EL-007176",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Save title & colors",
       "fingerprint": "0feedcc48d7617760efcd7986a9d983057f545ec6d2ebbd2030608b0c87dcff2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007177",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Save title & colors",
       "fingerprint": "54320dd1db96e8b5a6d8b3a41d6396b332e565c720714d82795c9c30d49dbe20",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007178",
@@ -43174,7 +43174,7 @@
     {
       "id": "EL-007196",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Linked & Merged Sources Merge multiple Collections, Binders, or Pokédex generations into t",
-      "fingerprint": "89e1f82152bad3cc9a2f8e705d8a806c0436cdbf9af5dbe6b6a559797f8c27c7",
+      "fingerprint": "1557f22d413a4596ee0f98239eb73ba0aef1265f67fd5f64cb0de8ab00537147",
       "active": true
     },
     {
@@ -43204,13 +43204,13 @@
     {
       "id": "EL-007201",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "18411838f56f8c0ceae1c270311fd82724349c70165ea26c2fef0da20250a6cb",
+      "fingerprint": "4fbdeacbb2d55d7c09e13ecc4f79d022b98a378be442b287069eb1cf5cd8030f",
       "active": true
     },
     {
       "id": "EL-007202",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
-      "fingerprint": "b2c253f61b25215d5abbd2689977b391fcf463d4cd80ed289f3a68e1b8b29d74",
+      "fingerprint": "a6764e4cc32be9dd76d8cc0cc5cbe8a036361959ef03d76bb2250764d99e33a3",
       "active": true
     },
     {
@@ -43222,14 +43222,14 @@
     {
       "id": "EL-007204",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|label|label",
-      "fingerprint": "659bce67a402b1b905db2717f8ffd548d23edf309592f3081eecec47c433edd9",
+      "fingerprint": "b35ac9e616dc7d6633864a86c9dbe86610c36c58d3bfc64db4a5fc3a74105888",
       "active": true
     },
     {
       "id": "EL-007205",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|input|input",
       "fingerprint": "3628c2061ec214cf39e25e08c1ce6b1bdeb884adda74337017beca6c74d1723b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007206",
@@ -43270,13 +43270,13 @@
     {
       "id": "EL-007212",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
-      "fingerprint": "0b5e12c6a98800fa02e076eeb1f37de91de083fab303ceed58630e957096f465",
+      "fingerprint": "3bcad638711dece2dc8a9d5651ab8456014112dcd2bd546c0b22a73d988970cd",
       "active": true
     },
     {
       "id": "EL-007213",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Exports all placed artworks ( ) sliced into actual-size 63×88 mm Pokémon card tiles ready ",
-      "fingerprint": "9018203e412df36e9c44a28f1c73301cd48482c86f940bd30169833dd4789684",
+      "fingerprint": "34f5036976443f580a142068fd5df31edd32c1f7b351cc0a2ab0e72a70489fd0",
       "active": true
     },
     {
@@ -43318,26 +43318,26 @@
     {
       "id": "EL-007220",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Draw cut guide borders",
-      "fingerprint": "a0878238b3782f16a5b825dd25ee0a21c97787b689069b6fb53aae09f7b4d577",
-      "active": true
+      "fingerprint": "d8b00e9e5bf9b192ad868d2afb6d428d0df43fc89809419604b0f03475c47bb1",
+      "active": false
     },
     {
       "id": "EL-007221",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
       "fingerprint": "a1e35b5f4c8b0bada6fa846ec85d3b9716aea972cecfe5377cf3a36deae8086c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007222",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Print page & slot labels (e.g. P2 · R1C1)",
-      "fingerprint": "8036d88a2325669a163196b98869b4cb61d0353b23e52c3180274a6b59d66114",
-      "active": true
+      "fingerprint": "1dfa7842af2c1c61afd5528da0882684e77bfaa5a171c33790f909de8b588607",
+      "active": false
     },
     {
       "id": "EL-007223",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
       "fingerprint": "d44501ac33f7153d7481196ef2a34ae1a2771fee77cb0c15d5beaa1e76dab3a0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007224",
@@ -43379,25 +43379,25 @@
       "id": "EL-007230",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|section|aria-label:Binder planner custom sizes",
       "fingerprint": "7b26686c3aac29cd1fbe8db1bf84735adfaf2e2fd403c2e52f0c16650a6d1659",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007231",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Binder Planner Sizes",
       "fingerprint": "cd17257cf7f133e9e328ec17224f26be72c8e5b1fdd31c7602068601f29f5d67",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007232",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|h3|Binder Planner Sizes",
       "fingerprint": "10ad638969420ecdf708a3f1e11855f11e2b6c174c95d7919217ace4fdaf64d8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007233",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Custom binder sizes Create custom Width × Height pocket grids and page counts (even number",
       "fingerprint": "4058e94785467ea3af520fc541123e6886c3f038bb1008728a01dac6eb1cfd45",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007234",
@@ -43594,31 +43594,1579 @@
     {
       "id": "EL-007266",
       "identity": "pages/Pokedex.jsx|Pokedex|div|aria-label:Pokédex view mode",
-      "fingerprint": "a44cd07e060cfdb1fed87941671b8fa481fd689df25be1525d2cb76996ed033f",
+      "fingerprint": "e39bb9c07ae1a22f809524672dbd815e6b9b024adfafb114ad746783a1e6e39a",
       "active": true
     },
     {
       "id": "EL-007267",
       "identity": "pages/Pokedex.jsx|module|button|button",
       "fingerprint": "fffae14d5832b393f20240a7749ea0847aaec03a8676d3e911112c8f9ff9d17a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007268",
       "identity": "pages/Pokedex.jsx|module|button|Binder Planner",
-      "fingerprint": "bbd4d432ff127b658fe53bc9f30ab987792a93dc82340ac9f95542aec41a4388",
+      "fingerprint": "9313dc3edd6d4d0f0c045f03c6cb5c29081fc6887264cafc3fe51d8ecef20648",
       "active": true
     },
     {
       "id": "EL-007269",
       "identity": "pages/Pokedex.jsx|Pokedex|BinderPlannerView|BinderPlannerView",
-      "fingerprint": "70cb4dea99cd1cecd5f6b98f44f56432c23079cb8381588afdbd621579a353fc",
+      "fingerprint": "55bb8dbf47b3ada6cc1a42eb21194fd42575ee29ef53e98654774de26a4cb4d9",
       "active": true
     },
     {
       "id": "EL-007270",
       "identity": "pages/Settings.jsx|Settings|BinderPlannerSizesSettings|BinderPlannerSizesSettings",
       "fingerprint": "c22cdf68879ffa17e29541dd8c7f98f48937506023a84ea89cd08471667933f3",
+      "active": true
+    },
+    {
+      "id": "EL-007271",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|span|Hidden",
+      "fingerprint": "17db9f35e798d620fc490c0339648061002d355470279d80f6cd12177008cad8",
+      "active": true
+    },
+    {
+      "id": "EL-007272",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|button",
+      "fingerprint": "51c0e26d47709a1872965c8f0b5f5749207041e9a381abb30f9ceae6bd524346",
+      "active": true
+    },
+    {
+      "id": "EL-007273",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|img|img",
+      "fingerprint": "26d69de38e8f16b7fee6e1e2c6713957823fe526a466cbe10788e536927817d4",
+      "active": true
+    },
+    {
+      "id": "EL-007274",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|× · Pockets Click or drag to open binder (Page 1 on right)",
+      "fingerprint": "7ce1a2de4fdb548d81e7a858571b92d86765db45ffb7c74b9b4792196873ed55",
+      "active": true
+    },
+    {
+      "id": "EL-007275",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Click or drag to open binder (Page 1 on right)",
+      "fingerprint": "28a4cc968296aad87d146928346d3fc4f507b2de5a62232f40e005c783a258c5",
+      "active": true
+    },
+    {
+      "id": "EL-007276",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Binder size Outer cover color Inside page color Front cover image (optional) ",
+      "fingerprint": "64aa3b97dabfa5686de7c171d167413902fcd56c267aa7abbe8009d60b7c9fe9",
+      "active": true
+    },
+    {
+      "id": "EL-007277",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) None (solid color cover)",
+      "fingerprint": "790ffc7bccdfc37632166d9bd6d0ca24897b55246c3feb57a51318d510a10a67",
+      "active": true
+    },
+    {
+      "id": "EL-007278",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Front cover image (optional)",
+      "fingerprint": "567a606a211f4960407cf4e12714483450b106088144eb7d11a403ac8d1d38a9",
+      "active": true
+    },
+    {
+      "id": "EL-007279",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|None (solid color cover)",
+      "fingerprint": "fb431ba359a1ef28d2ff66f2eb7fe4a4b32af8d1ecacb10c1de5370c82f885a1",
+      "active": true
+    },
+    {
+      "id": "EL-007280",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Front cover image",
+      "fingerprint": "e377f4379593f914ba1e1dece1c6cf4c48bcdb57cce2f77039bc88bff923478c",
+      "active": true
+    },
+    {
+      "id": "EL-007281",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|option|None (solid color cover)",
+      "fingerprint": "3c48327f1863935dd761b073c904118d1fef8ca18b7bd3669fb326099c9f4635",
+      "active": true
+    },
+    {
+      "id": "EL-007282",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
+      "fingerprint": "4cfab876ec5c0c6fe7127e1a3965229e73e7d8cb90a3a5d8be9e0b16ffb1e1f6",
+      "active": true
+    },
+    {
+      "id": "EL-007283",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|label",
+      "fingerprint": "b40380149f9c48d435808bc3d23a050a09cd55178ff7cb4c0a871b01b02fe72f",
+      "active": true
+    },
+    {
+      "id": "EL-007284",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Upload|Upload",
+      "fingerprint": "f6ff7b256c05fee4b02f1f8819e69009ec6b009d3cfe12bd78de90e87ddc8a97",
+      "active": true
+    },
+    {
+      "id": "EL-007285",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Show title & pocket count over cover image",
+      "fingerprint": "7f5b4e279f08ef5d4ad63102ddd4eede93fe4e09cc732f53bfdf1091c65e0099",
+      "active": true
+    },
+    {
+      "id": "EL-007286",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|img|img",
+      "fingerprint": "dd80ccd302d94805c016af893faa295b4177dddd508bb99d2f8dea30c0021b59",
+      "active": true
+    },
+    {
+      "id": "EL-007287",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Show title & pocket count over cover image",
+      "fingerprint": "84e58cf964ea0ba2a9486693984df5369857baea5f5b81ab4639b63a12915139",
+      "active": true
+    },
+    {
+      "id": "EL-007288",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
+      "fingerprint": "bd083ce36733efd7f7c791f2855845c33521bb509e09ed78289865ebf294dec8",
+      "active": false
+    },
+    {
+      "id": "EL-007289",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
+      "fingerprint": "9bb2232b509a08d98ae8d04929e6975d30e3bccfc8148126ee3ab818fb0651e8",
+      "active": true
+    },
+    {
+      "id": "EL-007290",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
+      "fingerprint": "c6669d7414d98c84e38630c2ced9457cb9b258db5205d73e0a0595e53a76d629",
+      "active": true
+    },
+    {
+      "id": "EL-007291",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
+      "fingerprint": "dfabdb7c1c372166e14a1661b0fcf4364af1f979b7bceeb8c8c84a31d9732588",
+      "active": true
+    },
+    {
+      "id": "EL-007292",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
+      "fingerprint": "477d548ec90bfa655a24b0f5c44413b3092336bedd3df43a07352fa0f0c3c8bd",
+      "active": true
+    },
+    {
+      "id": "EL-007293",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image None (solid color cover)",
+      "fingerprint": "e921b4fad9eb7550002856f2a9467abe32b0747d4c4e32b138fa8177a165eb6c",
+      "active": true
+    },
+    {
+      "id": "EL-007294",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Front cover image",
+      "fingerprint": "38407c1ce004237fe31c2e3bc1a0ee759c229a4a187b1b794d3efc32fc871163",
+      "active": true
+    },
+    {
+      "id": "EL-007295",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|None (solid color cover)",
+      "fingerprint": "e20c10383f0889eaeb99aeec02e54ffda22859cc36a3b7e3304930e5e4351a80",
+      "active": true
+    },
+    {
+      "id": "EL-007296",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Front cover image",
+      "fingerprint": "cfa2fd88a3c07933cf7a82c632c9304a63057bd4dde73b4666a87f27613ec6c5",
+      "active": true
+    },
+    {
+      "id": "EL-007297",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|option|None (solid color cover)",
+      "fingerprint": "3c48327f1863935dd761b073c904118d1fef8ca18b7bd3669fb326099c9f4635",
+      "active": true
+    },
+    {
+      "id": "EL-007298",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
+      "fingerprint": "4cfab876ec5c0c6fe7127e1a3965229e73e7d8cb90a3a5d8be9e0b16ffb1e1f6",
+      "active": true
+    },
+    {
+      "id": "EL-007299",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|label",
+      "fingerprint": "b40380149f9c48d435808bc3d23a050a09cd55178ff7cb4c0a871b01b02fe72f",
+      "active": true
+    },
+    {
+      "id": "EL-007300",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Upload|Upload",
+      "fingerprint": "f6ff7b256c05fee4b02f1f8819e69009ec6b009d3cfe12bd78de90e87ddc8a97",
+      "active": true
+    },
+    {
+      "id": "EL-007301",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
+      "fingerprint": "674ac94b8c76b5009b12cacc3cbca4d2b876a942ff3511d8319093746e944964",
+      "active": true
+    },
+    {
+      "id": "EL-007302",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Show title & pocket count over cover image",
+      "fingerprint": "1138ed792c255f09393c0aa16d9ceb5d938bfe99851064c785f48431b3597a8b",
+      "active": true
+    },
+    {
+      "id": "EL-007303",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|img|img",
+      "fingerprint": "2ff9b196881c3557bcca0a4a01cca3c6619a0bafcc2d85a1ea43f8a994694154",
+      "active": true
+    },
+    {
+      "id": "EL-007304",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Show title & pocket count over cover image",
+      "fingerprint": "b9058bb35900c55d5b5bacbbc84681479bf99e4e11f4f2355c9200e0f9b607ff",
+      "active": true
+    },
+    {
+      "id": "EL-007305",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
+      "fingerprint": "f4fefe9f51af625aeb7df4f9e58868cb966d427e6858ba499ab3d30270aa5355",
+      "active": false
+    },
+    {
+      "id": "EL-007306",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Save appearance",
+      "fingerprint": "d182b4252f02fccf8018f3babe83e5233fd49a9be430c90a8bd0f50c9c545049",
+      "active": true
+    },
+    {
+      "id": "EL-007307",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Save appearance",
+      "fingerprint": "bf7bb113a00a52c2bf885cb967e9345fa7a21bbc7ccf32dd5e6c90b22b6c1a8d",
+      "active": true
+    },
+    {
+      "id": "EL-007308",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|section|aria-label:Binder planner settings",
+      "fingerprint": "9e59613fae13329770889e93b81d6a7f47a4dab4f07385964e12194b93e75060",
+      "active": true
+    },
+    {
+      "id": "EL-007309",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Binder Planner",
+      "fingerprint": "544006691255103990b75ba1711bd982b3bf88d0ecc07b839d79c0cdedc9cffc",
+      "active": true
+    },
+    {
+      "id": "EL-007310",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|h3|Binder Planner",
+      "fingerprint": "38ee53f93bb7a08325cf792b50de1efda0f45e84806e8a47013de777eab5dd59",
+      "active": true
+    },
+    {
+      "id": "EL-007311",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Pokédex binder layout Choose whether the Pokédex uses one shared National binder or a sepa",
+      "fingerprint": "3fc8d8379725d9a602d39013d7166b6c6f8a957aab2f6baf85ea205523663170",
+      "active": true
+    },
+    {
+      "id": "EL-007312",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Pokédex binder layout Choose whether the Pokédex uses one shared National binder or a sepa",
+      "fingerprint": "8f58c5f6ec740a77f54a6a9193a2206a5a0278e1126728bcbcd937dd49bd8ded",
+      "active": true
+    },
+    {
+      "id": "EL-007313",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Pokédex binder layout Choose whether the Pokédex uses one shared National binder or a sepa",
+      "fingerprint": "ea272d006b3f3f39240833be561633b13a03e7e461962905e01c8e6c6c26cef9",
+      "active": true
+    },
+    {
+      "id": "EL-007314",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|p|Pokédex binder layout",
+      "fingerprint": "79500e887a08da9359bcc873f8d7fce4cf188970d307d37ddafd62ea05168fcc",
+      "active": true
+    },
+    {
+      "id": "EL-007315",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|p|Choose whether the Pokédex uses one shared National binder or a separate binder next to ea",
+      "fingerprint": "066eb5727d1706975624751b76e30e5b1644357ed6c8ae288d11b1235b9608d3",
+      "active": true
+    },
+    {
+      "id": "EL-007316",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|aria-label:Pokédex binder layout",
+      "fingerprint": "eeab4c5c4c492debaabcf46a61f3bd92c5a4150f11382e5aef6f3aaff9b7ff23",
+      "active": true
+    },
+    {
+      "id": "EL-007317",
+      "identity": "components/BinderPlannerSizesSettings.jsx|module|button|button",
+      "fingerprint": "21a8c0bb1162c6c3bf9a57dc40b54c722625c5e33b07f54020528ef83b0a7b9e",
+      "active": true
+    },
+    {
+      "id": "EL-007318",
+      "identity": "components/BinderPlannerSizesSettings.jsx|module|p|p",
+      "fingerprint": "b476eb889af9aa343eba490e9687a844ed260d3d5d3c575c9d35b2ca01a73320",
+      "active": true
+    },
+    {
+      "id": "EL-007319",
+      "identity": "components/BinderPlannerSizesSettings.jsx|module|p|p",
+      "fingerprint": "a4dd27db8875c95ef81e1dc7b1acc01f80ae8384ab63e94b1accf86869ae0b36",
+      "active": true
+    },
+    {
+      "id": "EL-007320",
+      "identity": "pages/Pokedex.jsx|Pokedex|button|button",
+      "fingerprint": "c9ef6b81d24868fe28749263f302a999293ddd889c8c84b46299eaa03a80d064",
+      "active": true
+    },
+    {
+      "id": "EL-007321",
+      "identity": "pages/Pokedex.jsx|Pokedex|button|Binder Planner",
+      "fingerprint": "bbd4d432ff127b658fe53bc9f30ab987792a93dc82340ac9f95542aec41a4388",
+      "active": true
+    },
+    {
+      "id": "EL-007322",
+      "identity": "pages/Pokedex.jsx|module|div|Gen · · / owned",
+      "fingerprint": "4acc1c950f770c6dfd9f0b722f757af27e0854d48c6c91e8038f64f791087190",
+      "active": true
+    },
+    {
+      "id": "EL-007323",
+      "identity": "pages/Pokedex.jsx|module|button|Gen · · / owned",
+      "fingerprint": "805dda24779ba7eaa79d3c523a8a8911988bfc49ee8b613f9418999ed221b68b",
+      "active": true
+    },
+    {
+      "id": "EL-007324",
+      "identity": "pages/Pokedex.jsx|module|ChevronDown|ChevronDown",
+      "fingerprint": "dff96ee430278f47d1b627257be8835e247df90562346cdae2e0b652020f982e",
+      "active": true
+    },
+    {
+      "id": "EL-007325",
+      "identity": "pages/Pokedex.jsx|module|ChevronRight|ChevronRight",
+      "fingerprint": "54c7f0b93ef363fd5b368db860492e285b043069c560bb24ce13e4c8b8333abf",
+      "active": true
+    },
+    {
+      "id": "EL-007326",
+      "identity": "pages/Pokedex.jsx|module|div|Gen · · / owned",
+      "fingerprint": "97b541ee8f6bc04d909c50193acb1dbe8314f6d342f1f21402f8155773c9eada",
+      "active": true
+    },
+    {
+      "id": "EL-007327",
+      "identity": "pages/Pokedex.jsx|module|p|Gen · · / owned",
+      "fingerprint": "57e854a79d42850d0dcf97ccc51c7b6cae6b40574d016837a20a69495f37751a",
+      "active": true
+    },
+    {
+      "id": "EL-007328",
+      "identity": "pages/Pokedex.jsx|module|div|Pokémon Binder Planner",
+      "fingerprint": "62f03d077681863532c6e30d127f4030901c4a3287f9c5ca01988212ad719785",
+      "active": true
+    },
+    {
+      "id": "EL-007329",
+      "identity": "pages/Pokedex.jsx|module|button|Pokémon",
+      "fingerprint": "198dc930f7b88fa23609902ec11d8fe5c5a0a8df5c11c1b23a80c491297de6f1",
+      "active": true
+    },
+    {
+      "id": "EL-007330",
+      "identity": "pages/Pokedex.jsx|module|BinderPlannerView|BinderPlannerView",
+      "fingerprint": "d8370deaa64fff4f9c158dd64e116b6abb38b83e528c4383748ab83a6fbb5dc1",
+      "active": true
+    },
+    {
+      "id": "EL-007331",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|Checkbox|Checkbox",
+      "fingerprint": "b85a780974cd1a6fbdeb6c99d146a0405b00df610ace55b6416100ca71632a08",
+      "active": true
+    },
+    {
+      "id": "EL-007332",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
+      "fingerprint": "d6a9b84b1a5bc93538f20665874ffb9c19edaccd802fd0da2beea78cc3139576",
+      "active": true
+    },
+    {
+      "id": "EL-007333",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
+      "fingerprint": "061acfce37276c752abff1c6f9a11aa5f7be1c5e670c0971e6ab022e3b4d21d3",
+      "active": true
+    },
+    {
+      "id": "EL-007334",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "20c8cb78dc5f08e8f16608cc527472eb736f5992f357af0a94647495f4025378",
+      "active": true
+    },
+    {
+      "id": "EL-007335",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "0030540f392d2f15704efaece148707b339cd8057370d58e7751ce4d76507456",
+      "active": true
+    },
+    {
+      "id": "EL-007336",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "9421a6982771378b8de220d1ff9f64560109cb8310c250c96383f84c1f63c17a",
+      "active": true
+    },
+    {
+      "id": "EL-007337",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|Check|Check",
+      "fingerprint": "f0a5920869a9dd4e96ef194b28a8c6f3d9441c9a7b494dfaec367e5d48a6e22d",
+      "active": true
+    },
+    {
+      "id": "EL-007338",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Show all cards",
+      "fingerprint": "cfee8f6571db6b8e8794adc411309071b16643720d2b718b13f572f6784772ed",
+      "active": true
+    },
+    {
+      "id": "EL-007339",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "7503722c9fd8e6f49528cbe42193edd575c34e6b9f4f5bbdaa40a84e92d8ab68",
+      "active": true
+    },
+    {
+      "id": "EL-007340",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "2a17da1274c264d36669493f8777b5740886449ccc4a7770fbc3c1c9fbd75417",
+      "active": true
+    },
+    {
+      "id": "EL-007341",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "b3344536a91fe45dac5ae101bfd2eed099a306504a5d630bc9b02786fd70ef2c",
+      "active": true
+    },
+    {
+      "id": "EL-007342",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Checkbox|Checkbox",
+      "fingerprint": "f28bfccefc2841d8942a9888afee07cc7b938c997d5ddd696280546e7a8bcaf1",
+      "active": false
+    },
+    {
+      "id": "EL-007343",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Auto-add",
+      "fingerprint": "dba3c84f6f6305f01182a3479d42881cf7c11e4a77d69bbf6e8f1fa841073c69",
+      "active": true
+    },
+    {
+      "id": "EL-007344",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Sparkles|Sparkles",
+      "fingerprint": "9c0210fccb4e39029ed61b4ab09fa3e7d4a99643ce4bd112e1fa8f399e977d7c",
+      "active": true
+    },
+    {
+      "id": "EL-007345",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Clear cards",
+      "fingerprint": "1e4af148fd20d380ee3afec072289c9aab94a21ff0654bd4af84a08a8c4e87db",
+      "active": true
+    },
+    {
+      "id": "EL-007346",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Cancel",
+      "fingerprint": "0903243fcbad8465f457195a9294e8c36969684b0737335dcbc2ee97114e110f",
+      "active": true
+    },
+    {
+      "id": "EL-007347",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Shift back",
+      "fingerprint": "0228d05d66584fd17fd6434f88ff1a39e8452694393eba8b5c5c8ddf523e3ea2",
+      "active": true
+    },
+    {
+      "id": "EL-007348",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|ArrowLeft|ArrowLeft",
+      "fingerprint": "950edf56e7aed86d873b15155d17e19ce41e7b05ffde1b5b1dc461b7f69fea5a",
+      "active": true
+    },
+    {
+      "id": "EL-007349",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Shift forward",
+      "fingerprint": "e9f41081e5035fc0bb867f927090893cfeef6106e904e661bd779443800adfda",
+      "active": true
+    },
+    {
+      "id": "EL-007350",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|ArrowRight|ArrowRight",
+      "fingerprint": "47dd38785eca48b50f3f0d498b0729ea57cb0824d259c134ab1ffc51ea7cc718",
+      "active": true
+    },
+    {
+      "id": "EL-007351",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Remove card",
+      "fingerprint": "ed8e2376af626e6c2aa552e8ad83c2b49bad74cf00a6805840a1424b410fd51f",
+      "active": true
+    },
+    {
+      "id": "EL-007352",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Trash2|Trash2",
+      "fingerprint": "bce8b7281c10c915b8fb900e76c3e004c933e077799028ab68d9d9208c5d2479",
+      "active": true
+    },
+    {
+      "id": "EL-007353",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Trash2|Trash2",
+      "fingerprint": "f9a90ec45a8dc6b416c3aa91ac7bee66b38eae91e494db9aaa10dcecccffadda",
+      "active": true
+    },
+    {
+      "id": "EL-007354",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Edit framing",
+      "fingerprint": "bf78b54da0bfdebc26caab000e76c18186088d444433fe6a586d6af7180562da",
+      "active": true
+    },
+    {
+      "id": "EL-007355",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Pencil|Pencil",
+      "fingerprint": "88909ac7f732f4a1ee834f05e02aca8660d39e99483ec695aa811ac3583ad11a",
+      "active": true
+    },
+    {
+      "id": "EL-007356",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Remove artwork",
+      "fingerprint": "688147245b724b950dd5d113fd151e135779ac19224e9eb62cd44149982ec6bd",
+      "active": true
+    },
+    {
+      "id": "EL-007357",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Trash2|Trash2",
+      "fingerprint": "bce8b7281c10c915b8fb900e76c3e004c933e077799028ab68d9d9208c5d2479",
+      "active": true
+    },
+    {
+      "id": "EL-007358",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Drag or scroll preview to frame % Zoom ( %) Horizontal ( %) Vertical ( %)",
+      "fingerprint": "a43e11cd376b51192dd6c7d38a90bdacb929ee63eedfb037cf885ccb37de0d94",
+      "active": true
+    },
+    {
+      "id": "EL-007359",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Drag or scroll preview to frame %",
+      "fingerprint": "44ed52530a3dc6f1c100630b8ba9818cbc1f5c1c72864532a7ddc0acc61a5ea0",
+      "active": true
+    },
+    {
+      "id": "EL-007360",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|span|Drag or scroll preview to frame",
+      "fingerprint": "3826926611de27821b022b4cdbbaec974e9dad30982b19fd95d4ffc71e8818b6",
+      "active": true
+    },
+    {
+      "id": "EL-007361",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|data-testid:artwork-crop-preview",
+      "fingerprint": "abbfdb7e8c583135f89e531a6e284f9aa54fad0142f8a52fe6a46a30f71d3d5b",
+      "active": true
+    },
+    {
+      "id": "EL-007362",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
+      "fingerprint": "532c20ca0212f298b940307257711ce77b0118bf1e6d7875be761d6d24e783ff",
+      "active": true
+    },
+    {
+      "id": "EL-007363",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|aria-label:Artwork zoom",
+      "fingerprint": "53befb00f8beee62ee3d8a171ff0ae953b7daff218a9d228b8ef550ac619de35",
+      "active": true
+    },
+    {
+      "id": "EL-007364",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|aria-label:Artwork horizontal offset",
+      "fingerprint": "477341a25016f43f6c1792121d9d5991802d2ce9a6605f052a3b37be1bd12c8e",
+      "active": true
+    },
+    {
+      "id": "EL-007365",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|aria-label:Artwork vertical offset",
+      "fingerprint": "be5466eb5d990a89730f024bfb1f007a2be8c4b1b363b966144d4a6f85362bb8",
+      "active": true
+    },
+    {
+      "id": "EL-007366",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
+      "fingerprint": "f96497ba42b9ac4ede307d92cf4f89245036c56c8a18417ae050daae47fefde2",
+      "active": true
+    },
+    {
+      "id": "EL-007367",
+      "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
+      "fingerprint": "0ac7f41ecbca7a5e97903b84d5722d91e47efffd10a069aa272c7e4848f6e48c",
+      "active": true
+    },
+    {
+      "id": "EL-007368",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|Draw rounded card cut guides (63×88 mm)",
+      "fingerprint": "7fc2f6a2fbd471656476190c963e354bcda0746195c2397f7c93e46ea3cdbaad",
+      "active": true
+    },
+    {
+      "id": "EL-007369",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
+      "fingerprint": "4d02e0e86b4ba0f1cefd5d48a9b558026e03ba377d4ee46841b9255d684e33c0",
+      "active": true
+    },
+    {
+      "id": "EL-007370",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
+      "fingerprint": "a4b2a6e99fce8e5cfa26637bcba3c2d9a277bbf3ed0211e894a13d52f7f11a45",
+      "active": true
+    },
+    {
+      "id": "EL-007371",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
+      "fingerprint": "94d5a80c5778fbff8327bcfdd24e630a3dd888054d64515c80922ddb144b1f2e",
+      "active": true
+    },
+    {
+      "id": "EL-007372",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
+      "fingerprint": "ab1823d378c12229735aba10ec528286a35cfa7ffa68c405d486f190c3d26d59",
+      "active": true
+    },
+    {
+      "id": "EL-007373",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|%",
+      "fingerprint": "68ca53ba3031c32c4ceffa1e354f59c57c16d5be132976766ad66cc1736984d4",
+      "active": true
+    },
+    {
+      "id": "EL-007374",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
+      "fingerprint": "7b27fca081b2355a53054ae24dfa3172c8cb69aaace1bb22036f9591ff9e026c",
+      "active": true
+    },
+    {
+      "id": "EL-007375",
+      "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
+      "fingerprint": "411a57dcdf72bd6f4a84e895ef78c944443fc92e89d96ed7bafbd7cc3ec63f8e",
+      "active": true
+    },
+    {
+      "id": "EL-007376",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|section|aria-label:Expected card diagnosis",
+      "fingerprint": "5190cb455495df41b28b03234b754ee5d1f231e7995bbbf3a4f45c1d67df3fb4",
+      "active": true
+    },
+    {
+      "id": "EL-007377",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "bb2c050eca657d710361d659ddba9ea54240e01d413259e34bf27b2643c9420c",
+      "active": true
+    },
+    {
+      "id": "EL-007378",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "a8137d271767b0e59df75022701418f89cb0f57d100c308798ee0f03bdab52a4",
+      "active": true
+    },
+    {
+      "id": "EL-007379",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|img|img",
+      "fingerprint": "4982cb9517db3ab8c9e1d68f94e04eadbc3643e4883c3f6b79f55b48218d8815",
+      "active": true
+    },
+    {
+      "id": "EL-007380",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
+      "fingerprint": "af7a6f907807cdd1581b3116f7d5be8cb4644e75e8e14980bc4cb0a1d6ecd4ed",
+      "active": true
+    },
+    {
+      "id": "EL-007381",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
+      "fingerprint": "597cb0859f4a0366a099caada2ad98402ea6bddc947495e73bd48de661e45fb5",
+      "active": true
+    },
+    {
+      "id": "EL-007382",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|#1 Match ( %)",
+      "fingerprint": "4f2960459717cf99ecc35a6cc0e684f7485bc08e93ffaec8c79580ec93abd571",
+      "active": true
+    },
+    {
+      "id": "EL-007383",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|CheckCircle2|CheckCircle2",
+      "fingerprint": "5b625d81acc2fb99329fc2df4dc043b9024073e64a2af8eaf40102783820b65c",
+      "active": true
+    },
+    {
+      "id": "EL-007384",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Ranked # of ( %)",
+      "fingerprint": "a7e8da58e08ebd631e87962346f5bd44ead904567f6211166a1dd5554e7453d5",
+      "active": true
+    },
+    {
+      "id": "EL-007385",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Not indexed",
+      "fingerprint": "7a8ae65ef9a11da60d6da44ff6d761d34437fe47e93caeb54844f96b28f86939",
+      "active": true
+    },
+    {
+      "id": "EL-007386",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|AlertTriangle|AlertTriangle",
+      "fingerprint": "bb26880386cdc930aa9551b01186ef96711dcd9b67d282ccedd5c6065566f85e",
+      "active": true
+    },
+    {
+      "id": "EL-007387",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Badge",
+      "fingerprint": "a638cd2f229ced9efcb78910ea00fd08476a4778a0c8cf2b52a272b490a73e8e",
+      "active": true
+    },
+    {
+      "id": "EL-007388",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
+      "fingerprint": "b6758b7a1d8503b550a85665b0826638ace404663a39a7f0cc07f5bdcf65677f",
+      "active": true
+    },
+    {
+      "id": "EL-007389",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|· ID:",
+      "fingerprint": "6457cbda5c5eb5bbdd93b9c3664fbf2a5ebccda9da2b729b560b97a6755b5ad6",
+      "active": true
+    },
+    {
+      "id": "EL-007390",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|code|code",
+      "fingerprint": "e7d4301bd403f3510b26180b20a94c14792b7e0b20c74d897b17d0b540a54030",
+      "active": true
+    },
+    {
+      "id": "EL-007391",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
+      "fingerprint": "3bf21edbdbb28ab4f31e09bc10ecffecdec11e956ff66279f03e22112143339f",
+      "active": true
+    },
+    {
+      "id": "EL-007392",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|Winning view: Orientation: Hamming distance: /",
+      "fingerprint": "ebbf30009968b12c5ce2b1529990bb16ba8955f3c02eacdb0e0f7eceaf03d8ff",
+      "active": true
+    },
+    {
+      "id": "EL-007393",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
+      "fingerprint": "670eb8eb904d957ef0310c6025b974547a916a54cabdf7642b9d6d957e0a745d",
+      "active": true
+    },
+    {
+      "id": "EL-007394",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
+      "fingerprint": "c657b96a4e803041941421c162adb848b95c3282b75ceb9b58da6853c8cf9c09",
+      "active": true
+    },
+    {
+      "id": "EL-007395",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|/",
+      "fingerprint": "9476ea4a3c71383c5812b7da5e3e13e0bc4fbae0ec8ee7e93c5f69fdde0447ce",
+      "active": true
+    },
+    {
+      "id": "EL-007396",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
+      "fingerprint": "a26e6df27c7f78ee707bff450763dfb7cc131df367fdd30c8f1fcb43ce4c3722",
+      "active": true
+    },
+    {
+      "id": "EL-007397",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "e26076d757e946c7629c502f846a0c4ad998d2e041b23d5d6e8f3d9709b347a5",
+      "active": true
+    },
+    {
+      "id": "EL-007398",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "fc3e50ff3c263908f1c43836c2a87c63803c0d8af808e5eb35363a223e92be1d",
+      "active": true
+    },
+    {
+      "id": "EL-007399",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "7fb047af9648a879612beceaa30534856e7cd2d5e361b6fb63d753dc53c20aed",
+      "active": true
+    },
+    {
+      "id": "EL-007400",
+      "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
+      "fingerprint": "3e1d550731192f36905ec42610260c40fa7e378811b18ecb640a2c47df0d194a",
+      "active": true
+    },
+    {
+      "id": "EL-007401",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Modal|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "f0267d73cf6aedcfcd23897fee9bc210bc0135288ee45d868263a65bf9204ea5",
+      "active": true
+    },
+    {
+      "id": "EL-007402",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "89f67abd89aca02d24e12ab8906c4b5692e7ef40838f1eb9185f20ea24dda924",
+      "active": true
+    },
+    {
+      "id": "EL-007403",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
+      "fingerprint": "2d97406547058bbea5c2dbcab3088239ca05b90133b715fa579607eebf2e0b4f",
+      "active": true
+    },
+    {
+      "id": "EL-007404",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "1e7c8e5afda776f8947e32798803368cb9939d8f027a1bf03087b18f31c1c600",
+      "active": true
+    },
+    {
+      "id": "EL-007405",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "bec5fa9abdfeedc5e60c30702d528c7d49015c3e3ef604a2f98b1ccb83d4dcaa",
+      "active": true
+    },
+    {
+      "id": "EL-007406",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
+      "fingerprint": "3a93b111b6b21b16533a8793b1a8f529bb3ce28536b2292533e00648ba71d9d8",
+      "active": true
+    },
+    {
+      "id": "EL-007407",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|aria-label:Upload test photo",
+      "fingerprint": "7873c4f4b76c061159f82541a442b74c5aff34d9a727537ac81dfe81d18cae98",
+      "active": true
+    },
+    {
+      "id": "EL-007408",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Upload photo",
+      "fingerprint": "10791a6954ecf2d0c5c08068f68583d16c3bade9edda433fedcb3d0b811e6f46",
+      "active": true
+    },
+    {
+      "id": "EL-007409",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Upload|Upload",
+      "fingerprint": "9ba803bc44b5194f87f854f8c10d9405f62ec4d97eb1d0598745124a70896057",
+      "active": true
+    },
+    {
+      "id": "EL-007410",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "9d3745f6fdcdc2a431ff0a118eaa76c53d25f84fcb0b97639674f4eff1d68ad2",
+      "active": true
+    },
+    {
+      "id": "EL-007411",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Camera|Camera",
+      "fingerprint": "c24ac1473d071b9502117a4777f35f45d8175a7dd9435b8aa981f988a5ddd31d",
+      "active": true
+    },
+    {
+      "id": "EL-007412",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "fb6221e67378ba6c2453f5247e0405dfe3b4ac61f246a458e3cd29b568439e4b",
+      "active": true
+    },
+    {
+      "id": "EL-007413",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|History|History",
+      "fingerprint": "1301728052c47cb4f6cc48f131338702350fa660c74caded57dd388d62ab04d1",
+      "active": true
+    },
+    {
+      "id": "EL-007414",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Export JSON report",
+      "fingerprint": "548f8aead258d3c2df7b02c3fabea4a53e6084ac26d3597afffb59843bb48185",
+      "active": true
+    },
+    {
+      "id": "EL-007415",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Download|Download",
+      "fingerprint": "73722248eba2609d3a6768bf1fceadca1dc85cf04becf6918f94aa5b2faf4bbd",
+      "active": true
+    },
+    {
+      "id": "EL-007416",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Crop camera capture to card guide (uncheck to test full-frame desk detection)",
+      "fingerprint": "e8a6ce2f5949d554d29af338bb6685bdb882053c0997c02cc4d14301a5c7c927",
+      "active": false
+    },
+    {
+      "id": "EL-007417",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Crop camera capture to card guide (uncheck to test full-frame desk detection)",
+      "fingerprint": "62e9eccfed92ea4a82507b65dd0770c7698283eef46873a36ba58d0ac5f50c82",
+      "active": false
+    },
+    {
+      "id": "EL-007418",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
+      "fingerprint": "498d40ad2c2ea322574f3cc48ba69733f06dcc3e2551c88afe2a0bf051fdd7d0",
+      "active": true
+    },
+    {
+      "id": "EL-007419",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Crop camera capture to card guide (uncheck to test full-frame desk detection)",
+      "fingerprint": "cd80c3a0d87eab61d24cbe736d68b26776c28c6927f11239e06c0d8a18049f27",
+      "active": false
+    },
+    {
+      "id": "EL-007420",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "b23cfe06f8f728c63bc0f2367539f6f547ef9f33ebdc0edf5cfb5c51cc8a0292",
+      "active": true
+    },
+    {
+      "id": "EL-007421",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|WebcamCapture|WebcamCapture",
+      "fingerprint": "350e4493dcae08ad0c10dce635c12f1390cf52a6ff0937579c5f5511e5b044c2",
+      "active": true
+    },
+    {
+      "id": "EL-007422",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "591b55c53471b63836bd259ed8ca519ac3874be3bc605fdd04a9404700a7771f",
+      "active": true
+    },
+    {
+      "id": "EL-007423",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "9eac06e20781e62e2224e44884cca095d84c64f7a40c90175c90a132141d2f7a",
+      "active": true
+    },
+    {
+      "id": "EL-007424",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "f8c4578e85e74e8603c983589b108ec6ddfda1ead3b368f2b10c481bf0f8b7cd",
+      "active": true
+    },
+    {
+      "id": "EL-007425",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
+      "fingerprint": "3c3c51d618bfc110d408c7130981cceb652a9a4acf7b55647a3b6f5b7dd7b709",
+      "active": true
+    },
+    {
+      "id": "EL-007426",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|p",
+      "fingerprint": "dbb0d113700f8d0b7e66a1f05ff6521c2804684f3bc1b347d39393dcb8813d0e",
+      "active": true
+    },
+    {
+      "id": "EL-007427",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|KB staged",
+      "fingerprint": "97c58bb35ab482c7842aabcfc8dd2d83a7112946199342be5d2cc557e46d5145",
+      "active": true
+    },
+    {
+      "id": "EL-007428",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear staged photo",
+      "fingerprint": "e51a29d2aa88abc377146b0ef9876beaca6a92092c5b5d8fd546ca8312edd213",
+      "active": true
+    },
+    {
+      "id": "EL-007429",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
+      "fingerprint": "602ce7fa93622432e44eefcf4145c647c96f3887a92887bda3c7f854f96df615",
+      "active": true
+    },
+    {
+      "id": "EL-007430",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional) Scan language Minimum match score (%)",
+      "fingerprint": "2f400f83950609a4b27f028018f8bb627c6158b1d1174e00e35fe1b6022cde5e",
+      "active": true
+    },
+    {
+      "id": "EL-007431",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional)",
+      "fingerprint": "dc178db7eb5889de50900447de4aef10ac0867cb89b6a528a2bdff9af3fdf263",
+      "active": true
+    },
+    {
+      "id": "EL-007432",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Expected card (optional)",
+      "fingerprint": "636cd54e954fbb2c74a7b7b9ef99348e8a633e2c4739ac86133b7c1bba2ad235",
+      "active": true
+    },
+    {
+      "id": "EL-007433",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|( )",
+      "fingerprint": "d2073114bb892de65a499621814b98871843b69bea7f55a5cf7b2bf71c5cd9ea",
+      "active": true
+    },
+    {
+      "id": "EL-007434",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|( )",
+      "fingerprint": "db31b0dc57cf4013f79f779eed5555fa24d498d4f7c15670907f3d683b4ec540",
+      "active": true
+    },
+    {
+      "id": "EL-007435",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear expected card",
+      "fingerprint": "f67fcc92396f9b6e0f62b1ad869f0ff9e2f4f276050663c9ab13615eaf462ab4",
+      "active": true
+    },
+    {
+      "id": "EL-007436",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
+      "fingerprint": "5ff97423bbedac340ec4a040494eb8234fe468ca0b80ce4595ad5798b2c967ca",
+      "active": true
+    },
+    {
+      "id": "EL-007437",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "286fec7e9af6ee98bfe587283f3f01e22cbda41d7a7d9cc4f250bc09c798a713",
+      "active": true
+    },
+    {
+      "id": "EL-007438",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Search|Search",
+      "fingerprint": "465e6088eea83090af2569080c4fe059d1a343f2d2367d44405a7e734020f345",
+      "active": true
+    },
+    {
+      "id": "EL-007439",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
+      "fingerprint": "017416354f73d527e30ce43c2a0d0e58df977aaabf674c0096d4c232254d5e95",
+      "active": true
+    },
+    {
+      "id": "EL-007440",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Expected card matches",
+      "fingerprint": "1cd3d9f1ad5668f0e1dde2a120c18c17df59ec6104dbf3f8017b8da7f5364459",
+      "active": true
+    },
+    {
+      "id": "EL-007441",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Searching local catalogue…",
+      "fingerprint": "7cec8e848c975eaf17932a1dd8b1d67da64e3852da71246f962fc52d25222247",
+      "active": true
+    },
+    {
+      "id": "EL-007442",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|No matching catalogue cards (raw ID will be checked if entered).",
+      "fingerprint": "a6bdbd249e2733649e820619801e95155ba420831675fb05beb290435c4c2c87",
+      "active": true
+    },
+    {
+      "id": "EL-007443",
+      "identity": "components/ImageHashLabModal.jsx|module|button|·",
+      "fingerprint": "fc4a08b8a588269656388b7c0ef6ca714f0c48d55ccc81187bc6d146534d2f5d",
+      "active": true
+    },
+    {
+      "id": "EL-007444",
+      "identity": "components/ImageHashLabModal.jsx|module|img|img",
+      "fingerprint": "d451ca7524ab57f354f3f5a741f10310b1d046dd8f764e8ad3b37b00fca5707f",
+      "active": true
+    },
+    {
+      "id": "EL-007445",
+      "identity": "components/ImageHashLabModal.jsx|module|span|·",
+      "fingerprint": "a9922b72a7c1bdfdc38d9fd0f5c1a64b14e51b5e89592deb3581bb9554080d8b",
+      "active": true
+    },
+    {
+      "id": "EL-007446",
+      "identity": "components/ImageHashLabModal.jsx|module|span|span",
+      "fingerprint": "0fb73d487f9b5e8bb32c06e8344950ac0b332aef65fc57ffd53e4f1ffdb33c35",
+      "active": true
+    },
+    {
+      "id": "EL-007447",
+      "identity": "components/ImageHashLabModal.jsx|module|span|·",
+      "fingerprint": "9dba3d2d9d375dcbdbb3a442a2f8d87e10d77fc1ff971d94728d77313be5d21c",
+      "active": true
+    },
+    {
+      "id": "EL-007448",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Scan language",
+      "fingerprint": "d42cc0726411574ff973b400499da007d0122a5653d7163388a47fd3ef82d07e",
+      "active": true
+    },
+    {
+      "id": "EL-007449",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|select|select",
+      "fingerprint": "45ca3768e17294ddae20ef778c88ada50f368f866247744108271063f8e203ad",
+      "active": true
+    },
+    {
+      "id": "EL-007450",
+      "identity": "components/ImageHashLabModal.jsx|module|option|option",
+      "fingerprint": "e47c4e737877065ac250d36418f451c6241767f73a2166be1570aa701bd31111",
+      "active": true
+    },
+    {
+      "id": "EL-007451",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Minimum match score (%)",
+      "fingerprint": "0aa61719f7b281a699a4c074a0ebd373c857d024fd9cbefc0022666606f4025b",
+      "active": true
+    },
+    {
+      "id": "EL-007452",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
+      "fingerprint": "66084bc8942b62d9b9b09efff6c10590e146eb6be2dc840c5defefd194234563",
+      "active": true
+    },
+    {
+      "id": "EL-007453",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "d7843b19fb52376d74eb72aa1903f3235e10f8aa62f2f3f71c60cd7ecb2b04e0",
+      "active": true
+    },
+    {
+      "id": "EL-007454",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "12865775cd2d01d6ae1a910f49bbc065aa81b4bc41e52b08d2a0f4610f8b2cd6",
+      "active": true
+    },
+    {
+      "id": "EL-007455",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
+      "fingerprint": "ec0edb3ee6de5a9c1924b6854a2e224c930e0fa783c7622b9ffa47d499d3f0ed",
+      "active": true
+    },
+    {
+      "id": "EL-007456",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Save latest diagnostic run locally ( last-lab-run.json )",
+      "fingerprint": "776f05a9ce264a4122debb4bd7b075bd67861b513f159dfd87800b76b0993aaf",
+      "active": true
+    },
+    {
+      "id": "EL-007457",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|code|last-lab-run.json",
+      "fingerprint": "9f02529c540cd2e8f6365254137255b7bc80fb5fca2f2bcd962a23b64ab44900",
+      "active": true
+    },
+    {
+      "id": "EL-007458",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
+      "fingerprint": "1889bd7f97b79e850f099157927e59a082d9d01d2679708c4fc20200a6aec3e4",
+      "active": true
+    },
+    {
+      "id": "EL-007459",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|FlaskConical|FlaskConical",
+      "fingerprint": "89970c524468ea47540f25eca1ffc9f3d7b060fa2d15d3934e8dead20264ffc5",
+      "active": true
+    },
+    {
+      "id": "EL-007460",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "3b9ab40fce027e20b726049ccef61bcf756f4a26af3cd31bdba2bd4ad0bb0019",
+      "active": true
+    },
+    {
+      "id": "EL-007461",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Image hash lab results",
+      "fingerprint": "e4edc38352abc8bc3d23be2a69da32dee18006e64e3907af957c96d6182dcae0",
+      "active": true
+    },
+    {
+      "id": "EL-007462",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Winning view: Indexed: cards ms",
+      "fingerprint": "3de3356989c79144a1e5920697d20183f8e23fc390f261ac18a93c3b33c8a6b9",
+      "active": true
+    },
+    {
+      "id": "EL-007463",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Badge",
+      "fingerprint": "d2b605222ea72da232faa09e8819600f51f7da62b3b5ea14df83b2f33f4a4c3a",
+      "active": true
+    },
+    {
+      "id": "EL-007464",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Winning view:",
+      "fingerprint": "5c476a865e4e2b54ada6053e8ecbd6ec5eaeaad023ff0998cdd167942c138d2b",
+      "active": true
+    },
+    {
+      "id": "EL-007465",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Indexed: cards",
+      "fingerprint": "ffc5935b3afddbc826e1cade1cfa8870d1e2274f944b85720eef3126f14cf7b6",
+      "active": true
+    },
+    {
+      "id": "EL-007466",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|ms",
+      "fingerprint": "c31b48f89e42885c9653290c422c615bd92cbcf4e7dde33bdb57401595752241",
+      "active": true
+    },
+    {
+      "id": "EL-007467",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Input ×",
+      "fingerprint": "f3ffe632ffc66f4bde4ec59bdf40d889939627cca068f1744d3ab61e6a17eba7",
+      "active": true
+    },
+    {
+      "id": "EL-007468",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No cards are indexed in active scan languages yet. Close this lab and click Build / update",
+      "fingerprint": "8a4c7fabc25d3b3a9bce25f1816979e527e7738549f2da16c07284df369e3f0b",
+      "active": true
+    },
+    {
+      "id": "EL-007469",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|b|Build / update hash index",
+      "fingerprint": "aa32a282815ff6a5cee61e8fe9c278395c79f012156fabbff29e7ae26277bba5",
+      "active": true
+    },
+    {
+      "id": "EL-007470",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad 2. Normalized View &amp; Regions Cyan: illustration window · ",
+      "fingerprint": "9b4573f34cd917df6023df6911bef82a67891f8c43c8a2804e82379cb565f1ef",
+      "active": true
+    },
+    {
+      "id": "EL-007471",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
+      "fingerprint": "6470e9c22bce91e5d34e9cf071f4f59d273582c1b811bb78e7b9cebed94b5daa",
+      "active": true
+    },
+    {
+      "id": "EL-007472",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
+      "fingerprint": "8ba2bf83f9e344977064029e3bb2b207ed6dc74005a260446d82d83687fdfd73",
+      "active": true
+    },
+    {
+      "id": "EL-007473",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|1. Input &amp; Detected Quad",
+      "fingerprint": "99cdd17beb13fb7aba392bf078b692ca8a55e257358cc97cd4986afc3ce1e6dc",
+      "active": true
+    },
+    {
+      "id": "EL-007474",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
+      "fingerprint": "43302984765a4986db9a60503f28437d25fb6d2cb6ae02977a4c353a3760ebea",
+      "active": true
+    },
+    {
+      "id": "EL-007475",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "e9e95ab45b303f386c00ad51834229e1b81c4dd9f817e67f41306aabaf6f856f",
+      "active": true
+    },
+    {
+      "id": "EL-007476",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions Cyan: illustration window · Amber: center subject",
+      "fingerprint": "3b8bd4f1b16c163df1487091dea0935422a5a025b3be0a9544df11172cc8e3e4",
+      "active": true
+    },
+    {
+      "id": "EL-007477",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions",
+      "fingerprint": "bae9918e596c38cedd861c6de5ceeee0c25384da31efeec4a6ed074f266d1f41",
+      "active": true
+    },
+    {
+      "id": "EL-007478",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|2. Normalized View &amp; Regions",
+      "fingerprint": "00f0563e4d6a79a4f2b89c4261afd0c8148c034b6c9a25a0323ce89e47df0ad1",
+      "active": true
+    },
+    {
+      "id": "EL-007479",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
+      "fingerprint": "b26df4125d75927f75a4962275c9625d0d77ec6df7901aa488085196edf9ef77",
+      "active": true
+    },
+    {
+      "id": "EL-007480",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "c9729de5dc530598aeea8e615c52748954c01572bc5ed69d9c2001918554e9db",
+      "active": true
+    },
+    {
+      "id": "EL-007481",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Cyan: illustration window · Amber: center subject",
+      "fingerprint": "fbe954d34c12ad4a137355b652d370cf313cbcc50bcb10d3fbce1bc70fe6b162",
+      "active": true
+    },
+    {
+      "id": "EL-007482",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
+      "fingerprint": "4510bad6548902e860a7c42c589cde4c67df8018677ade40cd329e0646c3a73c",
+      "active": true
+    },
+    {
+      "id": "EL-007483",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
+      "fingerprint": "f2ad147032bf4dd21184d3d567df9752966da6d9346ce30a9f536d300814eb76",
+      "active": true
+    },
+    {
+      "id": "EL-007484",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|3. Illustration Window",
+      "fingerprint": "50b7c4b9b41b0183784d83ef2727263d2973b309c1b7bec965135a3cf1098b5c",
+      "active": true
+    },
+    {
+      "id": "EL-007485",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|192 / 512 bits",
+      "fingerprint": "51f60754ea96e6cd5a4d41396329e3100269f3b827a3c9b801997bffdaff2383",
+      "active": true
+    },
+    {
+      "id": "EL-007486",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
+      "fingerprint": "052dcb8e774fc27daca6874e0c0f43e41d293bb498b78c492b83faeb8748d51b",
+      "active": true
+    },
+    {
+      "id": "EL-007487",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|ExpectedCardBanner|ExpectedCardBanner",
+      "fingerprint": "2a45d64fad17ed3085f0cb618e5263f2d2ad70097b33610d171a740dc44a15b4",
+      "active": true
+    },
+    {
+      "id": "EL-007488",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
+      "fingerprint": "5c0c148305a7b45654ddeb4b370b191b69f8f219e95f6dfe681c84080f192ee7",
+      "active": true
+    },
+    {
+      "id": "EL-007489",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
+      "fingerprint": "11a729cc0e7910c0f256c1ce98f74ab507efb17bffd5036589a427cf25da5541",
+      "active": true
+    },
+    {
+      "id": "EL-007490",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|Top ranked candidates ( )",
+      "fingerprint": "2391ef95cbafd773c340da6a4f2b6078c64837dc22e58b3dc7c911e73b712ee8",
+      "active": true
+    },
+    {
+      "id": "EL-007491",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Threshold: % (showing top candidates including below-threshold printings)",
+      "fingerprint": "6b128c7222e11a6c01f553395ca62bc5fadfba48dbd8387e576a8309b6ec1494",
+      "active": true
+    },
+    {
+      "id": "EL-007492",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No indexed candidates available for the selected language scope.",
+      "fingerprint": "c50950850fe0ae58d5a50007166ef9a06987232a70a86dd475f055764d7c2752",
+      "active": true
+    },
+    {
+      "id": "EL-007493",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+      "fingerprint": "aa9dc46a5b845829cd77ac11c28f9727bf6b0dd552abd10f00f3fd9d1d36e6c2",
+      "active": true
+    },
+    {
+      "id": "EL-007494",
+      "identity": "components/ImageHashLabModal.jsx|module|div|# % Art: % Color: % Struct: % Center: % · · dist /512",
+      "fingerprint": "8a865248a9a6904d8532a0fd308c3229904284c63d9340e05beff53c20caff38",
+      "active": true
+    },
+    {
+      "id": "EL-007495",
+      "identity": "components/ImageHashLabModal.jsx|module|div|#",
+      "fingerprint": "659a1c7eff961d8f09a7545c9137902612c4093150a334ec20f2a71b5d0dbb92",
+      "active": true
+    },
+    {
+      "id": "EL-007496",
+      "identity": "components/ImageHashLabModal.jsx|module|img|img",
+      "fingerprint": "4784897a79637e57c98903ce41651c89349006d7886bee42d2e2d9a64ec88a1d",
+      "active": true
+    },
+    {
+      "id": "EL-007497",
+      "identity": "components/ImageHashLabModal.jsx|module|div|No art",
+      "fingerprint": "9d48facdedcff76c7aabf0af1b728884aac51d064efa12bbe896ec3f9a65bf98",
+      "active": true
+    },
+    {
+      "id": "EL-007498",
+      "identity": "components/ImageHashLabModal.jsx|module|span|#",
+      "fingerprint": "3982ee241c88257dd3a4da1e7cbd51bb295ce83f4e1c8b29616918bc3213115c",
+      "active": true
+    },
+    {
+      "id": "EL-007499",
+      "identity": "components/ImageHashLabModal.jsx|module|div|% Art: % Color: % Struct: % Center: % · · dist /512",
+      "fingerprint": "b2c4430ae04a71626cfeaa546d59de5d6624817aab36c8363a9b0851b4b18f3d",
+      "active": true
+    },
+    {
+      "id": "EL-007500",
+      "identity": "components/ImageHashLabModal.jsx|module|div|%",
+      "fingerprint": "253233ed7f48bf233391129134eb47bb2feebea17e590194ece3276cb1515838",
+      "active": true
+    },
+    {
+      "id": "EL-007501",
+      "identity": "components/ImageHashLabModal.jsx|module|p|p",
+      "fingerprint": "ef0fd200c7edbf69d7339f17f87cd0ef34037c4c8d210d62e5f7f14efc28cd91",
+      "active": true
+    },
+    {
+      "id": "EL-007502",
+      "identity": "components/ImageHashLabModal.jsx|module|Badge|%",
+      "fingerprint": "f86011d3914586f6e7cc01739327e5a554679950d06af01d4332082de244c107",
+      "active": true
+    },
+    {
+      "id": "EL-007503",
+      "identity": "components/ImageHashLabModal.jsx|module|p|p",
+      "fingerprint": "ffea23d9e92b23d9c65b426ba44685a662e06dfa2e5ae49dee0c882b90425ba9",
+      "active": true
+    },
+    {
+      "id": "EL-007504",
+      "identity": "components/ImageHashLabModal.jsx|module|div|Art: % Color: % Struct: % Center: %",
+      "fingerprint": "d4148b6c0f2f8a4af36a80e265cdc26ebd21c3005782a45b91830cf09d88ad4d",
+      "active": true
+    },
+    {
+      "id": "EL-007505",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Art: %",
+      "fingerprint": "cfb04a06609ee456df21e929ef9850e1bd41ff8f6425f4f2c79281f284c0ddbd",
+      "active": true
+    },
+    {
+      "id": "EL-007506",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "4e6afd21ef6555040099196349e6681334c782fd706d2ef3b3aee5438ef54259",
+      "active": true
+    },
+    {
+      "id": "EL-007507",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Color: %",
+      "fingerprint": "55cee90aac82fdfb5623dba8873d6e2b83f42f8109e519af9cee58ddb508dc26",
+      "active": true
+    },
+    {
+      "id": "EL-007508",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "da7acb78e3c541b6ef9682887501dfca3ad1e12d24502d4c85c6e2510990ef22",
+      "active": true
+    },
+    {
+      "id": "EL-007509",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Struct: %",
+      "fingerprint": "dfeebb89651e9ebdf7b381362c3be6e6a1277a727438e51ce324f719e8c48382",
+      "active": true
+    },
+    {
+      "id": "EL-007510",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "0dbbceae77b7a91a7b22c289a310fec6c3bf8b93ba1fde9f55a40d63232d850a",
+      "active": true
+    },
+    {
+      "id": "EL-007511",
+      "identity": "components/ImageHashLabModal.jsx|module|span|Center: %",
+      "fingerprint": "023e69d1bc289b6995d6ee5a66cccd9ac3ea14dc5ad754620f8420e357de881a",
+      "active": true
+    },
+    {
+      "id": "EL-007512",
+      "identity": "components/ImageHashLabModal.jsx|module|b|%",
+      "fingerprint": "a28f546d735838a06e4bb5c82c6610df79685fd6fe57a835d5b533d7dac98d4d",
+      "active": true
+    },
+    {
+      "id": "EL-007513",
+      "identity": "components/ImageHashLabModal.jsx|module|p|· · dist /512",
+      "fingerprint": "6c029b8b66fa71b7eb0c52121870127dd60aaa1b8eaa4a4668405315d6a213b4",
+      "active": true
+    },
+    {
+      "id": "EL-007514",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Local image hash catalogue Builds 512-bit multi-region perceptual and color hashes (illust",
+      "fingerprint": "61133154d6b0af60aec0ad9bfcd103ed52a046b8cb1cddc8f2a2d58990123524",
+      "active": true
+    },
+    {
+      "id": "EL-007515",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|Builds 512-bit multi-region perceptual and color hashes (illustration window, center subje",
+      "fingerprint": "df385c055219ec9dd23586b7f131dadaf96a47be2f717404bceb84977f4fa709",
+      "active": true
+    },
+    {
+      "id": "EL-007516",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|No cards are indexed yet ( catalogue cards in active languages). Click Build / update hash",
+      "fingerprint": "f8d22bc5e4e6eeb38b8d0a6592ca966dbd3644573527f324aa75db59f7bd25d4",
+      "active": true
+    },
+    {
+      "id": "EL-007517",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|b|Build / update hash index",
+      "fingerprint": "aa32a282815ff6a5cee61e8fe9c278395c79f012156fabbff29e7ae26277bba5",
+      "active": true
+    },
+    {
+      "id": "EL-007518",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|p|catalogue cards do not have downloaded local artwork yet or are awaiting an index update.",
+      "fingerprint": "b5f67b66b0f5a10067f38322767c6003e133a5417b32660fa9e26e8d8e236116",
+      "active": true
+    },
+    {
+      "id": "EL-007519",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|div|Build / update hash index Rebuild all Open Image Hash Lab",
+      "fingerprint": "87873b697fd284406ff02c5569df8ffd389d676d978bd43d0a075481d71dbed2",
+      "active": true
+    },
+    {
+      "id": "EL-007520",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|button|Open Image Hash Lab",
+      "fingerprint": "8fd200b9ba074ea3d4ac4c4acb3978321bd9d81fb2c64226d4ded9b9e5e6d208",
+      "active": true
+    },
+    {
+      "id": "EL-007521",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|FlaskConical|FlaskConical",
+      "fingerprint": "89970c524468ea47540f25eca1ffc9f3d7b060fa2d15d3934e8dead20264ffc5",
+      "active": true
+    },
+    {
+      "id": "EL-007522",
+      "identity": "components/ScannerSettingsPanel.jsx|ImageHashSettings|ImageHashLabModal|ImageHashLabModal",
+      "fingerprint": "3ca7648dd3c5245495940702b012bb9e61e76d43870783b8483a905c1607c39e",
+      "active": true
+    },
+    {
+      "id": "EL-007523",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "4efb5301f68d92bac963d4846c91451ffc15fb261fca994720ffa027f7dffecd",
+      "active": true
+    },
+    {
+      "id": "EL-007524",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "510765672e18a4c80926f86c4d0a69ef1e78b275b0348b497ef4e04dc191e326",
+      "active": true
+    },
+    {
+      "id": "EL-007525",
+      "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Crop camera capture to bright card cutout (recommended for highest resolution)",
+      "fingerprint": "ed8555f8eebafb7e7a7632e2a23f81de14420baf80ad09b8ccd3aae49c287da4",
+      "active": true
+    },
+    {
+      "id": "EL-007526",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
+      "fingerprint": "eb5e5e82d26da4c1fcc4b806db141fe748671f2701ca2ad57d19a5761ccb3d4b",
+      "active": true
+    },
+    {
+      "id": "EL-007527",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|button|button",
+      "fingerprint": "8b05e75daaec4873c083e6b513da38de01b12e7d21b16e798a37f8a4c1c4e2a6",
+      "active": true
+    },
+    {
+      "id": "EL-007528",
+      "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
+      "fingerprint": "29acbb13ae0755c58b6520ba76ba5d07881d101077ab51342961d1fbc4302cd5",
       "active": true
     }
   ]

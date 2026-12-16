@@ -23,11 +23,41 @@ const FLASH_DURATION_MS = 400
  * exactly like a "Take Photo"/gallery pick, so this component knows nothing
  * about the scan pipeline itself.
  */
-export default function WebcamCapture({ onCapture, onExit, maxReached, paused = false, cropToGuide = false }) {
+export default function WebcamCapture({
+  onCapture,
+  onExit,
+  maxReached,
+  paused = false,
+  cropToGuide = true,
+  defaultAutoCapture = true,
+  persistAutoCaptureKey = null,
+}) {
   const { t } = useSettings()
   const [status, setStatus] = useState('requesting') // requesting | live | denied | no-camera | error
   const [retryToken, setRetryToken] = useState(0)
   const [flash, setFlash] = useState(false)
+  const [autoCapture, setAutoCapture] = useState(() => {
+    if (persistAutoCaptureKey && typeof window !== 'undefined') {
+      const saved = window.localStorage?.getItem(persistAutoCaptureKey)
+      if (saved === 'false') return false
+      if (saved === 'true') return true
+    }
+    return defaultAutoCapture
+  })
+
+  const toggleAutoCapture = useCallback(() => {
+    setAutoCapture(current => {
+      const next = !current
+      if (persistAutoCaptureKey && typeof window !== 'undefined') {
+        try {
+          window.localStorage?.setItem(persistAutoCaptureKey, String(next))
+        } catch { /* ignore storage quota errors */ }
+      }
+      stabilityRef.current = { stableSinceTs: null, armed: true }
+      lastGrayRef.current = null
+      return next
+    })
+  }, [persistAutoCaptureKey])
 
   const videoRef = useRef(null)
   const guideRef = useRef(null)
@@ -72,7 +102,10 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
     }
     canvas.width = Math.max(1, Math.round(width))
     canvas.height = Math.max(1, Math.round(height))
-    canvas.getContext('2d').drawImage(video, x, y, width, height, 0, 0, canvas.width, canvas.height)
+    const ctx = canvas.getContext('2d')
+    ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
+    ctx.drawImage(video, x, y, width, height, 0, 0, canvas.width, canvas.height)
     const encoding = {}
     encodingRef.current = encoding
     canvas.toBlob(blob => {
@@ -80,7 +113,7 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
       if (!blob || streamRef.current !== stream) return
       onCapture(new File([blob], `webcam-${Date.now()}.jpg`, { type: 'image/jpeg' }))
       triggerFlash()
-    }, 'image/jpeg', 0.92)
+    }, 'image/jpeg', 0.94)
     // A capture (auto or manual) always disarms auto-capture until the scene
     // changes again, so a still-held card can't immediately re-trigger.
     stabilityRef.current = { ...stabilityRef.current, armed: false }
@@ -120,8 +153,8 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
         stream = await navigator.mediaDevices.getUserMedia({
           video: {
             facingMode: 'environment',
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
+            width: { ideal: 2560 },
+            height: { ideal: 1440 },
           },
         })
         if (cancelled) {
@@ -155,9 +188,9 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
     return () => { cancelled = true; stop() }
   }, [retryToken])
 
-  // Frame-differencing loop: auto-captures once a card settles into the guide box.
+  // Frame-differencing loop: auto-captures once a card settles into the guide box (when Auto-capture is enabled).
   useEffect(() => {
-    if (status !== 'live') return undefined
+    if (status !== 'live' || !autoCapture) return undefined
     let cancelled = false
     let lastSampleTs = 0
     const sampleCtx = sampleCanvasRef.current.getContext('2d', { willReadFrequently: true })
@@ -203,7 +236,7 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
       cancelled = true
       cancelAnimationFrame(rafRef.current)
     }
-  }, [status, maxReached, paused, captureFrame])
+  }, [status, autoCapture, maxReached, paused, captureFrame])
 
   useEffect(() => {
     if (status !== 'live') return undefined
@@ -224,8 +257,8 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
   useEffect(() => () => clearTimeout(flashTimeoutRef.current), [])
 
   return (
-    <div className="space-y-3">
-      <div className="relative h-[clamp(6rem,calc(85dvh-var(--camera-chrome-height,16rem)),34rem)] sm:aspect-video sm:h-auto sm:max-h-[calc(85dvh-var(--camera-chrome-height,16rem))] overflow-hidden rounded-2xl border border-white/10 bg-black">
+    <div className="space-y-2.5">
+      <div className="relative h-[clamp(6rem,calc(85dvh-var(--camera-chrome-height,18.5rem)),34rem)] sm:aspect-video sm:h-auto sm:max-h-[calc(85dvh-var(--camera-chrome-height,18.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-black">
         <video
           ref={videoRef}
           muted
@@ -236,16 +269,20 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
 
         {status === 'live' && (
           <>
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div ref={guideRef} data-camera-guide className="relative aspect-[2.5/3.5] h-[84%] max-w-[90%] rounded-2xl border-2 border-yellow/80">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+              <div
+                ref={guideRef}
+                data-camera-guide
+                className="relative aspect-[63/88] h-[92%] max-w-[94%] rounded-2xl border-2 border-yellow/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.88)]"
+              >
                 <span className="absolute left-2 top-2 h-5 w-5 border-l-2 border-t-2 border-white" />
                 <span className="absolute right-2 top-2 h-5 w-5 border-r-2 border-t-2 border-white" />
                 <span className="absolute bottom-2 left-2 h-5 w-5 border-b-2 border-l-2 border-white" />
                 <span className="absolute bottom-2 right-2 h-5 w-5 border-b-2 border-r-2 border-white" />
               </div>
             </div>
-            <p className="pointer-events-none absolute bottom-3 left-0 right-0 text-center text-xs font-medium text-white/90 drop-shadow">
-              {t('scanner.webcamGuideText')}
+            <p className="pointer-events-none absolute bottom-2 left-0 right-0 px-3 text-center text-xs font-medium text-white/95 drop-shadow">
+              {autoCapture ? t('scanner.webcamGuideText') : 'Fill the bright frame with the card, then press Capture'}
             </p>
           </>
         )}
@@ -285,6 +322,24 @@ export default function WebcamCapture({ onCapture, onExit, maxReached, paused = 
             </button>
           </div>
         )}
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={toggleAutoCapture}
+          aria-pressed={autoCapture}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            autoCapture
+              ? 'border-brand-red/40 bg-brand-red/15 text-text-primary'
+              : 'border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
+          }`}
+        >
+          {autoCapture ? 'Auto-capture: On' : 'Manual capture'}
+        </button>
+        <span className="hidden text-[11px] text-text-muted sm:inline">
+          {autoCapture ? 'Captures when steady or on Capture' : 'Only captures when you press Capture / Space'}
+        </span>
       </div>
 
       <div className="grid grid-cols-2 gap-2">

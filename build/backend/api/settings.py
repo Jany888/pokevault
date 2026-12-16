@@ -112,6 +112,7 @@ ADMIN_ONLY_KEYS = {
     SCANNER_ENABLED_KEY,
     "contact_info",
     "pokedex_is_public",
+    "pokedex_binder_mode",
     "currency", "fx_rate_type", "preferred_price_source",
     "full_sync_interval_days", "price_sync_interval_minutes", "multi_user_mode",
     "tcgdex_sync_languages", DISPLAY_LANGUAGES_KEY, "debug_mode",
@@ -135,6 +136,7 @@ DEFAULT_SETTINGS = {
     "price_primary": "trend",
     "preferred_price_source": "pricecharting",
     "portfolio_display_mode": "portfolio_value",
+    "pokedex_binder_mode": "per_generation",
     "price_display": '["trend", "avg", "avg1", "avg7", "avg30", "low"]',
     "set_overview_filters": "{}",
     "hidden_set_ids": "[]",
@@ -196,6 +198,11 @@ def _coerce_setting_value(key: str, value) -> str:
         normalized = str(value).strip().lower()
         if normalized not in {"portfolio_value", "capital_invested"}:
             raise HTTPException(status_code=422, detail="portfolio_display_mode is invalid")
+        return normalized
+    if key == "pokedex_binder_mode":
+        normalized = str(value).strip().lower()
+        if normalized not in {"per_generation", "national"}:
+            raise HTTPException(status_code=422, detail="pokedex_binder_mode must be per_generation or national")
         return normalized
     return str(value)
 

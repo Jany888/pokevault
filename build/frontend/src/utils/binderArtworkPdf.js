@@ -8,6 +8,23 @@ import { getPlacementCells } from './binderPlannerGrid'
 
 const TILE_PX_W = 744 // 63mm at 300 DPI
 const TILE_PX_H = 1039 // 88mm at 300 DPI
+const CARD_CORNER_MM = 3 // Standard Pokémon TCG 3mm rounded corner radius on 63x88mm card
+const CARD_CORNER_PX = Math.round((CARD_CORNER_MM / 63) * TILE_PX_W)
+
+function roundedCardPath(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2)
+  ctx.beginPath()
+  ctx.moveTo(x + radius, y)
+  ctx.lineTo(x + w - radius, y)
+  ctx.quadraticCurveTo(x + w, y, x + w, y + radius)
+  ctx.lineTo(x + w, y + h - radius)
+  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h)
+  ctx.lineTo(x + radius, y + h)
+  ctx.quadraticCurveTo(x, y + h, x, y + h - radius)
+  ctx.lineTo(x, y + radius)
+  ctx.quadraticCurveTo(x, y, x + radius, y)
+  ctx.closePath()
+}
 
 function loadImage(url, signal) {
   return new Promise((resolve, reject) => {
@@ -28,10 +45,10 @@ function loadImage(url, signal) {
   })
 }
 
-function renderCompositeArtwork(image, placement) {
+export function renderCompositeArtwork(image, placement) {
   const spanCols = Math.max(1, Number(placement.span_cols || 1))
   const spanRows = Math.max(1, Number(placement.span_rows || 1))
-  const zoom = Math.max(0.5, Math.min(5, Number(placement.zoom ?? 1)))
+  const zoom = Math.max(0.2, Math.min(5, Number(placement.zoom ?? 1)))
   const offsetX = Number(placement.offset_x ?? 0)
   const offsetY = Number(placement.offset_y ?? 0)
 
@@ -44,12 +61,12 @@ function renderCompositeArtwork(image, placement) {
   ctx.fillStyle = '#0f172a'
   ctx.fillRect(0, 0, compW, compH)
 
-  // Match CSS `object-fit: cover` + `translate(offsetX%, offsetY%) scale(zoom)` from center.
+  // Match unclipped cover baseline + translate(offsetX%, offsetY%) scale(zoom) around composite center.
   const imgRatio = image.naturalWidth / Math.max(1, image.naturalHeight)
   const boxRatio = compW / compH
   let drawW = compW
   let drawH = compH
-  if (imgRatio > boxRatio) {
+  if (imgRatio >= boxRatio) {
     drawH = compH
     drawW = compH * imgRatio
   } else {
@@ -77,7 +94,6 @@ export async function downloadBinderArtworkPdf({
   planner,
   paper = 'a4',
   cutLines = true,
-  slotLabels = true,
   signal,
   onProgress,
 }) {
@@ -85,7 +101,7 @@ export async function downloadBinderArtworkPdf({
   if (!artworks.length) throw new Error('Add at least one artwork to the binder before exporting.')
   signal?.throwIfAborted()
 
-  const layout = proxyLayout(paper)
+  const layout = proxyLayout(paper, 'standard') // Exact 63x88mm Pokémon card dimensions
   const { jsPDF } = await import('jspdf')
   signal?.throwIfAborted()
 
@@ -122,7 +138,12 @@ export async function downloadBinderArtworkPdf({
     for (const cell of cells) {
       signal?.throwIfAborted()
       await new Promise(resolve => setTimeout(resolve, 0))
-      tileCtx.clearRect(0, 0, TILE_PX_W, TILE_PX_H)
+      // Fill paper background outside rounded card corners so JPEG tile has clean 3mm card corners
+      tileCtx.fillStyle = '#ffffff'
+      tileCtx.fillRect(0, 0, TILE_PX_W, TILE_PX_H)
+      tileCtx.save()
+      roundedCardPath(tileCtx, 0, 0, TILE_PX_W, TILE_PX_H, CARD_CORNER_PX)
+      tileCtx.clip()
       tileCtx.drawImage(
         composite,
         cell.tileCol * TILE_PX_W,
@@ -134,14 +155,7 @@ export async function downloadBinderArtworkPdf({
         TILE_PX_W,
         TILE_PX_H,
       )
-      if (slotLabels) {
-        const label = `P${cell.page} · R${cell.row + 1}C${cell.col + 1}`
-        tileCtx.fillStyle = 'rgba(0, 0, 0, 0.55)'
-        tileCtx.fillRect(14, TILE_PX_H - 42, 185, 28)
-        tileCtx.fillStyle = '#ffffff'
-        tileCtx.font = 'bold 18px sans-serif'
-        tileCtx.fillText(label, 22, TILE_PX_H - 22)
-      }
+      tileCtx.restore()
 
       const jpeg = tileCanvas.toDataURL('image/jpeg', 0.94)
       if (completed > 0 && completed % layout.perPage === 0) pdf.addPage()
@@ -152,7 +166,7 @@ export async function downloadBinderArtworkPdf({
       if (cutLines) {
         pdf.setDrawColor(160, 160, 160)
         pdf.setLineWidth(0.2)
-        pdf.rect(x, y, layout.width, layout.height)
+        pdf.roundedRect(x, y, layout.width, layout.height, CARD_CORNER_MM, CARD_CORNER_MM)
       }
       completed += 1
       onProgress?.({ completed, total: totalTiles })

@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Check, Printer, Search, Star, ZoomIn } from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Printer, Search, Star, ZoomIn } from 'lucide-react'
 import clsx from 'clsx'
-import { bulkPokedexOwnership, getApiErrorMessage, getPokedex } from '../api/client'
+import { bulkPokedexOwnership, getApiErrorMessage, getPokedex, getPokedexBinderMode } from '../api/client'
 import toast from 'react-hot-toast'
 import { useCardSelection } from '../hooks/useCardSelection'
 import { useShoppingCart } from '../contexts/ShoppingCartContext'
@@ -129,6 +129,14 @@ export default function Pokedex() {
   const { t, settings } = useSettings()
   const [generatingProxies, setGeneratingProxies] = useState(false)
   const [viewTab, setViewTab] = useState('pokedex')
+  const [expandedGens, setExpandedGens] = useState({})
+  const [genViewTabs, setGenViewTabs] = useState({})
+  const { data: pokedexBinderMode = settings.pokedex_binder_mode === 'national' ? 'national' : 'per_generation' } = useQuery({
+    queryKey: ['binder-planner-pokedex-mode'],
+    queryFn: getPokedexBinderMode,
+    staleTime: 60_000,
+  })
+  const isNationalBinderMode = pokedexBinderMode === 'national'
   const { preview, showPreview, closePreview } = useImagePreview()
   const { cardLanguage, languages, languagesLoading, languagesError, languagesFailure, retryLanguages, selectLanguage } = usePokedexLanguage()
   // Keep the URL as the source of truth so browser Back/Forward updates both
@@ -259,42 +267,36 @@ export default function Pokedex() {
           t={t}
         />
 
-        <div className="flex flex-wrap gap-2 border-t border-border pt-3" role="tablist" aria-label="Pokédex view mode">
-          {(() => {
-            const activeGen = POKEDEX_GENERATIONS.find(item => item.id === generation)
-            const pokedexTabLabel = activeGen ? `Gen ${activeGen.id} ${activeGen.region}` : t('pokedex.national')
-            return (
-              <>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewTab === 'pokedex'}
-                  onClick={() => setViewTab('pokedex')}
-                  className={clsx(
-                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
-                    viewTab === 'pokedex' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
-                  )}
-                >
-                  {pokedexTabLabel}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={viewTab === 'planner'}
-                  onClick={() => setViewTab('planner')}
-                  className={clsx(
-                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
-                    viewTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
-                  )}
-                >
-                  Binder Planner
-                </button>
-              </>
-            )
-          })()}
-        </div>
+        {isNationalBinderMode && (
+          <div className="flex flex-wrap gap-2 border-t border-border pt-3" role="tablist" aria-label="Pokédex view mode">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewTab === 'pokedex'}
+              onClick={() => setViewTab('pokedex')}
+              className={clsx(
+                'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
+                viewTab === 'pokedex' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+              )}
+            >
+              {t('pokedex.national')}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewTab === 'planner'}
+              onClick={() => setViewTab('planner')}
+              className={clsx(
+                'rounded-full border px-4 py-1.5 text-xs font-bold transition-colors',
+                viewTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+              )}
+            >
+              Binder Planner
+            </button>
+          </div>
+        )}
 
-        {viewTab === 'pokedex' && <>
+        {(!isNationalBinderMode || viewTab === 'pokedex') && <>
         <div className="space-y-2">
           <p className="text-xs font-bold text-text-muted">{t('pokedex.completionMode')}</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label={t('pokedex.completionMode')}>
@@ -347,14 +349,11 @@ export default function Pokedex() {
         </>}
       </section>
 
-      {viewTab === 'planner' ? (
+      {isNationalBinderMode && viewTab === 'planner' ? (
         <BinderPlannerView
           sourceKind="pokedex"
-          sourceId={generation ? `gen:${generation}` : 'national'}
-          defaultTitle={(() => {
-            const activeGen = POKEDEX_GENERATIONS.find(item => item.id === generation)
-            return activeGen ? `Gen ${activeGen.id} ${activeGen.region} Binder` : 'National Pokédex Binder'
-          })()}
+          sourceId="national"
+          defaultTitle="National Pokédex Binder"
         />
       ) : <>
       {isLoading && <div className="flex justify-center py-16"><PokeBallLoader size={48} /></div>}
@@ -371,40 +370,104 @@ export default function Pokedex() {
       </SelectionToolbar>
       {!isLoading && grouped.map((group) => {
         const info = POKEDEX_GENERATIONS.find((item) => item.id === group.generation)
+        const genId = group.generation
+        const autoExpanded = Boolean(generation || search.trim())
+        const isExpanded = genId ? (expandedGens[genId] ?? autoExpanded) : true
+        const genTab = genId ? (genViewTabs[genId] || 'pokemon') : 'pokemon'
+        const ownedInGen = group.entries.filter(item => isPokedexComplete(item)).length
+        const toggleGenExpanded = () => {
+          if (!genId) return
+          setExpandedGens(prev => ({ ...prev, [genId]: !(prev[genId] ?? autoExpanded) }))
+        }
+        const selectGenTab = nextTab => {
+          if (!genId) return
+          setGenViewTabs(prev => ({ ...prev, [genId]: nextTab }))
+          setExpandedGens(prev => ({ ...prev, [genId]: true }))
+        }
         return (
-          <section key={group.generation || 'results'} className="space-y-3">
-            {!generation && !search.trim() && info && (
-              <div className="flex items-end justify-between border-b border-border pb-2">
-                <div>
-                  <h2 className="text-xl font-black text-text-primary">{info.region}</h2>
-                  <p className="text-xs text-text-muted">Gen {info.id} · {info.range}</p>
-                </div>
+          <section key={genId || 'results'} className="space-y-3">
+            {info && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-card px-3.5 py-2.5">
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={toggleGenExpanded}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                >
+                  {isExpanded
+                    ? <ChevronDown size={18} className="shrink-0 text-text-muted" aria-hidden="true" />
+                    : <ChevronRight size={18} className="shrink-0 text-text-muted" aria-hidden="true" />}
+                  <div className="min-w-0">
+                    <h2 className="text-base font-black text-text-primary sm:text-lg">{info.region}</h2>
+                    <p className="text-xs text-text-muted">
+                      Gen {info.id} · {info.range} · {ownedInGen}/{group.entries.length} owned
+                    </p>
+                  </div>
+                </button>
+                {!isNationalBinderMode && (
+                  <div className="flex items-center gap-1.5" role="tablist" aria-label={`Gen ${info.id} ${info.region} view`}>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={genTab === 'pokemon'}
+                      onClick={() => selectGenTab('pokemon')}
+                      className={clsx(
+                        'rounded-full border px-3 py-1 text-xs font-bold transition-colors',
+                        genTab === 'pokemon' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+                      )}
+                    >
+                      Pokémon
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={genTab === 'planner'}
+                      onClick={() => selectGenTab('planner')}
+                      className={clsx(
+                        'rounded-full border px-3 py-1 text-xs font-bold transition-colors',
+                        genTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated',
+                      )}
+                    >
+                      Binder Planner
+                    </button>
+                  </div>
+                )}
               </div>
             )}
-            <div className="pokedex-card-grid grid grid-cols-2 gap-3">
-              {group.entries.map((entry) => (
-                <PokemonTile
-                  key={entry.entry_id}
-                  entry={entry}
-                  selection={selection}
-                  t={t}
-                  onPreview={() => showPreview({ src: entry.preferred_card ? resolveCardImageUrl(entry.preferred_card, 'large') : entry.artwork_url, alt: entry.preferred_card ? `${entry.name_en} preferred card` : `${entry.name_en} artwork`, card: entry.preferred_card })}
-                  onClick={() => {
-                    const anchorId = `pokemon-${entry.entry_id}`
-                    saveScrollPosition(anchorId, listState)
-                    const detailParams = new URLSearchParams()
-                    detailParams.set('lang', cardLanguage)
-                    if (generation) detailParams.set('generation', String(generation))
-                    if (mode === 'forms') detailParams.set('mode', 'forms')
-                    if (mode === 'forms' && formFamily !== 'all') detailParams.set('form', formFamily)
-                    const query = detailParams.toString()
-                    navigate(`/pokedex/${encodeURIComponent(entry.entry_id)}${query ? `?${query}` : ''}`, {
-                      state: createDetailNavigationState(anchorId),
-                    })
-                  }}
+            {isExpanded && (
+              !isNationalBinderMode && info && genTab === 'planner' ? (
+                <BinderPlannerView
+                  sourceKind="pokedex"
+                  sourceId={`gen:${info.id}`}
+                  defaultTitle={`Gen ${info.id} ${info.region} Binder`}
                 />
-              ))}
-            </div>
+              ) : (
+                <div className="pokedex-card-grid grid grid-cols-2 gap-3">
+                  {group.entries.map((entry) => (
+                    <PokemonTile
+                      key={entry.entry_id}
+                      entry={entry}
+                      selection={selection}
+                      t={t}
+                      onPreview={() => showPreview({ src: entry.preferred_card ? resolveCardImageUrl(entry.preferred_card, 'large') : entry.artwork_url, alt: entry.preferred_card ? `${entry.name_en} preferred card` : `${entry.name_en} artwork`, card: entry.preferred_card })}
+                      onClick={() => {
+                        const anchorId = `pokemon-${entry.entry_id}`
+                        saveScrollPosition(anchorId, listState)
+                        const detailParams = new URLSearchParams()
+                        detailParams.set('lang', cardLanguage)
+                        if (generation) detailParams.set('generation', String(generation))
+                        if (mode === 'forms') detailParams.set('mode', 'forms')
+                        if (mode === 'forms' && formFamily !== 'all') detailParams.set('form', formFamily)
+                        const query = detailParams.toString()
+                        navigate(`/pokedex/${encodeURIComponent(entry.entry_id)}${query ? `?${query}` : ''}`, {
+                          state: createDetailNavigationState(anchorId),
+                        })
+                      }}
+                    />
+                  ))}
+                </div>
+              )
+            )}
           </section>
         )
       })}

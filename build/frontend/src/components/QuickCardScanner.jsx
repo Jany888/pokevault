@@ -33,7 +33,13 @@ export default function QuickCardScanner({ onExit, onObscuredChange, requestTime
   const selected = matches[selectedIndex] || matches[0] || null
   return <div className="space-y-3" style={{ '--camera-chrome-height': '22rem' }} data-testid="quick-card-scanner">
     <p className="text-xs text-text-secondary">{t('scanner.quickScanDescription')}</p>
-    <WebcamCapture onCapture={capture} onExit={onExit} paused={busy || Boolean(result)} cropToGuide />
+    <WebcamCapture
+      onCapture={capture}
+      onExit={onExit}
+      paused={busy || Boolean(result)}
+      cropToGuide
+      persistAutoCaptureKey="scanner_auto_capture"
+    />
     {busy && <LoadingIndicator compact label={t('scanner.quickRecognizing')} />}
     <Modal isOpen={Boolean(result)} onClose={resume} title={t(selected ? 'scanner.quickResultTitle' : 'scanner.quickNoMatch')} size={matches.length > 1 ? 'lg' : 'md'}>
       <div className="space-y-4 p-4 sm:p-5">

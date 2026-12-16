@@ -273,6 +273,8 @@ function AdminCardScanner({ isOpen, onClose }) {
               onCapture={file => appendFiles([file])}
               onExit={() => setMode('staging')}
               maxReached={stagedFiles.length >= 50}
+              cropToGuide
+              persistAutoCaptureKey="scanner_auto_capture"
             />
           ) : stagedFiles.length > 0 ? (
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">

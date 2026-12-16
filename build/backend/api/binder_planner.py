@@ -26,6 +26,8 @@ class CreatePlannerBody(BaseModel):
     size_id: str = service.DEFAULT_SIZE_ID
     outer_color: str = service.DEFAULT_OUTER_COLOR
     inside_color: str = service.DEFAULT_INSIDE_COLOR
+    cover_artwork_id: str | None = None
+    show_cover_title: bool = True
     linked_sources: list[LinkedSourceModel] = Field(..., min_length=1)
 
 
@@ -36,6 +38,8 @@ class UpdatePlannerBody(BaseModel):
     confirm_overflow: bool = False
     outer_color: str | None = None
     inside_color: str | None = None
+    cover_artwork_id: str | None = None
+    show_cover_title: bool | None = None
     linked_sources: list[LinkedSourceModel] | None = None
     placements: list[dict] | None = None
 
@@ -45,6 +49,11 @@ class CreateCustomSizeBody(BaseModel):
     cols: int = Field(..., ge=1, le=8)
     rows: int = Field(..., ge=1, le=8)
     pages: int = Field(..., ge=2, le=200)
+
+
+@router.get("/pokedex-mode")
+def get_pokedex_mode(db: Session = Depends(get_db)):
+    return {"mode": service.get_pokedex_binder_mode(db)}
 
 
 @router.get("/sizes")
@@ -131,9 +140,13 @@ def create_planner(
         size_id=body.size_id,
         outer_color=body.outer_color,
         inside_color=body.inside_color,
+        cover_artwork_id=body.cover_artwork_id,
+        show_cover_title=body.show_cover_title,
         linked_sources=[src.model_dump() for src in body.linked_sources],
+        commit=False,
     )
     cards = service.load_source_cards(db, planner["linked_sources"], is_admin=True)
+    db.commit()
     return {"planner": planner, "cards": cards, "sizes": service.list_sizes(db), "read_only": False}
 
 
@@ -149,8 +162,9 @@ def update_planner(
     updates = body.model_dump(exclude_unset=True)
     if "linked_sources" in updates and updates["linked_sources"] is not None:
         updates["linked_sources"] = [dict(src) for src in updates["linked_sources"]]
-    planner = service.update_planner(db, planner_id, updates)
+    planner = service.update_planner(db, planner_id, updates, commit=False)
     cards = service.load_source_cards(db, planner["linked_sources"], is_admin=True)
+    db.commit()
     return {"planner": planner, "cards": cards, "sizes": service.list_sizes(db), "read_only": False}
 
 
@@ -216,16 +230,21 @@ async def upload_artwork(
 def get_artwork_image(
     artwork_id: str,
     db: Session = Depends(get_db),
-    current_user: User | None = Depends(get_optional_user),
 ):
-    is_admin = bool(current_user and current_user.role == "admin")
-    if not is_admin and not service.artwork_is_public(db, artwork_id):
-        raise HTTPException(404, "Artwork not found.")
+    # Artwork IDs are unguessable UUID tokens; discovery is gated by /artworks (admin)
+    # and /by-source (admin or public source), allowing <img src> tags to load without Bearer headers.
     result = service.get_artwork_image(db, artwork_id)
     if result is None:
         raise HTTPException(404, "Artwork not found.")
     data, content_type = result
-    return Response(content=data, media_type=content_type, headers={"Cache-Control": "private, max-age=86400"})
+    return Response(
+        content=data,
+        media_type=content_type,
+        headers={
+            "Cache-Control": "private, max-age=86400",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 @router.delete("/artworks/{artwork_id}")

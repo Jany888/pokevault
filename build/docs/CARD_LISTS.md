@@ -1521,15 +1521,18 @@ fallback and diagnostic controls live in dedicated AI settings components and AP
 switching to **Image hash scanner** keeps saved AI credentials intact and never calls an AI
 provider.
 
-The **Image hash scanner** builds perceptual hashes (`aHash`, `pHash`, `dHash`, `wHash` across
-four orientations) from locally cached card images, uploaded card corrections and downloaded
+The **Image hash scanner** builds 512-bit multi-region perceptual and CIE Lab color hashes
+(illustration window, center subject, full card structure and spatial chroma across four
+orientations) from locally cached card images, uploaded card corrections and downloaded
 variant artwork for languages selected in **Settings → Data & Sync**. The derived SQLite index
-lives at `data/image-hash-index/catalogue.sqlite3`, separate from personal ownership tables.
+lives at `data/image-hash-index/catalogue.sqlite3` (schema v2), separate from personal ownership tables.
 Changing a card's image (uploading or removing an override, downloading/removing variant
 artwork, undoing an artwork change, or caching a new catalogue image) automatically updates
 its hashes without modifying your stored images. A configurable minimum match percentage
 (recommended **75%**, range **50%–95%**) controls which candidates are returned so you can
-review reprints, languages and variants before adding a card.
+review reprints, languages and variants before adding a card, and administrators can open
+**Image Hash Lab** in **Settings → Scanner** to inspect contour detection, hash windows and
+per-component candidate scores on test photos.
 
 The earlier local OCR scanner (Tesseract, its catalogue index and language settings) has been
 removed. A stored `scanner_engine` value of `ocr` is ignored and falls back to the AI engine.

@@ -21,15 +21,16 @@ table and requires no database migration.
 
 ## Quick scan and batch scan
 
-- **Quick scan** opens a live camera for one card at a time (HTTPS or localhost).
-  Hold the card in the guide; a stable image is cropped to the guide and searched.
-  Only one recognition request runs at a time. The best match opens in a result
-  window; other candidate printings can be expanded. Close that window or choose
-  **Continue scanning** to resume the same camera. Move the next card into the
-  guide, or use Capture. A still-held card is not repeatedly captured. No match
-  is added to a binder/cart automatically. Done releases the camera; leaving
-  quick scan cancels its pending browser request (an upstream request may already
-  have been dispatched).
+- **Quick scan** opens a live camera for one card at a time (HTTPS or localhost)
+  with a darkened blackout mask around a large `63:88` card cutout so the card fills
+  the frame at maximum sensor resolution and only the bright cutout is cropped and sent.
+  Switch between **Auto-capture: On** (captures when steady) and **Manual capture**
+  (captures only when you press **Capture** or `Space`/`Enter`) so automatic detection
+  never interrupts framing. Only one recognition request runs at a time. The best match
+  opens in a result window; other candidate printings can be expanded. Close that window
+  or choose **Continue scanning** to resume the same camera. No match is added to a
+  binder/cart automatically. Done releases the camera; leaving quick scan cancels its
+  pending browser request (an upstream request may already have been dispatched).
 - **Batch scan** stages multiple photos, **one card per photo**, and submits
   them to Scan Queue as a list. Photos can come from camera capture or files.
   Before submission, remove/rephotograph unwanted staged images. After processing,
@@ -42,16 +43,24 @@ table and requires no database migration.
 
 ## Local image hash scanner
 
-The **Image hash scanner** identifies cards locally without an AI API key by combining
-OpenCV card contour detection / perspective flattening (with fallback to the input crop)
-and four perceptual hashes (`aHash`, `pHash`, `dHash`, `wHash`) across four orientations
-(normal, mirrored, 180°, and mirrored + 180°).
+The **Image hash scanner** identifies cards locally without an AI API key or OCR by combining
+multi-pass OpenCV card contour detection / perspective flattening (bilateral edge-preserving
+smoothing, CLAHE + saturation Canny edge passes, convex-hull / `minAreaRect` corner recovery
+with cyclic corner ordering, and centered `63:88` fallback crops) with a **512-bit (`8 × uint64`)
+multi-region perceptual and color signature** across four orientations (normal, mirrored, 180°,
+and mirrored + 180°):
 
+- **512-bit multi-region signature:** Combines illustration-window structure (`192` bits: `pHash`,
+  horizontal `dHash`, vertical `dHash`), median-centered `8×8` CIE Lab `a*/b*` spatial color
+  layout (`128` bits, white-balance tolerant), full-card structure (`128` bits: `pHash`, `dHash`),
+  and center-subject structure (`64` bits: `pHash`), normalized with CLAHE contrast equalization.
 - **Scope & upcoming collections:** Indexes locally downloaded card images, uploaded card
   overrides, and downloaded variant artwork for non-custom cards in **Settings → Data & Sync**
-  languages (`tcgdex_sync_languages`). Any synced or upcoming set works automatically once
-  its artwork is downloaded. Disabled languages are excluded immediately from counts and
-  matches. No internet requests are made during indexing.
+  languages (`tcgdex_sync_languages`), displaying `indexed / total catalogue cards` coverage.
+  Any synced or upcoming set works automatically once its artwork is downloaded. After importing
+  a catalogue database, click **Build / update hash index** once to populate the local index.
+  Disabled languages are excluded immediately from counts and matches. No internet requests are
+  made during indexing.
 - **Automatic updates on image changes:** Uploading or removing a card image override,
   saving or removing variant artwork, undoing an artwork change, or caching a refreshed
   catalogue image automatically queues an incremental hash refresh for that card.
@@ -59,8 +68,14 @@ and four perceptual hashes (`aHash`, `pHash`, `dHash`, `wHash`) across four orie
   and is configurable between **50%** and **95%**. Every candidate card at or above the
   configured percentage (up to the top 10) is returned so you can review reprints,
   languages, and variants before adding a card.
-- **Derived storage:** Hashes are stored in `data/image-hash-index/catalogue.sqlite3`,
-  separate from personal ownership data.
+- **Image Hash Lab:** Administrators can open **Open Image Hash Lab** inside **Settings → Scanner**
+  to upload or capture a test photo, pick an optional expected card, inspect the 3-stage visual
+  pipeline (detected 4-corner quad overlay, flattened view with cyan illustration / amber center
+  windows, and isolated illustration crop), diagnose unindexed or missing-artwork cards, compare
+  per-component `%` scores across top candidates, save `data/image-hash-index/last-lab-run.json`,
+  and export a compact JSON diagnostic report.
+- **Derived storage:** Hashes are stored in `data/image-hash-index/catalogue.sqlite3` (schema v2;
+  legacy v1 rows are cleared automatically on upgrade), separate from personal ownership data.
 
 ## Scan a card, see its price, and add it to the cart
 

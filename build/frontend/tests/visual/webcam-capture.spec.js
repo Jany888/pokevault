@@ -459,3 +459,31 @@ test('batch limit keeps capture open until Done', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Start scanning', exact: true })).toBeEnabled()
   await expect(page.locator('video')).toHaveCount(0)
 })
+
+test('manual capture toggle disables auto-capture interruptions and crops to the blackout card cutout', async ({ page }) => {
+  await openFixture(page)
+  await mountCamera(page)
+  const toggle = page.getByRole('button', { name: 'Auto-capture: On', exact: true })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await toggle.click()
+  await expect(page.getByRole('button', { name: 'Manual capture', exact: true })).toHaveAttribute('aria-pressed', 'false')
+
+  // Paint a crisp high-contrast card pattern and hold steady — manual mode must NOT auto-capture.
+  await page.evaluate(() => {
+    const canvas = webcamTest.canvas
+    const ctx = canvas.getContext('2d')
+    for (let x = 0; x < canvas.width; x += 10) {
+      ctx.fillStyle = (x / 10) % 2 === 0 ? '#000' : '#fff'
+      ctx.fillRect(x, 0, 10, canvas.height)
+    }
+    webcamTest.streams.at(-1).getVideoTracks()[0].requestFrame()
+  })
+  await page.waitForTimeout(1000)
+  expect(await page.evaluate(() => webcamTest.captures.length)).toBe(0)
+
+  // Manual Capture button captures cleanly and crops to the bright guide cutout (not full 640x480 frame).
+  await page.getByRole('button', { name: 'Capture', exact: true }).click()
+  await expect.poll(() => page.evaluate(() => webcamTest.captures.length)).toBe(1)
+  const lastDraw = await page.evaluate(() => webcamTest.drawn.at(-1))
+  expect(lastDraw[2]).toBeLessThan(640)
+})

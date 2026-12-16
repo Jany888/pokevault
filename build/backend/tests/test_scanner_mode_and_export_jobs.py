@@ -1,3 +1,4 @@
+import io
 import sqlite3
 import tempfile
 import time
@@ -7,6 +8,7 @@ from contextlib import closing
 from unittest.mock import patch
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
+from PIL import Image, ImageDraw
 from api.auth import require_admin_api_access
 from api.settings import router as settings_router
 from api.catalogue_transfer import router as transfer_router
@@ -65,6 +67,47 @@ class ScannerModeExportTests(unittest.TestCase):
             self.assertEqual(self.db.query(UserSetting).filter_by(key='gemini_api_key').one().value, 'private-example-key')
             self.assertEqual(client.put('/api/settings/scanner/mode', headers=headers, json={'engine': 'image_hash', 'minimum_match': 20}).status_code, 422)
             self.assertEqual(client.put('/api/settings/scanner/mode', headers=headers, json={'engine': 'ocr'}).status_code, 422)
+
+    def test_image_hash_lab_endpoints_are_admin_only_and_return_diagnostics(self):
+        from services import card_image_files, image_hash_scanner
+        from services.catalogue_image_downloads import image_key as catalogue_image_key
+
+        img = Image.new('RGB', (250, 350), (240, 230, 200))
+        draw = ImageDraw.Draw(img)
+        draw.rectangle([18, 36, 232, 180], fill=(210, 60, 40))
+        draw.ellipse([50, 210, 190, 320], fill=(40, 90, 200))
+        buf = io.BytesIO()
+        img.save(buf, format='PNG')
+        png_bytes = buf.getvalue()
+
+        store = card_image_files.for_database(self.db)
+        store.write(catalogue_image_key(self.card.id, 'large', self.card.images_large), png_bytes, 'image/png')
+        image_hash_scanner.index_cards_now(self.db)
+
+        headers = {'Authorization': 'Bearer ' + create_access_token({'sub': str(self.user.id), 'role': 'admin'})}
+        with self.client() as client:
+            self.assertEqual(client.get('/api/settings/scanner/image-hash/lab/latest').status_code, 401)
+            self.assertEqual(
+                client.post('/api/settings/scanner/image-hash/lab', files={'file': ('card.png', png_bytes, 'image/png')}).status_code,
+                401,
+            )
+
+            res = client.post(
+                '/api/settings/scanner/image-hash/lab',
+                headers=headers,
+                data={'expected_card_id': self.card.id, 'language': 'auto', 'minimum_match': '75', 'save_last': 'true'},
+                files={'file': ('card.png', png_bytes, 'image/png')},
+            )
+            self.assertEqual(res.status_code, 200, res.text)
+            payload = res.json()
+            self.assertEqual(payload['schema_version'], 2)
+            self.assertEqual(payload['expected_card']['card_id'], self.card.id)
+            self.assertEqual(payload['expected_card']['rank'], 1)
+            self.assertEqual(payload['candidates'][0]['id'], self.card.id)
+
+            latest = client.get('/api/settings/scanner/image-hash/lab/latest', headers=headers)
+            self.assertEqual(latest.status_code, 200, latest.text)
+            self.assertEqual(latest.json()['report']['expected_card']['card_id'], self.card.id)
 
     def test_background_export_progress_and_owner_guard_deliver_a_valid_catalogue(self):
         job = exports.start(self.engine, self.user.id, include_images=False)

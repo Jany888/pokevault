@@ -1231,29 +1231,37 @@ body {
 /* 3D CSS Flipbook inspired by fchavonet/creative_coding-flip_book */
 
 .binder-book-stage {
+  position: absolute;
+  inset: 8px;
+  container-type: size;
   perspective: 2200px;
   perspective-origin: center center;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
   user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.binder-book-stage--dragging {
+  cursor: grabbing;
 }
 
 .binder-book {
   position: relative;
-  width: min(92vw, 1180px);
-  height: min(76vh, 760px);
+  width: min(98cqw, calc(96cqh * var(--book-aspect, 1.4)));
+  height: min(96cqh, calc(98cqw / var(--book-aspect, 1.4)));
+  max-width: 100%;
   max-height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 .binder-book--fullscreen {
-  width: min(96vw, 1380px);
-  height: min(82vh, 880px);
+  width: min(98cqw, calc(96cqh * var(--book-aspect, 1.4)));
+  height: min(96cqh, calc(98cqw / var(--book-aspect, 1.4)));
 }
 
 /* Shift book slightly when closed on front/back cover so cover stays centered */
@@ -1328,23 +1336,46 @@ body {
   gap: 6px;
   width: 100%;
   height: 100%;
-  padding: 10px;
+  min-height: 0;
+  padding: 8px 10px 4px;
   box-sizing: border-box;
-  place-items: center;
 }
 
-.binder-pocket {
-  position: relative;
+.binder-pocket-cell {
+  container-type: size;
   width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 63 / 88;
-  border-radius: 8px;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Physical pocket is 68 mm × 97 mm; placed card inside is 63 mm × 88 mm centered */
+.binder-pocket {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 68 / 97));
+  height: min(100cqh, calc(100cqw * 97 / 68));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
   overflow: hidden;
   border: 1.5px dashed rgba(255, 255, 255, 0.18);
   background: rgba(0, 0, 0, 0.22);
   transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.binder-pocket-card {
+  position: relative;
+  width: calc(63 / 68 * 100%);
+  height: calc(88 / 97 * 100%);
+  border-radius: 4.76% / 3.41%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .binder-pocket--filled {
