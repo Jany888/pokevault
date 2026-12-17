@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BookOpen, Plus, Trash2 } from 'lucide-react'
+import { BookOpen, FolderOpen, Plus, Trash2 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import {
   createBinderPlannerSize,
@@ -10,6 +10,7 @@ import {
 } from '../api/client'
 import { useAuth } from '../contexts/AuthContext'
 import { useSettings } from '../contexts/SettingsContext'
+import ArtworkManagerModal from './binder-planner/ArtworkManagerModal'
 
 export default function BinderPlannerSizesSettings() {
   const { user } = useAuth()
@@ -22,6 +23,7 @@ export default function BinderPlannerSizesSettings() {
   const [cols, setCols] = useState('3')
   const [rows, setRows] = useState('3')
   const [pages, setPages] = useState('40')
+  const [artworkManagerOpen, setArtworkManagerOpen] = useState(false)
 
   const handleSelectPokedexMode = async mode => {
     if (mode === pokedexBinderMode || savingMode) return
@@ -225,7 +227,30 @@ export default function BinderPlannerSizesSettings() {
             </div>
           </form>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
+              <FolderOpen size={15} className="text-brand-red" aria-hidden="true" />
+              Artwork Manager
+            </p>
+            <p className="text-xs text-text-muted">
+              Upload, rename, group, and remove cover and pocket artworks shared across all Binder Planners.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn-secondary shrink-0 text-xs"
+            onClick={() => setArtworkManagerOpen(true)}
+          >
+            <FolderOpen size={14} aria-hidden="true" /> Open Artwork Manager
+          </button>
+        </div>
       </div>
+      <ArtworkManagerModal
+        isOpen={artworkManagerOpen}
+        onClose={() => setArtworkManagerOpen(false)}
+      />
     </section>
   )
 }

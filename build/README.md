@@ -3,7 +3,7 @@
 For the short introduction, build/run commands and UI screenshots, start with the
 [repository README](../README.md). This page contains the detailed operating guide.
 
-![Version](https://img.shields.io/badge/version-v2.2.1-red)
+![Version](https://img.shields.io/badge/version-v2.3.0-red)
 
 A self-hosted Pokemon card checklist app with official set Collections, custom
 Binders, and Decks. The website is English-only; card languages remain

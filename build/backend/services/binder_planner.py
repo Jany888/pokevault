@@ -502,6 +502,13 @@ def delete_planner(db: Session, planner_id: str) -> None:
     db.commit()
 
 
+def _clean_artwork_group(raw_group: str | None) -> str | None:
+    if raw_group is None:
+        return None
+    cleaned = str(raw_group).strip()[:60]
+    return cleaned or None
+
+
 def list_artworks(db: Session) -> list[dict]:
     rows = db.query(Setting).filter(Setting.key.startswith(ARTWORK_PREFIX)).all()
     items = []
@@ -511,6 +518,7 @@ def list_artworks(db: Session) -> list[dict]:
             if isinstance(meta, dict) and meta.get("id"):
                 items.append({
                     **meta,
+                    "group": _clean_artwork_group(meta.get("group")),
                     "image_url": f"/api/binder-planner/artworks/{meta['id']}/image",
                 })
         except (ValueError, TypeError):
@@ -519,7 +527,14 @@ def list_artworks(db: Session) -> list[dict]:
     return items
 
 
-def save_artwork(db: Session, filename: str, raw_bytes: bytes) -> dict:
+def save_artwork(
+    db: Session,
+    filename: str,
+    raw_bytes: bytes,
+    *,
+    name: str | None = None,
+    group: str | None = None,
+) -> dict:
     if not raw_bytes:
         raise HTTPException(400, "Uploaded artwork is empty.")
     if len(raw_bytes) > MAX_ARTWORK_BYTES:
@@ -546,11 +561,17 @@ def save_artwork(db: Session, filename: str, raw_bytes: bytes) -> dict:
         raise HTTPException(400, "Unsupported or corrupted image file.") from None
 
     artwork_id = f"art_{uuid.uuid4().hex}"
-    name = (filename or "Artwork").rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
-    name = re.sub(r"\.[^.]+$", "", name).strip() or "Artwork"
+    custom_name = str(name).strip() if name is not None else ""
+    if custom_name:
+        final_name = custom_name[:120]
+    else:
+        fallback = (filename or "Artwork").rsplit("/", 1)[-1].rsplit("\\", 1)[-1]
+        final_name = (re.sub(r"\.[^.]+$", "", fallback).strip() or "Artwork")[:120]
+    cleaned_group = _clean_artwork_group(group)
     meta = {
         "id": artwork_id,
-        "name": name[:120],
+        "name": final_name,
+        "group": cleaned_group,
         "content_type": content_type,
         "width": width,
         "height": height,
@@ -559,6 +580,33 @@ def save_artwork(db: Session, filename: str, raw_bytes: bytes) -> dict:
     }
     db.add(ImageCache(image_key=ARTWORK_IMAGE_PREFIX + artwork_id, data=encoded, content_type=content_type, cached_at=dt.datetime.utcnow()))
     db.add(Setting(key=ARTWORK_PREFIX + artwork_id, value=json.dumps(meta)))
+    db.commit()
+    return {**meta, "image_url": f"/api/binder-planner/artworks/{artwork_id}/image"}
+
+
+def update_artwork(db: Session, artwork_id: str, updates: dict) -> dict:
+    meta_row = db.get(Setting, ARTWORK_PREFIX + artwork_id)
+    if meta_row is None:
+        raise HTTPException(404, "Artwork not found.")
+    try:
+        meta = json.loads(meta_row.value)
+    except (ValueError, TypeError):
+        raise HTTPException(404, "Artwork not found.") from None
+    if not isinstance(meta, dict) or not meta.get("id"):
+        raise HTTPException(404, "Artwork not found.")
+
+    if "name" in updates:
+        cleaned_name = str(updates["name"] or "").strip()[:120]
+        if not cleaned_name:
+            raise HTTPException(422, "Artwork name cannot be empty.")
+        meta["name"] = cleaned_name
+    if "group" in updates:
+        meta["group"] = _clean_artwork_group(updates["group"])
+    else:
+        meta["group"] = _clean_artwork_group(meta.get("group"))
+
+    meta["updated_at"] = _now_iso()
+    meta_row.value = json.dumps(meta)
     db.commit()
     return {**meta, "image_url": f"/api/binder-planner/artworks/{artwork_id}/image"}
 

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Move, Trash2, Upload, ZoomIn } from 'lucide-react'
+import { Folder, FolderOpen, Move, Trash2, Upload, ZoomIn } from 'lucide-react'
 import toast from 'react-hot-toast'
 import {
   deleteBinderArtwork,
@@ -9,8 +9,14 @@ import {
   uploadBinderArtwork,
 } from '../../api/client'
 import { artworkTileLayoutStyles } from '../../utils/binderPlannerGrid'
+import {
+  extractArtworkGroups,
+  filterArtworks,
+  normalizeArtworkGroup,
+} from '../../utils/binderArtworkGroups'
 import Checkbox from '../ui/Checkbox'
 import Modal from '../ui/Modal'
+import ArtworkManagerModal from './ArtworkManagerModal'
 
 export default function ArtworkToolModal({
   isOpen,
@@ -34,6 +40,11 @@ export default function ArtworkToolModal({
   const [offsetX, setOffsetX] = useState(Number(editingPlacement?.offset_x ?? 0))
   const [offsetY, setOffsetY] = useState(Number(editingPlacement?.offset_y ?? 0))
   const [measuredRatio, setMeasuredRatio] = useState(Number(editingPlacement?.aspect_ratio || 0) || null)
+  const [uploadName, setUploadName] = useState('')
+  const [uploadGroup, setUploadGroup] = useState('')
+  const [activeGroup, setActiveGroup] = useState('all')
+  const [managerOpen, setManagerOpen] = useState(false)
+  const groupListId = useId()
 
   useEffect(() => {
     if (!isOpen) return
@@ -60,7 +71,7 @@ export default function ArtworkToolModal({
   }, [isOpen, selectedArtworkId, artworks])
 
   const uploadMutation = useMutation({
-    mutationFn: uploadBinderArtwork,
+    mutationFn: payload => uploadBinderArtwork(payload),
     onSuccess: created => {
       queryClient.setQueryData(['binder-planner-artworks'], prev => [
         created,
@@ -68,10 +79,22 @@ export default function ArtworkToolModal({
       ])
       queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
       setSelectedArtworkId(created.id)
-      toast.success('Artwork uploaded to library')
+      setUploadName('')
+      if (created.group) setActiveGroup(created.group)
+      toast.success(`Artwork "${created.name}" uploaded to library`)
     },
     onError: error => toast.error(getApiErrorMessage(error)),
   })
+
+  const artworkGroups = useMemo(() => extractArtworkGroups(artworks), [artworks])
+  const effectiveGroup =
+    activeGroup === 'all' || activeGroup === 'ungrouped' || artworkGroups.includes(activeGroup)
+      ? activeGroup
+      : 'all'
+  const visibleArtworks = useMemo(
+    () => filterArtworks(artworks, { group: effectiveGroup }),
+    [artworks, effectiveGroup],
+  )
 
   const deleteMutation = useMutation({
     mutationFn: deleteBinderArtwork,
@@ -167,31 +190,109 @@ export default function ArtworkToolModal({
       <div className="grid gap-5 p-4 sm:p-5 lg:grid-cols-[1.1fr_1.4fr]">
         {/* Left: Saved artwork library & upload */}
         <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-text-primary">Artwork Library</h3>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                className="btn-ghost px-2 py-1 text-xs"
+                onClick={() => setManagerOpen(true)}
+              >
+                <FolderOpen size={13} aria-hidden="true" /> Manage
+              </button>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={event => {
+                  const file = event.target.files?.[0]
+                  if (file) {
+                    uploadMutation.mutate({
+                      file,
+                      name: uploadName.trim() || undefined,
+                      group: uploadGroup.trim() || undefined,
+                    })
+                  }
+                  event.target.value = ''
+                }}
+              />
+              <button
+                type="button"
+                className="btn-secondary text-xs"
+                disabled={uploadMutation.isPending}
+                onClick={() => fileRef.current?.click()}
+              >
+                <Upload size={14} aria-hidden="true" /> {uploadMutation.isPending ? 'Uploading…' : 'Upload artwork'}
+              </button>
+            </div>
+          </div>
+          <datalist id={groupListId}>
+            {artworkGroups.map(group => <option key={group} value={group} />)}
+          </datalist>
+          <div className="grid gap-1.5 sm:grid-cols-2">
             <input
-              ref={fileRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={event => {
-                const file = event.target.files?.[0]
-                if (file) uploadMutation.mutate(file)
-                event.target.value = ''
-              }}
+              type="text"
+              maxLength={120}
+              aria-label="Artwork upload name"
+              placeholder="Image name (optional)"
+              className="input py-1 text-xs"
+              value={uploadName}
+              onChange={event => setUploadName(event.target.value)}
             />
-            <button
-              type="button"
-              className="btn-secondary text-xs"
-              disabled={uploadMutation.isPending}
-              onClick={() => fileRef.current?.click()}
-            >
-              <Upload size={14} aria-hidden="true" /> {uploadMutation.isPending ? 'Uploading…' : 'Upload artwork'}
-            </button>
+            <input
+              type="text"
+              maxLength={60}
+              list={groupListId}
+              aria-label="Artwork upload group"
+              placeholder="Group (optional)"
+              className="input py-1 text-xs"
+              value={uploadGroup}
+              onChange={event => setUploadGroup(event.target.value)}
+            />
           </div>
           <p className="text-xs text-text-muted">
             Uploaded artworks are saved in the database and can be reused with different sizes and crops in any binder.
           </p>
+          {artworkGroups.length > 0 && (
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Filter artwork library by group">
+              <button
+                type="button"
+                aria-pressed={effectiveGroup === 'all'}
+                onClick={() => setActiveGroup('all')}
+                className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                  effectiveGroup === 'all' ? 'border-brand-red bg-brand-red/15 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'
+                }`}
+              >
+                All ({artworks.length})
+              </button>
+              {artworkGroups.map(group => (
+                <button
+                  key={group}
+                  type="button"
+                  aria-pressed={effectiveGroup === group}
+                  onClick={() => setActiveGroup(group)}
+                  className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                    effectiveGroup === group ? 'border-brand-red bg-brand-red/15 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'
+                  }`}
+                >
+                  <Folder size={10} aria-hidden="true" /> {group}
+                </button>
+              ))}
+              {artworks.some(item => !normalizeArtworkGroup(item.group)) && (
+                <button
+                  type="button"
+                  aria-pressed={effectiveGroup === 'ungrouped'}
+                  onClick={() => setActiveGroup('ungrouped')}
+                  className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                    effectiveGroup === 'ungrouped' ? 'border-brand-red bg-brand-red/15 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'
+                  }`}
+                >
+                  Ungrouped
+                </button>
+              )}
+            </div>
+          )}
 
           {isLoading ? (
             <p className="py-6 text-center text-xs text-text-muted">Loading artwork library…</p>
@@ -201,7 +302,7 @@ export default function ArtworkToolModal({
             </div>
           ) : (
             <div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto pr-1">
-              {artworks.map(art => {
+              {visibleArtworks.map(art => {
                 const active = art.id === selectedArtworkId
                 return (
                   <div
@@ -409,6 +510,12 @@ export default function ArtworkToolModal({
           </div>
         </div>
       </div>
+      <ArtworkManagerModal
+        isOpen={managerOpen}
+        onClose={() => setManagerOpen(false)}
+        selectedArtworkId={selectedArtworkId}
+        onSelectArtwork={art => setSelectedArtworkId(art.id)}
+      />
     </Modal>
   )
 }

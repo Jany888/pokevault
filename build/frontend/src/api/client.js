@@ -614,11 +614,18 @@ export const updateBinderPlanner = (plannerId, body) => api.put(`/binder-planner
 export const getBinderPlannerResizePreview = (plannerId, sizeId) => api.get(`/binder-planner/planners/${encodeURIComponent(plannerId)}/resize-preview`, { params: { size_id: sizeId } }).then(r => r.data)
 export const deleteBinderPlanner = plannerId => api.delete(`/binder-planner/planners/${encodeURIComponent(plannerId)}`).then(r => r.data)
 export const getBinderArtworks = () => api.get('/binder-planner/artworks').then(r => r.data.artworks || [])
-export const uploadBinderArtwork = file => {
+export const uploadBinderArtwork = (fileOrPayload, options = {}) => {
+  const isObject = fileOrPayload && typeof fileOrPayload === 'object' && 'file' in fileOrPayload
+  const file = isObject ? fileOrPayload.file : fileOrPayload
+  const name = isObject ? fileOrPayload.name : options.name
+  const group = isObject ? fileOrPayload.group : options.group
   const body = new FormData()
   body.append('file', file)
+  if (typeof name === 'string' && name.trim()) body.append('name', name.trim())
+  if (typeof group === 'string' && group.trim()) body.append('group', group.trim())
   return api.post('/binder-planner/artworks', body, { headers: { 'Content-Type': 'multipart/form-data' } }).then(r => r.data)
 }
+export const updateBinderArtwork = (artworkId, body) => api.put(`/binder-planner/artworks/${encodeURIComponent(artworkId)}`, body).then(r => r.data)
 export const deleteBinderArtwork = artworkId => api.delete(`/binder-planner/artworks/${encodeURIComponent(artworkId)}`).then(r => r.data)
 
 export const getLatestImageHashLab = () => api.get('/settings/scanner/image-hash/lab/latest').then(r => r.data)

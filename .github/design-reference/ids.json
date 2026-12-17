@@ -1,5 +1,5 @@
 {
-  "next": 7526,
+  "next": 7644,
   "entries": [
     {
       "id": "EL-000001",
@@ -41843,25 +41843,25 @@
       "id": "EL-006974",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|Modal|Artwork Library Uploaded artworks are saved in the database and can be reused with differe",
       "fingerprint": "2a8ed639b243c2d56f95cbf24efe5ddf3f53672c06f888fc01f5cd0381e5fa96",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006975",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Uploaded artworks are saved in the database and can be reused with differe",
       "fingerprint": "833e54a270acac126a98e76475e98ef38ecb9338fb5e1e0da481ad1d8914c33e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006976",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Uploaded artworks are saved in the database and can be reused with differe",
       "fingerprint": "3afd0abb5d36acd5b37f2f9f6b14e78f2b009db3df510706ac9f67a74089e5e2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006977",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library",
       "fingerprint": "78ab0e105432ac4b9c4b1da962fb8221d6a2449cb3e396f18690e49741632a6d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006978",
@@ -41872,7 +41872,7 @@
     {
       "id": "EL-006979",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|input",
-      "fingerprint": "9f08aa782b7596b6a4e6e90a5476e52cdce8bd31c211fbe817a96f154f80c279",
+      "fingerprint": "526bc50cafae85c202f3f3a19930237fec0cb57702a5bb0bd033d378ae1ba1ad",
       "active": true
     },
     {
@@ -41908,7 +41908,7 @@
     {
       "id": "EL-006985",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
-      "fingerprint": "67134cade271dfd8b1a63dcf42346eb2e324d0251bfc744bb98817f1bf0d4083",
+      "fingerprint": "8a0a81f60beb053112b36abddd1d6fedfb5a58d8de4d8bb54bf2a045ebc82e79",
       "active": true
     },
     {
@@ -42484,7 +42484,7 @@
     {
       "id": "EL-007081",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Create binder planner",
-      "fingerprint": "5e1cd37adb10e9e2c80b366c05e92fae6cb89ac7d0cdba18f97beef40a0da5f4",
+      "fingerprint": "c8f1aa043f41466cb6a438bbe4f40a1091a37ce4cb1e7566593a6b431bb1429b",
       "active": true
     },
     {
@@ -42616,7 +42616,7 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "ff0f69d189ed6e6bc410454a50c16267dc9f33ac709f24bd2356bd6ea38e66ff",
+      "fingerprint": "a7b51ef6847be927847ad8620678adcfdc783bf5652949dbd7de0d8788120068",
       "active": true
     },
     {
@@ -42676,7 +42676,7 @@
     {
       "id": "EL-007113",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
-      "fingerprint": "674ac94b8c76b5009b12cacc3cbca4d2b876a942ff3511d8319093746e944964",
+      "fingerprint": "dd553bcb42f0c8137ac5f6fcf52599d58a4c2f060f2fa6fd89e17428c619d7d5",
       "active": true
     },
     {
@@ -42694,8 +42694,8 @@
     {
       "id": "EL-007116",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
-      "fingerprint": "4bb0463ae6409693eea49f8a0c1ace44936ea9b8176e021ef49516f9276dab44",
-      "active": false
+      "fingerprint": "dd553bcb42f0c8137ac5f6fcf52599d58a4c2f060f2fa6fd89e17428c619d7d5",
+      "active": true
     },
     {
       "id": "EL-007117",
@@ -43654,14 +43654,14 @@
     {
       "id": "EL-007276",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Binder size Outer cover color Inside page color Front cover image (optional) ",
-      "fingerprint": "64aa3b97dabfa5686de7c171d167413902fcd56c267aa7abbe8009d60b7c9fe9",
+      "fingerprint": "4377ff15553597059be6557903bee7fb8b060042338503f308fc4d91e9c2c2da",
       "active": true
     },
     {
       "id": "EL-007277",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) None (solid color cover)",
       "fingerprint": "790ffc7bccdfc37632166d9bd6d0ca24897b55246c3feb57a51318d510a10a67",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007278",
@@ -43672,13 +43672,13 @@
     {
       "id": "EL-007279",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|None (solid color cover)",
-      "fingerprint": "fb431ba359a1ef28d2ff66f2eb7fe4a4b32af8d1ecacb10c1de5370c82f885a1",
+      "fingerprint": "e81812332476bc0d4746c632da5c7eba2607c6598f41cd5b7013192940559135",
       "active": true
     },
     {
       "id": "EL-007280",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Front cover image",
-      "fingerprint": "e377f4379593f914ba1e1dece1c6cf4c48bcdb57cce2f77039bc88bff923478c",
+      "fingerprint": "dedf18c96380a98289dacf99718fd67ad090b805427e3eeb201ae3b3b59f5cee",
       "active": true
     },
     {
@@ -43696,7 +43696,7 @@
     {
       "id": "EL-007283",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|label",
-      "fingerprint": "b40380149f9c48d435808bc3d23a050a09cd55178ff7cb4c0a871b01b02fe72f",
+      "fingerprint": "df708ca9f7e1bee7fbf17391f998ade8f6eacebfb79e01bf530d62eb13011d09",
       "active": true
     },
     {
@@ -43739,25 +43739,25 @@
       "id": "EL-007290",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
       "fingerprint": "c6669d7414d98c84e38630c2ced9457cb9b258db5205d73e0a0595e53a76d629",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007291",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
       "fingerprint": "dfabdb7c1c372166e14a1661b0fcf4364af1f979b7bceeb8c8c84a31d9732588",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007292",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image None (solid color cover",
       "fingerprint": "477d548ec90bfa655a24b0f5c44413b3092336bedd3df43a07352fa0f0c3c8bd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007293",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image None (solid color cover)",
       "fingerprint": "e921b4fad9eb7550002856f2a9467abe32b0747d4c4e32b138fa8177a165eb6c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007294",
@@ -43768,13 +43768,13 @@
     {
       "id": "EL-007295",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|None (solid color cover)",
-      "fingerprint": "e20c10383f0889eaeb99aeec02e54ffda22859cc36a3b7e3304930e5e4351a80",
+      "fingerprint": "8e47da1a2ca37f72ccdb2c349561bc1f768b55119afe07099aeced331e53bbb6",
       "active": true
     },
     {
       "id": "EL-007296",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|select|aria-label:Front cover image",
-      "fingerprint": "cfa2fd88a3c07933cf7a82c632c9304a63057bd4dde73b4666a87f27613ec6c5",
+      "fingerprint": "a1967f774c6f66113b4eb3eafae02a45979459852c0fadbe2353ed9ecce82ec7",
       "active": true
     },
     {
@@ -43792,7 +43792,7 @@
     {
       "id": "EL-007299",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|label|label",
-      "fingerprint": "b40380149f9c48d435808bc3d23a050a09cd55178ff7cb4c0a871b01b02fe72f",
+      "fingerprint": "df708ca9f7e1bee7fbf17391f998ade8f6eacebfb79e01bf530d62eb13011d09",
       "active": true
     },
     {
@@ -43805,7 +43805,7 @@
       "id": "EL-007301",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|input",
       "fingerprint": "674ac94b8c76b5009b12cacc3cbca4d2b876a942ff3511d8319093746e944964",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007302",
@@ -43846,7 +43846,7 @@
     {
       "id": "EL-007308",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|section|aria-label:Binder planner settings",
-      "fingerprint": "9e59613fae13329770889e93b81d6a7f47a4dab4f07385964e12194b93e75060",
+      "fingerprint": "b23ce94d1370a92e968405b96fe38a5c360a426ce24d2585516d1d0009653057",
       "active": true
     },
     {
@@ -43864,7 +43864,7 @@
     {
       "id": "EL-007311",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Pokédex binder layout Choose whether the Pokédex uses one shared National binder or a sepa",
-      "fingerprint": "3fc8d8379725d9a602d39013d7166b6c6f8a957aab2f6baf85ea205523663170",
+      "fingerprint": "b7f7e94d8e144a13fed905aeddf8c34fdcc87b2ac057467e1662a529f737ab62",
       "active": true
     },
     {
@@ -45149,6 +45149,714 @@
       "id": "EL-007525",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|span|span",
       "fingerprint": "29acbb13ae0755c58b6520ba76ba5d07881d101077ab51342961d1fbc4302cd5",
+      "active": true
+    },
+    {
+      "id": "EL-007526",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|Modal|Modal",
+      "fingerprint": "511faff9595f3e5620a9fffc18da652a728b10556f3a815e73cd74e078b9cea3",
+      "active": false
+    },
+    {
+      "id": "EL-007527",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|div|div",
+      "fingerprint": "66ed1405c9d0e010360e7ac80926dc69709479f283d315b792f2b0e545d6414a",
+      "active": false
+    },
+    {
+      "id": "EL-007528",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|ArtworkManagerPanel|ArtworkManagerPanel",
+      "fingerprint": "5334b803cb905be433f81a550768f67bf5373d887fcc43f2f3826454b76412d8",
+      "active": true
+    },
+    {
+      "id": "EL-007529",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|Upload new artwork All ( )",
+      "fingerprint": "8605d9fa2851224eb8eed2eaae07741c1f4c1d73e2f2aa721f76a2e8127178b5",
+      "active": true
+    },
+    {
+      "id": "EL-007530",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|datalist|datalist",
+      "fingerprint": "0c51174b4a571841f85771d128f4f3b5a9c943b7e702881e7cb7d80c23d3a801",
+      "active": true
+    },
+    {
+      "id": "EL-007531",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|option|option",
+      "fingerprint": "537cc55a24b93bd9c4f8c03f2305cd4499794cdaccd8f0393dd4f6e4602dfd39",
+      "active": true
+    },
+    {
+      "id": "EL-007532",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|Upload new artwork",
+      "fingerprint": "15c33569d0b8640dd3b7da8371c3ac6b8d8fb845ffbfecc3d312a7dceeb35b47",
+      "active": true
+    },
+    {
+      "id": "EL-007533",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|p|Upload new artwork",
+      "fingerprint": "ec17eda096377ff248be4a35c3d3a9ef789539d5b2d8f8fb42019279cc61353e",
+      "active": true
+    },
+    {
+      "id": "EL-007534",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|div",
+      "fingerprint": "9bb9126100f3b2414b72aa1d5693118188b2342b5725c13b938fb932bc94f27e",
+      "active": true
+    },
+    {
+      "id": "EL-007535",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|input|aria-label:New artwork name",
+      "fingerprint": "2dc736d6f35cf79c08e86364abe98149391e572373538168ccce4c87481d057b",
+      "active": true
+    },
+    {
+      "id": "EL-007536",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|input|aria-label:New artwork group",
+      "fingerprint": "f737756999c796e16e38ce69926db7431387cb1b00d172f80525ce8522bb0b3d",
+      "active": true
+    },
+    {
+      "id": "EL-007537",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|input|input",
+      "fingerprint": "0355d642bdd2fb790dd6e6aa17321b4e378eab7199c5612a0b5b3b04f1c5ce21",
+      "active": true
+    },
+    {
+      "id": "EL-007538",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|button|button",
+      "fingerprint": "dace8dd535b6976d11c2862b9fa346191487ae9b1288faf5b4d60fbf0058f8a0",
+      "active": true
+    },
+    {
+      "id": "EL-007539",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|Upload|Upload",
+      "fingerprint": "f6ff7b256c05fee4b02f1f8819e69009ec6b009d3cfe12bd78de90e87ddc8a97",
+      "active": true
+    },
+    {
+      "id": "EL-007540",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|All ( )",
+      "fingerprint": "b431763490aa141aa6bc96e4ca610f327f48005088fd3295e7d0c98c7e9b5edc",
+      "active": true
+    },
+    {
+      "id": "EL-007541",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|div",
+      "fingerprint": "0a98f8dc0a0f38df32b01f00fada76a0be834de09f68448e257c85397c30eb7e",
+      "active": true
+    },
+    {
+      "id": "EL-007542",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|Search|Search",
+      "fingerprint": "7170f54ac0bab1b6339e6c30a67c783d548de0314bfbd97abea8cb71bf8c986c",
+      "active": true
+    },
+    {
+      "id": "EL-007543",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|input|aria-label:Filter artworks by name or group",
+      "fingerprint": "9a7e3cc3a07e164f752cb14d7836b7a9616ec9d58a8c723648acb5a6cd18a8e0",
+      "active": true
+    },
+    {
+      "id": "EL-007544",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|aria-label:Filter artworks by group",
+      "fingerprint": "f3e99819519577fbf86abb4c4436fa011fab1848a697459446481a9763d0b5b1",
+      "active": true
+    },
+    {
+      "id": "EL-007545",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|button|All ( )",
+      "fingerprint": "2abc76967823e731cc614b6fab5b2bb8fa27be9d77b05d760394d91bc9091900",
+      "active": true
+    },
+    {
+      "id": "EL-007546",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|( )",
+      "fingerprint": "32bdba1014d05e8a6999b6fffd49b3672403d06dbed7becfeef36a8ba6b750dc",
+      "active": true
+    },
+    {
+      "id": "EL-007547",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|Folder|Folder",
+      "fingerprint": "a469e63d1146f29dbc368a083949faaa8ec00aa334969e35040494eefbaef4f7",
+      "active": true
+    },
+    {
+      "id": "EL-007548",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|button|Ungrouped ( )",
+      "fingerprint": "7de3f16c4d14efa26cf3a6730f6a27d5739ff3d81eeceebfb1f630c1192b245d",
+      "active": true
+    },
+    {
+      "id": "EL-007549",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|p|Loading artworks…",
+      "fingerprint": "c595a9655454ce3d9d9533fa4ce2d2f66bfdbdad940f9467eccc740f012a3285",
+      "active": true
+    },
+    {
+      "id": "EL-007550",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|No binder artworks uploaded yet. Upload an image above to build your library.",
+      "fingerprint": "4994f45326ec60fbb1d1d505b58f88360ccdd72039e7a0b8472590fd917728a6",
+      "active": true
+    },
+    {
+      "id": "EL-007551",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|p|No artworks match the current filter.",
+      "fingerprint": "da38a70727b5b7129b5618d31dea1f9efd270cbc6783fd86aa834c6bf84b3f8b",
+      "active": true
+    },
+    {
+      "id": "EL-007552",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|div",
+      "fingerprint": "91a72464aedb6635a92e2133e09ffa3ca689b488ffe02acea56a05ee7926b07c",
+      "active": true
+    },
+    {
+      "id": "EL-007553",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|div",
+      "fingerprint": "3be40471dd8678b90cfaaf0c8d79181f5482986fbd56c62495f3b420c6e09575",
+      "active": true
+    },
+    {
+      "id": "EL-007554",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|div",
+      "fingerprint": "8982f0c09b320320967125e6549cf99eab88d7c8bbfef0dda3dcffbfbd99d0ee",
+      "active": false
+    },
+    {
+      "id": "EL-007555",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|img|img",
+      "fingerprint": "879a2e91a1df08e55e6592d04a258270a93cd3bfd787f881fc81a3ddaf85a918",
+      "active": true
+    },
+    {
+      "id": "EL-007556",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|span|span",
+      "fingerprint": "703bae8475bac6d4cf92b0498f257b221c5dd2aa4f30830e570ed10e21e08821",
+      "active": true
+    },
+    {
+      "id": "EL-007557",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|Folder|Folder",
+      "fingerprint": "cf72f539fe97a6f001571c3fcbc5d5671582e84feee6ba04d79eda2be8f35cd1",
+      "active": true
+    },
+    {
+      "id": "EL-007558",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|span|span",
+      "fingerprint": "d1e6147f40514128963932797e5e78e6f7f36408a465f46242c362376c4a7da2",
+      "active": true
+    },
+    {
+      "id": "EL-007559",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|div",
+      "fingerprint": "84e7ab06deec53cd1788ae0c90fd94927f9341ebfc44efc99efd1270f8efeacc",
+      "active": true
+    },
+    {
+      "id": "EL-007560",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|Cancel Save",
+      "fingerprint": "297ee7a848443483b5cfa9ae748786b0859807c522c1c42951c202a3f4de4015",
+      "active": true
+    },
+    {
+      "id": "EL-007561",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|input|input",
+      "fingerprint": "9f97734116cb4518e40439b07c39f37b52edbf395722af459ff96517f5842495",
+      "active": true
+    },
+    {
+      "id": "EL-007562",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|input|input",
+      "fingerprint": "c305e2655a867b3ade9ceb4f49e422e65798d8041338456fc3d5aa135bb56a02",
+      "active": true
+    },
+    {
+      "id": "EL-007563",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|Cancel Save",
+      "fingerprint": "b0b970563ac8fb5d5380f0da18640efa3312755d636b9c2ec9fffd8066495951",
+      "active": true
+    },
+    {
+      "id": "EL-007564",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|Cancel",
+      "fingerprint": "1923a8dc710da8a9fb35a033ed93bc874b920d06b937750ab2229fddb6fd9873",
+      "active": true
+    },
+    {
+      "id": "EL-007565",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|X|X",
+      "fingerprint": "7d6cb57a4251e0adcce7b1360d2b0939102ab9fd1c23f6843b44cac46803975f",
+      "active": true
+    },
+    {
+      "id": "EL-007566",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|Save",
+      "fingerprint": "b715c0a5e7eed0c1f56eff2809986f3f50a98846b165fb93f26fc791e9fddf13",
+      "active": true
+    },
+    {
+      "id": "EL-007567",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|Check|Check",
+      "fingerprint": "3e2d30203d98fc395c3eb00fd7353543a4ca1dd6ab2830fc5de6fdb2de3a24a0",
+      "active": true
+    },
+    {
+      "id": "EL-007568",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|div",
+      "fingerprint": "22445d7eb19372a4957a4eef2876dc52fa6a42387ce97f0b0d4fa1df95636a0e",
+      "active": true
+    },
+    {
+      "id": "EL-007569",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|p|p",
+      "fingerprint": "1e3b7ce8015222bca64a0022685f6c412ce842c7ab023d5729386e0db1f21b4a",
+      "active": true
+    },
+    {
+      "id": "EL-007570",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|p|p",
+      "fingerprint": "40884d5811c54bc15c117ab1809af228491d1f6183bc09ef3c7ceac5291f68ba",
+      "active": true
+    },
+    {
+      "id": "EL-007571",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|div|Edit",
+      "fingerprint": "12d3b2c597293bc01ea310e18862db21171498c7446d706f8779596d3d0b4066",
+      "active": true
+    },
+    {
+      "id": "EL-007572",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|button",
+      "fingerprint": "035acf7c5e6b02cbca9273cebf52f159ba752fa996d3f9e17067ac2ce20f4f01",
+      "active": true
+    },
+    {
+      "id": "EL-007573",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|Edit",
+      "fingerprint": "efdb19150b0c2f58bcbafd889d91662b2c502927aaf77a27bde82e92ab9636fa",
+      "active": true
+    },
+    {
+      "id": "EL-007574",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|Pencil|Pencil",
+      "fingerprint": "ccf8716d2034ee72a11a25fc9e1d34ede522ab65a7ab1b4a311f9e84ec268964",
+      "active": true
+    },
+    {
+      "id": "EL-007575",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|button",
+      "fingerprint": "da8ebf4763526c3747f6a2b6becdc87b3136c2f596f105f2ca8dc2a63de8c4ae",
+      "active": true
+    },
+    {
+      "id": "EL-007576",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|Trash2|Trash2",
+      "fingerprint": "0bf511050372c1bbc19589f416c7a9d57683db88194dccf121d9760530929269",
+      "active": true
+    },
+    {
+      "id": "EL-007577",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|Modal|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
+      "fingerprint": "9c73820d1ce8ed19846dd1494d7abbf2c6c4019b1ca5985645536eb6d80796ae",
+      "active": true
+    },
+    {
+      "id": "EL-007578",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
+      "fingerprint": "872ab9aef051ea4523c41dad4e7f55840f7d40f07567600275b3f3a45db7ad6a",
+      "active": true
+    },
+    {
+      "id": "EL-007579",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
+      "fingerprint": "eb3b5410e1f0b8d0b4e80f3bb3376d248b99823f253a1b4f727f2dcccdf46b04",
+      "active": true
+    },
+    {
+      "id": "EL-007580",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Manage",
+      "fingerprint": "66ce84d38efc8b7a8453291b0b544b89d84d2422477f58dabb4621db9f448537",
+      "active": true
+    },
+    {
+      "id": "EL-007581",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Manage",
+      "fingerprint": "de2f413e42dcaa692c75416be1bab13d0cdf8dc4d45f229509ade0a11b5bddf5",
+      "active": true
+    },
+    {
+      "id": "EL-007582",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|button|Manage",
+      "fingerprint": "21807f7be5dc09613530e71fab349f86533c0f4f3fb791d5d7d61e25a3cec41b",
+      "active": true
+    },
+    {
+      "id": "EL-007583",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|FolderOpen|FolderOpen",
+      "fingerprint": "837605b9bdb09a770088568af09251117bf0881c3f691e91170885b441c6763f",
+      "active": true
+    },
+    {
+      "id": "EL-007584",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|datalist|datalist",
+      "fingerprint": "dec273523371c3b3f81f4b372422c4d856c70bc3ce6ed1be837508b80e121880",
+      "active": true
+    },
+    {
+      "id": "EL-007585",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|module|option|option",
+      "fingerprint": "537cc55a24b93bd9c4f8c03f2305cd4499794cdaccd8f0393dd4f6e4602dfd39",
+      "active": true
+    },
+    {
+      "id": "EL-007586",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|aria-label:Artwork upload name",
+      "fingerprint": "250530c2895a9c8f279aeddcbd1cee8b3ee87acee78f788020e127833d329dd0",
+      "active": true
+    },
+    {
+      "id": "EL-007587",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|input|aria-label:Artwork upload group",
+      "fingerprint": "5784d812aa4e14953a5d1206a5a9cd98cab79fec610f90e9461450c3c5629f5b",
+      "active": true
+    },
+    {
+      "id": "EL-007588",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|aria-label:Filter artwork library by group",
+      "fingerprint": "f4bb507d7f12ff2a708d353c2a0dde52bae1296956a2a2a2f603a179c9ad8d98",
+      "active": true
+    },
+    {
+      "id": "EL-007589",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|button|All ( )",
+      "fingerprint": "89a72fd77f3809844f2d6f78860d678b6fc11e42158836cd6890c232078aa4a6",
+      "active": true
+    },
+    {
+      "id": "EL-007590",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|module|button|button",
+      "fingerprint": "9ed424cc8636d4003d25a09eea94d573218c798141cd4a2590157b77c95f14d0",
+      "active": true
+    },
+    {
+      "id": "EL-007591",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|module|Folder|Folder",
+      "fingerprint": "2dcde1f98c9241bfa1ac3cc7ad2dbe265d7d40fb3173ea2704da681a1b388dc1",
+      "active": true
+    },
+    {
+      "id": "EL-007592",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|button|Ungrouped",
+      "fingerprint": "88f62243cee38fd9452f469d9a940bbfe5ae56fc07177da8bd13e3085eb5fac9",
+      "active": true
+    },
+    {
+      "id": "EL-007593",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
+      "fingerprint": "aa06b4d331dc114ddb7383003d4591f8773a881cd6197fd4a20bc141f081bec8",
+      "active": true
+    },
+    {
+      "id": "EL-007594",
+      "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|ArtworkManagerModal|ArtworkManagerModal",
+      "fingerprint": "41658ce984cab04f7c961c9130d96d2f8f36e2c9f7730a3767b017a0d40fbf9f",
+      "active": true
+    },
+    {
+      "id": "EL-007595",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|optgroup|optgroup",
+      "fingerprint": "a65b1e03e84e2f2b23a53ea817e199422a2f1d6b3a6ce0b6befa061cd7e11a83",
+      "active": true
+    },
+    {
+      "id": "EL-007596",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|renderArtworkSelectOptions|optgroup|optgroup",
+      "fingerprint": "7b5ac519383b5352f47e1dd6dfb5f700ed66252563c6376e2dd1620c06abf5c7",
+      "active": true
+    },
+    {
+      "id": "EL-007597",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
+      "fingerprint": "4cfab876ec5c0c6fe7127e1a3965229e73e7d8cb90a3a5d8be9e0b16ffb1e1f6",
+      "active": true
+    },
+    {
+      "id": "EL-007598",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Manage artworks None (solid color cover)",
+      "fingerprint": "2be8299cacf14401605fa4c73a2be9cbb2875f454a5d07aa85cee85d9aca9165",
+      "active": true
+    },
+    {
+      "id": "EL-007599",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Manage artworks",
+      "fingerprint": "be4b945251b5c414355cc49852790c681f3b51149d45647147272dda9819d0b8",
+      "active": true
+    },
+    {
+      "id": "EL-007600",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Manage artworks",
+      "fingerprint": "3643f2a719ebf34a15b5f2b5740a9a92682b7c836a3473e63480e4cc7933b1f1",
+      "active": true
+    },
+    {
+      "id": "EL-007601",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|FolderOpen|FolderOpen",
+      "fingerprint": "837605b9bdb09a770088568af09251117bf0881c3f691e91170885b441c6763f",
+      "active": true
+    },
+    {
+      "id": "EL-007602",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|datalist|datalist",
+      "fingerprint": "37205d7178bccc32f201e5d2ff560bbb67a3af42c8136c2ad3ec2c82469e74d9",
+      "active": true
+    },
+    {
+      "id": "EL-007603",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
+      "fingerprint": "537cc55a24b93bd9c4f8c03f2305cd4499794cdaccd8f0393dd4f6e4602dfd39",
+      "active": true
+    },
+    {
+      "id": "EL-007604",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
+      "fingerprint": "79040ae1540122e3b07de76ca969eb76077f8a80f0c03bb68ccdabee763e92ed",
+      "active": true
+    },
+    {
+      "id": "EL-007605",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|aria-label:Cover upload name",
+      "fingerprint": "bff138c4c33ec3f084d5970bcd301955461a9fcd37f06bfdd4f16dca57e05f7f",
+      "active": true
+    },
+    {
+      "id": "EL-007606",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|aria-label:Cover upload group",
+      "fingerprint": "bbe833c8c62c3a18653365faab1f865443c768a4c884afa8775310e18cb44bb2",
+      "active": true
+    },
+    {
+      "id": "EL-007607",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|ArtworkManagerModal|ArtworkManagerModal",
+      "fingerprint": "f947ea7bdb515bb47cd3f3da7915839178b20dd0b2b79b827b389f68909cc010",
+      "active": true
+    },
+    {
+      "id": "EL-007608",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
+      "fingerprint": "1de2fb5123e286fb718ffff491a5c70147635ee68d689983e690d362a18094af",
+      "active": true
+    },
+    {
+      "id": "EL-007609",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
+      "fingerprint": "35dbeca039472bd2681020ac1b7ec071eebd1ffc539b871a7cfd57cd20a1b0de",
+      "active": true
+    },
+    {
+      "id": "EL-007610",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
+      "fingerprint": "ed1b4e86be72cb7e579311b5f41564f516d1131b12a159e624b4ce2207cc0069",
+      "active": true
+    },
+    {
+      "id": "EL-007611",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Manage artworks None (solid color cover)",
+      "fingerprint": "45e58eed8ef77607bfd9a513ceb312fd15519b5c9e71483b3fce8392a81c9f07",
+      "active": true
+    },
+    {
+      "id": "EL-007612",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Manage artworks",
+      "fingerprint": "625e3358e3cd65130ccc8721ed4698599cf323df63475cf2620fa2a75243405d",
+      "active": true
+    },
+    {
+      "id": "EL-007613",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Manage artworks",
+      "fingerprint": "3643f2a719ebf34a15b5f2b5740a9a92682b7c836a3473e63480e4cc7933b1f1",
+      "active": true
+    },
+    {
+      "id": "EL-007614",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|FolderOpen|FolderOpen",
+      "fingerprint": "837605b9bdb09a770088568af09251117bf0881c3f691e91170885b441c6763f",
+      "active": true
+    },
+    {
+      "id": "EL-007615",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|datalist|datalist",
+      "fingerprint": "37205d7178bccc32f201e5d2ff560bbb67a3af42c8136c2ad3ec2c82469e74d9",
+      "active": true
+    },
+    {
+      "id": "EL-007616",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|option|option",
+      "fingerprint": "537cc55a24b93bd9c4f8c03f2305cd4499794cdaccd8f0393dd4f6e4602dfd39",
+      "active": true
+    },
+    {
+      "id": "EL-007617",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
+      "fingerprint": "79040ae1540122e3b07de76ca969eb76077f8a80f0c03bb68ccdabee763e92ed",
+      "active": true
+    },
+    {
+      "id": "EL-007618",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|aria-label:Cover upload name",
+      "fingerprint": "bff138c4c33ec3f084d5970bcd301955461a9fcd37f06bfdd4f16dca57e05f7f",
+      "active": true
+    },
+    {
+      "id": "EL-007619",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|input|aria-label:Cover upload group",
+      "fingerprint": "bbe833c8c62c3a18653365faab1f865443c768a4c884afa8775310e18cb44bb2",
+      "active": true
+    },
+    {
+      "id": "EL-007620",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|ArtworkManagerModal|ArtworkManagerModal",
+      "fingerprint": "889d0ae52af6e3ea0dee7c3ba2d8d65f0c573e495a16e6fbf76c5f28858d6d66",
+      "active": true
+    },
+    {
+      "id": "EL-007621",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Artwork Manager Upload, rename, group, and remove cover and pocket artworks shared across ",
+      "fingerprint": "94152d3cc294cd2eb208832c2d331b86f86845c38bb2b797aa442bbed475ff47",
+      "active": true
+    },
+    {
+      "id": "EL-007622",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|button|Artwork Manager Upload, rename, group, and remove cover and pocket artworks shared across ",
+      "fingerprint": "1bd21084174e3abfbdd037e75443ea48407ff30866519f0c786df45d2e3a85df",
+      "active": false
+    },
+    {
+      "id": "EL-007623",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|div|Artwork Manager Upload, rename, group, and remove cover and pocket artworks shared across ",
+      "fingerprint": "4c41a1d9ad61a65c427bb476ebcbc7fc7b7eddf36bfd7c1b947d8ebe9ef3a39c",
+      "active": true
+    },
+    {
+      "id": "EL-007624",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|p|Artwork Manager",
+      "fingerprint": "40ece2473abe9d6395e912ba37012a8da972f7a9b97825237faaae4cccdb7a78",
+      "active": true
+    },
+    {
+      "id": "EL-007625",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|FolderOpen|FolderOpen",
+      "fingerprint": "3b5e064779bcb1497055a678e13ca3fa5f694b13bf645be4020611d548b8d413",
+      "active": true
+    },
+    {
+      "id": "EL-007626",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|p|Upload, rename, group, and remove cover and pocket artworks shared across all Binder Plann",
+      "fingerprint": "a1611e7497073105ea6cfe00e4cdd8898016b37db7aea751615ee097edda7d8c",
+      "active": true
+    },
+    {
+      "id": "EL-007627",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|ChevronDown|ChevronDown",
+      "fingerprint": "990b84cb67a57185544f52f0cb83fc3b82ee3ee47be5e608800f00500709e03a",
+      "active": false
+    },
+    {
+      "id": "EL-007628",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|ChevronRight|ChevronRight",
+      "fingerprint": "19dad98d513ade5a9e6015eda9a699008b287026faa8fead74477e9dec22f523",
+      "active": false
+    },
+    {
+      "id": "EL-007629",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|ArtworkManagerPanel|ArtworkManagerPanel",
+      "fingerprint": "5d1618ae3371923abf6403ba1aeffb9aaa130ce0859d3c772beebdb0bc30f737",
+      "active": false
+    },
+    {
+      "id": "EL-007630",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|button|button",
+      "fingerprint": "061c87bdab89364a6e50902aeed309757ef906399d77cda88fe114e449061fb1",
+      "active": true
+    },
+    {
+      "id": "EL-007631",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|span|span",
+      "fingerprint": "5d381838c35cfa9b06a03822e63832ce95f64aca0c358eb3e6805ce521fc81b4",
+      "active": true
+    },
+    {
+      "id": "EL-007632",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|module|ZoomIn|ZoomIn",
+      "fingerprint": "be3282b57c382d750fb09063992941524c8c9fdc5a737dfe89f7318951a9bc62",
+      "active": true
+    },
+    {
+      "id": "EL-007633",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|ImageZoomOverlay|ImageZoomOverlay",
+      "fingerprint": "37df9e9989900d785e748073985ecd39fd5deb083576a870e1b0e7b896e986ec",
+      "active": true
+    },
+    {
+      "id": "EL-007634",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|div|div",
+      "fingerprint": "fa82cfffa04d3035548f0853093f756a0317ab47902f41a9c7b213087457f216",
+      "active": true
+    },
+    {
+      "id": "EL-007635",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|p|p",
+      "fingerprint": "8b220790473a18680c65a345517483768a849f90f405aea0d7d77723c5af15a8",
+      "active": true
+    },
+    {
+      "id": "EL-007636",
+      "identity": "components/binder-planner/ArtworkManagerPanel.jsx|ArtworkManagerPanel|p|p",
+      "fingerprint": "52c0301efa68c8ec518f75ea2a1ca2f2a414dddbdada61bb9c6a874647a19988",
+      "active": true
+    },
+    {
+      "id": "EL-007637",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|Modal|Close",
+      "fingerprint": "157bf9441ee85253bc90d3d772758551607f8b1711e35e968602ff94876aa58b",
+      "active": true
+    },
+    {
+      "id": "EL-007638",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|div|Close",
+      "fingerprint": "33229ef836a508adf372a12f2a0ef27415209ed9a14654cc7a50d2ea5425a651",
+      "active": true
+    },
+    {
+      "id": "EL-007639",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|div|Close",
+      "fingerprint": "cc962620ce450b0ae3d5b0a7e7596634d7ebd83d9810dda73252f0b0bcef3154",
+      "active": true
+    },
+    {
+      "id": "EL-007640",
+      "identity": "components/binder-planner/ArtworkManagerModal.jsx|ArtworkManagerModal|button|Close",
+      "fingerprint": "b09bb97fd092f4213560868b678d3125f8cd79273b2e01635baf302c820d5254",
+      "active": true
+    },
+    {
+      "id": "EL-007641",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|button|Open Artwork Manager",
+      "fingerprint": "dd2a78528d58dfac362679345e62d2cac15ecd8d40f285da6a208e2a526f87f6",
+      "active": true
+    },
+    {
+      "id": "EL-007642",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|FolderOpen|FolderOpen",
+      "fingerprint": "1c22471ef16443169a6cefd0555c31ab15afdc060eb61a2255c365a912a207df",
+      "active": true
+    },
+    {
+      "id": "EL-007643",
+      "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|ArtworkManagerModal|ArtworkManagerModal",
+      "fingerprint": "2a1a8c577178a3c7ed0dd4bb5129bcbc9443aa4227b76d145f22170ceb970a37",
       "active": true
     }
   ]

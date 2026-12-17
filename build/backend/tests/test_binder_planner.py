@@ -400,6 +400,38 @@ class BinderPlannerServiceTests(unittest.TestCase):
         self.assertFalse(by_id["7"]["owned"])
         self.assertEqual(by_id["7"]["owned_quantity"], 0)
 
+    def test_artwork_custom_name_group_and_update(self):
+        named = service.save_artwork(
+            self.db,
+            "IMG_4821.png",
+            _sample_png((10, 20, 30)),
+            name="  Kanto Cover  ",
+            group="  Covers  ",
+        )
+        self.assertEqual(named["name"], "Kanto Cover")
+        self.assertEqual(named["group"], "Covers")
+
+        fallback = service.save_artwork(self.db, "random_99.png", _sample_png((40, 50, 60)))
+        self.assertEqual(fallback["name"], "random_99")
+        self.assertIsNone(fallback["group"])
+
+        listed = {item["id"]: item for item in service.list_artworks(self.db)}
+        self.assertEqual(listed[named["id"]]["name"], "Kanto Cover")
+        self.assertEqual(listed[named["id"]]["group"], "Covers")
+        self.assertIsNone(listed[fallback["id"]]["group"])
+
+        updated = service.update_artwork(self.db, fallback["id"], {"name": "Johto Spread", "group": "Spreads"})
+        self.assertEqual(updated["name"], "Johto Spread")
+        self.assertEqual(updated["group"], "Spreads")
+
+        cleared = service.update_artwork(self.db, fallback["id"], {"group": ""})
+        self.assertEqual(cleared["name"], "Johto Spread")
+        self.assertIsNone(cleared["group"])
+
+        with self.assertRaises(HTTPException) as ctx:
+            service.update_artwork(self.db, fallback["id"], {"name": "   "})
+        self.assertEqual(ctx.exception.status_code, 422)
+
 
 if __name__ == "__main__":
     unittest.main()

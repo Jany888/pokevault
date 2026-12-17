@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, Response, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -49,6 +49,11 @@ class CreateCustomSizeBody(BaseModel):
     cols: int = Field(..., ge=1, le=8)
     rows: int = Field(..., ge=1, le=8)
     pages: int = Field(..., ge=2, le=200)
+
+
+class UpdateArtworkBody(BaseModel):
+    name: str | None = Field(None, max_length=120)
+    group: str | None = Field(None, max_length=60)
 
 
 @router.get("/pokedex-mode")
@@ -215,6 +220,8 @@ def list_artworks(
 @router.post("/artworks")
 async def upload_artwork(
     file: UploadFile = File(...),
+    name: str | None = Form(None),
+    group: str | None = Form(None),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -223,7 +230,20 @@ async def upload_artwork(
     raw = await file.read(service.MAX_ARTWORK_BYTES + 1)
     if len(raw) > service.MAX_ARTWORK_BYTES:
         raise HTTPException(400, "Artwork image exceeds the 15 MB limit.")
-    return service.save_artwork(db, file.filename or "Artwork", raw)
+    return service.save_artwork(db, file.filename or "Artwork", raw, name=name, group=group)
+
+
+@router.put("/artworks/{artwork_id}")
+def update_artwork(
+    artwork_id: str,
+    body: UpdateArtworkBody,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    if current_user.role != "admin":
+        raise HTTPException(403, "Admin only")
+    updates = body.model_dump(exclude_unset=True)
+    return service.update_artwork(db, artwork_id, updates)
 
 
 @router.get("/artworks/{artwork_id}/image")

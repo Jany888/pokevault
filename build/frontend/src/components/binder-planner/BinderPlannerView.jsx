@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowLeft,
@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
+  FolderOpen,
   Image as ImageIcon,
   Layers,
   Link2,
@@ -44,13 +45,42 @@ import {
 } from '../../utils/binderPlannerGrid'
 import { useConfirmDialog } from '../../contexts/ConfirmDialogContext'
 import { downloadBinderArtworkPdf } from '../../utils/binderArtworkPdf'
+import { extractArtworkGroups, groupArtworksForSelect } from '../../utils/binderArtworkGroups'
 import Checkbox from '../ui/Checkbox'
 import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
 import BinderFlipBook from './BinderFlipBook'
 import ArtworkToolModal from './ArtworkToolModal'
+import ArtworkManagerModal from './ArtworkManagerModal'
 
 const COLOR_SWATCHES = ['#1e293b', '#0f172a', '#7f1d1d', '#14532d', '#1e3a8a', '#4c1d95', '#78350f', '#18181b', '#f8fafc']
+
+function renderArtworkSelectOptions(artworks) {
+  const { grouped, ungrouped } = groupArtworksForSelect(artworks)
+  if (!grouped.length) {
+    return ungrouped.map(art => (
+      <option key={art.id} value={art.id}>{art.name}</option>
+    ))
+  }
+  return (
+    <>
+      {grouped.map(({ group, items }) => (
+        <optgroup key={group} label={group}>
+          {items.map(art => (
+            <option key={art.id} value={art.id}>{art.name}</option>
+          ))}
+        </optgroup>
+      ))}
+      {ungrouped.length > 0 && (
+        <optgroup label="Ungrouped">
+          {ungrouped.map(art => (
+            <option key={art.id} value={art.id}>{art.name}</option>
+          ))}
+        </optgroup>
+      )}
+    </>
+  )
+}
 
 export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle = 'Binder Planner' }) {
   const queryClient = useQueryClient()
@@ -69,6 +99,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
 
   // Modals
   const [artworkModalOpen, setArtworkModalOpen] = useState(false)
+  const [artworkManagerOpen, setArtworkManagerOpen] = useState(false)
   const [editingArtwork, setEditingArtwork] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
@@ -77,6 +108,9 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const [exporting, setExporting] = useState(false)
   const [exportProgress, setExportProgress] = useState(null)
   const exportAbortRef = useRef(null)
+  const coverGroupListId = useId()
+  const [coverUploadName, setCoverUploadName] = useState('')
+  const [coverUploadGroup, setCoverUploadGroup] = useState('')
 
   // Creation state (when no planner exists yet for this source)
   const [newName, setNewName] = useState(defaultTitle)
@@ -119,26 +153,28 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const { data: artworks = [] } = useQuery({
     queryKey: ['binder-planner-artworks'],
     queryFn: getBinderArtworks,
-    enabled: !readOnly && (!planner || settingsOpen),
+    enabled: !readOnly && (!planner || settingsOpen || artworkManagerOpen),
   })
+  const artworkGroups = useMemo(() => extractArtworkGroups(artworks), [artworks])
 
   const uploadCoverMutation = useMutation({
-    mutationFn: uploadBinderArtwork,
+    mutationFn: payload => uploadBinderArtwork(payload),
     onSuccess: uploaded => {
       queryClient.setQueryData(['binder-planner-artworks'], prev => [
         uploaded,
         ...(Array.isArray(prev) ? prev.filter(item => item.id !== uploaded.id) : []),
       ])
       queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
+      setCoverUploadName('')
       if (planner) {
         setEditCoverArtworkId(uploaded.id)
         updateMutation.mutate(
           { cover_artwork_id: uploaded.id, show_cover_title: editShowCoverTitle },
-          { onSuccess: () => toast.success('Front cover artwork uploaded and applied') },
+          { onSuccess: () => toast.success(`Front cover "${uploaded.name}" uploaded and applied`) },
         )
       } else {
         setNewCoverArtworkId(uploaded.id)
-        toast.success('Cover image uploaded to Artwork Library')
+        toast.success(`Cover "${uploaded.name}" uploaded to Artwork Library`)
       }
     },
     onError: error => toast.error(getApiErrorMessage(error)),
@@ -595,7 +631,19 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             </div>
           </label>
           <div className="space-y-2 sm:col-span-2">
-            <span className="text-xs text-text-muted">Front cover image (optional)</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs text-text-muted">Front cover image (optional)</span>
+              <button
+                type="button"
+                className="btn-ghost px-2 py-1 text-xs"
+                onClick={() => setArtworkManagerOpen(true)}
+              >
+                <FolderOpen size={13} aria-hidden="true" /> Manage artworks
+              </button>
+            </div>
+            <datalist id={coverGroupListId}>
+              {artworkGroups.map(group => <option key={group} value={group} />)}
+            </datalist>
             <div className="flex flex-wrap items-center gap-2">
               <select
                 aria-label="Front cover image"
@@ -604,11 +652,30 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 onChange={event => setNewCoverArtworkId(event.target.value)}
               >
                 <option value="">None (solid color cover)</option>
-                {artworks.map(art => (
-                  <option key={art.id} value={art.id}>{art.name}</option>
-                ))}
+                {renderArtworkSelectOptions(artworks)}
               </select>
-              <label className="btn-secondary cursor-pointer py-1.5 text-xs">
+            </div>
+            <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
+              <input
+                type="text"
+                maxLength={120}
+                aria-label="Cover upload name"
+                placeholder="Image name (optional)"
+                className="input py-1.5 text-xs"
+                value={coverUploadName}
+                onChange={event => setCoverUploadName(event.target.value)}
+              />
+              <input
+                type="text"
+                maxLength={60}
+                list={coverGroupListId}
+                aria-label="Cover upload group"
+                placeholder="Group (optional, e.g. Covers)"
+                className="input py-1.5 text-xs"
+                value={coverUploadGroup}
+                onChange={event => setCoverUploadGroup(event.target.value)}
+              />
+              <label className="btn-secondary cursor-pointer whitespace-nowrap py-1.5 text-xs">
                 <Upload size={13} aria-hidden="true" />
                 {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
                 <input
@@ -617,7 +684,13 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                   className="hidden"
                   onChange={event => {
                     const file = event.target.files?.[0]
-                    if (file) uploadCoverMutation.mutate(file)
+                    if (file) {
+                      uploadCoverMutation.mutate({
+                        file,
+                        name: coverUploadName.trim() || undefined,
+                        group: coverUploadGroup.trim() || undefined,
+                      })
+                    }
                     event.target.value = ''
                   }}
                 />
@@ -644,6 +717,12 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         <button type="button" className="btn-primary w-full" disabled={createMutation.isPending} onClick={() => createMutation.mutate()}>
           {createMutation.isPending ? 'Creating…' : 'Create empty binder planner'}
         </button>
+        <ArtworkManagerModal
+          isOpen={artworkManagerOpen}
+          onClose={() => setArtworkManagerOpen(false)}
+          selectedArtworkId={newCoverArtworkId}
+          onSelectArtwork={art => setNewCoverArtworkId(art.id)}
+        />
       </section>
     )
   }
@@ -1046,7 +1125,19 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               </div>
 
               <div className="space-y-2 sm:col-span-2">
-                <span className="text-xs text-text-muted">Front cover image</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-text-muted">Front cover image</span>
+                  <button
+                    type="button"
+                    className="btn-ghost px-2 py-1 text-xs"
+                    onClick={() => setArtworkManagerOpen(true)}
+                  >
+                    <FolderOpen size={13} aria-hidden="true" /> Manage artworks
+                  </button>
+                </div>
+                <datalist id={coverGroupListId}>
+                  {artworkGroups.map(group => <option key={group} value={group} />)}
+                </datalist>
                 <div className="flex flex-wrap items-center gap-2">
                   <select
                     aria-label="Front cover image"
@@ -1055,11 +1146,30 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                     onChange={event => setEditCoverArtworkId(event.target.value)}
                   >
                     <option value="">None (solid color cover)</option>
-                    {artworks.map(art => (
-                      <option key={art.id} value={art.id}>{art.name}</option>
-                    ))}
+                    {renderArtworkSelectOptions(artworks)}
                   </select>
-                  <label className="btn-secondary cursor-pointer py-1.5 text-xs">
+                </div>
+                <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
+                  <input
+                    type="text"
+                    maxLength={120}
+                    aria-label="Cover upload name"
+                    placeholder="Image name (optional)"
+                    className="input py-1.5 text-xs"
+                    value={coverUploadName}
+                    onChange={event => setCoverUploadName(event.target.value)}
+                  />
+                  <input
+                    type="text"
+                    maxLength={60}
+                    list={coverGroupListId}
+                    aria-label="Cover upload group"
+                    placeholder="Group (optional, e.g. Covers)"
+                    className="input py-1.5 text-xs"
+                    value={coverUploadGroup}
+                    onChange={event => setCoverUploadGroup(event.target.value)}
+                  />
+                  <label className="btn-secondary cursor-pointer whitespace-nowrap py-1.5 text-xs">
                     <Upload size={13} aria-hidden="true" />
                     {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
                     <input
@@ -1068,7 +1178,13 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                       className="hidden"
                       onChange={event => {
                         const file = event.target.files?.[0]
-                        if (file) uploadCoverMutation.mutate(file)
+                        if (file) {
+                          uploadCoverMutation.mutate({
+                            file,
+                            name: coverUploadName.trim() || undefined,
+                            group: coverUploadGroup.trim() || undefined,
+                          })
+                        }
                         event.target.value = ''
                       }}
                     />
@@ -1242,6 +1358,16 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             </div>
           </div>
         </Modal>
+      )}
+
+      {/* Artwork Manager Modal */}
+      {!readOnly && (
+        <ArtworkManagerModal
+          isOpen={artworkManagerOpen}
+          onClose={() => setArtworkManagerOpen(false)}
+          selectedArtworkId={editCoverArtworkId}
+          onSelectArtwork={art => setEditCoverArtworkId(art.id)}
+        />
       )}
 
       {/* Artwork PDF Exporter Modal */}

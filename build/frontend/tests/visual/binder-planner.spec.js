@@ -1047,3 +1047,85 @@ test('Binder Planner: Pokédex placeholder proxy images are never marked owned a
   await expect(page.getByLabel('Squirtle owned', { exact: true })).toHaveCount(0)
   await expect(page.getByLabel('Squirtle missing', { exact: true })).toBeVisible()
 })
+
+test('Artwork Manager: grouped cover dropdown, rename/regroup in manager, and select as binder cover', async ({ page }) => {
+  let artworks = [
+    { id: 'art_kanto', name: 'IMG_4821', group: 'Covers', width: 630, height: 880, image_url: '/pokeball.svg' },
+    { id: 'art_spread', name: 'Panorama', group: 'Spreads', width: 1260, height: 880, image_url: '/pokeball.svg' },
+    { id: 'art_loose', name: 'Random Note', group: null, width: 630, height: 880, image_url: '/pokeball.svg' },
+  ]
+  await installBinderPlannerApi(page, { initialPlanner: null })
+  await page.route('**/api/binder-planner/artworks', route => {
+    if (route.request().method() === 'GET') {
+      return route.fulfill({ json: { artworks } })
+    }
+    return route.continue()
+  })
+  await page.route('**/api/binder-planner/artworks/*', route => {
+    const req = route.request()
+    const id = req.url().split('/').pop()
+    if (req.method() === 'PUT') {
+      const body = req.postDataJSON() || {}
+      artworks = artworks.map(item => (
+        item.id === id
+          ? { ...item, name: body.name ?? item.name, group: body.group !== undefined ? (body.group || null) : item.group }
+          : item
+      ))
+      return route.fulfill({ json: artworks.find(item => item.id === id) })
+    }
+    return route.continue()
+  })
+
+  await page.goto('/binders/1')
+  await page.getByRole('tab', { name: 'Binder Planner', exact: true }).click()
+
+  // Front cover dropdown groups artworks under <optgroup> sections and provides optional Name & Group upload inputs
+  const coverSelect = page.getByLabel('Front cover image', { exact: true })
+  await expect(coverSelect.locator('optgroup[label="Covers"] option', { hasText: 'IMG_4821' })).toHaveCount(1)
+  await expect(coverSelect.locator('optgroup[label="Spreads"] option', { hasText: 'Panorama' })).toHaveCount(1)
+  await expect(coverSelect.locator('optgroup[label="Ungrouped"] option', { hasText: 'Random Note' })).toHaveCount(1)
+  await expect(page.getByLabel('Cover upload name', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Cover upload group', { exact: true })).toBeVisible()
+
+  // Open Artwork Manager, verify it can be closed via Close button and reopened, verify uniform portrait tiles & click-to-zoom preview, filter, rename/regroup, and select
+  await page.getByRole('button', { name: 'Manage artworks', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Artwork Manager', exact: true })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Close', exact: true }).last().click()
+  await expect(dialog).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Manage artworks', exact: true }).click()
+  await expect(dialog).toBeVisible()
+
+  // All artwork image tiles share the exact same vertical (portrait) dimensions and clicking opens the full-screen zoom preview
+  const mediaTiles = dialog.locator('[data-artwork-tile-media]')
+  await expect(mediaTiles).toHaveCount(3)
+  const firstTileBox = await mediaTiles.nth(0).boundingBox()
+  expect(firstTileBox.height).toBeGreaterThan(firstTileBox.width)
+  for (let i = 1; i < 3; i++) {
+    const box = await mediaTiles.nth(i).boundingBox()
+    expect(Math.abs(box.height - firstTileBox.height)).toBeLessThanOrEqual(1)
+  }
+  await dialog.getByRole('button', { name: 'Preview artwork IMG_4821', exact: true }).click()
+  const zoomDialog = page.getByRole('dialog', { name: /IMG_4821/ })
+  await expect(zoomDialog).toBeVisible()
+  await zoomDialog.getByRole('button', { name: /close/i }).click()
+  await expect(zoomDialog).toHaveCount(0)
+
+  await dialog.getByRole('button', { name: 'Covers (1)', exact: true }).click()
+  await expect(dialog.getByText('IMG_4821')).toBeVisible()
+  await expect(dialog.getByText('Panorama')).toHaveCount(0)
+
+  await dialog.getByRole('button', { name: 'Edit artwork IMG_4821', exact: true }).click()
+  await dialog.getByLabel('Edit name for IMG_4821', { exact: true }).fill('Kanto Cover')
+  await dialog.getByLabel('Edit group for IMG_4821', { exact: true }).fill('Gen 1')
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click()
+
+  await dialog.getByRole('button', { name: 'Gen 1 (1)', exact: true }).click()
+  await expect(dialog.getByText('Kanto Cover')).toBeVisible()
+  await dialog.getByRole('button', { name: 'Use', exact: true }).click()
+
+  await expect(dialog).toHaveCount(0)
+  await expect(coverSelect).toHaveValue('art_kanto')
+  await expect(coverSelect.locator('optgroup[label="Gen 1"] option', { hasText: 'Kanto Cover' })).toHaveCount(1)
+})

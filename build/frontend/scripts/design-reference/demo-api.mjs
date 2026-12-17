@@ -22,6 +22,9 @@ export const demoState = {
     4: [{ id: 6, card_id: card.id, variant_key: 'normal', required_quantity: 1, owned_quantity: 1 }, { id: 7, card_id: 'demo-026', variant_key: 'holo', required_quantity: 1, owned_quantity: 0 }],
   },
   customVariants: [{ id: 11, key: 'custom:11', name: 'Gold stamp', is_custom: true, is_custom_variant: true, type: 'custom', card_id: card.id, card, price_override: 15, usage_count: 0 }],
+  binderArtworks: [
+    { id: 'art_demo_1', name: 'Kanto Cover', group: 'Covers', width: 630, height: 880, image_url: art },
+  ],
   cartItems: [], publicPokedex: true, nextId: 100,
 }
 const initialDemoState = structuredClone(demoState)
@@ -137,7 +140,27 @@ export async function requestDemo(name, args = []) {
       result = item; write = true; break
     }
     case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
-    case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': case 'getBinderArtworks': return []
+    case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
+    case 'getBinderArtworks': return copy(demoState.binderArtworks || [])
+    case 'uploadBinderArtwork': {
+      const payload = a && typeof a === 'object' && 'file' in a ? a : { file: a }
+      const rawName = payload.name || payload.file?.name?.replace(/\.[^.]+$/, '') || 'Demo Artwork'
+      const created = { id: `art_demo_${++demoState.nextId}`, name: String(rawName).trim() || 'Demo Artwork', group: payload.group ? String(payload.group).trim() : null, width: 630, height: 880, image_url: art }
+      demoState.binderArtworks = [created, ...(demoState.binderArtworks || [])]
+      result = created; write = true; break
+    }
+    case 'updateBinderArtwork': {
+      const item = (demoState.binderArtworks || []).find(entry => entry.id === a)
+      if (item) {
+        if (b?.name !== undefined) item.name = String(b.name).trim() || item.name
+        if (b?.group !== undefined) item.group = b.group ? String(b.group).trim() : null
+      }
+      result = item || null; write = true; break
+    }
+    case 'deleteBinderArtwork': {
+      demoState.binderArtworks = (demoState.binderArtworks || []).filter(entry => entry.id !== a)
+      result = { deleted: a }; write = true; break
+    }
     case 'getPokedexBinderMode': return demoState.settings.pokedex_binder_mode || 'per_generation'
     case 'getBinderPlannerSizes': return [
       { id: '2x2', name: '2×2 (160 cards)', cols: 2, rows: 2, pages: 40, capacity: 160, builtin: true },
