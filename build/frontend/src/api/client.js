@@ -590,9 +590,20 @@ export const uploadSlabPhoto = (listId, entryId, side, file) => {
 export const deleteSlabPhoto = (listId, entryId, side) => api.delete(`/graded/lists/${listId}/cards/${entryId}/photos/${side}`).then(r => r.data)
 
 export const getSavedViews = () => api.get('/saved-views').then(r => Array.isArray(r.data.views) ? r.data.views : [])
-export const saveSavedView = view => view.id ? api.put(`/saved-views/${encodeURIComponent(view.id)}`, { name: view.name, definition: view.definition, revision: view.revision, is_public: view.is_public }).then(r => r.data) : api.post('/saved-views', { name: view.name, definition: view.definition, is_public: view.is_public }).then(r => r.data)
+export const getSavedViewRarities = () => api.get('/saved-views/rarities').then(r => Array.isArray(r.data.rarities) ? r.data.rarities : [])
+export const saveSavedView = view => view.id
+  ? api.put(`/saved-views/${encodeURIComponent(view.id)}`, { name: view.name, definition: view.definition, revision: view.revision, is_public: view.is_public, is_favorite: view.is_favorite }).then(r => r.data)
+  : api.post('/saved-views', { name: view.name, definition: view.definition, is_public: view.is_public, is_favorite: view.is_favorite }).then(r => r.data)
 export const deleteSavedView = view => api.delete(`/saved-views/${encodeURIComponent(view.id)}`, { params: { revision: view.revision } }).then(r => r.data)
-export const resolveSavedView = (definition, page = 1, page_size = 36, signal, availability = 'all', available_keys = []) => api.post('/saved-views/resolve', { definition, page, page_size, availability, available_keys }, { signal }).then(r => r.data)
+export const resolveSavedView = (definition, page = 1, page_size = 36, signal, availability = 'all', available_keys = [], options = {}) => api.post('/saved-views/resolve', {
+  definition,
+  page,
+  page_size,
+  availability,
+  available_keys,
+  ...(options?.shop_id != null ? { shop_id: options.shop_id } : {}),
+  ...(options?.filter_label ? { filter_label: options.filter_label } : {}),
+}, { signal }).then(r => r.data)
 export const summarizeSavedView = (definition, signal) => api.post('/saved-views/summary', { definition }, { signal }).then(r => r.data)
 export const shareSavedView = body => api.post('/saved-views/shares', body).then(r => r.data)
 export const getSharedSavedView = token => api.get(`/saved-views/shares/${encodeURIComponent(token)}`).then(r => r.data)

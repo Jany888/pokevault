@@ -140,6 +140,7 @@ export async function requestDemo(name, args = []) {
       result = item; write = true; break
     }
     case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
+    case 'getSavedViewRarities': return ['Common', 'Uncommon', 'Rare', 'Rare Holo']
     case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
     case 'getBinderArtworks': return copy(demoState.binderArtworks || [])
     case 'uploadBinderArtwork': {

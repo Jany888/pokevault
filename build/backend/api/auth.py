@@ -216,7 +216,7 @@ def require_admin_api_access(
     if request.method == 'PUT' and re.fullmatch(r'/api/cart/shares/[A-Za-z0-9_-]{32}', path):
         return  # The secret link grants access only to an explicitly editable cart.
     if request.method in {"GET", "HEAD"}:
-        if path == '/api/saved-views':
+        if path in {'/api/saved-views', '/api/saved-views/rarities'}:
             return  # The read route exposes only published views and sources.
         if re.fullmatch(r'/api/saved-views/shares/[A-Za-z0-9_-]{32}', path):
             return

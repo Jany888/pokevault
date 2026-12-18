@@ -753,6 +753,67 @@ class ShopsDatabaseAndSyncTests(unittest.TestCase):
         self.assertTrue(avail_items[0]['shop_availability'][0]['shop_is_favorite'])
         self.assertFalse(avail_items[0]['shop_availability'][1]['shop_is_favorite'])
 
+    def test_matcher_never_cross_matches_promo_holiday_calendar_with_main_set_ir(self):
+        set_scr = Set(id='sv07_en', tcg_set_id='sv07', name='Stellar Crown', lang='en', total=142)
+        set_hol = Set(id='hol25_en', tcg_set_id='hol25', name='Holiday Calendar 2025', lang='en', total=25)
+        self.db.add_all([set_scr, set_hol])
+        self.db.flush()
+
+        crab_ir = Card(id='sv07-149_en', name='Crabominable', number='149', rarity='Illustration Rare', set_id='sv07', lang='en')
+        crab_promo = Card(id='hol25-149_en', name='Crabominable', number='149', rarity='Promo', set_id='hol25', lang='en')
+        self.db.add_all([crab_ir, crab_promo])
+        self.db.commit()
+
+        matcher = CardMatcher(self.db)
+
+        # Stellar Crown IR offer matches ONLY Stellar Crown
+        ir_id, _, _ = matcher.match({
+            'category': 'singles',
+            'product_name': 'Crabominable (SCR 149)',
+            'product_url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Stellar-Crown/Crabominable-SCR149',
+            'set_name': 'Stellar Crown',
+            'card_number': '149',
+            'language': 'en',
+        })
+        self.assertEqual(ir_id, crab_ir.id)
+
+        # Holiday Calendar 2025 promo offer matches ONLY Holiday Calendar 2025
+        hol_id, _, _ = matcher.match({
+            'category': 'singles',
+            'product_name': 'Crabominable (SCR 149)',
+            'product_url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Holiday-Calendar-2025/Crabominable-SCR149',
+            'set_name': 'Holiday Calendar 2025',
+            'card_number': '149',
+            'language': 'en',
+        })
+        self.assertEqual(hol_id, crab_promo.id)
+
+        # Cardmarket (V.2) alternate/promo listing under Stellar Crown does NOT falsely match the IR
+        v2_id, _, _ = matcher.match({
+            'category': 'singles',
+            'product_name': 'Crabominable (V.2) (SCR 149)',
+            'product_url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Stellar-Crown/Crabominable-V2-SCR149',
+            'set_name': 'Stellar Crown',
+            'card_number': '149',
+            'language': 'en',
+        })
+        self.assertEqual(v2_id, crab_promo.id)
+
+        # Even if Stellar Crown is absent from DB, a Stellar Crown IR offer must NOT cross-match onto Holiday Calendar 2025
+        self.db.delete(crab_ir)
+        self.db.commit()
+        matcher_promo_only = CardMatcher(self.db)
+        no_match_id, _, conf = matcher_promo_only.match({
+            'category': 'singles',
+            'product_name': 'Crabominable (SCR 149)',
+            'product_url': 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Stellar-Crown/Crabominable-SCR149',
+            'set_name': 'Stellar Crown',
+            'card_number': '149',
+            'language': 'en',
+        })
+        self.assertIsNone(no_match_id)
+        self.assertEqual(conf, 'unmatched')
+
 
 if __name__ == '__main__':
     unittest.main()

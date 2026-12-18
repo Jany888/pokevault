@@ -39,6 +39,8 @@ def _shop_availability_by_card(db, card_ids, *, public=False):
                 'shop_icon': shop.icon,
                 'shop_is_favorite': bool(shop.is_favorite),
                 'offer_id': offer.id,
+                'product_name': offer.product_name,
+                'set_name': offer.set_name,
                 'product_url': offer.product_url or shop.url,
                 'variant_key': offer.variant_key,
                 'variant_match': 'exact' if offer.variant_key else 'card',

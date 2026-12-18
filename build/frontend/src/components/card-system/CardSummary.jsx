@@ -38,11 +38,18 @@ export default function CardSummary({ card = {}, name = card.name, setNumber, la
   })) : availability
   const shopSources = variants.length ? shopAvailability.filter(source => {
     if (!source.variant_key) return true
+    const normalizedSourceKey = String(source.variant_key).toLowerCase().replace(/[_-]+/g, ' ').trim()
     return variants.some(variant => {
       const key = typeof variant === 'object' ? variant.key || variant.variant_key : null
       if (key) return source.variant_key === key
-      const label = (typeof variant === 'string' ? variant : variant.name || variant.label || '').toLowerCase()
-      return source.variant_key === label || (source.variant_key === 'reverse' && label.includes('reverse')) || (source.variant_key === 'holo' && label.includes('holo') && !label.includes('reverse'))
+      const label = (typeof variant === 'string' ? variant : variant.name || variant.label || '').toLowerCase().replace(/[_-]+/g, ' ').trim()
+      return (
+        normalizedSourceKey === label
+        || (normalizedSourceKey === 'reverse' && label.includes('reverse'))
+        || (normalizedSourceKey === 'holo' && label.includes('holo') && !label.includes('reverse'))
+        || (normalizedSourceKey === 'normal' && label.includes('normal') && !label.includes('reverse'))
+        || (normalizedSourceKey === 'first edition' && /first|1st/.test(label))
+      )
     })
   }) : shopAvailability
   return <div className={`card-summary grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] items-start gap-2 ${className}`}>

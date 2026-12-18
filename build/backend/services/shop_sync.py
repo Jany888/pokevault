@@ -432,6 +432,91 @@ def parse_cardmarket_offers_html(html: str, *, page_url: str, default_category: 
     }
 
 
+_SPECIAL_SET_MARKERS = (
+    'promo',
+    'holiday calendar',
+    'advent calendar',
+    'prize pack',
+    'mcdonald',
+    'world championship',
+    'wc deck',
+    'trainer kit',
+    'league',
+    'prerelease',
+    'trick or trade',
+    'deck exclusive',
+    'build battle',
+    'professor program',
+    'miscellaneous',
+    'extras',
+    'snowflake',
+    'stamped',
+    'cosmos',
+)
+
+_SET_PREFIX_RE = re.compile(
+    r'^(?:[a-z]{1,5}\d{1,3}[a-z]?\s*[:\-—–]\s*|scarlet\s*&?\s*violet\s*[:\-—–]\s*|sword\s*&?\s*shield\s*[:\-—–]\s*|sun\s*&?\s*moon\s*[:\-—–]\s*)',
+    re.IGNORECASE,
+)
+
+
+def _set_name_aliases(name: str | None) -> set[str]:
+    raw = (name or '').strip()
+    if not raw:
+        return set()
+    aliases = set()
+    norm = _normalize_text(raw)
+    if norm:
+        aliases.add(norm)
+    stripped = _SET_PREFIX_RE.sub('', raw).strip()
+    norm_stripped = _normalize_text(stripped)
+    if norm_stripped:
+        aliases.add(norm_stripped)
+    return aliases
+
+
+_CM_ALT_VERSION_RE = re.compile(
+    r'\(\s*V\.?\s*(?:[2-9]|\d{2,})\s*\)|-V(?:[2-9]|\d{2,})(?:-|$)',
+    re.IGNORECASE,
+)
+
+
+def _is_alt_version_offer(offer: dict) -> bool:
+    return bool(
+        _CM_ALT_VERSION_RE.search(offer.get('product_name') or '')
+        or _CM_ALT_VERSION_RE.search(offer.get('product_url') or '')
+    )
+
+
+def _is_special_or_promo_text(*parts: str | None) -> bool:
+    combined = ' '.join(_normalize_text(p) for p in parts if p)
+    if not combined:
+        return False
+    return any(marker in combined for marker in _SPECIAL_SET_MARKERS)
+
+
+def _sets_are_compatible(offer_set: str | None, card: Card) -> bool:
+    """Return True only when an offer's expansion name does not conflict with the candidate card's set."""
+    offer_aliases = _set_name_aliases(offer_set)
+    card_set_name = card.set_ref.name if card.set_ref else ''
+    card_aliases = _set_name_aliases(card_set_name)
+    if card.set_id:
+        card_aliases.add(_normalize_text(card.set_id))
+    if card.set_ref and card.set_ref.tcg_set_id:
+        card_aliases.add(_normalize_text(card.set_ref.tcg_set_id))
+
+    if not offer_aliases or not card_aliases:
+        return True
+    if offer_aliases & card_aliases:
+        return True
+    # Allow close prefix/substring matches (e.g. "base set" vs "base") only when promo/special status matches
+    for oa in offer_aliases:
+        for ca in card_aliases:
+            if len(oa) >= 4 and len(ca) >= 4 and (oa in ca or ca in oa):
+                return True
+    return False
+
+
 def _strip_offer_card_name(product_name: str) -> str:
     cleaned = _CARD_NUM_PAREN_RE.sub('', product_name or '').strip()
     # Remove Cardmarket version tags like "(V.1)" or "[Reverse Holo]"
@@ -477,8 +562,7 @@ class CardMatcher:
                 if card.set_id:
                     set_keys.add(_normalize_text(card.set_id))
                 if card.set_ref:
-                    if card.set_ref.name:
-                        set_keys.add(_normalize_text(card.set_ref.name))
+                    set_keys.update(_set_name_aliases(card.set_ref.name))
                     if card.set_ref.tcg_set_id:
                         set_keys.add(_normalize_text(card.set_ref.tcg_set_id))
                 for skey in set_keys:
@@ -513,6 +597,16 @@ class CardMatcher:
             return next(iter(vkeys))
         return None
 
+    def _offer_matches_card_promo_status(self, offer: dict, card: Card) -> bool:
+        offer_special = _is_alt_version_offer(offer) or _is_special_or_promo_text(
+            offer.get('set_name'),
+            offer.get('product_name'),
+            offer.get('product_url'),
+        )
+        card_set_name = card.set_ref.name if card.set_ref else ''
+        card_special = _is_special_or_promo_text(card_set_name, card.set_id)
+        return offer_special == card_special
+
     def match(self, offer: dict) -> tuple[str | None, str | None, str]:
         if offer.get('category') != 'singles':
             return None, None, 'unmatched'
@@ -527,24 +621,40 @@ class CardMatcher:
             return chosen_card.id, vkey, 'exact_product'
 
         num = _normalize_card_number(offer.get('card_number'))
-        set_key = _normalize_text(offer.get('set_name'))
+        set_aliases = _set_name_aliases(offer.get('set_name'))
         name_key = _strip_offer_card_name(offer.get('product_name', ''))
 
-        if set_key and num:
-            candidates = self.by_set_number_lang.get((set_key, num, lang), [])
+        if set_aliases and num:
+            candidates = []
+            seen_ids = set()
+            for skey in set_aliases:
+                for c in self.by_set_number_lang.get((skey, num, lang), []):
+                    if c.id not in seen_ids:
+                        seen_ids.add(c.id)
+                        candidates.append(c)
             if not candidates and lang != 'en':
-                candidates = self.by_set_number_lang.get((set_key, num, 'en'), [])
+                for skey in set_aliases:
+                    for c in self.by_set_number_lang.get((skey, num, 'en'), []):
+                        if c.id not in seen_ids:
+                            seen_ids.add(c.id)
+                            candidates.append(c)
+            candidates = [c for c in candidates if self._offer_matches_card_promo_status(offer, c)]
             if len(candidates) == 1:
                 card = candidates[0]
                 return card.id, self._pick_variant_key(card.id, offer), 'set_number'
             if len(candidates) > 1 and name_key:
                 named = [c for c in candidates if _normalize_text(c.name) == name_key]
-                if named:
+                if len(named) == 1:
                     card = named[0]
                     return card.id, self._pick_variant_key(card.id, offer), 'set_number'
 
         if name_key and num:
-            candidates = self.by_name_number_lang.get((name_key, num, lang), [])
+            is_alt = _is_alt_version_offer(offer)
+            candidates = [
+                c for c in self.by_name_number_lang.get((name_key, num, lang), [])
+                if self._offer_matches_card_promo_status(offer, c)
+                and (is_alt or _sets_are_compatible(offer.get('set_name'), c))
+            ]
             if len(candidates) == 1:
                 card = candidates[0]
                 return card.id, self._pick_variant_key(card.id, offer), 'card_only'
@@ -841,6 +951,7 @@ def rematch_shop_offers(db, shop_id: int | None = None) -> int:
         card_id, variant_key, confidence = matcher.match({
             'category': row.category,
             'product_name': row.product_name,
+            'product_url': row.product_url,
             'set_name': row.set_name,
             'card_number': row.card_number,
             'cardmarket_product_id': row.cardmarket_product_id,

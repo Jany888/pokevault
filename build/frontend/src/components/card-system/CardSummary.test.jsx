@@ -62,5 +62,19 @@ describe('exact variant availability', () => {
       shopAvailability: [{ ...shopOffer, variant_key: null, variant_match: 'card' }],
     })
     expect(htmlCardLevelMatch).toContain('aria-label="Shop availability for Pokemon help"')
+
+    const htmlNormalHoloKey = render({
+      variants: [{ key: 'normal_holo', name: 'Normal Holo' }],
+      availability: [],
+      shopAvailability: [{ ...shopOffer, variant_key: 'normal_holo' }],
+    })
+    expect(htmlNormalHoloKey).toContain('aria-label="Shop availability for Pokemon help"')
+
+    const htmlNormalHoloString = render({
+      variants: ['Normal Holo'],
+      availability: [],
+      shopAvailability: [{ ...shopOffer, variant_key: 'normal_holo' }],
+    })
+    expect(htmlNormalHoloString).toContain('aria-label="Shop availability for Pokemon help"')
   })
 })

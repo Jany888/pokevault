@@ -10,6 +10,14 @@ function read() {
   try { const value = JSON.parse(sessionStorage.getItem(KEY) || '[]'); return Array.isArray(value) ? value : [] } catch { return [] }
 }
 
+function sortViews(list) {
+  return [...list].sort((a, b) => {
+    const favDiff = Number(Boolean(b.is_favorite)) - Number(Boolean(a.is_favorite))
+    if (favDiff !== 0) return favDiff
+    return String(a.name || '').localeCompare(String(b.name || ''), undefined, { sensitivity: 'base' })
+  })
+}
+
 export function useSavedViews() {
   const { user } = useAuth()
   const admin = user?.role === 'admin'
@@ -28,8 +36,9 @@ export function useSavedViews() {
     setGuestViews(views); window.dispatchEvent(new Event(EVENT))
   }
   return {
-    admin, views: admin ? (query.data || []).map(view => ({ ...view, creator_type: 'admin' })) : guestViews.map(view => ({ ...view, creator_type: 'public' })),
-    publishedViews: admin ? [] : (query.isError ? [] : query.data || []).map(view => ({ ...view, read_only: true })),
+    admin,
+    views: sortViews(admin ? (query.data || []).map(view => ({ ...view, creator_type: 'admin' })) : guestViews.map(view => ({ ...view, creator_type: 'public' }))),
+    publishedViews: sortViews(admin ? [] : (query.isError ? [] : query.data || []).map(view => ({ ...view, read_only: true }))),
     loading: query.isPending, error: query.isError, retry: query.refetch,
     save: async view => {
       if (!admin && view.read_only) throw new Error('Import this published view before editing it')
@@ -43,6 +52,7 @@ export function useSavedViews() {
         if (!view.id && current.length >= 100) throw new Error('You can save up to 100 views in this session')
         const previous = current.find(item => item.id === view.id)
         result = { ...view, id: view.id || crypto.randomUUID(), creator_type: 'public',
+          is_favorite: view.is_favorite !== undefined ? Boolean(view.is_favorite) : Boolean(previous?.is_favorite),
           created_at: previous ? previous.created_at ?? null : new Date().toISOString(), revision: (view.revision || 0) + 1 }
         write([...current.filter(item => item.id !== result.id), result])
       }
