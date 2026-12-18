@@ -8,29 +8,29 @@ const entries = [
 ]
 
 describe('printable checklist proxies', () => {
-  it('counts only missing copies and keeps partially owned variants separate', () => {
+  it('prints exactly one proxy per matching variant and never repeats multiple copies', () => {
     const result = proxySelection(entries, entries)
-    expect(result.count).toBe(3)
-    expect(result.groups.map(({ entry, copies }) => [entry.id, copies])).toEqual([[2, 2], [3, 1]])
+    expect(result.count).toBe(2)
+    expect(result.groups.map(({ entry, copies }) => [entry.id, copies])).toEqual([[2, 1], [3, 1]])
     expect(entries.map(entry => entry.owned_quantity)).toEqual([2, 1, 0])
   })
 
-  it('supports all/owned selections and one proxy per exact variant', () => {
-    expect(proxySelection(entries, [], 'all').count).toBe(6)
-    expect(proxySelection(entries, [], 'owned').count).toBe(3)
-    expect(proxySelection(entries, [], 'owned', 'one').groups.map(group => group.entry.id)).toEqual([1, 2])
-    expect(proxySelection(entries, [], 'missing', 'one').count).toBe(2)
+  it('supports all/owned/missing selections with one proxy per unique variant', () => {
+    expect(proxySelection(entries, [], 'all').count).toBe(3)
+    expect(proxySelection(entries, [], 'owned').count).toBe(2)
+    expect(proxySelection(entries, [], 'owned').groups.map(group => group.entry.id)).toEqual([1, 2])
+    expect(proxySelection(entries, [], 'missing').count).toBe(2)
     expect(proxySelection([], []).count).toBe(0)
   })
 
-  it('includes actual collection duplicates in owned proxies without creating missing copies', () => {
+  it('excludes multiple owned copies and deduplicates identical card variants', () => {
     const duplicate = { ...entries[0], required_quantity: 1, owned_quantity: 3 }
-    const missing = { ...entries[2], required_quantity: 1, owned_quantity: 0 }
-    const collection = [duplicate, missing]
-    expect(proxySelection(collection, [], 'owned').count).toBe(3)
-    expect(proxySelection(collection, [], 'all').count).toBe(4)
-    expect(proxySelection(collection, collection, 'view').count).toBe(4)
-    expect(proxySelection(collection, [], 'owned', 'one').count).toBe(1)
+    const sameVariantTwice = { ...entries[0], id: 99, required_quantity: 2, owned_quantity: 2 }
+    const missing = { ...entries[2], required_quantity: 4, owned_quantity: 0 }
+    const collection = [duplicate, sameVariantTwice, missing]
+    expect(proxySelection(collection, [], 'owned').count).toBe(1)
+    expect(proxySelection(collection, [], 'all').count).toBe(2)
+    expect(proxySelection(collection, collection, 'view').count).toBe(2)
     expect(proxySelection(collection, [], 'missing').groups.map(group => [group.entry.id, group.copies])).toEqual([[missing.id, 1]])
   })
 
@@ -43,9 +43,9 @@ describe('printable checklist proxies', () => {
     expect(proxySelection(rows, [hidden], 'view').groups.map(group => group.entry.id)).toEqual([hidden.id])
   })
 
-  it('uses the supplied filtered order without adding hidden entries', () => {
+  it('uses the supplied filtered order without adding hidden entries or multiplying copies', () => {
     const result = proxySelection(entries, [entries[2], entries[1]], 'view')
-    expect(result.groups.map(group => [group.entry.id, group.copies])).toEqual([[3, 1], [2, 3]])
+    expect(result.groups.map(group => [group.entry.id, group.copies])).toEqual([[3, 1], [2, 1]])
     expect(proxySelection(entries, [], 'view').count).toBe(0)
   })
 

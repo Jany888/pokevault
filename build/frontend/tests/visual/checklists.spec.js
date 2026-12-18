@@ -767,19 +767,24 @@ async function proxyDownloadBytes(download) {
 for (const [label, path, listId] of [
   ['Binder', '/binders/1', 1], ['Deck', '/decks/3', 3], ['Collection', '/collection/set_en', 4],
 ]) {
-  test(`${label} proxy generator downloads missing copies and preserves filters and ownership`, async ({ page }, testInfo) => {
+  test(`${label} proxy generator prints one per unique variant and preserves filters and ownership`, async ({ page }, testInfo) => {
     const state = await mockChecklists(page)
-    state.entries[listId] = [
-      { id: 1, variant_key: 'normal', required_quantity: 10, owned_quantity: 1 },
-      { id: 2, variant_key: 'reverse holo', required_quantity: 3, owned_quantity: 1 },
-    ]
+    state.entries[listId] = Array.from({ length: 11 }, (_, idx) => ({
+      id: idx + 1,
+      variant_key: idx % 2 === 0 ? 'normal' : 'reverse holo',
+      required_quantity: idx === 0 ? 10 : 3,
+      owned_quantity: 1,
+      card: { id: `card_${idx + 1}`, name: 'Card A', number: String(idx + 1) },
+    }))
     await page.goto(path)
     await page.getByRole('combobox', { name: 'Ownership status', exact: true }).selectOption('owned')
-    await expect(page.locator('article')).toHaveCount(2)
+    await expect(page.locator('article')).toHaveCount(11)
     const writes = state.writes.length
     const trigger = page.getByRole('button', { name: 'Generate proxies', exact: true })
     await trigger.click()
     const dialog = page.getByRole('dialog', { name: 'Generate proxies', exact: true })
+    await expect(dialog.getByRole('combobox', { name: 'Quantity', exact: true })).toHaveCount(0)
+    if (label === 'Collection') await dialog.getByRole('combobox', { name: 'Cards to include', exact: true }).selectOption('all')
     await expect(dialog.getByText('Preview ready', { exact: true })).toBeVisible()
     await expect(dialog.getByText('11 proxies · 2 pages · 9 per page', { exact: true })).toBeVisible()
     await expect(dialog.getByRole('img', { name: /^Proxy preview:/ })).toHaveCount(9)
@@ -808,12 +813,10 @@ for (const [label, path, listId] of [
     expect(pdf.startsWith('%PDF-')).toBe(true)
     expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(2)
     await expect(dialog.getByText('Downloaded 11 proxies.', { exact: true })).toBeVisible()
-    await dialog.getByRole('combobox', { name: 'Quantity', exact: true }).selectOption('one')
-    await expect(dialog.getByText('2 proxies · 1 page · 9 per page', { exact: true })).toBeVisible()
     await dialog.getByRole('button', { name: 'Close', exact: true }).last().click()
     await expect(trigger).toBeFocused()
     expect(state.writes).toHaveLength(writes)
-    expect(state.entries[listId].map(entry => entry.owned_quantity)).toEqual([1, 1])
+    expect(state.entries[listId].every(entry => entry.owned_quantity === 1)).toBe(true)
     expect(new URL(page.url()).searchParams.get('status')).toBe('owned')
   })
 }
@@ -835,9 +838,9 @@ test('Proxy full artwork keeps corrected variants, uses current view, and report
   const writes = state.writes.length
   await page.getByRole('button', { name: 'Generate proxies', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: 'Generate proxies', exact: true })
+  await expect(dialog.getByRole('combobox', { name: 'Image style', exact: true })).toHaveValue('full')
+  largeImages.length = 0
   await dialog.getByRole('combobox', { name: 'Cards to include', exact: true }).selectOption('view')
-  await dialog.getByRole('combobox', { name: 'Quantity', exact: true }).selectOption('one')
-  await dialog.getByRole('combobox', { name: 'Image style', exact: true }).selectOption('full')
   await expect(dialog.getByText('Preview ready', { exact: true })).toBeVisible()
   await expect(dialog.getByRole('img', { name: /^Proxy preview:/ })).toHaveAttribute('aria-label', /ミミロル, Reverse Holo, #001, JA/)
   await expect.poll(() => largeImages.length).toBeGreaterThan(0)

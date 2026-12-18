@@ -17,16 +17,27 @@ export function proxyLayout(paper = 'a4', size = 'template') {
   }
 }
 
-/** Keep variants separate and quantities compact, including partial ownership. */
-export function proxySelection(entries, visibleEntries, scope = 'missing', quantities = 'copies') {
+function proxyVariantIdentity(entry, index) {
+  const cardId = entry?.card?.id || entry?.card_id || null
+  const variant = String(entry?.variant_key ?? entry?.variant ?? '').trim().toLowerCase()
+  if (cardId) return `${cardId}::${variant}`
+  if (entry?.id != null) return `entry:${entry.id}`
+  return `idx:${index}`
+}
+
+/** Always print exactly one proxy per unique matching card variant (never multiple copies). */
+export function proxySelection(entries, visibleEntries, scope = 'missing') {
   const source = scope === 'view' ? visibleEntries : entries
-  const groups = source.filter(entry => scope === 'view' || (!entry.is_hidden && matchesChecklistStatus(entry, scope))).map(entry => {
-    const required = Math.max(1, Math.trunc(Number(entry.required_quantity) || 1))
-    const owned = Math.max(0, Math.trunc(Number(entry.owned_quantity) || 0))
-    const copies = quantities === 'one' ? 1 : scope === 'missing' ? Math.max(0, required - owned) : scope === 'owned' ? owned : Math.max(required, owned)
-    return { entry, copies }
-  }).filter(group => group.copies > 0)
-  return { groups, count: groups.reduce((total, group) => total + group.copies, 0) }
+  const seen = new Set()
+  const groups = []
+  source.forEach((entry, index) => {
+    if (scope !== 'view' && (entry.is_hidden || !matchesChecklistStatus(entry, scope))) return
+    const key = proxyVariantIdentity(entry, index)
+    if (seen.has(key)) return
+    seen.add(key)
+    groups.push({ entry, copies: 1 })
+  })
+  return { groups, count: groups.length }
 }
 
 export function proxyLabels(entry) {

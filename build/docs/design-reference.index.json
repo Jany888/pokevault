@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.3.0",
-  "sourceHash": "73fe6d91693e8ad47e80935c096476a5521e5209864712a0221d7d0aa4f1e49e",
+  "sourceHash": "cebbd8951d1247a01ae6d0a61b7a33b134856f94950587b71a7b2cb40cda3be6",
   "sourceHashes": {
     "build/VERSION": "a42caf4a54bbbe27aa45b6efbc6356c5e299b19763e728b6cdb7201b02ebbe36",
     "build/frontend/package-lock.json": "74b2ee27789c829c0bbb21ca9a22f337f7ed238301bd9aac5d3580016095972f",
@@ -137,7 +137,7 @@
     "build/frontend/src/components/checklists/GradedCollectionPage.jsx": "0f032396d09326e1dd053dc233edaf45496f6e6a884eeb066b806adecd8a228a",
     "build/frontend/src/components/checklists/ImageOverrideEditor.jsx": "7e203c6868d8281e24a57468b50ad673ef4298e73bfaa47f5e77811e44316a5b",
     "build/frontend/src/components/checklists/ListCover.jsx": "3a752eebf64c51639bad2743ad8cc41c3635c04b552118cdd9996fcbb0f21c15",
-    "build/frontend/src/components/checklists/ProxyGenerator.jsx": "5bb61abb278a0e4b4ec65fffcb41fcc236e124d2cd6748836b925c98b667fb92",
+    "build/frontend/src/components/checklists/ProxyGenerator.jsx": "4649499a552d3cebfa6df4e1f6d6ac98cd9fe3b23920f3cca586a169e7d1e4f3",
     "build/frontend/src/components/checklists/ProxyPreviewGallery.jsx": "a8eb244c2275c4d46dd5f46935fccc87bf54d252e9e8e1b3f27a01828a9de412",
     "build/frontend/src/components/checklists/PublicCardDetails.jsx": "54142e25ec64e36c5801fe268b3e0ebdf1985c4fd16d408d214831e222474258",
     "build/frontend/src/components/checklists/SaveViewButton.jsx": "b8bd4d32d9c7f0618c388735675af9a10a2b8c38281be0f780b2bbe30850a7ff",
@@ -271,7 +271,7 @@
     "build/frontend/src/utils/productBatches.js": "c1b62e2c1309bbd00c62d1ad3d11a4e2fdec33c814426c7c4ec7930885a3eada",
     "build/frontend/src/utils/productCardPicker.js": "432b4884173d42005abc598d0792e2f8b95d5207ae40c190a8f20181ad87adf8",
     "build/frontend/src/utils/proxyCanvas.js": "c58d5100d3e25d217691d7e1049ef18e62f06325553307902a579f209fc2fe62",
-    "build/frontend/src/utils/proxyCards.js": "10440f002330400b2b6507f272e3a6bee7be22046b945ca67404624cecf87812",
+    "build/frontend/src/utils/proxyCards.js": "3a2d2e34f4255194d77ee1062c5143ec51ce93a8f7775cff636b302c47f68d79",
     "build/frontend/src/utils/proxyPdf.js": "da461faeafe055673fde4ce288009f72f43c0ac8341732a604fa8972af1fb5b7",
     "build/frontend/src/utils/publicCardSearch.js": "9f791f43cf355119c0ccda6b10d0ee0485f43dd26c0ea6e74b00f8420bc7a077",
     "build/frontend/src/utils/publicRoutes.js": "09b48b9b3a2e2172dfad408c8c25fb7c58fa353aed12c4a3363e1dcb8f2280ad",
@@ -49642,7 +49642,7 @@
       "file": "components/checklists/ProxyGenerator.jsx",
       "name": "ProxyGenerator",
       "id": "SRC-components-checklists-proxygenerator",
-      "hash": "5bb61abb278a0e4b4ec65fffcb41fcc236e124d2cd6748836b925c98b667fb92",
+      "hash": "4649499a552d3cebfa6df4e1f6d6ac98cd9fe3b23920f3cca586a169e7d1e4f3",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -49657,8 +49657,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "fingerprint": "f8894abce9f8991f2089add8288df8d57d9efbb6e49445125dd839fe005a6f02",
-          "line": 68,
+          "fingerprint": "48bf652df662f3a380ced30ed5064c2bdbffafe44e3edab07e937957577b882b",
+          "line": 66,
           "roles": [
             "admin",
             "guest"
@@ -49666,7 +49666,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "sourceLength": 6883,
+          "sourceLength": 6281,
           "truncated": true,
           "id": "EL-001999"
         },
@@ -49675,8 +49675,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "fingerprint": "10cce28822b0d574b4d66bb03d9365d7ffe8dee4bc17b8773816c67c15361b56",
-          "line": 69,
+          "fingerprint": "0faa512e30478da263d0c6be891e7b189e663e6f0c19d325eb7a2ea870ffddc8",
+          "line": 67,
           "roles": [
             "admin",
             "guest"
@@ -49684,7 +49684,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "sourceLength": 6770,
+          "sourceLength": 6168,
           "truncated": true,
           "id": "EL-002000"
         },
@@ -49694,7 +49694,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "d80ab489b8cb271652a92a21bcc9052e82ff43f2e1ba864d1bb20e90ee164728",
-          "line": 70,
+          "line": 68,
           "roles": [
             "admin",
             "guest"
@@ -49711,8 +49711,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "fingerprint": "7c999eef7d462810240b089da05f284071c21258acb4f94bbb743d22d82388ba",
-          "line": 71,
+          "fingerprint": "debd30e92a6d2c306bd44c20bd8132f87f11360874ecb74f6b7678b3fd5c912e",
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -49720,7 +49720,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "sourceLength": 4464,
+          "sourceLength": 3872,
           "truncated": true,
           "id": "EL-002002"
         },
@@ -49729,8 +49729,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "fingerprint": "6d498d961d23bc6c13d498d167692f4af4ebf81b6b3e21741440bbc6014f2e51",
-          "line": 72,
+          "fingerprint": "96c962ce6f723e1a33ffe11243574c29499752470c992618b8a468b5dd565221",
+          "line": 70,
           "roles": [
             "admin",
             "guest"
@@ -49738,7 +49738,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "sourceLength": 3949,
+          "sourceLength": 3357,
           "truncated": true,
           "id": "EL-002003"
         },
@@ -49748,7 +49748,7 @@
           "semantic": "Generation",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Generation",
           "fingerprint": "962ffe4009a74f33e71dee94534800194e4e313d4370b436758074b33d46cf85",
-          "line": 73,
+          "line": 71,
           "roles": [
             "admin",
             "guest"
@@ -49768,7 +49768,7 @@
           "semantic": "select",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|select",
           "fingerprint": "ae8bc64534516b9091f7768a3e89b4f5f8b6d9bd98c34701af9ad20e2f17adff",
-          "line": 74,
+          "line": 72,
           "roles": [
             "admin",
             "guest"
@@ -49788,7 +49788,7 @@
           "semantic": "Generation · ( )",
           "identity": "components/checklists/ProxyGenerator.jsx|module|option|Generation · ( )",
           "fingerprint": "d85ddc542be6fdd3e8726caec5c0d9f103a0e82f207e6de885c1ad5c668607ca",
-          "line": 75,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -49808,7 +49808,7 @@
           "semantic": "Cards to include All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cards to include All cards",
           "fingerprint": "14864f96dd095679dfce46c73a0f440ea427b9c7bfdba5c44c27db8470a31570",
-          "line": 78,
+          "line": 76,
           "roles": [
             "admin",
             "guest"
@@ -49826,7 +49826,7 @@
           "semantic": "All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|All cards",
           "fingerprint": "cb6dc7b08fb9cb5452d12f5062d3c131ed4ae933c5f071e485c5496145092d66",
-          "line": 79,
+          "line": 77,
           "roles": [
             "admin",
             "guest"
@@ -49844,7 +49844,7 @@
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "06dca3109d67be73d5710a8454c9b3b3022f838c0bd8d99b8db4f4b661988f0c",
-          "line": 80,
+          "line": 78,
           "roles": [
             "admin",
             "guest"
@@ -49862,7 +49862,7 @@
           "semantic": "All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|All cards",
           "fingerprint": "11ebdc0107d36bf16dbb4e4d9346f349e7a58f802a383dc96f0e8f18ecbe78f0",
-          "line": 81,
+          "line": 79,
           "roles": [
             "admin",
             "guest"
@@ -49880,7 +49880,7 @@
           "semantic": "Current filtered view",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Current filtered view",
           "fingerprint": "93ae2c3580b8727554d814641da4aa7055e3efc1019bac6221f347094b8a4f24",
-          "line": 82,
+          "line": 80,
           "roles": [
             "admin",
             "guest"
@@ -49900,7 +49900,7 @@
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "3f924148cb081a87df2cb56558af3a1b0c3e662c5600aacd4aafb655d452fa0a",
-          "line": 83,
+          "line": 81,
           "roles": [
             "admin",
             "guest"
@@ -49913,92 +49913,12 @@
           "id": "EL-002012"
         },
         {
-          "tag": "label",
-          "owner": "ProxyGenerator",
-          "semantic": "Quantity One per card variant",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Quantity One per card variant",
-          "fingerprint": "ec22529c312cc1194cf24447bffa0c01c42aad686f93db8ba1380d14a462d8ed",
-          "line": 86,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(!pokedexContext)"
-          ],
-          "kind": "markup",
-          "label": "Quantity One per card variant",
-          "sourceLength": 352,
-          "truncated": false,
-          "id": "EL-002013"
-        },
-        {
-          "tag": "select",
-          "owner": "ProxyGenerator",
-          "semantic": "One per card variant",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|One per card variant",
-          "fingerprint": "3ae53690e8e1b2a6d1e30ee7aae8334ec331a07b7757498571bd944df55d6256",
-          "line": 87,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(!pokedexContext)"
-          ],
-          "kind": "control",
-          "label": "One per card variant",
-          "sourceLength": 243,
-          "truncated": false,
-          "id": "EL-002014"
-        },
-        {
-          "tag": "option",
-          "owner": "ProxyGenerator",
-          "semantic": "option",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
-          "fingerprint": "23f6254dea8f897e9a3257022831da003f344b3d8a955526233f0bf68e2baf5f",
-          "line": 88,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(!pokedexContext)"
-          ],
-          "kind": "markup",
-          "label": "option",
-          "sourceLength": 43,
-          "truncated": false,
-          "id": "EL-002015"
-        },
-        {
-          "tag": "option",
-          "owner": "ProxyGenerator",
-          "semantic": "One per card variant",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|One per card variant",
-          "fingerprint": "5677f3af180b0b9a90cee5beb89b112f3457a8376e1e3aef5d5bd894825e3c1c",
-          "line": 88,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(!pokedexContext)"
-          ],
-          "kind": "markup",
-          "label": "One per card variant",
-          "sourceLength": 49,
-          "truncated": false,
-          "id": "EL-002016"
-        },
-        {
           "tag": "p",
           "owner": "ProxyGenerator",
-          "semantic": "The current card sort order is preserved.",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|The current card sort order is preserved.",
-          "fingerprint": "f1761833deef7dee17f68fa3b6b52a8499d57d234aa6a2fc0c41952cd629ab7f",
-          "line": 91,
+          "semantic": "Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
+          "fingerprint": "5abaee5f5e0c605e7bceb36219744a5588c0f0f058b16c8c3ced14e131cf62c1",
+          "line": 84,
           "roles": [
             "admin",
             "guest"
@@ -50007,10 +49927,10 @@
             "(!pokedexContext)"
           ],
           "kind": "markup",
-          "label": "The current card sort order is preserved.",
-          "sourceLength": 397,
+          "label": "Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
+          "sourceLength": 174,
           "truncated": false,
-          "id": "EL-002017"
+          "id": "EL-007660"
         },
         {
           "tag": "p",
@@ -50018,7 +49938,7 @@
           "semantic": "One proxy per Pokémon entry in the selected generation and language. Uses this Pokédex's c",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|One proxy per Pokémon entry in the selected generation and language. Uses this Pokédex's c",
           "fingerprint": "2f45bed9ddc0dc88f21511de8968932e874e12826c890955dd0151348cbbf7ab",
-          "line": 92,
+          "line": 85,
           "roles": [
             "admin",
             "guest"
@@ -50037,8 +49957,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Image style",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Image style",
-          "fingerprint": "aa480d6c82a93547c8108a570cb891b774df202c362b3c6f7670de3aa4df6c27",
-          "line": 93,
+          "fingerprint": "9a590f5c0641df0d40b33507aac01da12acbba8f5eb8fed33a02d296d0b92199",
+          "line": 86,
           "roles": [
             "admin",
             "guest"
@@ -50055,8 +49975,8 @@
           "owner": "ProxyGenerator",
           "semantic": "select",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|select",
-          "fingerprint": "0bd5efc4b5398f8f0f7b22cea5d12d3077c17c9c64c1f0e47489b052b0c4ce4d",
-          "line": 94,
+          "fingerprint": "800a4d515040af586b41a266ef682a1489aa42070d9d286a37f9ddf172f69ccc",
+          "line": 87,
           "roles": [
             "admin",
             "guest"
@@ -50073,26 +49993,8 @@
           "owner": "ProxyGenerator",
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
-          "fingerprint": "7df8442eda48aec877990c957f0f7a8f8a31f281786e7c46595867bc544f056b",
-          "line": 95,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [],
-          "kind": "markup",
-          "label": "option",
-          "sourceLength": 123,
-          "truncated": false,
-          "id": "EL-002021"
-        },
-        {
-          "tag": "option",
-          "owner": "ProxyGenerator",
-          "semantic": "option",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "559b97bc41e7264e30253ea7a2523e6ef13abe02750b6d4c10035589c4a04f6a",
-          "line": 96,
+          "line": 88,
           "roles": [
             "admin",
             "guest"
@@ -50105,12 +50007,30 @@
           "id": "EL-002022"
         },
         {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "option",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
+          "fingerprint": "7df8442eda48aec877990c957f0f7a8f8a31f281786e7c46595867bc544f056b",
+          "line": 89,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "option",
+          "sourceLength": 123,
+          "truncated": false,
+          "id": "EL-002021"
+        },
+        {
           "tag": "p",
           "owner": "ProxyGenerator",
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "35a170161a32e12293c46bbc555536b3f779a2067b75302ff4d044ddb41c67c3",
-          "line": 99,
+          "line": 92,
           "roles": [
             "admin",
             "guest"
@@ -50128,7 +50048,7 @@
           "semantic": "Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "fingerprint": "6b68cb66f4d08b73f0bb5d7357c8a06f7c9a8e409e94edd5a8132c193917f05c",
-          "line": 100,
+          "line": 93,
           "roles": [
             "admin",
             "guest"
@@ -50146,7 +50066,7 @@
           "semantic": "Paper A4 US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Paper A4 US Letter",
           "fingerprint": "9b1847dfe1128c76132cdabf40abebc3925c9afd17c2c8243285bcbb3e9d8e9c",
-          "line": 101,
+          "line": 94,
           "roles": [
             "admin",
             "guest"
@@ -50164,7 +50084,7 @@
           "semantic": "A4 US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|A4 US Letter",
           "fingerprint": "2bcdc71b04600faa7ed53f7e0d9dfb79e6ed2fb536ce4fe9de75f263bd61443c",
-          "line": 102,
+          "line": 95,
           "roles": [
             "admin",
             "guest"
@@ -50182,7 +50102,7 @@
           "semantic": "A4",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|A4",
           "fingerprint": "97e8326a26cc4483a58ac0244fa0d952e02b3446a46f248ffdaaefae38921cc8",
-          "line": 103,
+          "line": 96,
           "roles": [
             "admin",
             "guest"
@@ -50200,7 +50120,7 @@
           "semantic": "US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|US Letter",
           "fingerprint": "f4703b82db4d6fc2a43eaf84a8dd9823655ea332515c0231dd98b0e9995fc28a",
-          "line": 103,
+          "line": 96,
           "roles": [
             "admin",
             "guest"
@@ -50218,7 +50138,7 @@
           "semantic": "Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Card size 65 × 90 mm 63 × 88 mm",
           "fingerprint": "18a507c03425649dfa9262b678d21f7a4e4d2a2c234119b99587b8ddec9f45a7",
-          "line": 106,
+          "line": 99,
           "roles": [
             "admin",
             "guest"
@@ -50236,7 +50156,7 @@
           "semantic": "65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|65 × 90 mm 63 × 88 mm",
           "fingerprint": "5e989bcbf3237a189b8648d01966297c81188df66bd4458f5a0818b2e1b7297a",
-          "line": 107,
+          "line": 100,
           "roles": [
             "admin",
             "guest"
@@ -50254,7 +50174,7 @@
           "semantic": "65 × 90 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|65 × 90 mm",
           "fingerprint": "6e2ef102929c5b43d9a2e80537a160813bb46d62e6c47ad3fd682973dd9cceb9",
-          "line": 108,
+          "line": 101,
           "roles": [
             "admin",
             "guest"
@@ -50272,7 +50192,7 @@
           "semantic": "63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|63 × 88 mm",
           "fingerprint": "d1ab0b1106f9584f7585d078c2a24f2af0c2d25ab15b30ae2c5f95ef183ac998",
-          "line": 108,
+          "line": 101,
           "roles": [
             "admin",
             "guest"
@@ -50290,7 +50210,7 @@
           "semantic": "Loading generation…",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Loading generation…",
           "fingerprint": "38b4897e1e4067ce6396411640cf60521b3405a1298e71737f85c9569dcfdd1f",
-          "line": 113,
+          "line": 106,
           "roles": [
             "admin",
             "guest"
@@ -50310,7 +50230,7 @@
           "semantic": "Could not load this generation.",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Could not load this generation.",
           "fingerprint": "e6af42bc289d9de963ec8950f18337b406ef42afc842f0636bc19ef22bd43aad",
-          "line": 114,
+          "line": 107,
           "roles": [
             "admin",
             "guest"
@@ -50331,7 +50251,7 @@
           "semantic": "ProxyPreviewGallery",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|ProxyPreviewGallery|ProxyPreviewGallery",
           "fingerprint": "1773ae6e7bb8d5436fa5b8765555673550e1be98cf1874b959cfd729463b36f2",
-          "line": 115,
+          "line": 108,
           "roles": [
             "admin",
             "guest"
@@ -50353,7 +50273,7 @@
           "semantic": "· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
           "fingerprint": "6dac8e23d1d7d76fc98cf89a527d4ee915cea67e15240675f42be706366ece5f",
-          "line": 117,
+          "line": 110,
           "roles": [
             "admin",
             "guest"
@@ -50371,7 +50291,7 @@
           "semantic": "· · per page",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|· · per page",
           "fingerprint": "42220e26f931ed4dbae6ed71dd87b5cd16591c2a3dcae70dc36c1262ff7a9808",
-          "line": 118,
+          "line": 111,
           "roles": [
             "admin",
             "guest"
@@ -50389,7 +50309,7 @@
           "semantic": "Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
           "fingerprint": "36b1190c796320a36c1052aae105c47a36a37c968d2f8b3e9edc15318800999c",
-          "line": 119,
+          "line": 112,
           "roles": [
             "admin",
             "guest"
@@ -50404,10 +50324,10 @@
         {
           "tag": "p",
           "owner": "ProxyGenerator",
-          "semantic": "A PDF can contain up to proxies. Use the current view or one per variant to reduce the sel",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current view or one per variant to reduce the sel",
-          "fingerprint": "c7889089d83c330e6ef112d970a996243718eb3bc8ee099cc9c9c561ff694b1d",
-          "line": 121,
+          "semantic": "A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
+          "fingerprint": "a02bb88f7ab06fbf9ea314a0270247df7d39d50c65a99fdcb3e927b214c1e228",
+          "line": 114,
           "roles": [
             "admin",
             "guest"
@@ -50416,10 +50336,10 @@
             "(tooMany)"
           ],
           "kind": "markup",
-          "label": "A PDF can contain up to proxies. Use the current view or one per variant to reduce the sel",
-          "sourceLength": 170,
+          "label": "A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
+          "sourceLength": 160,
           "truncated": false,
-          "id": "EL-002039"
+          "id": "EL-007661"
         },
         {
           "tag": "div",
@@ -50427,7 +50347,7 @@
           "semantic": "Preparing /",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Preparing /",
           "fingerprint": "d004fae2c4c8b925da610544ee8c9cde54fc7686c7b616eea23f668009ea2163",
-          "line": 122,
+          "line": 115,
           "roles": [
             "admin",
             "guest"
@@ -50447,7 +50367,7 @@
           "semantic": "aria-label:Proxy generation progress",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|progress|aria-label:Proxy generation progress",
           "fingerprint": "cd796988fe8ec1339d9daee0b577179f0abc41a16062aeeb42e4c8449d2ad66e",
-          "line": 123,
+          "line": 116,
           "roles": [
             "admin",
             "guest"
@@ -50467,7 +50387,7 @@
           "semantic": "Preparing /",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Preparing /",
           "fingerprint": "a88deaeaa2cedaa4fdd3018efbb24de020b2103aa52dd6036234c46c05d9a8bd",
-          "line": 124,
+          "line": 117,
           "roles": [
             "admin",
             "guest"
@@ -50487,7 +50407,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "cceffa97d849b8bb554dbab1910415952437183be1197e96becc9738ee1cc116",
-          "line": 126,
+          "line": 119,
           "roles": [
             "admin",
             "guest"
@@ -50507,7 +50427,7 @@
           "semantic": "Downloaded .",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Downloaded .",
           "fingerprint": "439bdb9566156c704a7f0f7ac8a6f86503c18d7fe1cf872e72fe2731ae87d5d5",
-          "line": 127,
+          "line": 120,
           "roles": [
             "admin",
             "guest"
@@ -50527,7 +50447,7 @@
           "semantic": "Downloaded .",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Downloaded .",
           "fingerprint": "4480e7da0f0373bfd47e56bd4b6376117ee48b57c5bd75ebc2d06afcdb1d9f32",
-          "line": 128,
+          "line": 121,
           "roles": [
             "admin",
             "guest"
@@ -50547,7 +50467,7 @@
           "semantic": "the minimal template because the card image was unavailable.",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|the minimal template because the card image was unavailable.",
           "fingerprint": "0fd64ad0e67c9f4aa485a490e60dca9d537d59110e23979e143d85e946875a9b",
-          "line": 129,
+          "line": 122,
           "roles": [
             "admin",
             "guest"
@@ -50568,7 +50488,7 @@
           "semantic": "div",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|div",
           "fingerprint": "1996cf723973e1e8c14829d097db3ebdea8b93b91ace24d29ce96e395fd5294a",
-          "line": 131,
+          "line": 124,
           "roles": [
             "admin",
             "guest"
@@ -50586,7 +50506,7 @@
           "semantic": "button",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|button|button",
           "fingerprint": "d4354e9c2702f050bd4717e0123b9e4a48652193b481846be3b46b19a986df2f",
-          "line": 132,
+          "line": 125,
           "roles": [
             "admin",
             "guest"
@@ -50604,7 +50524,7 @@
           "semantic": "button",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|button|button",
           "fingerprint": "4f1b5a39f45ea052556805ab9b8fd17bc051dbfcdbf128a7f806e0bbf6ad1118",
-          "line": 133,
+          "line": 126,
           "roles": [
             "admin",
             "guest"
@@ -50622,7 +50542,7 @@
           "semantic": "PokeBallLoader",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 134,
+          "line": 127,
           "roles": [
             "admin",
             "guest"
@@ -50642,7 +50562,7 @@
           "semantic": "Download",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Download|Download",
           "fingerprint": "96820a98e7822b9ff250baec750d301549f52def105e3a381aad3bc837449b2a",
-          "line": 134,
+          "line": 127,
           "roles": [
             "admin",
             "guest"
@@ -50662,7 +50582,7 @@
           "semantic": "ImageZoomOverlay",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|ImageZoomOverlay|ImageZoomOverlay",
           "fingerprint": "81ea77d4336be1b4cf8e25c889e4ef6f252147c8e158d008d9cec43c131ca97a",
-          "line": 138,
+          "line": 131,
           "roles": [
             "admin",
             "guest"

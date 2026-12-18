@@ -1,5 +1,5 @@
 {
-  "next": 7660,
+  "next": 7662,
   "entries": [
     {
       "id": "EL-000001",
@@ -11992,13 +11992,13 @@
     {
       "id": "EL-001999",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-      "fingerprint": "f8894abce9f8991f2089add8288df8d57d9efbb6e49445125dd839fe005a6f02",
+      "fingerprint": "48bf652df662f3a380ced30ed5064c2bdbffafe44e3edab07e937957577b882b",
       "active": true
     },
     {
       "id": "EL-002000",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-      "fingerprint": "10cce28822b0d574b4d66bb03d9365d7ffe8dee4bc17b8773816c67c15361b56",
+      "fingerprint": "0faa512e30478da263d0c6be891e7b189e663e6f0c19d325eb7a2ea870ffddc8",
       "active": true
     },
     {
@@ -12010,13 +12010,13 @@
     {
       "id": "EL-002002",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-      "fingerprint": "7c999eef7d462810240b089da05f284071c21258acb4f94bbb743d22d82388ba",
+      "fingerprint": "debd30e92a6d2c306bd44c20bd8132f87f11360874ecb74f6b7678b3fd5c912e",
       "active": true
     },
     {
       "id": "EL-002003",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-      "fingerprint": "6d498d961d23bc6c13d498d167692f4af4ebf81b6b3e21741440bbc6014f2e51",
+      "fingerprint": "96c962ce6f723e1a33ffe11243574c29499752470c992618b8a468b5dd565221",
       "active": true
     },
     {
@@ -12077,31 +12077,31 @@
       "id": "EL-002013",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Quantity One per card variant",
       "fingerprint": "ec22529c312cc1194cf24447bffa0c01c42aad686f93db8ba1380d14a462d8ed",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002014",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|One per card variant",
       "fingerprint": "3ae53690e8e1b2a6d1e30ee7aae8334ec331a07b7757498571bd944df55d6256",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002015",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
       "fingerprint": "23f6254dea8f897e9a3257022831da003f344b3d8a955526233f0bf68e2baf5f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002016",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|One per card variant",
       "fingerprint": "5677f3af180b0b9a90cee5beb89b112f3457a8376e1e3aef5d5bd894825e3c1c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002017",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|The current card sort order is preserved.",
       "fingerprint": "f1761833deef7dee17f68fa3b6b52a8499d57d234aa6a2fc0c41952cd629ab7f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002018",
@@ -12112,13 +12112,13 @@
     {
       "id": "EL-002019",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Image style",
-      "fingerprint": "aa480d6c82a93547c8108a570cb891b774df202c362b3c6f7670de3aa4df6c27",
+      "fingerprint": "9a590f5c0641df0d40b33507aac01da12acbba8f5eb8fed33a02d296d0b92199",
       "active": true
     },
     {
       "id": "EL-002020",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|select",
-      "fingerprint": "0bd5efc4b5398f8f0f7b22cea5d12d3077c17c9c64c1f0e47489b052b0c4ce4d",
+      "fingerprint": "800a4d515040af586b41a266ef682a1489aa42070d9d286a37f9ddf172f69ccc",
       "active": true
     },
     {
@@ -12233,7 +12233,7 @@
       "id": "EL-002039",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current view or one per variant to reduce the sel",
       "fingerprint": "c7889089d83c330e6ef112d970a996243718eb3bc8ee099cc9c9c561ff694b1d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002040",
@@ -45953,6 +45953,18 @@
       "id": "EL-007659",
       "identity": "pages/Settings.jsx|TcgdexLanguageControl|SearchableCheckboxList|SearchableCheckboxList",
       "fingerprint": "3a63010354dedd03252e1687d6ffe46c0db69aef815cda449491f06c32b9ad7b",
+      "active": true
+    },
+    {
+      "id": "EL-007660",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
+      "fingerprint": "5abaee5f5e0c605e7bceb36219744a5588c0f0f058b16c8c3ced14e131cf62c1",
+      "active": true
+    },
+    {
+      "id": "EL-007661",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
+      "fingerprint": "a02bb88f7ab06fbf9ea314a0270247df7d39d50c65a99fdcb3e927b214c1e228",
       "active": true
     }
   ]
