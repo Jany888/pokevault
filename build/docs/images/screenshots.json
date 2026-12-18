@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "2149057a1aa78da8912138863fedaebbba91ced875c482af8b69b595e43e8cf0",
+  "sourceHash": "7d640d3704b3e664a82bb977763061136dbf7a5d6f50cafd822af4230c9353c7",
   "specHash": "207958b34d2d1758bd7028f8994df0d41dfec9813eb2b42f1fa88154a64fedf7",
   "renderer": "158.0.8127.108",
   "role": "admin",
@@ -14,7 +14,7 @@
       "width": 1440,
       "height": 1480,
       "fullPage": true,
-      "sha256": "a99e96148b2bb48aade92a27f58623390b0b350ad59ba9a99996bdf06963a12f"
+      "sha256": "b34f477c59c903bad8792ef46de6915de58cc4ddd2731df3a53fe4dae28a15c0"
     },
     {
       "file": "binders.png",
@@ -23,7 +23,7 @@
       "width": 1440,
       "height": 820,
       "fullPage": false,
-      "sha256": "e43db0592ac6a98226d4bfbf74efcb41e97b1e532fac9db0fe1bdab7eaca7d36"
+      "sha256": "71f8e8b9873501af8ce3946514e20ac0f4b8be0f8572e668665ce81f08410fa6"
     },
     {
       "file": "settings.png",

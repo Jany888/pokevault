@@ -1,5 +1,5 @@
 {
-  "next": 8288,
+  "next": 8640,
   "entries": [
     {
       "id": "EL-000001",
@@ -154,13 +154,13 @@
     {
       "id": "EL-000026",
       "identity": "App.jsx|ApplicationRoutes|Routes|Routes",
-      "fingerprint": "81aa706ce1e14a2b0cd025bc9dcbb2d676deb96204748cfbf98cf972494ffb80",
+      "fingerprint": "04e323e72925e9189360437d7381ae0a12aace5ba72a3989a3be1e447b6acfd4",
       "active": true
     },
     {
       "id": "EL-000027",
       "identity": "App.jsx|ApplicationRoutes|Route|Route",
-      "fingerprint": "d40efc8c39f122da9ebacafdba50712247bc40efbf350514b9e3548d9bf3edbb",
+      "fingerprint": "413bfcea69e87e0adbd169aa58ecedeb4907f392475b1007749c61dfac9bc655",
       "active": true
     },
     {
@@ -8518,7 +8518,7 @@
     {
       "id": "EL-001420",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|PokeVault A home for your collection Hello, ! 👋 Unique cards owned Total cards owned Expl",
-      "fingerprint": "e2cc841b23b38e02ba3f0fa637fe38be3a19b826001e8f35d8eac4e673572a08",
+      "fingerprint": "982f4af17a25584ff14ea5b802d83f4f2e87966e859bfc503c5db12162db2513",
       "active": true
     },
     {
@@ -19534,13 +19534,13 @@
     {
       "id": "EL-003256",
       "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-      "fingerprint": "0304c3ad2737ed5a9991375cee594080f64607127d1da06381119c64898d9988",
+      "fingerprint": "9da0a8a670d78e8969ee71ed7b5a3d393ed242f34d6ec134c76dea14f6639bdc",
       "active": true
     },
     {
       "id": "EL-003257",
       "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|button|button",
-      "fingerprint": "d26d74e3cb327c1434d92405f18223179f1d939b82f150e974ad42bb6d51715d",
+      "fingerprint": "db4b6c0a5a88bc6a5b3b225e5e086c2b3a62ea1962c98b60f468d21ca84b9edf",
       "active": true
     },
     {
@@ -19552,13 +19552,13 @@
     {
       "id": "EL-003259",
       "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|ChevronDown|ChevronDown",
-      "fingerprint": "9dd24ed50d2812fd0e03d29b749375d58d6bffc804f44f5eb9c64bc789f39fe7",
+      "fingerprint": "448d7f02f0ea3fff8f8b5bf2f353e84a8c2766ba59193970dfef17e461d3ca2b",
       "active": true
     },
     {
       "id": "EL-003260",
       "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-      "fingerprint": "ec1ef5418c148e2eae40a97739ac3a6d470dd1ccc65a6d63a03aa946a7fa5c9b",
+      "fingerprint": "b32c1bdc748171591f19cb773fce76b1c0f4ab0227a092e49ffeee52a952e586",
       "active": true
     },
     {
@@ -46078,13 +46078,13 @@
     {
       "id": "EL-007680",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
-      "fingerprint": "1ce31e74f929ab97010da8fda255a4c03c72109edd559008d46a5d4e536d47ea",
+      "fingerprint": "3e19b5ccbe07f80348b2117f3bcae3db1d9d1a843f3d5465994faa28fdf0ad87",
       "active": true
     },
     {
       "id": "EL-007681",
       "identity": "components/checklists/ProxyGenerator.jsx|module|p|· · per page",
-      "fingerprint": "d4bf2e2e87bb28c130718e8d19095e62a76a8d5b0f91889964a3f58de2af5f68",
+      "fingerprint": "7c75b873238648ca001942419ab6f39a853c628e725b56365ef391a133511596",
       "active": true
     },
     {
@@ -46096,13 +46096,13 @@
     {
       "id": "EL-007683",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
-      "fingerprint": "289e2b7d37ce0de04f4dc1a060f4bec77aebb7406fdfb12da98cb2e545adf8fe",
+      "fingerprint": "532759b7bc36479c10b7918e324678befb42cb19733ca5b624fb63f5b93a843c",
       "active": true
     },
     {
       "id": "EL-007684",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
-      "fingerprint": "ca8bac8ddb1e14a0d53685b4e2a27ccfd659e64ed8250c9bae1809add2949569",
+      "fingerprint": "0526a9eb17d375271ad81a4b8a24f4f0ed564262377535d1765fc98a18da8968",
       "active": true
     },
     {
@@ -46378,13 +46378,13 @@
     {
       "id": "EL-007730",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|section|Tools",
-      "fingerprint": "c7cf4f0eb729e3bea7f807c9779d8476789ecd56410d53359f0e101766eb7288",
+      "fingerprint": "dbf4935e987a87461620bb9e3dc8fc3817dd84101a69287b7be522f51c805993",
       "active": true
     },
     {
       "id": "EL-007731",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|Tools",
-      "fingerprint": "5f312e5394a5f461cc7bc9dc2a431609a16c7fd6851cbffc1f8a5bf28f098b69",
+      "fingerprint": "d2b08d95b26e5716e7f57de4c381ce05b348444e102926dddb7553a63bf89bde",
       "active": true
     },
     {
@@ -46396,7 +46396,7 @@
     {
       "id": "EL-007733",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|p|p",
-      "fingerprint": "cbbe86fb04f9e4117b7bcf2a0e7084fd85182d9465d666893893a9847d88eb54",
+      "fingerprint": "0c2de8185720331647c5f186ae282f9d5bdbe6d7f6f33967612dbf6d019b52d5",
       "active": true
     },
     {
@@ -49721,6 +49721,2118 @@
       "id": "EL-008287",
       "identity": "components/card-system/AvailabilityHint.jsx|module|ul|ul",
       "fingerprint": "78a722581a5cd37780999e88bcacd8554de9994a0dbbf0ad1506bf5fc3c8a71c",
+      "active": true
+    },
+    {
+      "id": "EL-008288",
+      "identity": "App.jsx|ApplicationRoutes|Route|Route",
+      "fingerprint": "391ab4a5e38d2a559d57956d79f101c5d42d34b1e3a90aaa1fa043d7c7f0cc8a",
+      "active": true
+    },
+    {
+      "id": "EL-008289",
+      "identity": "App.jsx|ApplicationRoutes|ProxyGeneratorPage|ProxyGeneratorPage",
+      "fingerprint": "77af1a7b0dcf1b70c605c77c5f6126d4d0c4871b2d9c47805a0ee0bf2af03df1",
+      "active": true
+    },
+    {
+      "id": "EL-008290",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
+      "fingerprint": "7cf0a5a9da271d9de53590b13668aabba20ec2232c0cfc0d0b1c8c46e40d2d4e",
+      "active": true
+    },
+    {
+      "id": "EL-008291",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|header|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
+      "fingerprint": "64fed5ee1beb71ffe2a77052b8e8dd3de13f8b1e468bf3fcae2f48cba0ac68f3",
+      "active": true
+    },
+    {
+      "id": "EL-008292",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
+      "fingerprint": "b7f083368f17f87fd3b8e647c46038f46c8b17467ccce399d33f2b5fb85d84e1",
+      "active": true
+    },
+    {
+      "id": "EL-008293",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|h1|Proxy Generator",
+      "fingerprint": "016928d502d2602bcc722b16b0858ecb0e9849c9c236c78bb1b72cec3c763f18",
+      "active": true
+    },
+    {
+      "id": "EL-008294",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Printer|Printer",
+      "fingerprint": "364f376d2076c095f5c9ec37d555bca9fb694d4b9b47172869ed33f863d82915",
+      "active": true
+    },
+    {
+      "id": "EL-008295",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Build printable proxy PDFs from official sets, card search, saved views, your cart, or a p",
+      "fingerprint": "c9052956a1412e043780b0a1ebca28cf3e69182ca5bdad79837ab4b4994f5903",
+      "active": true
+    },
+    {
+      "id": "EL-008296",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|·",
+      "fingerprint": "407633c3596a9d14c7649dcc8576a2e99be548640e6c50be05437133fd7a7c8a",
+      "active": true
+    },
+    {
+      "id": "EL-008297",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|·",
+      "fingerprint": "56a9151911d1aeaf8733bc94ffaa923bcb0102d36240b306e4559d2f1dc76639",
+      "active": true
+    },
+    {
+      "id": "EL-008298",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "aa71a7a7ad55c3b7b01ec68911c484247f8f3f961e76ea59208565b8690d812e",
+      "active": true
+    },
+    {
+      "id": "EL-008299",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|PokeBallLoader|PokeBallLoader",
+      "fingerprint": "af7aa3655b085b5b6193c5867328ce41d54487b0f136829937dd0f72492caf68",
+      "active": true
+    },
+    {
+      "id": "EL-008300",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Download|Download",
+      "fingerprint": "cb5851df3c1b14f83dab221c65f5c21764b659c5f2e936b18f7b1671e0ae43db",
+      "active": true
+    },
+    {
+      "id": "EL-008301",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|section|aria-label:Add cards to proxy sheet",
+      "fingerprint": "9ece93d00c5f449b88b103d7af9c2c9a53101569e59282a4a3834026c171a955",
+      "active": true
+    },
+    {
+      "id": "EL-008302",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|1. Add cards",
+      "fingerprint": "187efe4ae6a0ba615f30d1f69df90d7df57a4688b42dc1cc265f2fd02259c732",
+      "active": true
+    },
+    {
+      "id": "EL-008303",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|h2|1. Add cards",
+      "fingerprint": "cec20d59a536421ab815bbb3c0f5cfbe04106042533341bba34997e0bd0736fc",
+      "active": true
+    },
+    {
+      "id": "EL-008304",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|aria-label:Card source",
+      "fingerprint": "c7af967dae0a1ebea4bc2425a5d16f529f9ad3164673f334297d6a09138f1e53",
+      "active": true
+    },
+    {
+      "id": "EL-008305",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "d76030fe74bbbfde1af5ba788c4690dea9122cdb31b70d7de4b08984552c224a",
+      "active": true
+    },
+    {
+      "id": "EL-008306",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Icon|Icon",
+      "fingerprint": "a4bbe3f635e432db6120d23670911257b5c407d526651c8aa1e27b04fcf68ec6",
+      "active": true
+    },
+    {
+      "id": "EL-008307",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language",
+      "fingerprint": "137612e81c65bc6bfc144f600b7ada1baf5bb44cbb7f1bfe60ee1d3472d3eb84",
+      "active": true
+    },
+    {
+      "id": "EL-008308",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language",
+      "fingerprint": "dcdcbbc0ba3736dc6edb60d343cc41976097199181919d055203081e6b7b357b",
+      "active": false
+    },
+    {
+      "id": "EL-008309",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Language",
+      "fingerprint": "86ddf93a70a9227071729d88f492d9d02dabc85b44ac3e2963fdeb2e6caf3974",
+      "active": true
+    },
+    {
+      "id": "EL-008310",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|select",
+      "fingerprint": "f1e96c7f50d5d4e99a11c15b94ba9a22f21c7144142138492e65f9a454ee9db8",
+      "active": true
+    },
+    {
+      "id": "EL-008311",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "d7836b03d9cbef3cbab67717583c0a77ff70b94ccc0957490e46826c65019a3d",
+      "active": true
+    },
+    {
+      "id": "EL-008312",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "853dac37d9240e67f77679aabde8bc005a8363005b5d12a55688b2275a381a01",
+      "active": true
+    },
+    {
+      "id": "EL-008313",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|SearchableSelect|SearchableSelect",
+      "fingerprint": "2c937d30ed006d082feabf36780562217f78f1e013d03e3f5bb4509dbc3ee545",
+      "active": true
+    },
+    {
+      "id": "EL-008314",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "05990e80fe3e250c69f246349ccbfddda95912402925335a82ef21f57c6d1b93",
+      "active": true
+    },
+    {
+      "id": "EL-008315",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Could not load cards for this set.",
+      "fingerprint": "9e3c624bed1a80c6b85a1efcb285c0caa96c2be5226f7da17270fd3533e44458",
+      "active": true
+    },
+    {
+      "id": "EL-008316",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|All rarities All variants One printing per card number (skip duplicate Holo / Reverse vari",
+      "fingerprint": "73f3b18501980440711daed5c18ba1618474b42df419a7fc7af1eb68b8441e77",
+      "active": true
+    },
+    {
+      "id": "EL-008317",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|All rarities All variants",
+      "fingerprint": "84e111df0261e700b07758ce21ad53a492ef75253680f7281f4c7bebcfdc8cc4",
+      "active": true
+    },
+    {
+      "id": "EL-008318",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "eef56dddabdc743ecc50272e75e0e3edd5e4cf6f3a6fbcf4a814c453e0e1e5d8",
+      "active": true
+    },
+    {
+      "id": "EL-008319",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Search|Search",
+      "fingerprint": "425c33f10f0354b532ed2c14b8a5be01eaf95b7ff97bd7cc20ab0a54772a4dc9",
+      "active": true
+    },
+    {
+      "id": "EL-008320",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|aria-label:Filter set cards",
+      "fingerprint": "b0ae317b0f56333cf01a8be313fcc32814a9bef2e69fce2651bd2b443804f31e",
+      "active": true
+    },
+    {
+      "id": "EL-008321",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Filter set by rarity",
+      "fingerprint": "bd2f728a7c685fd35acaa4e13fc4b07ee88c9351e18caaf2308c69c677d6551b",
+      "active": true
+    },
+    {
+      "id": "EL-008322",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All rarities",
+      "fingerprint": "2cecaa3aba91b82abbfbd4d58db81e2ec8caa421c694e9ccc552c04e00d1264c",
+      "active": true
+    },
+    {
+      "id": "EL-008323",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "a939937896322a5876120c55998b2bca5eddd1d4c248824282894e8e763fac30",
+      "active": true
+    },
+    {
+      "id": "EL-008324",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Filter set by variant",
+      "fingerprint": "49db7de4b06a91b3927fd2e5bece4d7333cdcadcc0b8f41b8152d6e1238dbc08",
+      "active": true
+    },
+    {
+      "id": "EL-008325",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All variants",
+      "fingerprint": "68413965c8fb61903340d0c231fe76baffa4eb7431cbc12e1a2fec86ec78b161",
+      "active": true
+    },
+    {
+      "id": "EL-008326",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "0da5d0cdddf3debfdfc3c3bf91de115977ea34615d9d8ce7f11e214f85354ffd",
+      "active": true
+    },
+    {
+      "id": "EL-008327",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|One printing per card number (skip duplicate Holo / Reverse variants) matching card Add to",
+      "fingerprint": "e7f5bbe8e4e81cd368c1c9e444358528ef3b8b862a99f306dea86bc657603ed9",
+      "active": true
+    },
+    {
+      "id": "EL-008328",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|One printing per card number (skip duplicate Holo / Reverse variants)",
+      "fingerprint": "114e36067c8993123ceb34bf646b63a1a96265d6cf7b63e473fb3b649683938a",
+      "active": true
+    },
+    {
+      "id": "EL-008329",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "0bddb1d1844d3ce992d5f3c5b6391ea3bce9ecf5d9fa17c770c2343b702a81b8",
+      "active": true
+    },
+    {
+      "id": "EL-008330",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|One printing per card number (skip duplicate Holo / Reverse variants)",
+      "fingerprint": "92b275569081ae8e81b48f738d24842cdce7e669916877c8d75b9d2688bd6404",
+      "active": true
+    },
+    {
+      "id": "EL-008331",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|matching card Add to proxy sheet",
+      "fingerprint": "1ce3dcccb9de213aad64166ac5f017e12ac86a5fba717e0292a746b8033c9420",
+      "active": true
+    },
+    {
+      "id": "EL-008332",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|matching card",
+      "fingerprint": "f4304af9193b4be21ea4a7e793323df03394ad55fdec5c9fe2c01a8c1f32a9a8",
+      "active": true
+    },
+    {
+      "id": "EL-008333",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Add to proxy sheet",
+      "fingerprint": "5857a5fa08e229da3ea33ddfef8ba02529ca5ffd83820841a733ed22358ebae5",
+      "active": true
+    },
+    {
+      "id": "EL-008334",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Plus|Plus",
+      "fingerprint": "05faf84aaf650cd3c9cdd545cab0ff8bdfa18e53c1d1e2b0df5050ab2875438e",
+      "active": true
+    },
+    {
+      "id": "EL-008335",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|All languages",
+      "fingerprint": "30c29db7249858ae173b16e2a239799bd18e766065e7e88fea43e30e710e74d1",
+      "active": false
+    },
+    {
+      "id": "EL-008336",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|All languages",
+      "fingerprint": "6199715b19e68c400a79bb0130d7f3da0baef0fc00ba3191f414b3e5ed590781",
+      "active": false
+    },
+    {
+      "id": "EL-008337",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Search language",
+      "fingerprint": "c30ecd6e62fea96e6d38c6da740963f5a09242126fe106530b5ec02a77d7f4be",
+      "active": false
+    },
+    {
+      "id": "EL-008338",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All languages",
+      "fingerprint": "a1d51f3759ed963b02e8d533b64a7b597f4ad1cf5130b2d4d693dc10e6daba78",
+      "active": true
+    },
+    {
+      "id": "EL-008339",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "d7836b03d9cbef3cbab67717583c0a77ff70b94ccc0957490e46826c65019a3d",
+      "active": true
+    },
+    {
+      "id": "EL-008340",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "448bbb6c96440797653c47cc29fb4c6174feb1d9f1841e4e165fca4482c76684",
+      "active": true
+    },
+    {
+      "id": "EL-008341",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Search|Search",
+      "fingerprint": "7170f54ac0bab1b6339e6c30a67c783d548de0314bfbd97abea8cb71bf8c986c",
+      "active": true
+    },
+    {
+      "id": "EL-008342",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|aria-label:Search cards to add to proxy sheet",
+      "fingerprint": "f22aaf8fe85e50334fea5290301992aa6f2530952d74622ce424bbb251ff3247",
+      "active": false
+    },
+    {
+      "id": "EL-008343",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Type a Pokémon or Trainer name above to find cards and add them to your proxy sheet.",
+      "fingerprint": "df35dd32ab07ec0ac448b5e753acd61ba0fda76359fc64ed2137fa82d7ba034d",
+      "active": false
+    },
+    {
+      "id": "EL-008344",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "2010230a9b6ee655328f9bd024206cb715962ce29fc6f739832f8a3cb69fea38",
+      "active": true
+    },
+    {
+      "id": "EL-008345",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Could not search the catalogue right now.",
+      "fingerprint": "0d5929880ef8725c5b84404cf1b8e5d54655a4893ccbed934b618d5885452f4a",
+      "active": true
+    },
+    {
+      "id": "EL-008346",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|No cards matched “ ”.",
+      "fingerprint": "649bf51e33716e28ecef1132e5bdda65b8b0526ba47cf8ce3e9c85780c755997",
+      "active": true
+    },
+    {
+      "id": "EL-008347",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "bcfb9a1ef2f52b69b39dd636fbfc42982b5bb49a0a209e98692b1457ac5415c4",
+      "active": true
+    },
+    {
+      "id": "EL-008348",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|article|article",
+      "fingerprint": "8a9c751df41a472e771769be9acc5fba4839d084c3443107828b132dd1c8f532",
+      "active": true
+    },
+    {
+      "id": "EL-008349",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|LoadingImage|LoadingImage",
+      "fingerprint": "33d7adef3c40e988c859ce0c3d14714653173ba8755b3cce2f608acefb37dcd1",
+      "active": false
+    },
+    {
+      "id": "EL-008350",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "707691fd308755de0f3506a0a3f8f4a3e8b7ab2e80a9f32781b949d19395594c",
+      "active": true
+    },
+    {
+      "id": "EL-008351",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|p|p",
+      "fingerprint": "e190f046de94fb5c2b6b040162c7cba5dfa5e5153a9d59f48a70b5cb75a20586",
+      "active": true
+    },
+    {
+      "id": "EL-008352",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|p|p",
+      "fingerprint": "041c3f6cd090a0b1ba20442907003c6e4ba39903a56318cb740ba181857f2f92",
+      "active": true
+    },
+    {
+      "id": "EL-008353",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "b1f8d805c6a37c128fdf48eea1c86ea0ea0b46a137901984f186ac0d383430c4",
+      "active": true
+    },
+    {
+      "id": "EL-008354",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|select|select",
+      "fingerprint": "178d72db99f81ed206ece1f65e306751863a402d7d37bda4db0ea7abf1746b45",
+      "active": true
+    },
+    {
+      "id": "EL-008355",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "7179dbbad99eb5f6ec5db4f52e97bd388db95e0db5c0829e9c4f420a72976785",
+      "active": true
+    },
+    {
+      "id": "EL-008356",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "9c01b10a28dd78a91cfe163c66a9867830c140afa21a081dd281fe22c8cb461f",
+      "active": true
+    },
+    {
+      "id": "EL-008357",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Plus|Plus",
+      "fingerprint": "daede60d2496bf658a44200b841f676aead98b5f69468d9ec9711854e9e98ff3",
+      "active": true
+    },
+    {
+      "id": "EL-008358",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Import from Saved View Pull matching cards from any of your saved views or published views",
+      "fingerprint": "bdce624bbe74b5276e6a10dff7b3e6c0b4cd287c37956e9c77c7c610cfbdbda0",
+      "active": true
+    },
+    {
+      "id": "EL-008359",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Import from Saved View Pull matching cards from any of your saved views or published views",
+      "fingerprint": "994c1a856765e89c368de2344c40e29a15cee97192024492a21e018b7c55bfa2",
+      "active": true
+    },
+    {
+      "id": "EL-008360",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Import from Saved View",
+      "fingerprint": "daca80e5fc2fd04f1d07c5e8cb818a02367c373cc899eb0e30ed033facf2c2d1",
+      "active": true
+    },
+    {
+      "id": "EL-008361",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Bookmark|Bookmark",
+      "fingerprint": "66d1418ebe8011dc3a507a8cb629fa837721f61f91aa461328f39e677c4fcb48",
+      "active": true
+    },
+    {
+      "id": "EL-008362",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Pull matching cards from any of your saved views or published views into your proxy sheet.",
+      "fingerprint": "e36e003ce5349d2887e2ffb981ff0c947ee32d4b0cfb21bede5518036998cb73",
+      "active": true
+    },
+    {
+      "id": "EL-008363",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "a081405ce6aff72355c51c9e0a4461a51e637d05cb09ff53b7a1c968ed205470",
+      "active": true
+    },
+    {
+      "id": "EL-008364",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Choose saved view to import",
+      "fingerprint": "532048a5d78331c04d5b60ca29abf7980e7d36bd5dab998b4b7d156639811d8c",
+      "active": true
+    },
+    {
+      "id": "EL-008365",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|option",
+      "fingerprint": "efd1411a575aece35c5522735c62e2f377d7318a073ed82c0584509e520f17ee",
+      "active": true
+    },
+    {
+      "id": "EL-008366",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "914dd6ba8b8218c70c518d36f242cab47992f1e9dec366df8d25564be7cbbdea",
+      "active": true
+    },
+    {
+      "id": "EL-008367",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "f1e136296829c259cdf59015a520ef94f5660d1071e389eafefd3a2cfd8cf724",
+      "active": true
+    },
+    {
+      "id": "EL-008368",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Import from Shopping Cart Load every card currently in your shopping cart, preserving each",
+      "fingerprint": "7669c0bdf1797c466fd9d7c481c6e4ba1671d9b1562939dec31e826145cccc0a",
+      "active": true
+    },
+    {
+      "id": "EL-008369",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Import from Shopping Cart",
+      "fingerprint": "af489ceb5d6b567fa3e156e1f9f99cc496711a6b806a7a4e09d17f21307ac412",
+      "active": true
+    },
+    {
+      "id": "EL-008370",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ShoppingCart|ShoppingCart",
+      "fingerprint": "516213db7d2bd79169eafe1048f6856ef58cf60b2cefe70b504c2deb9fe4b5b0",
+      "active": true
+    },
+    {
+      "id": "EL-008371",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Load every card currently in your shopping cart, preserving each card's copy quantity.",
+      "fingerprint": "10a92bed856a93aa1170b1a5e171da06d2e00fd4a4edf8c2825b565316169f9a",
+      "active": true
+    },
+    {
+      "id": "EL-008372",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Import cart ( )",
+      "fingerprint": "c0d9d0022984abcec99b394cc5b67db0ec73709162b5b7a9faf1db9e4b21472a",
+      "active": true
+    },
+    {
+      "id": "EL-008373",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Plus|Plus",
+      "fingerprint": "05faf84aaf650cd3c9cdd545cab0ff8bdfa18e53c1d1e2b0df5050ab2875438e",
+      "active": true
+    },
+    {
+      "id": "EL-008374",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Load sample decklist Standard line format: Quantity Card",
+      "fingerprint": "5818d3c0e4f07f0d547b81cd1956e08526cb1a603b3c8e02a58be59648579505",
+      "active": false
+    },
+    {
+      "id": "EL-008375",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Load sample decklist Standard line format: Quantity Card",
+      "fingerprint": "72a747e4c88c208ff556e36b754951d5ce831c4c696bad5ca0a05686bba71850",
+      "active": false
+    },
+    {
+      "id": "EL-008376",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Load sample decklist",
+      "fingerprint": "e80c555be327dd89bfb99900456266e7dd8d722829cfb439f847a99ca9e63ad8",
+      "active": false
+    },
+    {
+      "id": "EL-008377",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|How to format or paste a decklist",
+      "fingerprint": "8b920b7a148dfc1fccaffdd2726f0f11a4755fcf919cce509833db4b74e0e007",
+      "active": true
+    },
+    {
+      "id": "EL-008378",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|HelpCircle|HelpCircle",
+      "fingerprint": "ea7da147151a7a5c69a40071a6da5dacdf62caaefac07eadc412d82c91cff241",
+      "active": true
+    },
+    {
+      "id": "EL-008379",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Load sample decklist",
+      "fingerprint": "75eba25c2d778c3a6b5449c884e0b0768689dc6d8bb9c5a9bf747cb6bc733aad",
+      "active": false
+    },
+    {
+      "id": "EL-008380",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "e26c6b218c425980409f235b94dd563b01fcf4c8278d3a70b5f09fae956d0067",
+      "active": true
+    },
+    {
+      "id": "EL-008381",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Load sample decklist",
+      "fingerprint": "c537ec29606b64e5ad692058c04cf6a1db261900956ed9145dca743bfdd6b98b",
+      "active": true
+    },
+    {
+      "id": "EL-008382",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Sparkles|Sparkles",
+      "fingerprint": "79cbeb42fe3f3b3c1b964de16ff2061696b82afe767002ee0922e9d323d66e0c",
+      "active": true
+    },
+    {
+      "id": "EL-008383",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ul|Standard line format: Quantity Card Name SET Number — e.g. 4 Pikachu OBF 025 , 2x Ultra Ba",
+      "fingerprint": "54ff4b3cffe73906fe00fdd5601d6a85672c874f181636fca81530a4eed963ad",
+      "active": false
+    },
+    {
+      "id": "EL-008384",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|li|Standard line format: Quantity Card Name SET Number — e.g. 4 Pikachu OBF 025 , 2x Ultra Ba",
+      "fingerprint": "0d93ef394e32304611c9c6c6b5f15570b61f269ac7d5e1ea98a0f04cb9404f7e",
+      "active": false
+    },
+    {
+      "id": "EL-008385",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|strong|Standard line format:",
+      "fingerprint": "b7a0af69e20ec17904bd820b287628b27d58acc1a5983b4c608665ef3f610f12",
+      "active": true
+    },
+    {
+      "id": "EL-008386",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|Quantity Card Name SET Number",
+      "fingerprint": "7c5594d13a73411947f803c09d92562fd6ca7e18482e17b1c1a05995ccdef9a8",
+      "active": true
+    },
+    {
+      "id": "EL-008387",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|4 Pikachu OBF 025",
+      "fingerprint": "a4c8aab5d54b21ee2d42c3ede3a465e98218d29a6481762f12d2f174f40495fc",
+      "active": false
+    },
+    {
+      "id": "EL-008388",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|2x Ultra Ball SVI 196",
+      "fingerprint": "548d38211c8b7a8dee7b38d42b6d9e69cffce04bea923710418ed77d6dd0f629",
+      "active": true
+    },
+    {
+      "id": "EL-008389",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|2 Iono",
+      "fingerprint": "d94d132353d8d048a8c68755293109f6786ff57eae138b72a8f8c07f562a5171",
+      "active": false
+    },
+    {
+      "id": "EL-008390",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|li|Direct paste supported: In Pokémon TCG Live click Export on your deck, or on Limitless TCG",
+      "fingerprint": "15762fa816c8c9a70f5749f3f538c6566e55464b0db5aa3f406b00956cdded69",
+      "active": true
+    },
+    {
+      "id": "EL-008391",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|strong|Direct paste supported:",
+      "fingerprint": "2c69d1fbd8bbe533a62a81922fa3b7bfcc6af98f9bb740fee3011bb3c3d88740",
+      "active": true
+    },
+    {
+      "id": "EL-008392",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|em|Pokémon TCG Live",
+      "fingerprint": "a66fd51a695f07a27825226f29d60b46468ce91fb5f0db48df37ca3f07a0f47c",
+      "active": true
+    },
+    {
+      "id": "EL-008393",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|strong|Export",
+      "fingerprint": "a9e154790e6dc336823629a9a83594f468e0fcf1b9249513102166776d489a7d",
+      "active": true
+    },
+    {
+      "id": "EL-008394",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|em|Limitless TCG",
+      "fingerprint": "9961e66156f55aa8c771fe435cd845e5d4a2d5db822ace82997a197ce7148a04",
+      "active": true
+    },
+    {
+      "id": "EL-008395",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|strong|Copy to Clipboard (PTCGL)",
+      "fingerprint": "d561d8db0b1fff1e2bd55ec55bfde420e08beea6c17b155fb4469bd790589aa6",
+      "active": true
+    },
+    {
+      "id": "EL-008396",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|li|Automatic cleanup: Section headers ( Pokémon: 14 , Trainer: 34 , Energy: 12 ), blank lines",
+      "fingerprint": "2e5697730657cceafef63091e0890404abd7e1c73b6d666cdc1a1511f6bb1dea",
+      "active": true
+    },
+    {
+      "id": "EL-008397",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|strong|Automatic cleanup:",
+      "fingerprint": "0ab8e4583f2997342806553138ed8a66907619ae3ed3b08c1540608c9362c1b9",
+      "active": true
+    },
+    {
+      "id": "EL-008398",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|Pokémon: 14",
+      "fingerprint": "33b90d3f164e22aff82193c585f9526f2dccb5eccae2fc7b72f185ded10a34a2",
+      "active": true
+    },
+    {
+      "id": "EL-008399",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|Trainer: 34",
+      "fingerprint": "7b7c889b317408a1e75c6924b9f40821997394d9565d5cb7d4152abb060ed27d",
+      "active": true
+    },
+    {
+      "id": "EL-008400",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|Energy: 12",
+      "fingerprint": "d76df239599a00705dfa220293482b6e288ffc87079ecce092155f02019ecffe",
+      "active": true
+    },
+    {
+      "id": "EL-008401",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|code",
+      "fingerprint": "19b92f38a7854536f9eea89d5e591d410bf70695facf3483f8a8a09717dea487",
+      "active": true
+    },
+    {
+      "id": "EL-008402",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "beecec1647ae883bcebe73586b29ed062bab62c51a0b30002bf68abd510b40ae",
+      "active": true
+    },
+    {
+      "id": "EL-008403",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|·",
+      "fingerprint": "26494675b2e7496271c7219f9ac589ffd1abf67e6e981059167e79a103b7b4d0",
+      "active": true
+    },
+    {
+      "id": "EL-008404",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|strong|strong",
+      "fingerprint": "571cbd9a3895bd3b265d21276217648a01890b714cb60d65a25a38b9801ac51c",
+      "active": true
+    },
+    {
+      "id": "EL-008405",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Catalogue language:",
+      "fingerprint": "612220f1b04d02f89b60edd3503efef9412e54a65b199fc209e60fafcdd06585",
+      "active": true
+    },
+    {
+      "id": "EL-008406",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Catalogue language:",
+      "fingerprint": "630bf6c32f81f41243392b27b10ee2920333ff6fb2cc00496a3a4cb147136310",
+      "active": true
+    },
+    {
+      "id": "EL-008407",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Catalogue language:",
+      "fingerprint": "a9e1343f8de55b662bf7443c77bf92e84b9969fb2c1e8642b8cad73a79e40b93",
+      "active": true
+    },
+    {
+      "id": "EL-008408",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|select",
+      "fingerprint": "b480e6e311603c73812453a732ea2a6c247ff9f81a5014d6f325d5ecd6cf3c3a",
+      "active": false
+    },
+    {
+      "id": "EL-008409",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "d7836b03d9cbef3cbab67717583c0a77ff70b94ccc0957490e46826c65019a3d",
+      "active": true
+    },
+    {
+      "id": "EL-008410",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Clear text",
+      "fingerprint": "587bfef74cb718b3eccae37c5128e6176383529037fa2624a61d2298f29e2df6",
+      "active": true
+    },
+    {
+      "id": "EL-008411",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|textarea|aria-label:Paste Pokémon TCG Live or Limitless decklist",
+      "fingerprint": "6cfbfaca40f979cb6d8dd2fe8e3cde6f8184f8683a048fd5b84f60086f3dbb3d",
+      "active": true
+    },
+    {
+      "id": "EL-008412",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Matched cards are added to your proxy sheet below with their deck quantities.",
+      "fingerprint": "b0a3abab5a1af107e23456b2256d6f1ef4bd54f7db54e702f732c51e617312b4",
+      "active": true
+    },
+    {
+      "id": "EL-008413",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Matched cards are added to your proxy sheet below with their deck quantities.",
+      "fingerprint": "86cc499260bfdff3cea8f56306b3a0327eec8d9770f32497bc20688805ba3311",
+      "active": true
+    },
+    {
+      "id": "EL-008414",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "ba8b39a96a5117e981eb7c4ced3ab97d6f7e9329b95cb339fa6421a970a09821",
+      "active": true
+    },
+    {
+      "id": "EL-008415",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Resolved unique card ( total copies)",
+      "fingerprint": "c2b8c47072cafc6646dfebd5c87c522fb91898759009a0a76f7d03c17fe4acd5",
+      "active": true
+    },
+    {
+      "id": "EL-008416",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Resolved unique card ( total copies)",
+      "fingerprint": "1b4db4ad07833782d1455e82557d8a3e0f9a63bfc22ce9ff02b702ecec486cd1",
+      "active": true
+    },
+    {
+      "id": "EL-008417",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ul|ul",
+      "fingerprint": "bac7003d244c70c374779123b0290b020b8ba2d9fb193ddce14dea34278ee410",
+      "active": true
+    },
+    {
+      "id": "EL-008418",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|li|Line : —",
+      "fingerprint": "c54967676eb29f6127cc72ea25abc93c25988da1b0b6a954ff6cbade523e4842",
+      "active": true
+    },
+    {
+      "id": "EL-008419",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|Line : —",
+      "fingerprint": "cb9e1134877b80d41a24ddccfe359cd0b140339f5636c569a307ce7c9d8dd150",
+      "active": true
+    },
+    {
+      "id": "EL-008420",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|code|code",
+      "fingerprint": "3793658395c92f783e6506bf96ce41036c9452e8bae613c5e2c08d24fda6944a",
+      "active": true
+    },
+    {
+      "id": "EL-008421",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|Search “ ”",
+      "fingerprint": "cf057a49980f9a4a8366daeb7a869ec9b1146dd98eb635237539f4501da3894c",
+      "active": true
+    },
+    {
+      "id": "EL-008422",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|section|aria-label:Selected proxy cards",
+      "fingerprint": "fad9ee295fe8679e0a4954b6b33a55b34e1e28b05ab4cf137844f0ab16278179",
+      "active": true
+    },
+    {
+      "id": "EL-008423",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|2. Filter, exclude &amp; adjust copies included ( total )",
+      "fingerprint": "6c100e7facd18b82efc12382b22e684d98ab839ea30566603d45defc8faca89c",
+      "active": true
+    },
+    {
+      "id": "EL-008424",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|2. Filter, exclude &amp; adjust copies included ( total )",
+      "fingerprint": "0793b905c70e2f093ed37c4c9eab237312c9110f2bfb2b6c1aae142ecdc92667",
+      "active": true
+    },
+    {
+      "id": "EL-008425",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|h2|2. Filter, exclude &amp; adjust copies",
+      "fingerprint": "feeb1a39639a0ba4a80f4e33ee7c8be9088c72766e7f4ba09f52569a2694bcf5",
+      "active": true
+    },
+    {
+      "id": "EL-008426",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|included ( total )",
+      "fingerprint": "2b84b77165f6a24d8bb4d537c4ca5ac53cdaf8c50947db737a4e24c6a498092d",
+      "active": true
+    },
+    {
+      "id": "EL-008427",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Exclude shown ( ) Include shown Reset to 1× Clear all",
+      "fingerprint": "d5be9f45181e8b07b4ef8a159135f559046eab34042822926ba1f7522811b1e8",
+      "active": false
+    },
+    {
+      "id": "EL-008428",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Exclude shown ( )",
+      "fingerprint": "c72fd1a760f358c596af8ff5e78db955fa1a997edcd141c237d0a228f71b351b",
+      "active": true
+    },
+    {
+      "id": "EL-008429",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|EyeOff|EyeOff",
+      "fingerprint": "8a9c113bfe0aa9b6ca1134c28c4c0fa475f067a9c63bf3802c6c1b3261430cb5",
+      "active": true
+    },
+    {
+      "id": "EL-008430",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Include shown",
+      "fingerprint": "0db0db6e4ee3d850cbe8f43ab43631a5adebf65c470d37197f948f0254900878",
+      "active": true
+    },
+    {
+      "id": "EL-008431",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Eye|Eye",
+      "fingerprint": "a89358c51d11d3f9ee05f1d31c91de257ac58825e88be3344696bd1ab5184186",
+      "active": true
+    },
+    {
+      "id": "EL-008432",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Include all",
+      "fingerprint": "f7edbd9bd26ceb0684cc16c9a430e2d932ef4937f45d50808a2ebd8afd37e065",
+      "active": true
+    },
+    {
+      "id": "EL-008433",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Reset to 1×",
+      "fingerprint": "64543bed3c26aca86ebb65c2681e07c5323b92b621696474db7f1e5a100443bb",
+      "active": true
+    },
+    {
+      "id": "EL-008434",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Clear all",
+      "fingerprint": "23c667c5057b560ffbeea340058e690597c8df96d828d627071a825731fc281d",
+      "active": true
+    },
+    {
+      "id": "EL-008435",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Trash2|Trash2",
+      "fingerprint": "bce8b7281c10c915b8fb900e76c3e004c933e077799028ab68d9d9208c5d2479",
+      "active": true
+    },
+    {
+      "id": "EL-008436",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Your proxy sheet is empty. Add cards from an Official Set, Card Search, Saved View / Cart,",
+      "fingerprint": "1373e46b67c5d4875003f68f832fced99ed52f5bfaa0549bc80623591b87acac",
+      "active": true
+    },
+    {
+      "id": "EL-008437",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "c4a0fdaa86b6f8813dc53a0ddfc913c686bafe8ba5f6c25bcf17b8e947bd017d",
+      "active": false
+    },
+    {
+      "id": "EL-008438",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "d7d9646b84c32f1b498ee6a1ca9934abf26bc9fa9fe03779e922fadc6b20ef77",
+      "active": false
+    },
+    {
+      "id": "EL-008439",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|aria-label:Filter by inclusion status",
+      "fingerprint": "b9f95e59c41e2e3ff28dd5784d85da0b975b351a6dc1ae7919fac0f899f5ce00",
+      "active": true
+    },
+    {
+      "id": "EL-008440",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "9f5c887d1670eaa9b052a3eeb88af9820e95117e8956ce8b1dc4883a28722ad0",
+      "active": true
+    },
+    {
+      "id": "EL-008441",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "f0b7a678392aea0137f90d222ddd27fe0fd1ebde193a57b1629e65c57e10f5c0",
+      "active": true
+    },
+    {
+      "id": "EL-008442",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Search|Search",
+      "fingerprint": "425c33f10f0354b532ed2c14b8a5be01eaf95b7ff97bd7cc20ab0a54772a4dc9",
+      "active": true
+    },
+    {
+      "id": "EL-008443",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|aria-label:Filter proxy sheet",
+      "fingerprint": "bee63e5138d6f2f5429e2aefb4d329fff0f87eb65117c7ca9e76e4b442686a10",
+      "active": true
+    },
+    {
+      "id": "EL-008444",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Reset filters",
+      "fingerprint": "68717675d3e0b5333875374d4228afbfe2a5ad2cfe89d5e9f57e85f1805c248b",
+      "active": true
+    },
+    {
+      "id": "EL-008445",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|RotateCcw|RotateCcw",
+      "fingerprint": "763d3e0b90180445cb81c38145256e558168de784d2e625dbfdb882ee5c14f6f",
+      "active": true
+    },
+    {
+      "id": "EL-008446",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|All sets ( ) All rarities ( ) All variants ( )",
+      "fingerprint": "d7e6d1def6f85f66efa3b321b78855711336dec3374a5d70a7b7136776ec28e4",
+      "active": true
+    },
+    {
+      "id": "EL-008447",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Filter proxy sheet by set",
+      "fingerprint": "99600fe9da7a4e618ff1c71447fe5523abec833d29ef3f653a08109f21f625d0",
+      "active": true
+    },
+    {
+      "id": "EL-008448",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All sets ( )",
+      "fingerprint": "eb51363bd4d2b3fa76f3bc04a64c7ce2d82b565877324cc6771fc8b18e01ef9b",
+      "active": true
+    },
+    {
+      "id": "EL-008449",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "5c69341d406cb000604edc3004e953d0449462e0d33ec6481ab42168fbdf6d14",
+      "active": true
+    },
+    {
+      "id": "EL-008450",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Filter proxy sheet by rarity",
+      "fingerprint": "ec08f0cb8f5c444783222f1a2463399b0f4345ac2feb49a9802f12d87bef9d0b",
+      "active": true
+    },
+    {
+      "id": "EL-008451",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All rarities ( )",
+      "fingerprint": "d9416f1c9bbc1b3a8632a01d63c8a232e9cf0395f695d891560ff9cfe2097408",
+      "active": true
+    },
+    {
+      "id": "EL-008452",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "a939937896322a5876120c55998b2bca5eddd1d4c248824282894e8e763fac30",
+      "active": true
+    },
+    {
+      "id": "EL-008453",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Filter proxy sheet by variant",
+      "fingerprint": "e40cc9f64f344b28d4a45786b057e3a1629fac15213d3470d8e4ff49db1f874f",
+      "active": true
+    },
+    {
+      "id": "EL-008454",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|All variants ( )",
+      "fingerprint": "dac5a5a965c20bbd9256e7d58dad3ea73474967f234a6498c5e565f237077635",
+      "active": true
+    },
+    {
+      "id": "EL-008455",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|option",
+      "fingerprint": "0da5d0cdddf3debfdfc3c3bf91de115977ea34615d9d8ce7f11e214f85354ffd",
+      "active": true
+    },
+    {
+      "id": "EL-008456",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|No cards in your proxy list match the current filters.",
+      "fingerprint": "12f9b2e47fa4b4771f1f3e86d10cd175a359ec847cb980e29403425362805440",
+      "active": true
+    },
+    {
+      "id": "EL-008457",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "9b2113ae561bfdda3767cb26d194ad84f7f74cf08e7f0a7c4ab2599c34e61280",
+      "active": true
+    },
+    {
+      "id": "EL-008458",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|article|×",
+      "fingerprint": "7f94ac4b0e1cf559c37d4b191046d705ac97cec440aa7c39510222c0d0dd95d3",
+      "active": true
+    },
+    {
+      "id": "EL-008459",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|LoadingImage|LoadingImage",
+      "fingerprint": "508e63a1df3476764f5d17f16f084fbdc66601444c4aba76dd46c23d7089cac0",
+      "active": false
+    },
+    {
+      "id": "EL-008460",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|×",
+      "fingerprint": "8cf7492bd50d878b37cbdfbee1603a1736b362fe13c0fb5a75e2bb9dac5ed6d7",
+      "active": true
+    },
+    {
+      "id": "EL-008461",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "baf950d67755ce9083514989c48aa7bc6d1fb82142768a737aab1f70fe2f0168",
+      "active": true
+    },
+    {
+      "id": "EL-008462",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|p|p",
+      "fingerprint": "e69328b1558e25e1d3bdacc62565f71d17aad78c59e60960e8c1b0abe5a3834f",
+      "active": true
+    },
+    {
+      "id": "EL-008463",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|Excluded",
+      "fingerprint": "8882aeb7838cf10226bc1c72a5e9a25eb893eac317eab9cc4ee980309f28d064",
+      "active": true
+    },
+    {
+      "id": "EL-008464",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|p|p",
+      "fingerprint": "5ede73fa834575394703d6db7f16948d113231357ed3ae07f46bdf80ea0e81ec",
+      "active": true
+    },
+    {
+      "id": "EL-008465",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|×",
+      "fingerprint": "88143fbfc2a228c5093b41038f82fef45c65c8e52694fbf8309d83ce3235d3b1",
+      "active": true
+    },
+    {
+      "id": "EL-008466",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|×",
+      "fingerprint": "39cd48673b5b862155cd59511b7cf7e566c1008488ca1ae0a1ab0098e11d2a6e",
+      "active": true
+    },
+    {
+      "id": "EL-008467",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "a53929bc19a899310c328c8483accb98f0d1fc6b631847e807e28d21a9d6dbe4",
+      "active": true
+    },
+    {
+      "id": "EL-008468",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Minus|Minus",
+      "fingerprint": "4253d0b2efb3c1ad4aa29bdb1d06cba16f947c0bed28cbbd4a96aeeb48ec192c",
+      "active": true
+    },
+    {
+      "id": "EL-008469",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|×",
+      "fingerprint": "391d16b4ffd1f7ef6be0ad2e8bbf7c0edbb9bf7f84f692f741b76e9df3a953bf",
+      "active": true
+    },
+    {
+      "id": "EL-008470",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "e277b308ed08404a8e98f8c8efdb2146872e9eec189226d6aeaa93bd6fee85d4",
+      "active": true
+    },
+    {
+      "id": "EL-008471",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Plus|Plus",
+      "fingerprint": "daede60d2496bf658a44200b841f676aead98b5f69468d9ec9711854e9e98ff3",
+      "active": true
+    },
+    {
+      "id": "EL-008472",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "a6580088123b58ee41a8a59e49f68d4ba662473fde5cab0270213a87baa0700f",
+      "active": true
+    },
+    {
+      "id": "EL-008473",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "530432b46bf3d0b909a0447ba3fee81e58e88e70043ec7639591ad409103da4b",
+      "active": true
+    },
+    {
+      "id": "EL-008474",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Eye|Eye",
+      "fingerprint": "168849f9d121b41cee4aac1905518cce38065317a7cc789d7b995fe79a663714",
+      "active": true
+    },
+    {
+      "id": "EL-008475",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Check|Check",
+      "fingerprint": "01bd2fb7312841a88d8edce89561682ac456ca460710e69f151972670ea4f494",
+      "active": true
+    },
+    {
+      "id": "EL-008476",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "762ca22dc3d14aca517ccf77ee04c0e77e7ae11c0fb1a235ab433ba6694bb474",
+      "active": true
+    },
+    {
+      "id": "EL-008477",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Trash2|Trash2",
+      "fingerprint": "0bf511050372c1bbc19589f416c7a9d57683db88194dccf121d9760530929269",
+      "active": true
+    },
+    {
+      "id": "EL-008478",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|section|aria-label:Proxy print settings and preview",
+      "fingerprint": "6309d1602cd3746448211b41561f5d1f35946eee8002352aeeb447c1c31f013b",
+      "active": true
+    },
+    {
+      "id": "EL-008479",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|h2|3. Print layout, preview &amp; download",
+      "fingerprint": "e42863f2f6f3bd6f013ee2681e87db6c8a28dccb2de83471d9d96e61e64ed3d2",
+      "active": true
+    },
+    {
+      "id": "EL-008480",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|PDF title / filename Image style Full card image Minimal placeholder Show PROXY label Appe",
+      "fingerprint": "523cd9befc67b5f0de1593c8605a892883053fa5b04e9734413a1b6f0cfbaa57",
+      "active": true
+    },
+    {
+      "id": "EL-008481",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|fieldset|PDF title / filename Image style Full card image Minimal placeholder Show PROXY label Appe",
+      "fingerprint": "9aa9fbc5edc5563fc9072b5656fd49ef96fbc9fad71a113b7ec076df5f08e4c5",
+      "active": true
+    },
+    {
+      "id": "EL-008482",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|PDF title / filename",
+      "fingerprint": "0ff2ea79d400b1e63e9e3ac06beca582b96ae753c86698dd7b26ce25c5866a81",
+      "active": true
+    },
+    {
+      "id": "EL-008483",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|input",
+      "fingerprint": "81683c3f0736e0a672f7540902839bd1110f5f0d0c34c6145b73306c3b4da868",
+      "active": true
+    },
+    {
+      "id": "EL-008484",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Image style Full card image Minimal placeholder",
+      "fingerprint": "a5db7bf8457ea172bfd2551c72ee4389b365af1ca2e36840fde2535d43c0cc49",
+      "active": true
+    },
+    {
+      "id": "EL-008485",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Image style Full card image Minimal placeholder",
+      "fingerprint": "b6544b88456be1e02aebab90495e17074a0b0aa3923c8bdb4d36ee745cc937bf",
+      "active": true
+    },
+    {
+      "id": "EL-008486",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|Full card image Minimal placeholder",
+      "fingerprint": "52195606e117fc0f6109b8576235cd665066186e8f37515d20d0b364ab4656cd",
+      "active": true
+    },
+    {
+      "id": "EL-008487",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Full card image",
+      "fingerprint": "3bbf5017989f57d1bd97d1c5466b32fd774c2808c5f1dc5c000c442c256f05ff",
+      "active": true
+    },
+    {
+      "id": "EL-008488",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Minimal placeholder",
+      "fingerprint": "a296a9a97b1f415555772ec42973541c073704e3321c4909bcbd3f8ab50cef02",
+      "active": true
+    },
+    {
+      "id": "EL-008489",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Full-art layout Edge-to-edge (clean) Classic (white footer)",
+      "fingerprint": "dbc31820719b142a4ccbb1791ad868acc9a6bad4f3391893767122d576cbafa9",
+      "active": true
+    },
+    {
+      "id": "EL-008490",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|Edge-to-edge (clean) Classic (white footer)",
+      "fingerprint": "ed9ecae016cbb345843436a484103f7a771e2745f9a80b8b3f858c9567988588",
+      "active": true
+    },
+    {
+      "id": "EL-008491",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Edge-to-edge (clean)",
+      "fingerprint": "f31dee42c9e86a5c34f8b8a8724fd37de3d12c5aa814c0b5a1ffa148058588c5",
+      "active": true
+    },
+    {
+      "id": "EL-008492",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Classic (white footer)",
+      "fingerprint": "515e67910801a8f25e45d4ec5d1ad344ced58cf8ad0543b176ec246feef1d0b7",
+      "active": true
+    },
+    {
+      "id": "EL-008493",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Show PROXY label",
+      "fingerprint": "1864a4f1776741d230d63c46e26ba8cc99639b2f1c5b0bc3c29263e5a24c46bc",
+      "active": true
+    },
+    {
+      "id": "EL-008494",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Show overlay badge",
+      "fingerprint": "bf5955fa5c05b2f7647f444b463faae97743c6b371ad6d3459b2473d8f047fee",
+      "active": true
+    },
+    {
+      "id": "EL-008495",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "fa1baebf777dd677eccc2b183ef0d5d41277fd4a69aa0631cb286ca3ba58751b",
+      "active": true
+    },
+    {
+      "id": "EL-008496",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Show overlay badge",
+      "fingerprint": "4f9f006c4430620f2e226bf31aad33bd13a0820bcee7ba2ea15283a81ffc3ab5",
+      "active": true
+    },
+    {
+      "id": "EL-008497",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Show PROXY label",
+      "fingerprint": "6faae6ecf850b9127bc937809590b2d52531f79eacf88b09415923ce6649237b",
+      "active": true
+    },
+    {
+      "id": "EL-008498",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "d6d7ddf580dae01087949d5a7ef27684280b89eb1b0358e3cf2167af00e7d3c0",
+      "active": true
+    },
+    {
+      "id": "EL-008499",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Show PROXY label",
+      "fingerprint": "865f182e566a9a678fe596a8d40d309f58cfba9ca3e1c602ce5f92fd14c810c0",
+      "active": true
+    },
+    {
+      "id": "EL-008500",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale &amp; faded ",
+      "fingerprint": "109c6b18f4f8af645feb7a2725786c8917d0d5c0d462a35697b1ddec75235589",
+      "active": true
+    },
+    {
+      "id": "EL-008501",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale &amp; faded",
+      "fingerprint": "af82459effa2b53a4e0ba69f787e5a939df67dd7c6334d9cbfdbeb1e3350bc01",
+      "active": true
+    },
+    {
+      "id": "EL-008502",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|Full color Faded (60%) Grayscale (ink saver) Grayscale &amp; faded",
+      "fingerprint": "88b51fa3cf504408e4553b8a54ae1bc530a7f5fab46945c354d0d9a5e232b9a1",
+      "active": true
+    },
+    {
+      "id": "EL-008503",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Full color",
+      "fingerprint": "e0d299659827c676edebc7158c57803db2d466be1ba8e0cd7ec757812c62fbbd",
+      "active": true
+    },
+    {
+      "id": "EL-008504",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Faded (60%)",
+      "fingerprint": "98d63a60707bb1463ba10015807e85446362d3712edb1785b98e6aaf2f717451",
+      "active": true
+    },
+    {
+      "id": "EL-008505",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Grayscale (ink saver)",
+      "fingerprint": "89ec5b3a9a1b5b93c4b33ca22af25d820de6430e9e30bf71a7d5c54d52f467b7",
+      "active": true
+    },
+    {
+      "id": "EL-008506",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Grayscale &amp; faded",
+      "fingerprint": "b2cc01f21c28b97d67e8ce97833ea02f283e08dbf776538de51366a7c76b4cda",
+      "active": true
+    },
+    {
+      "id": "EL-008507",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Cut guides Dashed border Corner crop marks",
+      "fingerprint": "0441868cf8f2af9786958bd58fc5df966f0eb594d5e2142d87081eddb62b7a33",
+      "active": true
+    },
+    {
+      "id": "EL-008508",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|Dashed border Corner crop marks",
+      "fingerprint": "85032ad058523976375ddb92bd60eec876e5924afbd12323ad64a472f243d148",
+      "active": true
+    },
+    {
+      "id": "EL-008509",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Dashed border",
+      "fingerprint": "c576f7d3d938ee2b19a6701865e30753185bb0948691e293a3fadb3704e99245",
+      "active": true
+    },
+    {
+      "id": "EL-008510",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|Corner crop marks",
+      "fingerprint": "cc0b4cf4ff7b59d69e1877d891b19963623ed1051e80182a32445c49815396d1",
+      "active": true
+    },
+    {
+      "id": "EL-008511",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Add spacing between cards Include double-sided card backs",
+      "fingerprint": "983dcc64dc6a386462295ea2da0c0a68d5d140ac12e93dc6f711bcaa88e3f227",
+      "active": true
+    },
+    {
+      "id": "EL-008512",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Add spacing between cards",
+      "fingerprint": "2e7dfff2074846536b920dd15f42b2fba5cefb8ea8e131fc30f9e51cdf3393e4",
+      "active": true
+    },
+    {
+      "id": "EL-008513",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "d2af44b8e9eb69c56bd85662fa8dce9a5ccbf673149f620b9542ca9572eda628",
+      "active": true
+    },
+    {
+      "id": "EL-008514",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Add spacing between cards",
+      "fingerprint": "feee876bec70083dde0cf9f72780e712537cc24f387dea9a8c59cff332d4dc5a",
+      "active": true
+    },
+    {
+      "id": "EL-008515",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Include double-sided card backs",
+      "fingerprint": "fd662ebe270e215c35a68715a73d674dd4ec380ee572f97c5b1a4be0b6aa623b",
+      "active": true
+    },
+    {
+      "id": "EL-008516",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "6057b56c62c63707954466c8c9cb34f55a921126d1078f182abb950290ea2b7e",
+      "active": true
+    },
+    {
+      "id": "EL-008517",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Include double-sided card backs",
+      "fingerprint": "cd2ddc65ea234bd3533ce437873dba38e57cb2e7251b3ffb65f5b1b1da4bd257",
+      "active": true
+    },
+    {
+      "id": "EL-008518",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
+      "fingerprint": "6c9f2145a0a684d113eb7b4bf0f9b9b55b2ee668acf43419371386af0fb3af11",
+      "active": true
+    },
+    {
+      "id": "EL-008519",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Paper A4 US Letter",
+      "fingerprint": "bd1a483bd649abe00515bd2358f99a021d454b4693d396e70df9047f8c1183c9",
+      "active": true
+    },
+    {
+      "id": "EL-008520",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|A4 US Letter",
+      "fingerprint": "aa37cc05d61dd5dd7a4ef8b72043f49bee1cf3c4f4793a2e3d8b0c3dab81f8aa",
+      "active": true
+    },
+    {
+      "id": "EL-008521",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|A4",
+      "fingerprint": "97e8326a26cc4483a58ac0244fa0d952e02b3446a46f248ffdaaefae38921cc8",
+      "active": true
+    },
+    {
+      "id": "EL-008522",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|US Letter",
+      "fingerprint": "f4703b82db4d6fc2a43eaf84a8dd9823655ea332515c0231dd98b0e9995fc28a",
+      "active": true
+    },
+    {
+      "id": "EL-008523",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Card size 65 × 90 mm 63 × 88 mm",
+      "fingerprint": "634aada94db211be6dcf4447d678c94affbab9f6f5d45a842865cfa59cb69f2c",
+      "active": true
+    },
+    {
+      "id": "EL-008524",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|65 × 90 mm 63 × 88 mm",
+      "fingerprint": "d6ae8a26832f01dfb0164c42f4129238c47062468eb2e4795cb085ac4868eda6",
+      "active": true
+    },
+    {
+      "id": "EL-008525",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|65 × 90 mm",
+      "fingerprint": "6e2ef102929c5b43d9a2e80537a160813bb46d62e6c47ad3fd682973dd9cceb9",
+      "active": true
+    },
+    {
+      "id": "EL-008526",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|option|63 × 88 mm",
+      "fingerprint": "d1ab0b1106f9584f7585d078c2a24f2af0c2d25ab15b30ae2c5f95ef183ac998",
+      "active": true
+    },
+    {
+      "id": "EL-008527",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "d6c28c34a544117324e5e2543b8aea93f3ab09495ed63c103b64e10e4744d6c3",
+      "active": true
+    },
+    {
+      "id": "EL-008528",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Add or include at least one card to preview your printable proxy layout.",
+      "fingerprint": "0d1d0644be708d68a4df0175f38650b25ed8dadb3446fae38a15e6247b5f3c3a",
+      "active": true
+    },
+    {
+      "id": "EL-008529",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|A PDF can contain up to proxies. Exclude some cards or reduce copy counts to continue.",
+      "fingerprint": "e2bfaef3979c75a9e83fa18c8cbe2960e3b8fd315ea225ad10c0855e3a9b79c2",
+      "active": true
+    },
+    {
+      "id": "EL-008530",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ProxyPreviewGallery|ProxyPreviewGallery",
+      "fingerprint": "8490bfe33c7886e1a3784153666a025c42e2b2fb8b90593154226afe97654899",
+      "active": true
+    },
+    {
+      "id": "EL-008531",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|· · per page Print the PDF at 100% / actual size with page scaling disabled. Generating pr",
+      "fingerprint": "ef30fdb66066ca63bae7dd0a93bfdcad19e457eaa2d9d21c4517cdd34e5be7a5",
+      "active": true
+    },
+    {
+      "id": "EL-008532",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|· · per page",
+      "fingerprint": "daad06c6477960a9c152bb2034c48e3cae20fd8ba15edb209e6b9066251226cf",
+      "active": true
+    },
+    {
+      "id": "EL-008533",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Print the PDF at 100% / actual size with page scaling disabled. Generating proxies never m",
+      "fingerprint": "2ad54819e862923d5b7321c1c5ca516d48cec1a393ca13577e598ba0a4b31c6a",
+      "active": true
+    },
+    {
+      "id": "EL-008534",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Preparing /",
+      "fingerprint": "189265dfa86340704d942659c28f91954450741ad5ca4cfa039c2152c9f7bd80",
+      "active": true
+    },
+    {
+      "id": "EL-008535",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|progress|aria-label:Proxy generation progress",
+      "fingerprint": "cd796988fe8ec1339d9daee0b577179f0abc41a16062aeeb42e4c8449d2ad66e",
+      "active": true
+    },
+    {
+      "id": "EL-008536",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Preparing /",
+      "fingerprint": "aa143e06f647cca62a0aedae67bce70fb7ede84ec5a5a0cf6d41f1c392f177e7",
+      "active": true
+    },
+    {
+      "id": "EL-008537",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|p",
+      "fingerprint": "3d52781a2ebb925354722eea0d13a7290099bcef2abb4592ce3ede5c462666f0",
+      "active": true
+    },
+    {
+      "id": "EL-008538",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Downloaded .",
+      "fingerprint": "4535505221d14696c3d94b20bd45db23aa8e59bf0261d41d84006e6679a19d31",
+      "active": true
+    },
+    {
+      "id": "EL-008539",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Downloaded .",
+      "fingerprint": "2bd7266799822e8cf35749f9b096241d0bb0cfe04088f53a7304457e3d4e7105",
+      "active": true
+    },
+    {
+      "id": "EL-008540",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|the minimal template because the card image was unavailable.",
+      "fingerprint": "e9db88f088add388c095f11ed63a2c3a86b54219f4908dd719baca8d577e6ec4",
+      "active": true
+    },
+    {
+      "id": "EL-008541",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|div",
+      "fingerprint": "28a39d4dc00b45842bfad1e6478f918d1cc76d414b2b21f01bc22afa9bbfa026",
+      "active": true
+    },
+    {
+      "id": "EL-008542",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Cancel",
+      "fingerprint": "862c50feb7295ecc91d81478627a6805cf848ef54b568e57ea78a97feb500e44",
+      "active": true
+    },
+    {
+      "id": "EL-008543",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "aa71a7a7ad55c3b7b01ec68911c484247f8f3f961e76ea59208565b8690d812e",
+      "active": true
+    },
+    {
+      "id": "EL-008544",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|PokeBallLoader|PokeBallLoader",
+      "fingerprint": "af7aa3655b085b5b6193c5867328ce41d54487b0f136829937dd0f72492caf68",
+      "active": true
+    },
+    {
+      "id": "EL-008545",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Download|Download",
+      "fingerprint": "cb5851df3c1b14f83dab221c65f5c21764b659c5f2e936b18f7b1671e0ae43db",
+      "active": true
+    },
+    {
+      "id": "EL-008546",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ImageZoomOverlay|ImageZoomOverlay",
+      "fingerprint": "ad4fe36d917f4b7f61b14ad45668c0c9d200c1b7d5c9cc1044e6ae72e52df877",
+      "active": true
+    },
+    {
+      "id": "EL-008547",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|button|button",
+      "fingerprint": "2b95802a19b479eec7232888cfe3a6c125b1f8e36fd51690ef38e6e27476fe60",
+      "active": true
+    },
+    {
+      "id": "EL-008548",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|LoadingImage|LoadingImage",
+      "fingerprint": "100fec3d6e5c195ff9df2d211cd347febe46b0ba632dcb0a905d62e889061ded",
+      "active": true
+    },
+    {
+      "id": "EL-008549",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|div|div",
+      "fingerprint": "d745dca2bcf649d90058b5425771889a137cd325bbd3e55811621e1eb59f678e",
+      "active": true
+    },
+    {
+      "id": "EL-008550",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|img|img",
+      "fingerprint": "05ae7327128ecba6c0632bc16a71732a962542f61fb7aa824f27cf280db315cd",
+      "active": true
+    },
+    {
+      "id": "EL-008551",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|p|p",
+      "fingerprint": "424f79af5762f2f122204fa755201a93ff0cd99d21061c675becddc04be3b988",
+      "active": true
+    },
+    {
+      "id": "EL-008552",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyCardThumb|p|p",
+      "fingerprint": "ec9c19fdf671ffb55e639a1bc0afebaeeb43b3cbb52ad93763ec810dc976ea77",
+      "active": true
+    },
+    {
+      "id": "EL-008553",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language Official set",
+      "fingerprint": "ff418c0eb2a58d16ac4a4ffb9adaf0010a0ada0f0701769358e3a03ee953a9ef",
+      "active": true
+    },
+    {
+      "id": "EL-008554",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language Official set",
+      "fingerprint": "fe5deeccfbca4e510dcd44f8054302c8bbd7393d5351113e80cb85767cf9ff0a",
+      "active": true
+    },
+    {
+      "id": "EL-008555",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|id:proxy-set-lang",
+      "fingerprint": "1a142d8adff64f569abe6a9d235aa44d95244ec19e3be2d2b99507df8cd85d33",
+      "active": true
+    },
+    {
+      "id": "EL-008556",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Official set",
+      "fingerprint": "b84199af5c6f47deadbb47c7863f04338993c6526662c331af95b835dcad5d82",
+      "active": true
+    },
+    {
+      "id": "EL-008557",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Official set",
+      "fingerprint": "4c91025b9ac9fbd9073c9f5d77c369b63ae00cd7768c8c366817d88495651c07",
+      "active": true
+    },
+    {
+      "id": "EL-008558",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language All languages Card name or number",
+      "fingerprint": "36a64840c21da1785e4deda99afc61600b48525a229bff05b4063d6b96556dfa",
+      "active": true
+    },
+    {
+      "id": "EL-008559",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language All languages Card name or number",
+      "fingerprint": "9650a0c39b90dad296033dbde31c1080039498784568b2abda7579bb2e188475",
+      "active": true
+    },
+    {
+      "id": "EL-008560",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Language All languages",
+      "fingerprint": "4c2f386e97668d28cd6dd36fd85b5035cb8835089e2c444abe00a79d8fa03310",
+      "active": true
+    },
+    {
+      "id": "EL-008561",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Language",
+      "fingerprint": "2ef748a9139899a5878afa64f13769482145333e413468c2965612aa1f3b17c6",
+      "active": true
+    },
+    {
+      "id": "EL-008562",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|id:proxy-search-lang",
+      "fingerprint": "f90d9c1e9790e26e4376a63c736eba67a6c66d1ac95f6ddd0f39ea7d3d91e325",
+      "active": true
+    },
+    {
+      "id": "EL-008563",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Card name or number",
+      "fingerprint": "b6f6873c7ce6756d5bf32f776158f8ec15f5a022035869490e6f023fd4a45f0f",
+      "active": true
+    },
+    {
+      "id": "EL-008564",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Card name or number",
+      "fingerprint": "d3e979985dc879e18a058cbf82d02e8c875cb100b452188f1d7c5326d1968752",
+      "active": true
+    },
+    {
+      "id": "EL-008565",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|id:proxy-search-query",
+      "fingerprint": "e0c269299555836c277a6d05136a6304dcfbd507261d81ceaa030cc9a7202672",
+      "active": true
+    },
+    {
+      "id": "EL-008566",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|ProxyCardThumb|ProxyCardThumb",
+      "fingerprint": "7329e7892d5e505a1d412a9e86158da974022f52209897f2b66d9c1d57103320",
+      "active": true
+    },
+    {
+      "id": "EL-008567",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|span",
+      "fingerprint": "6390bcd5262d2ca831b696d0c04362d964c536a9852675d57a00dcc62d7aa47d",
+      "active": true
+    },
+    {
+      "id": "EL-008568",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|ProxyCardThumb|ProxyCardThumb",
+      "fingerprint": "dc83dabfa76425541af49dd379901538b4279380fb1f874f459644caaeb0b7d2",
+      "active": true
+    },
+    {
+      "id": "EL-008569",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ul|Standard line format: Quantity Card Name SET Number — e.g. 4 Charmander OBF 026 , 2x Ultra",
+      "fingerprint": "9179c6217eabf6a683b221a9a291fa01070295461126ff7aeffd12aefc7317ce",
+      "active": true
+    },
+    {
+      "id": "EL-008570",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|li|Standard line format: Quantity Card Name SET Number — e.g. 4 Charmander OBF 026 , 2x Ultra",
+      "fingerprint": "0de99586eca03b8503f92fcfd8b24dc015205fbc30102daa95785a6fa7853103",
+      "active": true
+    },
+    {
+      "id": "EL-008571",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|4 Charmander OBF 026",
+      "fingerprint": "14a9e7798f78854e0dd48e3a25af33b473dbfc06cd2fe9aa379beea81c017141",
+      "active": true
+    },
+    {
+      "id": "EL-008572",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Type a Pokémon, Trainer, set name, or card number above to find cards and add them to your",
+      "fingerprint": "fcda87706f2cc0137edabf4e41b0f82c72eff5c55cdebbafb27731137e409bf4",
+      "active": false
+    },
+    {
+      "id": "EL-008573",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Include all variants per card",
+      "fingerprint": "f8b4d54eac1d49bd7096ac299946d2635093afdb9b8220fe4ddd0cd928de8593",
+      "active": true
+    },
+    {
+      "id": "EL-008574",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Include all variants per card",
+      "fingerprint": "963ff5526bd7bb408ffb6899733cdb4dc2d45a93c00712d8de62fe508ff2bdd8",
+      "active": true
+    },
+    {
+      "id": "EL-008575",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Include all variants per card",
+      "fingerprint": "5b5ee067206f7bd6e888a7e3b7d5da635f4dc246acbd52d13b59121cec1347b7",
+      "active": true
+    },
+    {
+      "id": "EL-008576",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|span",
+      "fingerprint": "0c3a6c0ed7f1c25fa8b2e1851edbeaa677ed686aab2c79a2a6437ee515c21751",
+      "active": true
+    },
+    {
+      "id": "EL-008577",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Include all variants per card",
+      "fingerprint": "92c1f21435d313ddbf63c911f376d9d83963c8008204f86028b789a009a73a9c",
+      "active": true
+    },
+    {
+      "id": "EL-008578",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Checkbox|Checkbox",
+      "fingerprint": "9df8f911800454b02bdd321f6b37867324dfd3e81f36544d9f4e509d3c2203b1",
+      "active": true
+    },
+    {
+      "id": "EL-008579",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Include all variants per card",
+      "fingerprint": "5f84d098e02898022a8c2f86ca376f990c5d4421d4d4b57b0efd709a1dab1b9a",
+      "active": true
+    },
+    {
+      "id": "EL-008580",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "bc5299f9feb3bd8b16a82d929318097dfba42282a298faa573b1390c31726f25",
+      "active": true
+    },
+    {
+      "id": "EL-008581",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "df358be31d2e08da977ce3da5a41c081e2723d812502e1fc3a1bfda056c16801",
+      "active": true
+    },
+    {
+      "id": "EL-008582",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "e37e9bbf50af9558d091443615fada53a86da87ae19fc4be36137e888e14258d",
+      "active": true
+    },
+    {
+      "id": "EL-008583",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Plus|Plus",
+      "fingerprint": "c9d2b6a44444cc89ffc642de2c6abe794fc1f370ef6509c76b3bded4b78ba2fe",
+      "active": true
+    },
+    {
+      "id": "EL-008584",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|button",
+      "fingerprint": "4cde2e191db6f5edf7cd3e3a558f138f4b31b298a66c1f6195a3e3d022822c59",
+      "active": true
+    },
+    {
+      "id": "EL-008585",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Show all ( )",
+      "fingerprint": "36f7a4d9dbde3152ec173abccddcd5f9906f009a117b272ecbc51cc546bb5b69",
+      "active": true
+    },
+    {
+      "id": "EL-008586",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Plus|Plus",
+      "fingerprint": "05faf84aaf650cd3c9cdd545cab0ff8bdfa18e53c1d1e2b0df5050ab2875438e",
+      "active": true
+    },
+    {
+      "id": "EL-008587",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|Type a Pokémon, Trainer, or card number above to find cards and add them to your proxy she",
+      "fingerprint": "a4b33ea998bc1951657976b1c5a556fbf2c6e6f33b577e693d20beb59f65dde4",
+      "active": true
+    },
+    {
+      "id": "EL-008588",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|code|2 Charmander OBF 026 [Reverse Holo]",
+      "fingerprint": "636c8873a31fdfc2f46abacd721474331c66c3b1055cb6d3333d06e7db2f9d24",
+      "active": true
+    },
+    {
+      "id": "EL-008589",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Export decklist Exclude shown ( ) Include shown Reset to 1× Clear all",
+      "fingerprint": "6261d262ea5ac1df5119c979c41bda7cb7d99e1e88585d443d4548f909571578",
+      "active": true
+    },
+    {
+      "id": "EL-008590",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Export decklist",
+      "fingerprint": "c622dda5af255c350eefb78330c68a29eb0960767c476cac2d1d698a879dbb1e",
+      "active": true
+    },
+    {
+      "id": "EL-008591",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ClipboardList|ClipboardList",
+      "fingerprint": "2d13a6391ba881b49ba0361d7f0deef78eae74831172bd7b7a21cec6a843a2ab",
+      "active": true
+    },
+    {
+      "id": "EL-008592",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Modal|Modal",
+      "fingerprint": "740d9ee5aeeac405d0e5f88b6c10b9a935ab9486375bb0ad6da783cbf59759fe",
+      "active": true
+    },
+    {
+      "id": "EL-008593",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|Save or share your proxy card list as text. You can paste it back into the Paste Decklist ",
+      "fingerprint": "a26c925913e2040cc49931eed3ea4c7529d3dbcac08c581cde833a84a48cb26e",
+      "active": true
+    },
+    {
+      "id": "EL-008594",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|p|Save or share your proxy card list as text. You can paste it back into the Paste Decklist ",
+      "fingerprint": "677f894d548ccd710de666852bc08ca2f3d473509b9e89847c7de4bd1860393d",
+      "active": true
+    },
+    {
+      "id": "EL-008595",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|strong|Paste Decklist",
+      "fingerprint": "9f94ca05a5b8b07f606fd4fb5a605168a8e3dbac8db92a79b2881c49ee6d79ee",
+      "active": true
+    },
+    {
+      "id": "EL-008596",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|Include variant tags (e.g. [Reverse Holo] ) — restores exact card finishes when re-pasted ",
+      "fingerprint": "bc5e2b5db5a320d78f22cb0f3c91e564c3eb05106799c0c4835e467ef0957677",
+      "active": true
+    },
+    {
+      "id": "EL-008597",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|label|Include variant tags (e.g. [Reverse Holo] ) — restores exact card finishes when re-pasted ",
+      "fingerprint": "bfaebb2123b00e2264f6f6f5019711388c34ff436b223a8bf34fb55e5381a781",
+      "active": true
+    },
+    {
+      "id": "EL-008598",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "ae493a1634924fb3c00cf282206f22f22126b92c464b61bf7474b469080286cf",
+      "active": true
+    },
+    {
+      "id": "EL-008599",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|Include variant tags (e.g. [Reverse Holo] ) — restores exact card finishes when re-pasted ",
+      "fingerprint": "4d87934d948b941b655df2e852a106360a980317d86ad80ac2186ceb4117e8ad",
+      "active": true
+    },
+    {
+      "id": "EL-008600",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|strong|Include variant tags",
+      "fingerprint": "28b0c2ea566b032ee4641c5e1a8827bc7914fa737b996122261740d0abe99846",
+      "active": true
+    },
+    {
+      "id": "EL-008601",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|code|[Reverse Holo]",
+      "fingerprint": "3dff314f1c0b540011b5cc11e227d617ffde83b5792efd831541607e328d5038",
+      "active": true
+    },
+    {
+      "id": "EL-008602",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|label|Include excluded as # comments (skipped automatically when re-pasted)",
+      "fingerprint": "7e1ab14f3fa56d7a3d66620935238305cf9da1115fddb9101df85122682ecb6d",
+      "active": true
+    },
+    {
+      "id": "EL-008603",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "78641dec6718c7d4a4df00c6b37bdad3c49133387c092a16404022837838678e",
+      "active": true
+    },
+    {
+      "id": "EL-008604",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|Include excluded as # comments (skipped automatically when re-pasted)",
+      "fingerprint": "c681a6b620895367a91d488ff45e0daa6cd20ab11546b5c2dbf483488cd94a26",
+      "active": true
+    },
+    {
+      "id": "EL-008605",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|code|#",
+      "fingerprint": "2e0f980adf6e1ad7714bc37050074cdb4e695f76448bd2a181237b755d5d4f3a",
+      "active": true
+    },
+    {
+      "id": "EL-008606",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|textarea|aria-label:Exported proxy decklist",
+      "fingerprint": "9403908415e9c954d0cb5a599aa3fdb4511b694a9b472c5cb8f9c4c1e0bc26be",
+      "active": true
+    },
+    {
+      "id": "EL-008607",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|included ( total ) Download .txt",
+      "fingerprint": "f64fbe1c35dc7f7a5179cfb95026e1b8b0da4568f7b3d829acd652484ffe4e81",
+      "active": true
+    },
+    {
+      "id": "EL-008608",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|included ( total )",
+      "fingerprint": "8a67f0ed46f889ff1ccf47efd835bed96e78f48bd6da4e8aa5f7d10354498560",
+      "active": true
+    },
+    {
+      "id": "EL-008609",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|Download .txt",
+      "fingerprint": "63a1ac80d80f74027005e70a23531d7dc9a7bf5483e74f78a4e82329223f63d8",
+      "active": true
+    },
+    {
+      "id": "EL-008610",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
+      "fingerprint": "0b66677d3ffa024c23142536a5fd36ed1df4300f49cc099ccd3d71be87f662ab",
+      "active": true
+    },
+    {
+      "id": "EL-008611",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Check|Check",
+      "fingerprint": "2a9d00f4f74f1d2eb0841d4d3d5f339f3db9be8903fa94512d149142a4ea83ac",
+      "active": true
+    },
+    {
+      "id": "EL-008612",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Copy|Copy",
+      "fingerprint": "e0ddc5957d434692095dd0adf4692d50b95fac2fb6abeb2998c265ba3e9edf20",
+      "active": true
+    },
+    {
+      "id": "EL-008613",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|button|Download .txt",
+      "fingerprint": "3e15d027c20b57f4628749e1603833a7c2ae4a603849b887eb7e48b8251a6ce7",
+      "active": true
+    },
+    {
+      "id": "EL-008614",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|Download|Download",
+      "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
+      "active": true
+    },
+    {
+      "id": "EL-008615",
+      "identity": "components/checklists/ProxyGenerator.jsx|module|span|· empty on last page",
+      "fingerprint": "0ed471604c53525ae43d769835fcd87e5cf49198af8a82f699e989791628b91e",
+      "active": true
+    },
+    {
+      "id": "EL-008616",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|no artwork scan and will print using the minimal text template.",
+      "fingerprint": "92c8e9493d68e90d88659d7211e13d18053f416a180b44e43524d6c1c6d2941c",
+      "active": true
+    },
+    {
+      "id": "EL-008617",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|AlertTriangle|AlertTriangle",
+      "fingerprint": "69a9158a7576b13daaab5b0a43bd9df17329bd8ec77976d6f33930db8415f6be",
+      "active": true
+    },
+    {
+      "id": "EL-008618",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|no artwork scan and will print using the minimal text template.",
+      "fingerprint": "b6a37c5bb4dae2bd9dc731f30ca68d21dcbf0d168cb2acf5e7a778aceb8ac552",
+      "active": true
+    },
+    {
+      "id": "EL-008619",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Upload .txt Load sample decklist Standard line format: Q",
+      "fingerprint": "dd70e22b96463dca76a61622cdab348a02742c1598dd4bd106114f42a150a7c8",
+      "active": true
+    },
+    {
+      "id": "EL-008620",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Upload .txt Load sample decklist Standard line format: Q",
+      "fingerprint": "ef1b025adee1a2c979f61fd4d5970ba0dbba2b62ef8d2689bf67235e8340272d",
+      "active": true
+    },
+    {
+      "id": "EL-008621",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|How to format or paste a decklist Upload .txt Load sample decklist",
+      "fingerprint": "2aa707840ff5db46f670c4621caa49627fd574f265c78dbf573d2e7ad82a31e5",
+      "active": true
+    },
+    {
+      "id": "EL-008622",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Upload .txt Load sample decklist",
+      "fingerprint": "b09966e341b1a451557920078d5c4488b78f73dcf2b74488ea00b1b6b02f0259",
+      "active": true
+    },
+    {
+      "id": "EL-008623",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|input|aria-label:Upload decklist .txt file",
+      "fingerprint": "0a0741947112aee3fd0717402976025b97e797938a56287fcaeecb905e15240f",
+      "active": true
+    },
+    {
+      "id": "EL-008624",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|button|Upload .txt",
+      "fingerprint": "40721ed23648e2a83fb1ea91ca5b628fa7e2bc7a85b47aa725983197e6f7432c",
+      "active": true
+    },
+    {
+      "id": "EL-008625",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|Upload|Upload",
+      "fingerprint": "42f05b1ce0b4eb69b45def86e823c8b092a65ecd0256c80e6e5bdd15174e242e",
+      "active": true
+    },
+    {
+      "id": "EL-008626",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Sort proxy sheet and print order",
+      "fingerprint": "7e89ead4507197cfb1c22217021d5258a4d8a59d0080332e06d44a9c0a0486f6",
+      "active": true
+    },
+    {
+      "id": "EL-008627",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|div|Sort proxy sheet and print order",
+      "fingerprint": "e813bce84acae219e9d3956da24c9e7b26251ad7431d90dd2c6b62a16d3ee2e4",
+      "active": true
+    },
+    {
+      "id": "EL-008628",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|label|Sort proxy sheet and print order",
+      "fingerprint": "9bf6869ab034b2daaa213779d560f8c51ebf827380352d7dc6fab50d15f50a52",
+      "active": true
+    },
+    {
+      "id": "EL-008629",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|ArrowUpDown|ArrowUpDown",
+      "fingerprint": "d95b2c7a03b21f492a0b5344513ca662ef763ff80b2877fe45ae17b6ca358d35",
+      "active": true
+    },
+    {
+      "id": "EL-008630",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|Sort proxy sheet and print order",
+      "fingerprint": "cd8513aefc6c03f37e03904f4bf4ce46103b78e1932ab4f161521a979c996fdb",
+      "active": true
+    },
+    {
+      "id": "EL-008631",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|select|aria-label:Sort proxy sheet and print order",
+      "fingerprint": "a3118c3bc90ef6800daa99d624b50d8515fdf2538c02ee17af8b1f671eaed92d",
+      "active": true
+    },
+    {
+      "id": "EL-008632",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|option|Sort:",
+      "fingerprint": "cb485a41c56a7d14c5d307d40935a5e3be57a688dd3f743d292bca5747a161df",
+      "active": true
+    },
+    {
+      "id": "EL-008633",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|div|div",
+      "fingerprint": "8c71dbdbb1462ee3ccc56c2dc38c9a9d7b9e54e6e330419b03ad99f9a541ad65",
+      "active": true
+    },
+    {
+      "id": "EL-008634",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|span|No scan",
+      "fingerprint": "26de9e057eb2e8a596cfcef09c43c23ccdeb38c45f5f45f771932bb26ee551e2",
+      "active": true
+    },
+    {
+      "id": "EL-008635",
+      "identity": "pages/ProxyGeneratorPage.jsx|module|AlertTriangle|AlertTriangle",
+      "fingerprint": "6d87a3c886f30f7f5567e135e5a8bf4c6f27d17af7c9103a55b0af4f387c00fd",
+      "active": true
+    },
+    {
+      "id": "EL-008636",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|· empty on last page",
+      "fingerprint": "d9cc8a6377a29341429866af28352e360f1f77af178d4a20218a9ae4e09284d2",
+      "active": true
+    },
+    {
+      "id": "EL-008637",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|p|included no artwork scan ( ) and will print using the minimal text template.",
+      "fingerprint": "e2ca752df0f6cb33ac3ce516d6783e9bc93675978d813d7a69326ba5bb46ee37",
+      "active": true
+    },
+    {
+      "id": "EL-008638",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|AlertTriangle|AlertTriangle",
+      "fingerprint": "69a9158a7576b13daaab5b0a43bd9df17329bd8ec77976d6f33930db8415f6be",
+      "active": true
+    },
+    {
+      "id": "EL-008639",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPage|span|included no artwork scan ( ) and will print using the minimal text template.",
+      "fingerprint": "6782385bb43da4ff20a0f3c2872276e55cfd1537d8a74d6e6a756e4d7a9b7ed9",
       "active": true
     }
   ]

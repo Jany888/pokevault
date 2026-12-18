@@ -309,6 +309,26 @@ export async function requestDemo(name, args = []) {
       page: 1,
       page_size: 48,
     })
+    case 'searchProxyCards': return copy({
+      cards: demoCards.map(card => ({
+        ...card,
+        variants: [
+          { key: 'normal', name: 'Normal' },
+          { key: 'reverse', name: 'Reverse Holo' },
+        ],
+      })),
+      total: demoCards.length,
+      page: 1,
+      page_size: 48,
+    })
+    case 'resolveProxyDecklist': return copy({
+      matched: [
+        { card_id: demoCards[0].id, variant_key: 'normal', variant: 'Normal', copies: 4, match_method: 'set_number', card: { ...demoCards[0], rarity: 'Rare' } },
+      ],
+      unmatched: [],
+      total_lines: 1,
+      total_copies: 4,
+    })
     case 'searchAllShopOffers': return copy({
       offers: [
         { id: 101, shop_id: 1, shop: { id: 1, name: 'SpaceCardsKE', icon: 'store', url: 'https://www.cardmarket.com/en/Pokemon/Users/SpaceCardsKE/Offers', seller_username: 'SpaceCardsKE' }, category: 'singles', category_label: 'Singles', product_name: 'Pikachu (DEMO 001)', set_name: 'Demo collection', card_number: '1', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pikachu', language: 'en', condition: 'NM', is_reverse_holo: false, is_foil: true, is_first_edition: false, price: 11.5, currency: 'EUR', quantity: 2, card_id: demoCards[0].id, variant_key: 'holo', match_confidence: 'exact_product', is_active: true, is_new: true, ownership: role === 'admin' ? { owned_quantity: 0, needed_quantity: 1, wishlisted: false, status: 'needed' } : null, card: { ...demoCards[0], rarity: 'Rare' } },

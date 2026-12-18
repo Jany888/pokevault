@@ -655,3 +655,5 @@ export const refreshShop = shopId => api.post(`/shops/${encodeURIComponent(shopI
 export const checkNewShopOffers = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/check-new`).then(r => r.data)
 export const refreshAllShops = () => api.post('/shops/refresh-all').then(r => r.data)
 export const rematchShop = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/rematch`).then(r => r.data)
+export const resolveProxyDecklist = (text, language = 'en') => api.post('/proxies/resolve-decklist', { text, language }).then(r => r.data)
+export const searchProxyCards = (params, options = {}) => api.get('/proxies/search', { params, signal: options.signal }).then(r => r.data)

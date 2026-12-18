@@ -1,5 +1,5 @@
 import { matchesChecklistStatus } from './checklistFilters'
-import { resolveChecklistImageUrl } from './imageUrl'
+import { hasCatalogueImage, resolveChecklistImageUrl } from './imageUrl'
 
 export const MAX_PROXY_CARDS = 2000
 export const PROXY_PLACEHOLDER_URL = '/proxy-placeholder.png'
@@ -117,4 +117,38 @@ export function proxyFilename(name) {
   const safe = String(name || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9_-]+/gi, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'cards'
   return `${safe}-proxies.pdf`
+}
+
+export function proxyEmptyLastPageSlots(count, perPage) {
+  const safeCount = Number(count) || 0
+  const safePerPage = Number(perPage) || 0
+  if (safeCount <= 0 || safePerPage <= 0) return 0
+  const remainder = safeCount % safePerPage
+  return remainder === 0 ? 0 : safePerPage - remainder
+}
+
+export function entryHasProxyArtwork(entry) {
+  if (!entry) return false
+  if (entry.image_url) return true
+  const card = entry.card
+  if (!card) return Boolean(entry.placeholder_image_url)
+  return Boolean(
+    card.image_override_url
+    || card.custom_image_url
+    || card.image_url
+    || hasCatalogueImage(card)
+    || entry.placeholder_image_url
+  )
+}
+
+export function countMissingProxyArtwork(selection) {
+  let entries = 0
+  let copies = 0
+  for (const group of selection?.groups || []) {
+    if (!entryHasProxyArtwork(group.entry)) {
+      entries += 1
+      copies += Math.max(1, Number(group.copies) || 1)
+    }
+  }
+  return { entries, copies }
 }

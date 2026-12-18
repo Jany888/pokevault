@@ -3,7 +3,7 @@ import { Check, ChevronDown, Search } from 'lucide-react'
 
 const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
-export default function SearchableSelect({ value, options, onChange, label, disabled = false, className = '' }) {
+export default function SearchableSelect({ value, options, onChange, label, disabled = false, className = '', triggerClassName = '' }) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [active, setActive] = useState(0)
@@ -23,12 +23,12 @@ export default function SearchableSelect({ value, options, onChange, label, disa
   useEffect(() => { if (disabled) close() }, [disabled])
   useEffect(() => { root.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' }) }, [active])
   return <div ref={root} className={`relative min-w-0 ${className}`} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close() }}>
-    <button ref={trigger} type="button" className="select flex w-full items-center justify-between gap-2 text-left" aria-label={label}
+    <button ref={trigger} type="button" className={`select select-no-arrow flex w-full items-center justify-between gap-2 text-left ${triggerClassName}`} aria-label={label}
       aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-options`} disabled={disabled} onClick={() => setOpen(!open)}
       onKeyDown={event => { if (['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); setOpen(true) } }}>
-      <span className="min-w-0 truncate">{selected?.label || options[0]?.label}</span><ChevronDown size={15} className="shrink-0" />
+      <span className="min-w-0 truncate">{selected?.label || options[0]?.label}</span><ChevronDown size={15} className="shrink-0 text-text-secondary" />
     </button>
-    {open && <div className="absolute right-0 top-full z-50 mt-1 rounded-xl border border-border bg-bg-card p-2 shadow-xl" style={{ width: 'min(20rem, calc(100vw - 2rem))' }}>
+    {open && <div className="absolute right-0 top-full z-50 mt-1 rounded-xl border border-border bg-bg-card p-2 shadow-xl" style={{ width: 'max(100%, min(20rem, calc(100vw - 2rem)))' }}>
       <div className="relative"><Search size={15} className="pointer-events-none absolute left-3 top-3.5 text-text-muted" />
         <input ref={input} type="search" className="input w-full pl-9" placeholder="Type a set name…" aria-label={`Search ${label.toLowerCase()}`} role="combobox" aria-autocomplete="list"
           aria-expanded={open} aria-controls={`${id}-options`} aria-activedescendant={filtered[active] ? `${id}-option-${active}` : undefined} value={search}

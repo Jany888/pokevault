@@ -211,7 +211,7 @@ def require_admin_api_access(
         return
     if request.method == "POST" and path in {"/api/cart/quote", "/api/cart/shares", "/api/cart/resolve-selection"}:
         return
-    if request.method == 'POST' and path in {'/api/saved-views/resolve', '/api/saved-views/summary', '/api/saved-views/shares', '/api/saved-views/cart-snapshot', '/api/saved-views/cart-items'}:
+    if request.method == 'POST' and path in {'/api/saved-views/resolve', '/api/saved-views/summary', '/api/saved-views/shares', '/api/saved-views/cart-snapshot', '/api/saved-views/cart-items', '/api/proxies/resolve-decklist'}:
         return
     if request.method == 'PUT' and re.fullmatch(r'/api/cart/shares/[A-Za-z0-9_-]{32}', path):
         return  # The secret link grants access only to an explicitly editable cart.
@@ -224,7 +224,7 @@ def require_admin_api_access(
             return  # The endpoint independently checks graded-list publication.
         if path in {"/api/health", "/api/auth/mode", "/api/checklists/summary", "/api/settings/public-pricing", "/api/settings/public-contacts", "/api/settings/exchange-rate", "/api/pricecharting/history", "/api/prices/history"}:
             return
-        if path == "/api/cart/catalogue" or re.fullmatch(r"/api/cart/(?:cards/[^/]+|shares/[A-Za-z0-9_-]{32})", path):
+        if path in {"/api/cart/catalogue", "/api/proxies/search"} or re.fullmatch(r"/api/cart/(?:cards/[^/]+|shares/[A-Za-z0-9_-]{32})", path):
             return
         if re.fullmatch(r"/api/checklists/collections(?:/[^/]+(?:/value)?)?", path):
             return

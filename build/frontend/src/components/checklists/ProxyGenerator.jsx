@@ -1,11 +1,11 @@
 import PokeBallLoader from '../PokeBallLoader'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Download, } from 'lucide-react'
+import { AlertTriangle, Download } from 'lucide-react'
 import { logFeatureEvent } from '../../api/client'
 import { useQuery } from '@tanstack/react-query'
 import Modal from '../ui/Modal'
 import Checkbox from '../ui/Checkbox'
-import { MAX_PROXY_CARDS, pokedexProxyEntries, proxyLayout, proxySelection } from '../../utils/proxyCards'
+import { MAX_PROXY_CARDS, countMissingProxyArtwork, pokedexProxyEntries, proxyEmptyLastPageSlots, proxyLayout, proxySelection } from '../../utils/proxyCards'
 import { sortChecklistEntries } from '../../utils/checklistSorting'
 import { getPokedex } from '../../api/client'
 import { POKEDEX_GENERATIONS } from '../PokedexGenerationFilter'
@@ -83,6 +83,7 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
     }
   }
   const tooMany = selection.count > MAX_PROXY_CARDS
+  const missingArtwork = useMemo(() => countMissingProxyArtwork(selection), [selection])
 
   return <><Modal isOpen title="Generate proxies" size="xl" onClose={close} isObscured={Boolean(preview)}>
     <div className="space-y-4 p-4 sm:p-5">
@@ -178,13 +179,27 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
         {(() => {
           const frontPages = Math.ceil(selection.count / layout.perPage)
           const totalPages = includeBacks ? frontPages * 2 : frontPages
+          const emptySlots = proxyEmptyLastPageSlots(selection.count, layout.perPage)
           return (
             <p role="status" className="font-semibold text-text-primary">
               {selection.count} {selection.count === 1 ? 'proxy' : 'proxies'} · {totalPages} {totalPages === 1 ? 'page' : 'pages'}
               {includeBacks && frontPages > 0 ? ` (${frontPages} front + ${frontPages} back)` : ''} · {layout.perPage} per page
+              {emptySlots > 0 && (
+                <span className="font-normal text-text-secondary">
+                  {' '}· {emptySlots} empty {emptySlots === 1 ? 'slot' : 'slots'} on last page
+                </span>
+              )}
             </p>
           )
         })()}
+        {artwork === 'full' && missingArtwork.entries > 0 && (
+          <p role="status" className="flex items-start gap-1.5 text-yellow">
+            <AlertTriangle size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
+            <span>
+              {missingArtwork.entries} {missingArtwork.entries === 1 ? 'card has' : 'cards have'} no artwork scan and will print using the minimal text template.
+            </span>
+          </p>
+        )}
         <p>Print the PDF at 100% / actual size, with page scaling disabled. {cutGuides === 'crop' ? 'Cut along the corner crop marks.' : 'Cut along the dashed borders.'}{includeBacks ? ' Flip on the long edge for double-sided printing.' : ''} Proxies do not change ownership or collection progress.</p>
       </div>
       {tooMany && <p role="alert" className="text-xs text-brand-red">A PDF can contain up to {MAX_PROXY_CARDS} proxies. Use the current filtered view to reduce the selection.</p>}

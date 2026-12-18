@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mirroredBackSlot, pokedexProxyEntries, proxyFilename, proxyLabels, proxyLayout, proxyPreviewPage, proxySelection } from './proxyCards'
+import { countMissingProxyArtwork, entryHasProxyArtwork, mirroredBackSlot, pokedexProxyEntries, proxyEmptyLastPageSlots, proxyFilename, proxyLabels, proxyLayout, proxyPreviewPage, proxySelection } from './proxyCards'
 
 const entries = [
   { id: 1, card: { id: 'card_en', name: 'Buneary', number: '83', lang: 'en', set_ref: { name: 'Phantasmal Flames', printed_total: 94 } }, variant: 'Normal', required_quantity: 2, owned_quantity: 2 },
@@ -129,5 +129,34 @@ describe('printable checklist proxies', () => {
     expect(proxyLabels(result[1]).imageUrl).toBe(null)
     expect(result[1].placeholder_image_url).toBe('/art/94.png')
     expect(proxySelection(result, [], 'all', 'one').count).toBe(2)
+  })
+
+  it('computes empty slots remaining on the last page accurately', () => {
+    expect(proxyEmptyLastPageSlots(0, 9)).toBe(0)
+    expect(proxyEmptyLastPageSlots(9, 9)).toBe(0)
+    expect(proxyEmptyLastPageSlots(10, 9)).toBe(8)
+    expect(proxyEmptyLastPageSlots(14, 9)).toBe(4)
+    expect(proxyEmptyLastPageSlots(18, 9)).toBe(0)
+  })
+
+  it('detects missing artwork entries and counts affected copies before PDF export', () => {
+    const withCatalog = { card: { id: 'c1', images_large: 'https://img/1.png' } }
+    const withVariantUrl = { card: { id: 'c2' }, image_url: '/api/images/card/c2/small?variant_id=5' }
+    const withPlaceholder = { card: { name: 'Gengar' }, placeholder_image_url: '/art/94.png' }
+    const missing = { card: { id: 'c3', name: 'No Scan' } }
+
+    expect(entryHasProxyArtwork(withCatalog)).toBe(true)
+    expect(entryHasProxyArtwork(withVariantUrl)).toBe(true)
+    expect(entryHasProxyArtwork(withPlaceholder)).toBe(true)
+    expect(entryHasProxyArtwork(missing)).toBe(false)
+
+    expect(countMissingProxyArtwork({
+      groups: [
+        { entry: withCatalog, copies: 2 },
+        { entry: withVariantUrl, copies: 1 },
+        { entry: missing, copies: 3 },
+      ],
+      count: 6,
+    })).toEqual({ entries: 1, copies: 3 })
   })
 })
