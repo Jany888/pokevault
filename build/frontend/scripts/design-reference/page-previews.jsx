@@ -7,6 +7,12 @@ import CollectionsOverview from '../../src/components/checklists/CollectionsOver
 import CataloguePicker from '../../src/components/checklists/CataloguePicker'
 import Settings from '../../src/pages/Settings'
 import ScanQueue from '../../src/pages/ScanQueue'
+import Shops from '../../src/pages/Shops'
+import ProxyGeneratorPage from '../../src/pages/ProxyGeneratorPage'
+import SavedViews from '../../src/pages/SavedViews'
+import ShoppingCart from '../../src/pages/ShoppingCart'
+import Pokedex from '../../src/pages/Pokedex'
+import Trades from '../../src/pages/Trades'
 import { resetDemoData } from './demo-api.mjs'
 
 export function PagePreview({ role, canvasMinHeight = 0 }) {
@@ -28,6 +34,14 @@ export function PagePreview({ role, canvasMinHeight = 0 }) {
       <Route path="/collection/:setId" element={<ChecklistPage />} />
       <Route path="/search" element={<CataloguePicker embedded />} />
       <Route path="/graded" element={<ChecklistManager kind="graded" />} />
+      <Route path="/shops" element={<Shops />} />
+      <Route path="/shops/:shopId" element={<Shops />} />
+      <Route path="/proxies" element={<ProxyGeneratorPage />} />
+      <Route path="/views" element={<SavedViews />} />
+      <Route path="/views/:viewId" element={<SavedViews />} />
+      <Route path="/cart" element={<ShoppingCart />} />
+      <Route path="/pokedex" element={<Pokedex />} />
+      <Route path="/trades" element={admin(<Trades />)} />
       <Route path="*" element={<div className="ref-empty"><h2>This route is not part of this demo set</h2><p>Navigation worked locally. Use Home to review Binders, Decks, Custom Entries or Settings.</p><Link to="/">Back to Home</Link></div>} />
     </Routes></div></div>
   </div>

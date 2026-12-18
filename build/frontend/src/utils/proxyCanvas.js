@@ -4,6 +4,20 @@ import { PROXY_PLACEHOLDER_URL, proxyLabels } from './proxyCards'
 export async function loadProxyImage(url, signal) {
   signal?.throwIfAborted()
   if (!url) throw new Error('No card image')
+  if (url.startsWith('data:image/')) {
+    return await new Promise((resolve, reject) => {
+      const image = new Image()
+      const stop = () => { image.src = ''; reject(new DOMException('Cancelled', 'AbortError')) }
+      signal?.addEventListener('abort', stop, { once: true })
+      const finish = (error) => {
+        signal?.removeEventListener('abort', stop)
+        error ? reject(error) : resolve(image)
+      }
+      image.onload = () => finish()
+      image.onerror = () => finish(new Error('Could not decode image'))
+      image.src = url
+    })
+  }
   const controller = new AbortController()
   const abort = () => controller.abort()
   signal?.addEventListener('abort', abort, { once: true })

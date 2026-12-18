@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceHash": "7d640d3704b3e664a82bb977763061136dbf7a5d6f50cafd822af4230c9353c7",
-  "specHash": "207958b34d2d1758bd7028f8994df0d41dfec9813eb2b42f1fa88154a64fedf7",
+  "sourceHash": "5d4366b4bcce62e385be20c5f71fb416435e872da686efd0f4c33f428042e5fe",
+  "specHash": "e32f27a2c882dfb4fda13815e99af6d8f31f67fd9e8b92cf088599f583c2de0d",
   "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
@@ -11,28 +11,211 @@
       "file": "homepage.png",
       "designId": "DS-VIEW-HOME",
       "route": "/",
+      "role": "admin",
       "width": 1440,
       "height": 1480,
       "fullPage": true,
-      "sha256": "b34f477c59c903bad8792ef46de6915de58cc4ddd2731df3a53fe4dae28a15c0"
+      "sha256": "8dc6d29d742e310afdef56673ff3cf9e6c60e34877030f73ee04d57ece8e9383"
+    },
+    {
+      "file": "homepage-guest.png",
+      "designId": "DS-VIEW-HOME",
+      "route": "/",
+      "role": "guest",
+      "width": 1440,
+      "height": 1512,
+      "fullPage": true,
+      "sha256": "e8af560a0cabf35daf5a9a9c47b3055ed252b9aec2a5f0a51776ed7ac09b0b45"
     },
     {
       "file": "binders.png",
       "designId": "DS-VIEW-BINDERS",
       "route": "/binders",
+      "role": "admin",
       "width": 1440,
       "height": 820,
       "fullPage": false,
-      "sha256": "71f8e8b9873501af8ce3946514e20ac0f4b8be0f8572e668665ce81f08410fa6"
+      "sha256": "e43db0592ac6a98226d4bfbf74efcb41e97b1e532fac9db0fe1bdab7eaca7d36"
     },
     {
       "file": "settings.png",
       "designId": "DS-VIEW-SETTINGS",
       "route": "/settings",
+      "role": "admin",
       "width": 1440,
       "height": 1040,
       "fullPage": false,
       "sha256": "8dab2cbec009d6955fab457efe88781afe033f1954bf82d22961e39445963725"
+    },
+    {
+      "file": "decks.png",
+      "designId": "DS-VIEW-DECKS",
+      "route": "/decks",
+      "role": "admin",
+      "width": 1440,
+      "height": 820,
+      "fullPage": false,
+      "sha256": "c31cb287379bfca5b8e31e5a31f708400c68a985dd147c8ec7218729b961bc87"
+    },
+    {
+      "file": "binder-detail.png",
+      "designId": "DS-VIEW-COLLECTION",
+      "route": "/binders/1",
+      "role": "admin",
+      "width": 1440,
+      "height": 960,
+      "fullPage": false,
+      "sha256": "49cd19961a94a9d17dc036490e0b5c2685e5b667e2285035c025f139024a3427"
+    },
+    {
+      "file": "custom-entries.png",
+      "designId": "DS-VIEW-CUSTOM-ENTRIES",
+      "route": "/custom-entries",
+      "role": "admin",
+      "width": 1440,
+      "height": 820,
+      "fullPage": false,
+      "sha256": "f85edbb08f20eb4c5b34db3e15e69854928068d655217f10d8069767106fd014"
+    },
+    {
+      "file": "collections.png",
+      "designId": "DS-VIEW-COLLECTIONS",
+      "route": "/collection",
+      "role": "admin",
+      "width": 1440,
+      "height": 820,
+      "fullPage": false,
+      "sha256": "04726f94607dda9ebc8801a13b7806bf1622641eb760e609cc472954c53a98fd"
+    },
+    {
+      "file": "graded.png",
+      "designId": "DS-VIEW-GRADED",
+      "route": "/graded",
+      "role": "admin",
+      "width": 1440,
+      "height": 820,
+      "fullPage": false,
+      "sha256": "e181706f0b70a815f65afe41b2e63f5380d0398314160fcb6078d407be600e5c"
+    },
+    {
+      "file": "shops.png",
+      "designId": "DS-VIEW-SHOPS",
+      "route": "/shops",
+      "role": "admin",
+      "width": 1440,
+      "height": 920,
+      "fullPage": false,
+      "sha256": "55d5887439880b8d15ef07dbea8f24cbb315eb372efa0d3c295580d5368d5207"
+    },
+    {
+      "file": "shop-detail.png",
+      "designId": "DS-VIEW-SHOP-DETAIL",
+      "route": "/shops/1",
+      "role": "admin",
+      "width": 1440,
+      "height": 960,
+      "fullPage": false,
+      "sha256": "48317b7eb5df1a1bade0fcc4c1b5bfe646d088821baccc428b989b61a5a85c95"
+    },
+    {
+      "file": "proxies.png",
+      "designId": "DS-VIEW-PROXIES",
+      "route": "/proxies",
+      "role": "admin",
+      "width": 1440,
+      "height": 1120,
+      "fullPage": false,
+      "sha256": "ad4b159a13a4f3244266bc4260d5c503c020e33440c90313d8bf8d441c69bf95"
+    },
+    {
+      "file": "saved-views.png",
+      "designId": "DS-VIEW-SAVED-VIEWS",
+      "route": "/views",
+      "role": "admin",
+      "width": 1440,
+      "height": 900,
+      "fullPage": false,
+      "sha256": "5cb037f431e60bae4811bceb5733ddda2e45a0c238f8a2996b7f8d4a544083e7"
+    },
+    {
+      "file": "cart.png",
+      "designId": "DS-VIEW-CART",
+      "route": "/cart",
+      "role": "admin",
+      "width": 1440,
+      "height": 960,
+      "fullPage": false,
+      "sha256": "625a52af9623d43a80065e013802612ffb2323a8bbec51ec98839398d87aa0f1"
+    },
+    {
+      "file": "card-search.png",
+      "designId": "DS-VIEW-SEARCH",
+      "route": "/search",
+      "role": "admin",
+      "width": 1440,
+      "height": 900,
+      "fullPage": false,
+      "sha256": "db0b9f4f7e2e9ac99b19076c5c31e21bfbaf776b48c14c2d69b74a5d61c4bb86"
+    },
+    {
+      "file": "pokedex.png",
+      "designId": "DS-VIEW-POKEDEX",
+      "route": "/pokedex?generation=1",
+      "role": "admin",
+      "width": 1440,
+      "height": 960,
+      "fullPage": false,
+      "sha256": "2f34ceed0d3a2023817377e05e1c21b25201a1b215340fe441dc6622925bd382"
+    },
+    {
+      "file": "trades.png",
+      "designId": "DS-VIEW-TRADES",
+      "route": "/trades",
+      "role": "admin",
+      "width": 1440,
+      "height": 960,
+      "fullPage": false,
+      "sha256": "94206ed8bba8959371f58c145c5949b04a888e287dcc7377580d6b2a376ba185"
+    },
+    {
+      "file": "binder-planner.png",
+      "designId": "DS-WINDOW-BINDER-PLANNER",
+      "route": "window:binder-planner",
+      "role": "admin",
+      "width": 1440,
+      "height": 940,
+      "fullPage": false,
+      "sha256": "75f0d73ff8fa3b5c2e9aee9ca065a7d17c0dd2ffd1aff6a2ee02e159215ab002"
+    },
+    {
+      "file": "add-cards.png",
+      "designId": "DS-WINDOW-ADD-CARDS",
+      "route": "window:catalogue",
+      "role": "admin",
+      "width": 1440,
+      "height": 920,
+      "fullPage": false,
+      "sha256": "4f88c333c1e4a8662e475b854a696c76cf6f5b9c8fb44b9a5c6ac3166a3736eb"
+    },
+    {
+      "file": "quick-scanner.png",
+      "designId": "DS-SCANNER-QUICK",
+      "route": "window:scanner",
+      "role": "admin",
+      "width": 1440,
+      "height": 920,
+      "fullPage": false,
+      "sha256": "8bf65a1885bf25c1d68bca8e046f42e5c021fd4a03c606fb66ab195cb4976de7"
+    },
+    {
+      "file": "card-details.png",
+      "designId": "DS-WINDOW-CARD-DETAILS",
+      "route": "window:details",
+      "role": "admin",
+      "width": 1440,
+      "height": 920,
+      "fullPage": false,
+      "sha256": "8d6af9a1a603ec448101bc8169ee635bbe4dfc4b1822544d91e8deeae9eaa4ea"
     }
   ]
 }

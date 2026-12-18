@@ -14,18 +14,25 @@ export const demoState = {
     { id: 2, name: 'Trade binder', type: 'binder', description: 'Extra copies available for trade', color: '#4fc3f7', is_public: false, is_trade_binder: true },
     { id: 3, name: 'Lightning deck', type: 'deck', description: 'Demo deck under construction', color: '#86cf8b', format: 'Casual', target_size: 60 },
     { id: 4, name: 'Demo collection', type: 'collection', set_id: 'demo-set', color: '#ce93d8', is_public: true },
+    { id: 5, name: 'PSA 10 Slabs', type: 'graded', description: 'Certified PSA & CGC showcase slabs', color: '#a78bfa', is_public: true },
   ],
   entries: {
     1: [{ id: 1, card_id: card.id, variant_key: 'normal', required_quantity: 1, owned_quantity: 0 }, { id: 2, card_id: card.id, variant_key: 'holo', required_quantity: 3, owned_quantity: 1 }],
     2: [{ id: 3, card_id: 'demo-026', variant_key: 'holo', required_quantity: 2, owned_quantity: 2 }],
     3: [{ id: 4, card_id: card.id, variant_key: 'holo', required_quantity: 4, owned_quantity: 2 }, { id: 5, card_id: 'demo-133', variant_key: 'normal', required_quantity: 2, owned_quantity: 1 }],
     4: [{ id: 6, card_id: card.id, variant_key: 'normal', required_quantity: 1, owned_quantity: 1 }, { id: 7, card_id: 'demo-026', variant_key: 'holo', required_quantity: 1, owned_quantity: 0 }],
+    5: [{ id: 8, card_id: card.id, variant_key: 'holo', required_quantity: 1, owned_quantity: 1, company: 'PSA', grade: '10', special: 'standard' }],
   },
   customVariants: [{ id: 11, key: 'custom:11', name: 'Gold stamp', is_custom: true, is_custom_variant: true, type: 'custom', card_id: card.id, card, price_override: 15, usage_count: 0 }],
   binderArtworks: [
     { id: 'art_demo_1', name: 'Kanto Cover', group: 'Covers', width: 630, height: 880, image_url: art },
   ],
-  cartItems: [], publicPokedex: true, nextId: 100,
+  cartItems: [
+    { card_id: card.id, variant_key: 'holo', quantity: 2, kind: 'raw', company: 'PSA', grade: '10', special: 'standard', available: true, available_quantity: 1, buy_price: null, buy_currency: null },
+    { card_id: 'demo-026', variant_key: 'normal', quantity: 1, kind: 'raw', company: 'PSA', grade: '10', special: 'standard', available: false, available_quantity: 0, buy_price: '4.50', buy_currency: 'EUR' },
+  ],
+  cartBuyPercent: 85,
+  publicPokedex: true, nextId: 100,
 }
 const initialDemoState = structuredClone(demoState)
 export function resetDemoData() { const theme = demoState.settings.theme; Object.assign(demoState, copy(initialDemoState)); demoState.settings.theme = theme; changed(); notifyDemo('Demo data reset — application data is unchanged') }
@@ -86,7 +93,7 @@ export async function requestDemo(name, args = []) {
   let result, write = false
   switch (name) {
     case 'getChecklistSummary': return copy(summary())
-    case 'getChecklistLists': return copy(demoState.lists.filter(list => list.type !== 'collection' && (role === 'admin' || list.type === 'binder' && list.is_public)).filter(list => !a?.q || `${list.name} ${list.description}`.toLowerCase().includes(a.q.toLowerCase())).map(listSummary))
+    case 'getChecklistLists': return copy(demoState.lists.filter(list => list.type !== 'collection' && (role === 'admin' || (list.type === 'binder' || list.type === 'graded') && list.is_public)).filter(list => !a?.q || `${list.name} ${list.description}`.toLowerCase().includes(a.q.toLowerCase())).map(listSummary))
     case 'getChecklist': { const list = demoState.lists.find(item => item.id === Number(a)); return copy({ list: listSummary(list || demoState.lists[0]), entries: enrichedEntries(list?.id || 1) }) }
     case 'getChecklistCard': return copy(cardOptions(a, b?.list_id))
     case 'getCartCard': return copy(cardOptions(a))
@@ -141,7 +148,161 @@ export async function requestDemo(name, args = []) {
     }
     case 'resolveScanJobItem': { result = demoState.scanItems.find(item => item.id === Number(b)); result.resolved = true; result.has_image = false; write = true; break }
     case 'getSavedViewRarities': return ['Common', 'Uncommon', 'Rare', 'Rare Holo']
-    case 'getSavedViews': case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
+    case 'getSavedViews': {
+      const views = [
+        {
+          id: 'view-shop-deals',
+          name: 'Missing at SpaceCardsKE',
+          description: 'Cards missing from my collection that are currently in stock at SpaceCardsKE.',
+          is_favorite: true,
+          is_public: true,
+          card_count: 2,
+          definition: {
+            operation: 'source',
+            sort: 'best_deal',
+            source: {
+              scope: 'collections',
+              status: 'missing',
+              language: 'en',
+              shop_availability: 'selected',
+              shop_ids: [1],
+            },
+          },
+        },
+        {
+          id: 'view-holos',
+          name: 'Favorite Holos',
+          description: 'Holo cards tracked across Demo collection and binders.',
+          is_favorite: false,
+          is_public: true,
+          card_count: 3,
+          definition: {
+            operation: 'source',
+            sort: 'release_desc',
+            source: { scope: 'collections', status: 'all', language: 'en' },
+          },
+        },
+      ]
+      return copy(views.filter(view => role === 'admin' || view.is_public))
+    }
+    case 'summarizeSavedView': return copy({
+      card_count: 2,
+      total_quote: quote(21.4),
+      currency: demoState.settings.currency,
+      shop_summary: {
+        lowest_total: 18.4,
+        currency: demoState.settings.currency,
+        matched_count: 2,
+        shops: [
+          { shop_id: 1, shop_name: 'SpaceCardsKE', shop_icon: 'store', matched_count: 2, total_price: 18.4, currency: demoState.settings.currency },
+        ],
+      },
+    })
+    case 'resolveSavedView': return copy({
+      items: [
+        {
+          card_id: demoCards[0].id,
+          variant_key: 'holo',
+          variant: 'Holo',
+          image_url: demoCards[0].images_small,
+          card: { ...demoCards[0], rarity: 'Rare Holo' },
+          price: 12.5,
+          price_quote: quote(12.5),
+          owned_quantity: 0,
+          required_quantity: 1,
+          shop_availability: [{ shop_id: 1, shop_name: 'SpaceCardsKE', shop_icon: 'store', shop_is_favorite: true, price: 11.5, currency: 'EUR', quantity: 2, condition: 'NM', language: 'en', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pikachu', match_confidence: 'exact_product' }],
+        },
+        {
+          card_id: demoCards[1].id,
+          variant_key: 'normal',
+          variant: 'Normal',
+          image_url: demoCards[1].images_small,
+          card: { ...demoCards[1], rarity: 'Rare' },
+          price: 8.9,
+          price_quote: quote(8.9),
+          owned_quantity: 0,
+          required_quantity: 1,
+          shop_availability: [{ shop_id: 1, shop_name: 'SpaceCardsKE', shop_icon: 'store', shop_is_favorite: true, price: 6.9, currency: 'EUR', quantity: 1, condition: 'EX', language: 'en', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Raichu', match_confidence: 'card_match' }],
+        },
+      ],
+      total: 2,
+      page: 1,
+      page_size: 48,
+      currency: demoState.settings.currency,
+    })
+    case 'quoteShoppingCart': {
+      const requested = Array.isArray(a) ? a : demoState.cartItems
+      const pct = Number(b) || 100
+      const rows = requested.map(item => {
+        const data = demoCards.find(c => c.id === item.card_id) || card
+        const v = variants.find(opt => opt.key === item.variant_key) || variants[0]
+        const unit = v.price || 5
+        const qty = Number(item.quantity) || 1
+        const buyUnit = item.buy_price != null && item.buy_price !== '' ? Number(item.buy_price) : Number(((unit * pct) / 100).toFixed(2))
+        const key = JSON.stringify([item.card_id, item.variant_key, item.kind || 'raw', item.company || 'PSA', String(item.grade || '10'), item.special || 'standard'])
+        return {
+          ...item,
+          key,
+          card: data,
+          variant: v.name,
+          image_url: data.images_small,
+          price_quote: quote(unit),
+          total_value_quote: quote(Number((unit * qty).toFixed(2))),
+          purchase_price_quote: quote(buyUnit),
+          buy_price_quote: item.buy_price != null && item.buy_price !== '' ? quote(Number(item.buy_price)) : null,
+          buy_total_quote: item.buy_price != null && item.buy_price !== '' ? quote(Number((Number(item.buy_price) * qty).toFixed(2))) : null,
+        }
+      })
+      const marketTotal = rows.reduce((s, r) => s + (r.price_quote.amount * (r.quantity || 1)), 0)
+      const availMarket = rows.reduce((s, r) => s + (r.price_quote.amount * (r.available_quantity || 0)), 0)
+      const buyTotal = rows.reduce((s, r) => s + (r.purchase_price_quote.amount * (r.quantity || 1)), 0)
+      const availBuy = rows.reduce((s, r) => s + (r.purchase_price_quote.amount * (r.available_quantity || 0)), 0)
+      return copy({
+        items: rows,
+        currency: demoState.settings.currency,
+        buy_percent: pct,
+        total_quote: quote(Number(marketTotal.toFixed(2))),
+        available_quote: quote(Number(availMarket.toFixed(2))),
+        purchase_total_quote: quote(Number(buyTotal.toFixed(2))),
+        available_purchase_quote: quote(Number(availBuy.toFixed(2))),
+        purchase_unpriced_quantity: 0,
+        buy_unconverted_quantity: 0,
+        unpriced_quantity: 0,
+      })
+    }
+    case 'getPokedex': return copy({
+      summary: { total: 151, owned: 64, missing: 87 },
+      entries: [
+        { entry_id: 'dex-1', dex_id: 1, display_number: '#001', generation: 1, region: 'Kanto', name_en: 'Bulbasaur', owned: true, owned_cards: 2, available_printings: 14, language: 'en', artwork_url: art.replaceAll('Pikachu', 'Bulbasaur'), sprite_url: art.replaceAll('Pikachu', 'Bulbasaur'), preferred_card: { ...demoCards[0], id: 'demo-001', name: 'Bulbasaur', number: '001', variant: 'Normal', images_small: art.replaceAll('Pikachu', 'Bulbasaur'), images_large: art.replaceAll('Pikachu', 'Bulbasaur') } },
+        { entry_id: 'dex-25', dex_id: 25, display_number: '#025', generation: 1, region: 'Kanto', name_en: 'Pikachu', owned: true, owned_cards: 5, available_printings: 42, language: 'en', artwork_url: art, sprite_url: art, preferred_card: { ...demoCards[0], variant: 'Holo' } },
+        { entry_id: 'dex-26', dex_id: 26, display_number: '#026', generation: 1, region: 'Kanto', name_en: 'Raichu', owned: true, owned_cards: 2, available_printings: 18, language: 'en', artwork_url: demoCards[1].images_small, sprite_url: demoCards[1].images_small, preferred_card: { ...demoCards[1], variant: 'Holo' } },
+        { entry_id: 'dex-94', dex_id: 94, display_number: '#094', generation: 1, region: 'Kanto', name_en: 'Gengar', owned: false, owned_cards: 0, available_printings: 19, language: 'en', artwork_url: art.replaceAll('Pikachu', 'Gengar'), sprite_url: art.replaceAll('Pikachu', 'Gengar'), preferred_card: null },
+        { entry_id: 'dex-133', dex_id: 133, display_number: '#133', generation: 1, region: 'Kanto', name_en: 'Eevee', owned: true, owned_cards: 3, available_printings: 27, language: 'en', artwork_url: demoCards[2].images_small, sprite_url: demoCards[2].images_small, preferred_card: { ...demoCards[2], variant: 'Normal' } },
+        { entry_id: 'dex-150', dex_id: 150, display_number: '#150', generation: 1, region: 'Kanto', name_en: 'Mewtwo', owned: false, owned_cards: 0, available_printings: 21, language: 'en', artwork_url: art.replaceAll('Pikachu', 'Mewtwo'), sprite_url: art.replaceAll('Pikachu', 'Mewtwo'), preferred_card: null },
+      ],
+    })
+    case 'getCollection': return copy({
+      data: [
+        { id: 501, card_id: demoCards[0].id, card: demoCards[0], quantity: 2, variant: 'Holo', condition: 'NM', lang: 'en', price: 12.5 },
+        { id: 502, card_id: demoCards[1].id, card: demoCards[1], quantity: 1, variant: 'Normal', condition: 'NM', lang: 'en', price: 6.4 },
+        { id: 503, card_id: demoCards[2].id, card: demoCards[2], quantity: 3, variant: 'Reverse Holo', condition: 'NM', lang: 'en', price: 3.2 },
+      ],
+    })
+    case 'getCustomCards': return copy({ data: [] })
+    case 'searchCards': return copy({ data: { data: demoCards, total: demoCards.length } })
+    case 'getTrades': return copy([
+      {
+        id: 1,
+        counterparty: 'Local League — Alex',
+        trade_date: '2026-12-10',
+        notes: 'Traded spare Raichu for Pikachu Holo.',
+        outgoing_total_eur: 11.5,
+        incoming_total_eur: 12.5,
+        outgoing_items: [{ id: 1, card_id: demoCards[1].id, card: demoCards[1], quantity: 1, variant: 'Holo', condition: 'NM', value_per_card: 11.5 }],
+        incoming_items: [{ id: 2, card_id: demoCards[0].id, card: demoCards[0], quantity: 1, variant: 'Holo', condition: 'NM', value_per_card: 12.5 }],
+      },
+    ])
+    case 'getCartHistory': case 'getSharedCartHistory': case 'getFetchSchedules': case 'getVariantArtworkReview': return []
     case 'getBinderArtworks': return copy(demoState.binderArtworks || [])
     case 'uploadBinderArtwork': {
       const payload = a && typeof a === 'object' && 'file' in a ? a : { file: a }

@@ -75,7 +75,7 @@ const liveBundle = await rolldown({
     if (!slash(id).startsWith(slash(sourceRoot) + '/')) return
     const pokeball = 'data:image/svg+xml,' + encodeURIComponent(read(resolve(frontend, 'public/pokeball.svg')))
     const placeholder = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="26" fill="#e3000b"/><path d="M6 32h52" stroke="white" stroke-width="4"/><circle cx="32" cy="32" r="8" fill="white"/></svg>')
-    let updated = code.replace(/(['"])\/pokeball\.svg\1/g, () => JSON.stringify(pokeball)).replace(/`https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/[^`]+`/g, () => JSON.stringify(placeholder))
+    let updated = code.replace(/(['"])\/pokeball\.svg\1/g, () => JSON.stringify(pokeball)).replace(/(['"])\/proxy-placeholder\.png\1/g, () => JSON.stringify(pokeball)).replace(/`https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/[^`]+`/g, () => JSON.stringify(placeholder))
     if (slash(id).endsWith('/utils/imageUrl.js')) updated = updated.replace(/`\/api\/images\/[^`]+`/g, () => JSON.stringify(pokeball)).replace(/(['"])\/cardback\.jpg\1/g, () => JSON.stringify(placeholder))
     // The production list page assumes one instance. This catalog mounts binder
     // and deck pages together, so scope its two fixed form IDs in the demo bundle.
