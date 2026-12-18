@@ -1,0 +1,179 @@
+"""Unit tests for the public local Image-Hash Card Scanner and admin toggle."""
+
+import asyncio
+import io
+import sys
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+# services/auth.py uses POSIX fcntl file locking inside Linux containers; stub on Windows for unit tests.
+try:
+    import fcntl  # noqa: F401
+except ModuleNotFoundError:
+    sys.modules['fcntl'] = SimpleNamespace(LOCK_EX=2, LOCK_UN=8, flock=lambda *a, **kw: None)
+
+from fastapi import HTTPException
+from PIL import Image
+from sqlalchemy.orm import sessionmaker
+from starlette.datastructures import UploadFile
+from starlette.requests import Request
+from starlette.responses import Response
+
+from models import Base, Setting, User
+from services.catalogue_prices import public_pricing_settings
+from services.scanner_availability import (
+    PUBLIC_KEY,
+    is_public_enabled,
+    require_public_enabled,
+)
+from services.sqlite_database import create_sqlite_engine
+
+
+def _make_png_bytes() -> bytes:
+    buf = io.BytesIO()
+    Image.new('RGB', (64, 90), color=(245, 200, 66)).save(buf, format='PNG')
+    return buf.getvalue()
+
+
+def _make_request(path: str = '/api/recognize/public', method: str = 'POST') -> Request:
+    scope = {
+        'type': 'http',
+        'method': method,
+        'path': path,
+        'headers': [],
+        'query_string': b'',
+        'client': ('127.0.0.1', 12345),
+        'server': ('testserver', 80),
+        'scheme': 'http',
+        'http_version': '1.1',
+    }
+    return Request(scope)
+
+
+class PublicScannerTests(unittest.TestCase):
+    def setUp(self):
+        self.engine = create_sqlite_engine('sqlite:///:memory:')
+        Base.metadata.create_all(self.engine)
+        self.Session = sessionmaker(bind=self.engine)
+        with self.Session() as db:
+            db.add(User(
+                username='admin',
+                hashed_password='not-a-real-hash',
+                role='admin',
+            ))
+            db.commit()
+
+    def tearDown(self):
+        self.engine.dispose()
+
+    def test_public_scanner_defaults_enabled_and_can_be_disabled(self):
+        with self.Session() as db:
+            self.assertTrue(is_public_enabled(db))
+            require_public_enabled(db)  # Should not raise
+            self.assertEqual(public_pricing_settings(db)['public_scanner_enabled'], 'true')
+
+            db.add(Setting(key=PUBLIC_KEY, value='false'))
+            db.commit()
+
+            self.assertFalse(is_public_enabled(db))
+            self.assertEqual(public_pricing_settings(db)['public_scanner_enabled'], 'false')
+            with self.assertRaises(HTTPException) as ctx:
+                require_public_enabled(db)
+            self.assertEqual(ctx.exception.status_code, 403)
+
+    def test_public_scanner_mode_toggle_and_status_endpoint(self):
+        from api.scanner_mode import PublicScannerToggle, get_public_scanner_status, set_public_scanner
+
+        with self.Session() as db:
+            admin = db.query(User).first()
+            with patch('services.image_hash_scanner.status', return_value={'available': True, 'indexed_cards': 42}):
+                initial = get_public_scanner_status(db=db)
+                self.assertTrue(initial['enabled'])
+                self.assertTrue(initial['available'])
+                self.assertEqual(initial['indexed_cards'], 42)
+
+                updated = set_public_scanner(PublicScannerToggle(enabled=False), db=db, user=admin)
+                self.assertFalse(updated['public_enabled'])
+
+                disabled = get_public_scanner_status(db=db)
+                self.assertFalse(disabled['enabled'])
+
+                reenabled = set_public_scanner(PublicScannerToggle(enabled=True), db=db, user=admin)
+                self.assertTrue(reenabled['public_enabled'])
+
+    def test_public_recognize_always_uses_local_image_hash_never_ai(self):
+        from api.recognize import recognize_card_public
+
+        with self.Session() as db:
+            # Even when admin scanner is disabled and configured to paid AI,
+            # public endpoint MUST strictly use local image_hash only.
+            db.add(Setting(key='scanner_enabled', value='false'))
+            db.add(Setting(key='scanner_engine', value='ai'))
+            db.add(Setting(key=PUBLIC_KEY, value='true'))
+            db.commit()
+
+            upload = UploadFile(filename='card.png', file=io.BytesIO(_make_png_bytes()))
+            fake_result = {
+                'recognized': {'name': 'Pikachu', 'language': 'en'},
+                'matches': [{'id': 'card-1', 'name': 'Pikachu', 'match_score': 92}],
+                'engine': 'image_hash',
+            }
+            resp = Response()
+
+            with patch('services.image_hash_scanner.is_available', return_value=True), \
+                 patch('services.image_hash_scanner.recognize', return_value=fake_result) as mock_hash, \
+                 patch('services.card_availability.annotate_availability') as mock_avail:
+                result = asyncio.run(recognize_card_public(
+                    request=_make_request(),
+                    response=resp,
+                    file=upload,
+                    language='auto',
+                    db=db,
+                ))
+
+            mock_hash.assert_called_once()
+            self.assertEqual(result['engine'], 'image_hash')
+            self.assertEqual(len(result['matches']), 1)
+            self.assertEqual(resp.headers.get('Cache-Control'), 'no-store')
+            # Availability must be annotated with public=True (no private shops or admin collection).
+            mock_avail.assert_called_once()
+            _, kwargs = mock_avail.call_args
+            self.assertTrue(kwargs.get('public'))
+
+    def test_public_recognize_blocks_when_disabled(self):
+        from api.recognize import recognize_card_public
+
+        with self.Session() as db:
+            db.add(Setting(key=PUBLIC_KEY, value='false'))
+            db.commit()
+
+            upload = UploadFile(filename='card.png', file=io.BytesIO(_make_png_bytes()))
+            with self.assertRaises(HTTPException) as ctx:
+                asyncio.run(recognize_card_public(
+                    request=_make_request(),
+                    response=Response(),
+                    file=upload,
+                    language='auto',
+                    db=db,
+                ))
+            self.assertEqual(ctx.exception.status_code, 403)
+
+    def test_public_routes_allowlisted_in_auth_guard(self):
+        from api.auth import require_admin_api_access
+
+        with self.Session() as db:
+            # Public endpoints pass without any bearer token
+            self.assertIsNone(require_admin_api_access(_make_request('/api/settings/public-scanner', 'GET'), token=None, db=db))
+            self.assertIsNone(require_admin_api_access(_make_request('/api/recognize/public', 'POST'), token=None, db=db))
+            # Admin endpoints reject unauthenticated requests
+            with self.assertRaises(HTTPException) as ctx1:
+                require_admin_api_access(_make_request('/api/recognize', 'POST'), token=None, db=db)
+            self.assertEqual(ctx1.exception.status_code, 401)
+            with self.assertRaises(HTTPException) as ctx2:
+                require_admin_api_access(_make_request('/api/settings/scanner/public', 'PUT'), token=None, db=db)
+            self.assertEqual(ctx2.exception.status_code, 401)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -5,7 +5,7 @@ const listeners = new Set()
 export const demoCards = [card, { ...card, id: 'demo-026', name: 'Raichu', number: '026', localId: '026', images_small: art.replaceAll('Pikachu', 'Raichu'), images_large: art.replaceAll('Pikachu', 'Raichu') }, { ...card, id: 'demo-133', name: 'Eevee', number: '133', localId: '133', images_small: art.replaceAll('Pikachu', 'Eevee'), images_large: art.replaceAll('Pikachu', 'Eevee') }]
 demoCards.forEach(item => { item.image_override_url = item.images_small })
 export const demoState = {
-  settings: { language: 'en', currency: 'EUR', trainer_name: 'Demo trainer', fx_rate_type: 'exchangeRate', cross_language_price_fallback: 'true', cross_language_image_fallback: 'true', scanner_enabled: 'false', price_primary: 'market', price_display: '["market"]', debug_mode: 'false', tcgdex_sync_languages: 'en', theme: 'default' },
+  settings: { language: 'en', currency: 'EUR', trainer_name: 'Demo trainer', fx_rate_type: 'exchangeRate', cross_language_price_fallback: 'true', cross_language_image_fallback: 'true', scanner_enabled: 'false', public_scanner_enabled: 'true', price_primary: 'market', price_display: '["market"]', debug_mode: 'false', tcgdex_sync_languages: 'en', theme: 'default' },
   user: { id: 1, username: 'Demo trainer', role: 'admin', must_change_password: false, avatar_id: null },
   contacts: { discord: { value: '', visible: false }, email: { value: '', visible: false }, instagram: { value: '', visible: false } },
   scanItems: [0, 1].map(position => ({ id: position + 1, position, status: 'done', resolved: false, has_image: true, image_revision: 'initial', recognized: { name: position ? 'Raichu' : 'Pikachu', language: 'en' }, matches: [{ ...demoCards[position], image: demoCards[position].images_small, image_hd: demoCards[position].images_large, set: 'Demo collection' }] })),
@@ -135,7 +135,40 @@ export async function requestDemo(name, args = []) {
     case 'getTelegramStatus': return { enabled: false, configured: false, token_configured: false, chat_id_configured: false }
     case 'getScannerConfiguration': return copy(scanner)
     case 'updateScannerConfiguration': Object.assign(scanner, a); result = scanner; write = true; break
-    case 'recognizeCard': return copy({ recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art }] })
+    case 'getPublicScannerStatus': return copy({ enabled: demoState.settings.public_scanner_enabled !== 'false', available: true, indexed_cards: demoCards.length, language: 'auto', languages: demoState.settings.tcgdex_sync_languages.split(',') })
+    case 'setPublicScannerEnabled': {
+      await updateDemoSettings({ public_scanner_enabled: a ? 'true' : 'false' })
+      return copy({ enabled: demoState.settings.scanner_enabled === 'true', public_enabled: Boolean(a), engine: demoState.settings.scanner_engine || 'ai', engines: ['ai', 'image_hash'], language: 'auto', minimum_match: Number(demoState.settings.image_hash_minimum_match || 75), recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') })
+    }
+    case 'recognizeCard': return copy({ recognized: { name: 'Pikachu', language: 'en' }, matches: [{ ...card, image: art, match_score: 94, price_quote: quote(12.5) }] })
+    case 'recognizeCardPublic': return copy({
+      recognized: { name: 'Pikachu', language: 'en' },
+      engine: 'image_hash',
+      matches: [
+        {
+          ...card,
+          catalogue_card_id: card.id,
+          image: art,
+          image_hd: art,
+          set: 'Demo collection',
+          match_score: 94,
+          price_quote: quote(12.5),
+          shop_availability: [
+            { shop_id: 1, shop_name: 'SpaceCardsKE', shop_icon: 'store', shop_is_favorite: true, price: 11.5, currency: 'EUR', quantity: 2, condition: 'NM', language: 'en', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pikachu', match_confidence: 'exact_product' },
+          ],
+        },
+        {
+          ...demoCards[1],
+          catalogue_card_id: demoCards[1].id,
+          image: demoCards[1].images_small,
+          image_hd: demoCards[1].images_large,
+          set: 'Demo collection',
+          match_score: 79,
+          price_quote: quote(8.9),
+          shop_availability: [],
+        },
+      ],
+    })
     case 'getScanJobs': return copy({ jobs: [scanJob()] })
     case 'getScanJob': return copy(scanJob())
     case 'enqueueScanJob': return copy(scanJob())
@@ -511,7 +544,7 @@ export const demoHttp = {
     let data
     if (path === '/settings/currencies') data = { currencies: [{ code: 'EUR', name: 'Euro', symbol: '€', available: true, selectable: true }, { code: 'USD', name: 'US Dollar', symbol: '$', available: true, selectable: true }, { code: 'JPY', name: 'Japanese Yen', symbol: '¥', available: true, selectable: true }] }
     else if (path === '/settings/') data = copy(demoState.settings)
-    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', engine: demoState.settings.scanner_engine || 'ai', engines: ['ai', 'image_hash'], language: 'auto', minimum_match: Number(demoState.settings.image_hash_minimum_match || 75), recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') }
+    else if (path === '/settings/scanner/mode') data = { enabled: demoState.settings.scanner_enabled === 'true', public_enabled: demoState.settings.public_scanner_enabled !== 'false', engine: demoState.settings.scanner_engine || 'ai', engines: ['ai', 'image_hash'], language: 'auto', minimum_match: Number(demoState.settings.image_hash_minimum_match || 75), recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') }
     else if (path === '/settings/scanner/image-hash/status') data = { status: 'idle', available: true, opencv_available: true, schema_version: 2, indexed_cards: 3, indexed_images: 3, total_catalogue_cards: 3, missing_local_images: 0, current: 0, total: 3, changed: 0, failed: 0, languages: demoState.settings.tcgdex_sync_languages.split(',') }
     else if (path.startsWith('/settings/')) data = { key: path.split('/').at(-1), value: demoState.settings[path.split('/').at(-1)] || 'false' }
     else data = {}
@@ -522,7 +555,7 @@ export const demoHttp = {
     if (path === '/settings/scanner/mode') {
       const nextMin = body.minimum_match ?? Number(demoState.settings.image_hash_minimum_match || 75)
       await updateDemoSettings({ scanner_enabled: 'true', scanner_engine: body.engine, image_hash_minimum_match: String(nextMin) })
-      return { data: { enabled: true, engine: body.engine, engines: ['ai', 'image_hash'], language: body.language || 'auto', minimum_match: nextMin, recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') } }
+      return { data: { enabled: true, public_enabled: demoState.settings.public_scanner_enabled !== 'false', engine: body.engine, engines: ['ai', 'image_hash'], language: body.language || 'auto', minimum_match: nextMin, recommended_minimum_match: 75, languages: demoState.settings.tcgdex_sync_languages.split(',') } }
     }
     notifyDemo('Action simulated in preview only'); return { data: { ok: true } }
   },

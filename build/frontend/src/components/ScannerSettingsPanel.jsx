@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { BrainCircuit, FlaskConical, ScanSearch, Check } from 'lucide-react'
+import { BrainCircuit, FlaskConical, Globe, ScanSearch, Check } from 'lucide-react'
 import toast from 'react-hot-toast'
-import api, { getApiErrorMessage } from '../api/client'
+import api, { getApiErrorMessage, setPublicScannerEnabled } from '../api/client'
 import { useSettings } from '../contexts/SettingsContext'
 import AiScannerSettings from './AiScannerSettings'
 import ImageHashLabModal from './ImageHashLabModal'
+import Checkbox from './ui/Checkbox'
 import LoadingIndicator from './ui/LoadingIndicator'
 
 const RECOMMENDED_MINIMUM_MATCH = 75
@@ -16,12 +17,28 @@ export default function ScannerSettingsPanel({ helpers }) {
   const client = useQueryClient()
   const { reloadSettings } = useSettings()
   const [saving, setSaving] = useState(false)
+  const [savingPublic, setSavingPublic] = useState(false)
   const [selection, setSelection] = useState(null)
   const { data: mode, isPending, isError } = useQuery({
     queryKey: ['scanner-mode'],
     queryFn: () => api.get('/settings/scanner/mode').then(result => result.data),
   })
   const selectedEngine = selection || (mode?.enabled ? mode.engine : null)
+  const publicEnabled = mode?.public_enabled !== false
+  const togglePublic = async nextEnabled => {
+    setSavingPublic(true)
+    try {
+      const data = await setPublicScannerEnabled(nextEnabled)
+      client.setQueryData(['scanner-mode'], data)
+      client.invalidateQueries({ queryKey: ['public-scanner-status'] })
+      await reloadSettings()
+      toast.success(nextEnabled ? 'Public guest card scanner enabled' : 'Public guest card scanner disabled')
+    } catch (error) {
+      toast.error(getApiErrorMessage(error))
+    } finally {
+      setSavingPublic(false)
+    }
+  }
   const save = async body => {
     setSaving(true)
     try {
@@ -50,6 +67,31 @@ export default function ScannerSettingsPanel({ helpers }) {
       </label>)}</div>
     </fieldset>
     {saving && <LoadingIndicator compact label="Saving scanner method" />}
+    <div className="rounded-2xl border border-border bg-bg-card p-4 space-y-3" aria-label="Public guest card scanner">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3 min-w-0 flex-1">
+          <span className="rounded-xl border border-border p-2 text-brand-red shrink-0"><Globe size={20} aria-hidden="true" /></span>
+          <div className="min-w-0 space-y-1">
+            <h2 className="font-bold text-text-primary">Public guest card scanner</h2>
+            <p className="text-xs text-text-secondary">
+              Allow visitors to open <b>Tools → Card Scanner</b> (<code>/scanner</code>) and the top scanner icon to scan cards for prices, public shop availability, Shopping Cart, and Proxy Generator.
+            </p>
+            <p className="text-xs text-text-muted">
+              Guest scans strictly use the free local <b>Image Hash</b> engine (never paid AI API keys) and are rate-limited to 20 scans/minute.
+            </p>
+          </div>
+        </div>
+        <label className="inline-flex items-center gap-2 text-xs font-semibold text-text-primary cursor-pointer shrink-0">
+          <Checkbox
+            checked={publicEnabled}
+            disabled={savingPublic}
+            onChange={event => togglePublic(event.target.checked)}
+            aria-label="Enable public guest card scanner"
+          />
+          <span>{publicEnabled ? 'Enabled' : 'Disabled'}</span>
+        </label>
+      </div>
+    </div>
     {mode.enabled && (mode.engine === 'image_hash'
       ? <ImageHashSettings mode={mode} save={save} saving={saving} />
       : <AiScannerSettings {...helpers} />)}

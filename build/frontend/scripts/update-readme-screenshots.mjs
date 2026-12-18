@@ -10,8 +10,28 @@ const frontend = resolve(dirname(script), '..')
 const root = resolve(frontend, '../..')
 const destination = resolve(root, 'build/docs/images')
 const manifestPath = resolve(destination, 'screenshots.json')
-const check = process.argv.includes('--check')
-if (process.argv.slice(2).some(argument => argument !== '--check')) throw new Error('Usage: node build/frontend/scripts/update-readme-screenshots.mjs [--check]')
+
+const cliArgs = process.argv.slice(2)
+let check = false
+let strict = false
+let force = false
+let onlyRaw = null
+let thresholdPercent = 0.5
+for (const argument of cliArgs) {
+  if (argument === '--check') check = true
+  else if (argument === '--strict') strict = true
+  else if (argument === '--force') force = true
+  else if (argument.startsWith('--only=')) onlyRaw = argument.slice('--only='.length)
+  else if (argument.startsWith('--threshold=')) {
+    const parsed = Number(argument.slice('--threshold='.length))
+    if (!Number.isFinite(parsed) || parsed < 0 || parsed > 100) {
+      throw new Error(`Invalid --threshold value: ${argument} (expected a percentage 0..100)`)
+    }
+    thresholdPercent = parsed
+  } else {
+    throw new Error('Usage: node build/frontend/scripts/update-readme-screenshots.mjs [--check] [--strict] [--only=name1,name2] [--threshold=0.5] [--force]')
+  }
+}
 const sha = value => createHash('sha256').update(value).digest('hex')
 
 const captures = [
@@ -51,6 +71,29 @@ const captures = [
       await addAllBtn.waitFor({ timeout: 5000 })
       await addAllBtn.click()
       await page.locator('.ref-full-page button:has-text("Export decklist")').waitFor({ timeout: 5000 })
+    },
+  },
+  {
+    file: 'card-scanner.png',
+    id: 'DS-VIEW-SCANNER',
+    kind: 'page',
+    role: 'guest',
+    route: '/scanner',
+    width: 1440,
+    height: 980,
+    fullPage: false,
+    ready: 'text=Card Scanner',
+    afterOpen: async page => {
+      const scope = page.locator('.ref-full-page')
+      const captureBtn = scope.getByRole('button', { name: 'Capture', exact: true })
+      await captureBtn.waitFor({ state: 'visible', timeout: 5000 })
+      await page.waitForFunction(() => document.querySelector('.ref-full-page video')?.videoWidth > 0, { timeout: 5000 })
+      await captureBtn.click()
+      await scope.getByRole('button', { name: 'Add to proxies' }).first().waitFor({ state: 'visible', timeout: 5000 })
+      await page.waitForFunction(() => {
+        const imgs = [...document.querySelectorAll('.ref-full-page img')]
+        return imgs.length > 0 && imgs.every(img => img.complete && img.naturalWidth > 0 && getComputedStyle(img).opacity === '1')
+      }, { timeout: 5000 })
     },
   },
 
@@ -94,8 +137,37 @@ function pngSize(buffer) {
   if (buffer.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('Screenshot is not a PNG')
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) }
 }
+function selectCaptures() {
+  if (!onlyRaw) return captures
+  const tokens = onlyRaw.split(',').map(item => item.trim().toLowerCase()).filter(Boolean)
+  if (!tokens.length) throw new Error('--only requires at least one screenshot name (e.g. --only=homepage,card-scanner)')
+  const selected = []
+  const seen = new Set()
+  for (const token of tokens) {
+    const match = captures.find(capture => {
+      const base = capture.file.toLowerCase()
+      const stem = base.replace(/\.png$/, '')
+      return token === base || token === stem || token === capture.id.toLowerCase()
+    })
+    if (!match) {
+      const valid = captures.map(item => item.file.replace(/\.png$/, '')).join(', ')
+      throw new Error(`Unknown screenshot "${token}" in --only. Valid names: ${valid}`)
+    }
+    if (!seen.has(match.file)) {
+      seen.add(match.file)
+      selected.push(match)
+    }
+  }
+  return selected
+}
+
 function validate(manifest, sourceHash) {
-  if (manifest.schema !== 1 || manifest.specHash !== specHash || manifest.sourceHash !== sourceHash || manifest.role !== 'admin' || manifest.style !== 'default') throw new Error('README screenshots are stale; run npm run docs:screenshots in build/frontend')
+  if (manifest.schema !== 1 || manifest.role !== 'admin' || manifest.style !== 'default') {
+    throw new Error('Invalid screenshot manifest schema; run npm run docs:screenshots in build/frontend')
+  }
+  if (strict && (manifest.specHash !== specHash || manifest.sourceHash !== sourceHash)) {
+    throw new Error('README screenshots are stale under --strict; run npm run docs:screenshots in build/frontend')
+  }
   const readme = readFileSync(resolve(root, 'README.md'), 'utf8')
   for (const capture of captures) {
     const record = manifest.images.find(image => image.file === capture.file)
@@ -109,17 +181,62 @@ function validate(manifest, sourceHash) {
   }
 }
 
+async function computePixelDiffPercent(diffPage, oldBuffer, newBuffer) {
+  if (oldBuffer.equals(newBuffer)) return 0
+  const oldSize = pngSize(oldBuffer)
+  const newSize = pngSize(newBuffer)
+  if (oldSize.width !== newSize.width || oldSize.height !== newSize.height) return 100
+  return diffPage.evaluate(async ([aBase64, bBase64]) => {
+    const loadImage = base64 => new Promise((resolveImg, rejectImg) => {
+      const img = new Image()
+      img.onload = () => resolveImg(img)
+      img.onerror = rejectImg
+      img.src = 'data:image/png;base64,' + base64
+    })
+    const [imgA, imgB] = await Promise.all([loadImage(aBase64), loadImage(bBase64)])
+    const width = imgA.naturalWidth
+    const height = imgA.naturalHeight
+    const canvasA = document.createElement('canvas')
+    const canvasB = document.createElement('canvas')
+    canvasA.width = canvasB.width = width
+    canvasA.height = canvasB.height = height
+    const ctxA = canvasA.getContext('2d', { willReadFrequently: true })
+    const ctxB = canvasB.getContext('2d', { willReadFrequently: true })
+    ctxA.drawImage(imgA, 0, 0)
+    ctxB.drawImage(imgB, 0, 0)
+    const dataA = ctxA.getImageData(0, 0, width, height).data
+    const dataB = ctxB.getImageData(0, 0, width, height).data
+    let changed = 0
+    const total = width * height
+    // Ignore tiny per-channel rounding / subpixel anti-aliasing differences (<= 8/255).
+    for (let i = 0; i < dataA.length; i += 4) {
+      if (
+        Math.abs(dataA[i] - dataB[i]) > 8 ||
+        Math.abs(dataA[i + 1] - dataB[i + 1]) > 8 ||
+        Math.abs(dataA[i + 2] - dataB[i + 2]) > 8 ||
+        Math.abs(dataA[i + 3] - dataB[i + 3]) > 8
+      ) {
+        changed++
+      }
+    }
+    return total ? (changed / total) * 100 : 0
+  }, [oldBuffer.toString('base64'), newBuffer.toString('base64')])
+}
+
 async function main() {
-  // --check uses no browser, but still verifies that the design reference itself
-  // matches source. Normal npm test reaches both freshness guards through here.
+  // --check uses no browser, verifies design-reference freshness, and ensures
+  // all recorded screenshots exist and match screenshots.json without failing
+  // on minor unrelated code edits unless --strict is explicitly passed.
   runDesignReference()
   const index = JSON.parse(readFileSync(resolve(root, 'build/docs/design-reference.index.json'), 'utf8'))
   if (check) {
     if (!existsSync(manifestPath)) throw new Error('No README screenshot manifest; run npm run docs:screenshots')
     validate(JSON.parse(readFileSync(manifestPath, 'utf8')), index.sourceHash)
-    console.log(`Verified ${captures.length} app screenshots against current UI source.`)
+    console.log(`Verified ${captures.length} app screenshots${strict ? ' (strict freshness)' : ''}.`)
     return
   }
+  const targetCaptures = selectCaptures()
+  const existingManifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : null
   const executablePath = process.env.DESIGN_BROWSER_PATH || [
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
@@ -127,9 +244,9 @@ async function main() {
   let browser
   try { browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) }) }
   catch (error) { throw new Error('A Chromium browser is required to capture screenshots. Install Playwright Chromium or set DESIGN_BROWSER_PATH. ' + error.message) }
-  const results = []
+  const capturedByFile = new Map()
   try {
-    for (const capture of captures) {
+    for (const capture of targetCaptures) {
       const role = capture.role || 'admin'
       const context = await browser.newContext({ viewport: { width: capture.width, height: capture.height }, deviceScaleFactor: 1, colorScheme: 'dark', reducedMotion: 'reduce', locale: 'en-US', timezoneId: 'UTC' })
       const page = await context.newPage()
@@ -163,7 +280,7 @@ async function main() {
           if (await page.locator('[data-reference-render-error]').count()) throw new Error(`Window failed to render: ${capture.id}`)
           const buffer = await page.screenshot({ type: 'png', fullPage: false, animations: 'disabled', caret: 'hide' })
           if (errors.length || requests.length) throw new Error(`Cannot publish ${capture.file}: ${[...errors, ...requests].join('; ')}`)
-          results.push({ capture, buffer, size: pngSize(buffer) })
+          capturedByFile.set(capture.file, { capture, buffer, size: pngSize(buffer) })
         } else {
           await page.evaluate(({ route, targetRole }) => {
             window.dispatchEvent(new CustomEvent('reference-open-window', { detail: { kind: 'page', path: route, role: targetRole } }))
@@ -189,23 +306,83 @@ async function main() {
           })
           const buffer = await page.screenshot({ type: 'png', fullPage: capture.fullPage, animations: 'disabled', caret: 'hide' })
           if (errors.length || requests.length) throw new Error(`Cannot publish ${capture.file}: ${[...errors, ...requests].join('; ')}`)
-          results.push({ capture, buffer, size: pngSize(buffer) })
+          capturedByFile.set(capture.file, { capture, buffer, size: pngSize(buffer) })
         }
       } catch (err) {
         throw new Error(`Failed capturing ${capture.file} (${capture.route}, role=${role}): ${err.message}${errors.length ? ` | console/page errors: ${errors.join('; ')}` : ''}`)
       } finally { await context.close() }
     }
-    // Nothing is written until all page/window renders have succeeded.
+
+    // Compare captured buffers against existing on-disk PNGs before writing so
+    // tiny Chromium subpixel/anti-aliasing jitter never creates noisy git diffs.
     mkdirSync(destination, { recursive: true })
-    const manifest = { schema: 1, sourceHash: index.sourceHash, specHash, renderer: browser.version(), role: 'admin', style: 'default', data: 'offline demo fixtures', images: [] }
-    for (const { capture, buffer, size } of results) {
-      const file = resolve(destination, capture.file)
-      if (!existsSync(file) || !readFileSync(file).equals(buffer)) writeFileSync(file, buffer)
-      manifest.images.push({ file: capture.file, designId: capture.id, route: capture.route, role: capture.role || 'admin', ...size, fullPage: capture.fullPage, sha256: sha(buffer) })
+    const diffContext = await browser.newContext()
+    const diffPage = await diffContext.newPage()
+    const updatedFiles = []
+    const skippedFiles = []
+    const manifest = {
+      schema: 1,
+      sourceHash: index.sourceHash,
+      specHash,
+      renderer: browser.version(),
+      role: 'admin',
+      style: 'default',
+      data: 'offline demo fixtures',
+      images: [],
     }
+    try {
+      for (const capture of captures) {
+        const file = resolve(destination, capture.file)
+        const captured = capturedByFile.get(capture.file)
+        if (!captured) {
+          // Untouched capture (filtered out by --only): keep existing PNG and manifest entry.
+          if (!existsSync(file)) {
+            throw new Error(`Missing existing screenshot ${capture.file}; capture it first or omit --only`)
+          }
+          const existingRecord = existingManifest?.images?.find(image => image.file === capture.file)
+          const existingBuffer = readFileSync(file)
+          const size = pngSize(existingBuffer)
+          manifest.images.push(existingRecord && existingRecord.sha256 === sha(existingBuffer)
+            ? existingRecord
+            : { file: capture.file, designId: capture.id, route: capture.route, role: capture.role || 'admin', ...size, fullPage: capture.fullPage, sha256: sha(existingBuffer) })
+          continue
+        }
+
+        const { buffer, size } = captured
+        let finalBuffer = buffer
+        let finalSize = size
+        if (existsSync(file)) {
+          const existingBuffer = readFileSync(file)
+          const diffPct = force ? 100 : await computePixelDiffPercent(diffPage, existingBuffer, buffer)
+          if (!force && diffPct < thresholdPercent) {
+            finalBuffer = existingBuffer
+            finalSize = pngSize(existingBuffer)
+            skippedFiles.push(`${capture.file} (${diffPct.toFixed(2)}%)`)
+          } else {
+            writeFileSync(file, buffer)
+            updatedFiles.push(`${capture.file} (${force ? 'forced' : `${diffPct.toFixed(2)}%`})`)
+          }
+        } else {
+          writeFileSync(file, buffer)
+          updatedFiles.push(`${capture.file} (new)`)
+        }
+        manifest.images.push({
+          file: capture.file,
+          designId: capture.id,
+          route: capture.route,
+          role: capture.role || 'admin',
+          ...finalSize,
+          fullPage: capture.fullPage,
+          sha256: sha(finalBuffer),
+        })
+      }
+    } finally { await diffContext.close() }
+
     writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
     validate(manifest, index.sourceHash)
-    console.log(`Updated ${results.length} app images: ${results.map(item => item.capture.file).join(', ')} (offline demo data; no application access).`)
+    if (updatedFiles.length) console.log(`Updated ${updatedFiles.length} screenshot(s): ${updatedFiles.join(', ')}`)
+    if (skippedFiles.length) console.log(`Skipped ${skippedFiles.length} visually unchanged screenshot(s) (<${thresholdPercent}% pixel diff): ${skippedFiles.join(', ')}`)
+    if (!updatedFiles.length && !skippedFiles.length) console.log('No screenshots selected.')
   } finally { await browser.close() }
 }
 

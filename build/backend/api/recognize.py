@@ -44,12 +44,16 @@ from services.scan_providers import (
     text_part,
 )
 import logging
-from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends, Request, Response
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
-from api.auth import get_current_user
+from api.auth import get_admin, get_current_user
 from database import get_db
-from services.scanner_availability import require_enabled as require_scanner_enabled
+from services.request_limits import limiter
+from services.scanner_availability import (
+    require_enabled as require_scanner_enabled,
+    require_public_enabled as require_public_scanner_enabled,
+)
 from models import Card, Setting, UserSetting, User, Set
 
 logger = logging.getLogger(__name__)
@@ -1895,6 +1899,46 @@ async def recognize_sanitized_card(
         if fallback_trace:
             fallback_trace.save()
     return fallback_result
+
+
+@router.post("/recognize/public")
+@limiter.limit("20/minute")
+async def recognize_card_public(
+    request: Request,
+    response: Response,
+    file: UploadFile = File(...),
+    language: str = Form("auto"),
+    db: Session = Depends(get_db),
+):
+    """Public rate-limited card scanner strictly using the local Image-Hash engine (never paid AI keys)."""
+    response.headers["Cache-Control"] = "no-store"
+    require_public_scanner_enabled(db)
+    try:
+        raw_image = await read_limited_upload(file, remaining_job_bytes=MAX_FILE_BYTES)
+        sanitized = sanitize_image_bytes(raw_image)
+    except ScanUploadError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    from services.card_availability import annotate_availability
+    from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, is_available, recognize
+
+    if not is_available():
+        raise HTTPException(status_code=503, detail="Local image-hash scanner is not available on this server.")
+
+    req_lang = (language or "auto").strip().lower()
+    if req_lang != "auto" and not is_supported_tcgdex_language(req_lang):
+        req_lang = "auto"
+    if req_lang == "auto":
+        req_lang = (db.get(Setting, "image_hash_language") or Setting(value="auto")).value
+    minimum = clamp_minimum_match((db.get(Setting, "image_hash_minimum_match") or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
+
+    owner = get_admin(db)
+    owner_id = owner.id if owner else 0
+    result = await asyncio.to_thread(recognize, db, owner_id, sanitized.data, req_lang, minimum)
+    matches = result.get("matches") or []
+    if matches and owner:
+        annotate_availability(db, matches, owner.id, public=True)
+    return result
 
 
 @router.post("/recognize")

@@ -657,3 +657,15 @@ export const refreshAllShops = () => api.post('/shops/refresh-all').then(r => r.
 export const rematchShop = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/rematch`).then(r => r.data)
 export const resolveProxyDecklist = (text, language = 'en') => api.post('/proxies/resolve-decklist', { text, language }).then(r => r.data)
 export const searchProxyCards = (params, options = {}) => api.get('/proxies/search', { params, signal: options.signal }).then(r => r.data)
+export const getPublicScannerStatus = () => api.get('/settings/public-scanner').then(r => r.data)
+export const setPublicScannerEnabled = enabled => api.put('/settings/scanner/public', { enabled: Boolean(enabled) }).then(r => r.data)
+export const recognizeCardPublic = (file, { language = 'auto', signal } = {}) => {
+  const formData = new FormData()
+  formData.append('file', file)
+  formData.append('language', language || 'auto')
+  return api.post('/recognize/public', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 30_000,
+    signal,
+  }).then(r => r.data)
+}

@@ -7,6 +7,7 @@ import { useAuth } from './AuthContext'
 
 const DEFAULT_SETTINGS = {
   scanner_enabled: 'false',
+  public_scanner_enabled: 'true',
   language: 'en',
   price_display: '["trend", "avg", "avg1", "avg7", "avg30", "low"]',
   price_primary: 'trend',

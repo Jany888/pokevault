@@ -24,11 +24,12 @@ PokeVault is designed to be safe when exposed publicly so friends, trading partn
 | --- | --- |
 | **Official Sets / Collections** | Visible (read-only) |
 | **Binders & Graded Collections** | Hidden by default; visible only when you toggle the **eye** button (`Public`) |
-| **Decks, Trades, Wishlist, Settings, Scanner, Fetch Logs** | **Admin-only** (never visible or writable by guests) |
+| **Decks, Trades, Wishlist, Settings, Admin AI Scanner, Fetch Logs** | **Admin-only** (never visible or writable by guests) |
 | **Saved Views** | Only views you explicitly publish or share via link/QR |
 | **Shopping Cart** | Device-local guest cart + shared cart snapshots/editable links |
 | **Tools → Shops** | Visible only for shops you mark as **Public** (hidden/private shops stay invisible) |
 | **Tools → Proxy Generator (`/proxies`)** | Always available to guests (strictly read-only public catalogue; drafts stay in the guest's own browser `localStorage`) |
+| **Tools → Card Scanner (`/scanner` & top bar icon)** | Available to guests when enabled in **Settings → Scanner** (uses strictly the free local Image Hash engine — never paid AI keys — rate-limited at 20 scans/min) |
 | **Pokédex** | Controlled by your Pokédex visibility toggle (`Public` / `Private`) |
 
 ---

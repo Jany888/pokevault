@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useSettings } from '../contexts/SettingsContext'
 const UnifiedCardScanner = lazy(() => import('./UnifiedCardScanner'))
+const PublicQuickScannerModal = lazy(() => import('./scanner/PublicQuickScannerModal'))
 
 export default function HeaderAccountActions({ showLabels = false }) {
   const { user, logout } = useAuth()
@@ -12,11 +13,19 @@ export default function HeaderAccountActions({ showLabels = false }) {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const label = t(user ? 'auth.logout' : 'auth.login')
+  const adminScannerEnabled = user?.role === 'admin' && settings.scanner_enabled === 'true'
+  const publicScannerEnabled = settings.public_scanner_enabled !== 'false'
+  const showScannerButton = adminScannerEnabled || publicScannerEnabled
   return <div role="group" className="flex shrink-0 items-center gap-2" aria-label="Account actions">
     <button type="button" className="home-header-button" title="Shopping cart" aria-label="Open shopping cart"
       aria-current={pathname === '/cart' ? 'page' : undefined} onClick={() => navigate('/cart')}><ShoppingCart size={18} aria-hidden="true" /></button>
-    {user?.role === 'admin' && settings.scanner_enabled === 'true' && <button type="button" className="home-header-button" title="Scanner" aria-label="Open scanner" onClick={() => setScannerOpen(true)}><ScanLine size={18} /></button>}
-    {scannerOpen && <Suspense fallback={null}><UnifiedCardScanner isOpen onClose={() => setScannerOpen(false)} /></Suspense>}
+    {showScannerButton && <button type="button" className="home-header-button" title="Card Scanner" aria-label="Open scanner"
+      aria-current={pathname === '/scanner' ? 'page' : undefined} onClick={() => setScannerOpen(true)}><ScanLine size={18} aria-hidden="true" /></button>}
+    {scannerOpen && <Suspense fallback={null}>
+      {adminScannerEnabled
+        ? <UnifiedCardScanner isOpen onClose={() => setScannerOpen(false)} />
+        : <PublicQuickScannerModal isOpen onClose={() => setScannerOpen(false)} />}
+    </Suspense>}
     {user?.role === 'admin' && <button type="button" className="home-header-button" title={t('nav.settings')} aria-label={t('nav.settings')}
       aria-current={pathname === '/settings' ? 'page' : undefined} onClick={() => navigate('/settings')}><Settings size={18} aria-hidden="true" /></button>}
     <button type="button" className={`home-header-button gap-2 ${showLabels ? 'px-3' : 'px-2'}`} title={label} aria-label={label} onClick={() => user ? logout() : navigate('/login')}>

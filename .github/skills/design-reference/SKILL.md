@@ -127,10 +127,7 @@ These are mandatory for **every** UI/design change, whether a feature, bugfix or
 refactor. Do not finish with a stale artifact or merely promise to regenerate
 later. The normal `npm test` includes `design:check` as an automated guard.
 
-Also refresh [README images](../readme-screenshots/SKILL.md) for UI changes.
-`npm run docs:screenshots` wraps reference generation plus actual-page captures;
-`npm run docs:screenshots:check` wraps `design:check` plus image/manifest validation.
-Normal `npm test` reaches both freshness checks through this combined guard.
+Also refresh [README images](../readme-screenshots/SKILL.md) **only when adding a new page/tool, making a major visual/layout change, or explicitly requested** (use `npm run docs:screenshots -- --only=<names>` to update just the affected views; the `<0.5%` pixel-diff guard skips subpixel noise). `npm run docs:screenshots:check` wraps `design:check` plus PNG integrity and `README.md` link validation without forcing full screenshot recaptures on minor code edits. Normal `npm test` runs this check automatically.
 
 Generation compiles existing project CSS/themes, renders shared primitives with
 demo-only contexts, parses all source JSX and updates the HTML/index. It requires

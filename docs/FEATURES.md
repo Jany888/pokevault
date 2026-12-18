@@ -20,7 +20,7 @@ Every image below is generated automatically from PokeVault's real React compone
 
 ## Home — Admin vs. Guest View
 
-PokeVault separates administrator collection management from public guest browsing. Guests only see official collections, published binders/graded lists, published saved views, public shops, and public tools like the Proxy Generator.
+PokeVault separates administrator collection management from public guest browsing. Guests only see official collections, published binders/graded lists, published saved views, public shops, and public tools like the Proxy Generator and Card Scanner.
 
 | Admin Home | Guest Home |
 | --- | --- |
@@ -50,9 +50,9 @@ Track official multilingual sets, custom binders with guest visibility toggles, 
 
 ---
 
-## Tools — Cardmarket Shops & Proxy Generator
+## Tools — Cardmarket Shops, Proxy Generator & Public Card Scanner
 
-Under **Tools** on the Home screen, track external Cardmarket seller inventories and generate printable proxy sheets without affecting collection ownership.
+Under **Tools** on the Home screen, track external Cardmarket seller inventories, generate printable proxy sheets, and let visitors scan physical cards for instant prices, public shop availability, cart, and proxy lookup.
 
 | Shops Overview | Single Shop Inventory |
 | --- | --- |
@@ -63,6 +63,12 @@ Under **Tools** on the Home screen, track external Cardmarket seller inventories
 Accessible to both public guests and admins: load cards from Official Sets (all variants including Reverse Holos), Card Search, Saved Views, Shopping Cart, or pasted/uploaded `.txt` PTCGL/Limitless decklists, filter/exclude/sort cards, adjust copies, export decklists, preview pages, and download print-ready A4/Letter PDFs.
 
 ![Standalone Proxy Generator](../build/docs/images/proxies.png)
+
+### Public Card Scanner (`/scanner` & Top Bar Icon)
+
+Available to guests and admins from **Tools → Card Scanner** or the top header scanner icon (can be toggled on/off in **Settings → Scanner**). Runs strictly on the free local **Image Hash** engine (never exposes paid AI API keys, rate-limited at 20 scans/min) with live camera capture, photo upload, session scan history, and one-click **Details & prices**, **Add to cart**, and **Add to proxies** actions.
+
+![Public Card Scanner](../build/docs/images/card-scanner.png)
 
 ---
 

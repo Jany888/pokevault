@@ -123,6 +123,7 @@ ADMIN_ONLY_KEYS = {
 
 DEFAULT_SETTINGS = {
     SCANNER_ENABLED_KEY: "false",
+    "public_scanner_enabled": "true",
     "trainer_name": "TRAINER",
     "full_sync_interval_days": "5",
     "price_sync_interval_minutes": "30",
@@ -187,6 +188,7 @@ def _coerce_setting_value(key: str, value) -> str:
             raise HTTPException(422, 'Select at least one supported display language') from error
     if key in {
         SCANNER_ENABLED_KEY,
+        "public_scanner_enabled",
         "debug_mode", "cross_language_price_fallback",
         "cross_language_image_fallback", DIGITAL_SETS_SETTING_KEY,
         PUBLIC_PROFILES_SETTING_KEY, SCAN_DIAGNOSTICS_SETTING_KEY,

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceHash": "6ca5b8620e87f57a5279d66d4a4078253efeae7144d2995c86278d2321de81bb",
-  "specHash": "e32f27a2c882dfb4fda13815e99af6d8f31f67fd9e8b92cf088599f583c2de0d",
+  "sourceHash": "a47359c9656204caafb459f765b57808f79e0631e75d7e63c7e4eb8dd34556ba",
+  "specHash": "c4609d0a9390b82d284bd99af9fa3ffc1350e6c92929e18c536b72b3674af100",
   "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
@@ -15,7 +15,7 @@
       "width": 1440,
       "height": 1480,
       "fullPage": true,
-      "sha256": "fb0e2b56680b4c3529c604a5fe60fda4c1cf043973f986f5c0634bfa57e4746c"
+      "sha256": "253a0fb517e2dba1665ee835373aaa464c860b89f1662bc59964475aa2af45b3"
     },
     {
       "file": "homepage-guest.png",
@@ -25,7 +25,7 @@
       "width": 1440,
       "height": 1512,
       "fullPage": true,
-      "sha256": "2788f043ea3f837275fa0570201ab3ba53cfd7f3401a12536e7c2aaeac30a5b2"
+      "sha256": "17ee63dde6b7233aa1f9708b888719842909e689ebf92ee21c3b68dfa365b39c"
     },
     {
       "file": "binders.png",
@@ -126,6 +126,16 @@
       "height": 1120,
       "fullPage": false,
       "sha256": "ad4b159a13a4f3244266bc4260d5c503c020e33440c90313d8bf8d441c69bf95"
+    },
+    {
+      "file": "card-scanner.png",
+      "designId": "DS-VIEW-SCANNER",
+      "route": "/scanner",
+      "role": "guest",
+      "width": 1440,
+      "height": 980,
+      "fullPage": false,
+      "sha256": "946228fd6c2ec05d2efc8b8ba032fead8e7801a7552f6be19d02e92475f26707"
     },
     {
       "file": "saved-views.png",

@@ -6,7 +6,7 @@ from database import get_db
 from api.auth import get_current_user
 from models import Setting
 from services.scan_storage import MAX_FILE_BYTES, ScanUploadError, read_limited_upload, sanitize_image_bytes
-from services.scanner_availability import is_enabled, scanner_engine
+from services.scanner_availability import PUBLIC_KEY, is_enabled, is_public_enabled, scanner_engine
 from services import image_hash_scanner as hash_scanner
 from services.tcgdex_languages import normalize_tcgdex_language
 
@@ -19,6 +19,11 @@ class ScannerMode(BaseModel):
     engine: Literal['ai', 'image_hash']
     language: Literal['auto', 'en', 'ja', 'ko', 'zh', 'zh-cn', 'zh-tw', 'id', 'de', 'fr', 'es', 'it', 'pt'] = 'auto'
     minimum_match: int = Field(hash_scanner.DEFAULT_MINIMUM_MATCH, ge=hash_scanner.MIN_MATCH_PERCENT, le=hash_scanner.MAX_MATCH_PERCENT)
+    public_enabled: bool | None = None
+
+
+class PublicScannerToggle(BaseModel):
+    enabled: bool
 
 
 def mode(db):
@@ -32,12 +37,46 @@ def mode(db):
     return {
         'engine': scanner_engine(db),
         'enabled': is_enabled(db),
+        'public_enabled': is_public_enabled(db),
         'engines': list(ENGINES),
         'language': language,
         'languages': languages,
         'minimum_match': hash_scanner.clamp_minimum_match(raw_min),
         'recommended_minimum_match': hash_scanner.DEFAULT_MINIMUM_MATCH,
     }
+
+
+@router.get('/public-scanner')
+def get_public_scanner_status(db=Depends(get_db)):
+    """Public read-only availability metadata for the local Image-Hash guest scanner."""
+    from services.card_visibility import get_configured_display_languages, get_configured_sync_languages
+    sync_languages = get_configured_sync_languages(db)
+    display_languages = get_configured_display_languages(db)
+    languages = [lang for lang in sync_languages if lang in display_languages] or display_languages
+    raw_language = (db.get(Setting, 'image_hash_language') or Setting(value='auto')).value
+    language = 'auto' if raw_language == 'auto' else normalize_tcgdex_language(raw_language)
+    if language != 'auto' and language not in languages:
+        language = 'auto'
+    hash_status = hash_scanner.status(db.get_bind())
+    return {
+        'enabled': is_public_enabled(db),
+        'available': bool(hash_status.get('available')),
+        'indexed_cards': int(hash_status.get('indexed_cards') or 0),
+        'language': language,
+        'languages': languages,
+    }
+
+
+@router.put('/scanner/public')
+def set_public_scanner(body: PublicScannerToggle, db=Depends(get_db), user=Depends(get_current_user)):
+    row = db.get(Setting, PUBLIC_KEY)
+    value = 'true' if body.enabled else 'false'
+    if row:
+        row.value = value
+    else:
+        db.add(Setting(key=PUBLIC_KEY, value=value))
+    db.commit()
+    return mode(db)
 
 
 @router.get('/scanner/mode')
@@ -57,6 +96,8 @@ def save_mode(body: ScannerMode, db=Depends(get_db), user=Depends(get_current_us
         'image_hash_language': language,
         'image_hash_minimum_match': str(body.minimum_match),
     }
+    if body.public_enabled is not None:
+        updates[PUBLIC_KEY] = 'true' if body.public_enabled else 'false'
     for key, value in updates.items():
         row = db.get(Setting, key)
         if row: row.value = value

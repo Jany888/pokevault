@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Printer, Search, ShoppingCart, Star, Store, Tags } from 'lucide-react'
+import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Printer, ScanLine, Search, ShoppingCart, Star, Store, Tags } from 'lucide-react'
 import { getChecklistSummary, getShops } from '../../api/client'
 import { useAuth } from '../../contexts/AuthContext'
 import { useSettings } from '../../contexts/SettingsContext'
@@ -26,6 +26,7 @@ const NAVIGATION = [
 const TOOLS_NAVIGATION = [
   { path: '/shops', label: 'Shops', description: 'Track Cardmarket seller offers and availability', icon: Store, tone: '#22c55e', publicOnlyIfPublishedShops: true },
   { path: '/proxies', label: 'Proxy Generator', description: 'Build printable proxy PDFs, filter and exclude cards', icon: Printer, tone: '#38bdf8' },
+  { path: '/scanner', label: 'Card Scanner', description: 'Scan a card with camera or photo for prices, shops & proxies', icon: ScanLine, tone: '#f87171', requiresPublicScanner: true },
 ]
 
 export default function ChecklistHome() {
@@ -50,7 +51,7 @@ export default function ChecklistHome() {
   const hasPublishedShops = (shopsData?.shops || []).length > 0
   const toolsNavigation = user
     ? TOOLS_NAVIGATION
-    : TOOLS_NAVIGATION.filter(item => !item.publicOnlyIfPublishedShops || hasPublishedShops)
+    : TOOLS_NAVIGATION.filter(item => (!item.publicOnlyIfPublishedShops || hasPublishedShops) && (!item.requiresPublicScanner || settings.public_scanner_enabled !== 'false'))
   const breakdown = navigation.filter(item => item.value)
   const money = value => isLoading ? '…' : isError ? '—' : formatCataloguePrice(value || 0, values?.currency)
   const count = value => isLoading || isError ? '—' : Number(value || 0).toLocaleString('en')
@@ -113,7 +114,7 @@ export default function ChecklistHome() {
 
     {toolsNavigation.length > 0 && <section className="mt-8 sm:mt-9" aria-labelledby="home-tools-title">
       <div className="mb-4"><h2 id="home-tools-title" className="text-sm font-extrabold text-text-primary">Tools</h2><p className="mt-1 text-xs text-text-secondary">{user ? 'Shop trackers, proxy printing, and collector utilities.' : 'Public collector tools and published external shops.'}</p></div>
-      <nav aria-label="Tools navigation" className={`grid grid-cols-2 gap-3 ${user ? 'sm:grid-cols-3' : ''}`}>
+      <nav aria-label="Tools navigation" className={`grid grid-cols-2 gap-3 ${toolsNavigation.length >= 3 ? 'sm:grid-cols-3' : ''}`}>
         {toolsNavigation.map(({ path, label, description, icon: Icon, tone }) => <div key={path} className="relative min-w-0"><button type="button" aria-label={label}
           className="home-navigation-card group flex h-full min-h-28 w-full min-w-0 flex-col items-start gap-3 rounded-2xl border border-border p-4 text-left sm:flex-row sm:items-center sm:p-5"
           style={{ '--home-tone': tone }} onClick={() => navigate(path)}>

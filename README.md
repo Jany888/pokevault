@@ -42,6 +42,7 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
 - **Tools built for collectors & players:**
   - **External Cardmarket Shops:** Track seller inventories on a daily schedule, spot newly added singles, compare prices across shops, and see green store availability badges beside your own spare-copy `!` hints.
   - **Public Proxy Generator (`/proxies`):** Build printable A4/Letter proxy PDFs from official sets, card search, saved views, shopping cart, or pasted/uploaded Pokémon TCG Live & Limitless decklists — with per-card copy counts, filtering/excluding, and decklist export.
+  - **Public Card Scanner (`/scanner` & top bar icon):** Scan physical cards via live camera or photo upload using the free local Image Hash engine (never exposing paid AI keys) to check prices, public shop availability, Shopping Cart, and Proxy Generator.
 - **Multi-filter Saved Views & Shopping Cart:** Combine OR/AND/Exclude filters across sets, binders, rarities, conditions, and shop prices, with by-shop shipping breakdown and QR-shareable shopping carts.
 - **Self-hosted & lightweight:** Runs in a single Docker container (React + FastAPI + SQLite) with 9 selectable themes. A **pre-built card database will be provided in [GitHub Releases](https://github.com/Jany888/pokevault/releases)** so you can get started quickly without waiting for an initial full sync.
 
@@ -49,7 +50,7 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
 
 ## Highlights & Screenshots
 
-> Screenshots below are captured automatically from the real UI components using **offline demo data** (default theme). See the full 21-screen tour in **[✨ Features & Screenshots](docs/FEATURES.md)**.
+> Screenshots below are captured automatically from the real UI components using **offline demo data** (default theme). See the full 22-screen tour in **[✨ Features & Screenshots](docs/FEATURES.md)**.
 
 ### Home — Admin vs. Guest View
 
@@ -67,11 +68,11 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
 | --- | --- |
 | ![Tracked Cardmarket shops with favourites and new offer badges](build/docs/images/shops.png) | ![Standalone Proxy Generator with card search, filter/exclude queue, and live print preview](build/docs/images/proxies.png) |
 
-| Settings & 9 Themes |
-| --- |
-| ![Settings with theme choices and appearance controls](build/docs/images/settings.png) |
+| Public Card Scanner | Settings & 9 Themes |
+| --- | --- |
+| ![Public Card Scanner with live camera, upload, prices and proxy actions](build/docs/images/card-scanner.png) | ![Settings with theme choices and appearance controls](build/docs/images/settings.png) |
 
-👉 **[Browse all 21 feature screenshots →](docs/FEATURES.md)**
+👉 **[Browse all 22 feature screenshots →](docs/FEATURES.md)**
 
 ---
 

@@ -37,10 +37,12 @@ def public_pricing_settings(db):
     primary = preferences.get("price_primary", "trend")
     if primary not in {"trend", "market", "avg", "avg1", "avg7", "avg30", "low"}:
         primary = "trend"
+    from services.scanner_availability import is_public_enabled
     return {"currency": currency, "price_primary": primary,
             "preferred_price_source": values.get('preferred_price_source') if values.get('preferred_price_source') in {'pricecharting', 'tcgcollector'} else 'pricecharting',
             "fx_rate_type": values.get("fx_rate_type") if values.get("fx_rate_type") in RATE_TYPES else "exchangeRate",
-            "cross_language_price_fallback": "true" if str(values.get("cross_language_price_fallback", "true")).lower() in {"true", "1", "yes", "on"} else "false"}
+            "cross_language_price_fallback": "true" if str(values.get("cross_language_price_fallback", "true")).lower() in {"true", "1", "yes", "on"} else "false",
+            "public_scanner_enabled": "true" if is_public_enabled(db) else "false"}
 
 
 def _number(value, *, zero=False):

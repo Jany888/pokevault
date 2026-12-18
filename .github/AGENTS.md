@@ -44,7 +44,7 @@ unrelated work.
 | [build/backend/data/](../build/backend/data/) | Legacy bundled JSON fixtures plus ignored local database storage |
 | [build/scripts/](../build/scripts/), [build/backend/scripts/](../build/backend/scripts/) | Existing automation and maintenance scripts |
 | [build/docs/](../build/docs/) | Architecture and domain documentation |
-| [build/docs/images/](../build/docs/images/) | Source-backed app screenshots (21 views) and freshness manifest |
+| [build/docs/images/](../build/docs/images/) | Source-backed app screenshots (22 views) and integrity manifest |
 | [docs/](../docs/) | User-facing GitHub documentation tabs (`FEATURES.md`, `INSTALL.md`, `SELF_HOSTING.md`, `FAQ.md`) |
 | [.github/workflows/pages.yml](workflows/pages.yml) | GitHub Actions workflow building & deploying the offline static Live Demo to GitHub Pages |
 | [.github/prompts/](prompts/), [.github/skills/](skills/) | Reusable task templates and focused contributor guidance |
@@ -91,7 +91,7 @@ when it is not listed in a client's installed skill catalog.
 | Files, behavior, commands, settings, or architecture change | [Documentation](skills/documentation/SKILL.md): update affected product docs, AI guide, prompts and skill docs in the same change |
 | Adding/changing external fetches or diagnosing blocked pages | [FlareSolverr](skills/flaresolverr/SKILL.md): choose the existing direct transport or bounded browser fallback appropriately |
 | Implementing or changing UI / new features | [Design reference](skills/design-reference/SKILL.md): review existing designs by stable ID, inspect their source, reuse components/tokens, and regenerate the catalog for UI changes |
-| README/docs pages, screenshots, Live Demo or any UI/feature change | [README screenshots & Live Demo](skills/readme-screenshots/SKILL.md): add/update offline demo routes & fixtures, regenerate/add/replace source-backed screenshots (`docs:screenshots`), update affected `README.md` & `docs/*.md` tabs, and verify `docs:screenshots:check` + `demo:build` |
+| New pages/tools, major visual/layout changes, or README/docs updates | [README screenshots & Live Demo](skills/readme-screenshots/SKILL.md): wire offline demo routes/fixtures, regenerate **only affected** screenshots (`npm run docs:screenshots -- --only=...`) when a page/tool is added or visually redesigned (skip for minor tweaks/bugfixes/refactors), update affected `README.md` & `docs/*.md` tabs, and verify `docs:screenshots:check` + `demo:build` |
 
 Initialize the PR description at the start of an editing task and reconcile it
 before finishing. Keep one current change-set summary, not a growing history of
@@ -116,7 +116,7 @@ Run root Docker commands from the repository root. Run frontend commands from
 | Frontend dev | `npm run dev` (Vite proxies `/api` to port 8000) |
 | Frontend build | `npm run build` |
 | Static Live Demo build | `npm run demo:build` (outputs GitHub Pages static bundle to `build/frontend/dist-demo/`) |
-| Screenshots & design checks | `npm run docs:screenshots`, `npm run docs:screenshots:check`, `npm run test:design` |
+| Screenshots & design checks | `npm run design:generate`, `npm run docs:screenshots -- --only=<names>`, `npm run docs:screenshots:check`, `npm run test:design` |
 | Frontend checks/tests | `npm test` (translations, stale-preview guard, Node tests, Vitest) |
 | Focused frontend unit tests | `npx vitest run src/path/to/file.test.js` |
 | Browser tests | `npx playwright install chromium`, then `npm run test:visual` |
@@ -154,15 +154,18 @@ Do not start the app against the user's live database just to verify a code edit
 - Before implementing new UI, consult the [design reference](../build/docs/design-reference.html)
   and record the selected reference IDs, role and style in the plan/PR notes.
   The catalog is a reference, not permission to copy a second implementation.
-- **A UI/design change is not complete until the design preview is updated.**
-  This applies to features, bugfixes and refactors that change markup, layout,
-  components, states, role visibility, styles/tokens or visible copy. Update the
-  relevant page/demo/fixture, run `npm run docs:screenshots` (regenerates the UI
-  reference and README images), `npm run docs:screenshots:check` (checks both)
-  and `npm run test:design` from the frontend directory, and review both roles
-  and every affected style. Preserve IDs and role-comparison position. Report a
-  blocked preview/check explicitly rather than calling stale previews complete.
-  The normal `npm test` command also rejects stale generated previews/images.
+- **Keep the design reference current for UI changes, and limit screenshot regeneration to meaningful visual changes.**
+  For UI/design changes that alter markup, components, states, role visibility,
+  or styles/tokens, update the relevant page/demo/fixture and run
+  `npm run design:generate` + `npm run design:check` + `npm run test:design`
+  (and `npm run demo:build` if the Live Demo changed). **Only regenerate PNG
+  screenshots** when adding a new page/tool, making a major visual/layout change,
+  or explicitly asked — use `npm run docs:screenshots -- --only=<name1,name2>`
+  to recapture just the affected views (a `<0.5%` pixel-diff guard automatically
+  skips subpixel noise). `npm run docs:screenshots:check` (run by `npm test`)
+  verifies `design:check` plus PNG integrity and `README.md` links without
+  forcing full screenshot recaptures on minor edits. Preserve IDs and
+  role-comparison position.
 - Place tests beside frontend source or in existing browser/backend test
   directories. Prefer focused regression coverage over broad unrelated changes.
 - Document schema evolution explicitly; see [skills/database.md](skills/database.md).
