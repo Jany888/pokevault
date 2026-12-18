@@ -20,6 +20,7 @@ import { binderPickerItemsWithQuantities, binderPickerQuantitiesAreValid, canCon
 import { CardDialog, CardLegend } from '../components/card-system'
 import { CollectionCardDisplay, OwnPhotoOverlayBadge, showsOwnPhoto, useCollectionPhotoUrl } from '../components/CollectionCardImage'
 import Modal from '../components/ui/Modal'
+import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
 import BinderCsvImportModal, { downloadBinderCsvTemplate } from '../components/binders/BinderCsvImportModal'
 import CardSelectionQuantityModal from '../components/card-system/CardSelectionQuantityModal'
 import CardListPicker from '../components/card-lists/CardListPicker'
@@ -754,8 +755,22 @@ export default function BinderDetail() {
                     />
                     {t('binderTypes.selectAllOptimizations')}
                   </label>
-                  <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
-                    {printOptimizationData.recommendations.map((item) => {
+                  <SearchableCheckboxList
+                    items={printOptimizationData.recommendations}
+                    selectedCount={selectedPrintOptimizationCount}
+                    getSearchText={item => [
+                      item.current?.name,
+                      item.current?.set_name || item.current?.set_id,
+                      item.current?.number,
+                      item.suggested?.set_name || item.suggested?.set_id,
+                      item.suggested?.number,
+                    ].filter(Boolean).join(' ')}
+                    searchPlaceholder="Search cards or sets…"
+                    searchLabel="Search print optimizations"
+                    emptyMessage="No matching print optimizations."
+                    listClassName="space-y-2 max-h-[50vh] overflow-y-auto pr-1"
+                  >
+                    {visibleRecommendations => visibleRecommendations.map((item) => {
                       const isSelected = selectedPrintOptimizationIdSet.has(item.binder_card_id)
                       return (
                         <div key={item.binder_card_id} className={`rounded-xl border p-3 ${isSelected ? 'border-yellow/40 bg-yellow/5' : 'border-border bg-bg-card/60'}`}>
@@ -808,7 +823,7 @@ export default function BinderDetail() {
                         </div>
                       )
                     })}
-                  </div>
+                  </SearchableCheckboxList>
                   <div className="grid grid-cols-2 gap-2">
                     <button type="button" className="btn-ghost justify-center" onClick={() => setShowPrintOptimizer(false)}>{t('common.cancel')}</button>
                     <button

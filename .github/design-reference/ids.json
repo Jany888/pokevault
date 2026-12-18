@@ -1,5 +1,5 @@
 {
-  "next": 7644,
+  "next": 7660,
   "entries": [
     {
       "id": "EL-000001",
@@ -23176,7 +23176,7 @@
     {
       "id": "EL-003863",
       "identity": "pages/BinderDetail.jsx|BinderDetail|div|CSV CSV",
-      "fingerprint": "eb65e4bc3066052ba082d9ce7b78a59598802314b47fd07e541a0d9680e706be",
+      "fingerprint": "24c55843bd80c67f36afe897cc4d4b749b45b5f0dc94494a9358c3ba7cccc660",
       "active": true
     },
     {
@@ -23716,13 +23716,13 @@
     {
       "id": "EL-003953",
       "identity": "pages/BinderDetail.jsx|BinderDetail|div|div",
-      "fingerprint": "f38e1831adcbe9698eb63b46167b57ce5a7401caa6e3b4162491abed0cd030b0",
+      "fingerprint": "c1b62e0c18d3a8be3e1c3ae9650a9f3effc44590f9afc66b596214d99ad35433",
       "active": true
     },
     {
       "id": "EL-003954",
       "identity": "pages/BinderDetail.jsx|BinderDetail|div|div",
-      "fingerprint": "a6929218c6516cf4a7703a7ed4e6a181bb25aa611f73f282848f1f40218263c6",
+      "fingerprint": "047ce6bb5580d8e84c780bb0996a7830b0579400d5b54353a4df3d5c20f3f994",
       "active": true
     },
     {
@@ -23740,7 +23740,7 @@
     {
       "id": "EL-003957",
       "identity": "pages/BinderDetail.jsx|BinderDetail|div|div",
-      "fingerprint": "b4407fb01917e72c49972abb09481628d77914e1e133298255cf78efa95550d5",
+      "fingerprint": "ac7b1c8407da76789f101a62dd67ccbdf22a0abb9bf6ad058df6162f9695475e",
       "active": true
     },
     {
@@ -23831,7 +23831,7 @@
       "id": "EL-003972",
       "identity": "pages/BinderDetail.jsx|BinderDetail|div|div",
       "fingerprint": "5f4b8b48a6bcc74cc2ea6480bec5d62319948d27160a2f6ca097b07e771f50c4",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-003973",
@@ -27292,7 +27292,7 @@
     {
       "id": "EL-004549",
       "identity": "pages/Collection.jsx|Collection|div|· CSV CSV PDF",
-      "fingerprint": "8b3630f491445a8bb92979d87efafe2bc9564986f4f5df0f5f12cbf7ec9ae038",
+      "fingerprint": "5791034116ad65d3b5fc9a8749b916d594f8bf462c478b70d10ccf2215d5ab4d",
       "active": true
     },
     {
@@ -27448,7 +27448,7 @@
     {
       "id": "EL-004575",
       "identity": "pages/Collection.jsx|Collection|div|div",
-      "fingerprint": "ef3a568c0ce3178fcd64e8aea08e83b26656ee24a8fb16b74d7b94beea665daf",
+      "fingerprint": "bf149e05eb34cb39c97da07e9055049b9fb77c10b54dd157020cf90b64959e07",
       "active": true
     },
     {
@@ -27580,7 +27580,7 @@
     {
       "id": "EL-004597",
       "identity": "pages/Collection.jsx|Collection|div|✨",
-      "fingerprint": "d572d12d7aeaae2d71ba65af18606c145cd7039fc5309b2b66a922360127d826",
+      "fingerprint": "fc90ef514cad691314c754fbd05e53e4909d9a7b1588adaac5248c36181b8b98",
       "active": true
     },
     {
@@ -27796,7 +27796,7 @@
     {
       "id": "EL-004633",
       "identity": "pages/Collection.jsx|Collection|div|id:collection-advanced-filters",
-      "fingerprint": "b330e6c04d0cf329d5909a70262fa4ba8e01382f76cacce671ff7f7b0f2d3207",
+      "fingerprint": "aa8141a60985be0922b5325c2a8871c711e472743dcfbd158714e10bbf4d5e6f",
       "active": true
     },
     {
@@ -27820,7 +27820,7 @@
     {
       "id": "EL-004637",
       "identity": "pages/Collection.jsx|Collection|fieldset|fieldset",
-      "fingerprint": "ee0eb8a981f5123cce88b0aa7f16daeacbf6db345bf4ea3a1147c07ec2deec20",
+      "fingerprint": "16ef62b184e35ef5b582b5ceaeb358c83304fe095d8f1dbb93b849172c8db093",
       "active": true
     },
     {
@@ -27833,7 +27833,7 @@
       "id": "EL-004639",
       "identity": "pages/Collection.jsx|Collection|div|div",
       "fingerprint": "5c8de0a806365e5eaab13579925b69189b25a1178c8f2e0f626aa1d719a4538b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004640",
@@ -27856,7 +27856,7 @@
     {
       "id": "EL-004643",
       "identity": "pages/Collection.jsx|Collection|fieldset|fieldset",
-      "fingerprint": "ca4652f4ae1b54b9d4fee657bf2f0780a887b72296c107a16bd0de96bcdc6693",
+      "fingerprint": "d8d884ca4209d776c43c3910a84f6d896d02134630a40b32b822978c5f482df2",
       "active": true
     },
     {
@@ -27869,7 +27869,7 @@
       "id": "EL-004645",
       "identity": "pages/Collection.jsx|Collection|div|div",
       "fingerprint": "04082de1bb11c2d135374bd3c57c733784f52ec71f58875d59a29fca3fddff62",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004646",
@@ -37516,14 +37516,14 @@
     {
       "id": "EL-006253",
       "identity": "pages/Settings.jsx|TcgdexLanguageControl|div|.",
-      "fingerprint": "96cabe5165f07e17ce641ed5e22e264dddce701852c950ecebf89063b0add9ed",
+      "fingerprint": "e348ef1360698c558d1245154fe884f0b9d23033233c6ee738c9d56acc028644",
       "active": true
     },
     {
       "id": "EL-006254",
       "identity": "pages/Settings.jsx|TcgdexLanguageControl|div|div",
       "fingerprint": "da738bd60d4c8d5cf7e7805324ea32e1c7b071b84d2a97043a383786e87f2878",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006255",
@@ -42616,7 +42616,7 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "a7b51ef6847be927847ad8620678adcfdc783bf5652949dbd7de0d8788120068",
+      "fingerprint": "5f51f4f9bc5b2097f618f389347696afa8d9558b07fda10bbf7e69c445655cbf",
       "active": true
     },
     {
@@ -43174,7 +43174,7 @@
     {
       "id": "EL-007196",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Linked & Merged Sources Merge multiple Collections, Binders, or Pokédex generations into t",
-      "fingerprint": "1557f22d413a4596ee0f98239eb73ba0aef1265f67fd5f64cb0de8ab00537147",
+      "fingerprint": "fa4f4107ce5e226f10bad8fcf1d41b4bef94f19ec084d73db12ef45df4280ca3",
       "active": true
     },
     {
@@ -43205,7 +43205,7 @@
       "id": "EL-007201",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
       "fingerprint": "4fbdeacbb2d55d7c09e13ecc4f79d022b98a378be442b287069eb1cf5cd8030f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007202",
@@ -45646,13 +45646,13 @@
     {
       "id": "EL-007608",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
-      "fingerprint": "1de2fb5123e286fb718ffff491a5c70147635ee68d689983e690d362a18094af",
+      "fingerprint": "7ab1af44f361497bba7361e8aa1a8d585a9f9baedc9eab764bd91ff928509a3b",
       "active": true
     },
     {
       "id": "EL-007609",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
-      "fingerprint": "35dbeca039472bd2681020ac1b7ec071eebd1ffc539b871a7cfd57cd20a1b0de",
+      "fingerprint": "50065e60593b81c2d7ebdcbb80e59c15ce76ccccd2df2d6483f35a1eee657251",
       "active": true
     },
     {
@@ -45857,6 +45857,102 @@
       "id": "EL-007643",
       "identity": "components/BinderPlannerSizesSettings.jsx|BinderPlannerSizesSettings|ArtworkManagerModal|ArtworkManagerModal",
       "fingerprint": "2a1a8c577178a3c7ed0dd4bb5129bcbc9443aa4227b76d145f22170ceb970a37",
+      "active": true
+    },
+    {
+      "id": "EL-007644",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "5e7e27955c2f2581a881516ea4f204beb524084b3f64cc725f60ca78a0c506d9",
+      "active": true
+    },
+    {
+      "id": "EL-007645",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|module|div|div",
+      "fingerprint": "827734f826f771190a92e47faeffae236199c7e1e529612563a3215b309ef6b5",
+      "active": true
+    },
+    {
+      "id": "EL-007646",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|div|div",
+      "fingerprint": "2ffd266d47502e3d896374b71f6cd0c91d55dc2028f01a02eb9b4ddea00cffe7",
+      "active": true
+    },
+    {
+      "id": "EL-007647",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|div|div",
+      "fingerprint": "ed3119b5f79fc1bcc75787944c91d1f4152412f0f38462037add0fc928bb1705",
+      "active": true
+    },
+    {
+      "id": "EL-007648",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|div|div",
+      "fingerprint": "93ad7c5fb9db36453431605e4e991c1d7e10cbb2fa915e40bdf45bac6f175f69",
+      "active": true
+    },
+    {
+      "id": "EL-007649",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|Search|Search",
+      "fingerprint": "425c33f10f0354b532ed2c14b8a5be01eaf95b7ff97bd7cc20ab0a54772a4dc9",
+      "active": true
+    },
+    {
+      "id": "EL-007650",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|input|input",
+      "fingerprint": "7e0483ef0b64a4857a0df2172146daf55bf7e844c7e0046518b64fcda3345ed8",
+      "active": true
+    },
+    {
+      "id": "EL-007651",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|button|button",
+      "fingerprint": "f29ad52f5f6f13794c9bede4a43cd58fff570080c4ef411d137b3eda2b32a0f0",
+      "active": true
+    },
+    {
+      "id": "EL-007652",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|X|X",
+      "fingerprint": "7d6cb57a4251e0adcce7b1360d2b0939102ab9fd1c23f6843b44cac46803975f",
+      "active": true
+    },
+    {
+      "id": "EL-007653",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|span|selected",
+      "fingerprint": "78b12f1b80f2e6297571bf7c6a098c90135a23f49210addce274aae2b176494f",
+      "active": true
+    },
+    {
+      "id": "EL-007654",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|p|p",
+      "fingerprint": "12fc30d67b6e5dc0a922f897cb5983bb96a93072a25656962de52b24d97938dc",
+      "active": true
+    },
+    {
+      "id": "EL-007655",
+      "identity": "components/ui/SearchableCheckboxList.jsx|SearchableCheckboxList|div|div",
+      "fingerprint": "c77b8bd5a64e18edf4e9756bcd14772da4f69f763f672c9b12755cecab0d2fe9",
+      "active": true
+    },
+    {
+      "id": "EL-007656",
+      "identity": "pages/BinderDetail.jsx|BinderDetail|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "fd9f30c3b7813c602323504ee5a5987da6cf646c21428b4463798d458a2c063c",
+      "active": true
+    },
+    {
+      "id": "EL-007657",
+      "identity": "pages/Collection.jsx|Collection|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "5378290c7e05475dda5d5b26c019552398c04dde049ac42ee404210415346439",
+      "active": true
+    },
+    {
+      "id": "EL-007658",
+      "identity": "pages/Collection.jsx|Collection|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "00bbad10b1352ce4b4f10b98ff5388675617ea71b28e98e16fb9adbf88b7fab5",
+      "active": true
+    },
+    {
+      "id": "EL-007659",
+      "identity": "pages/Settings.jsx|TcgdexLanguageControl|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "3a63010354dedd03252e1687d6ffe46c0db69aef815cda449491f06c32b9ad7b",
       "active": true
     }
   ]

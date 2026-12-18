@@ -24,6 +24,7 @@ import { cardNumberMatches } from '../utils/cardNumbers'
 import { normalizeSearchText, textIncludes } from '../utils/textSearch'
 import { getEffectiveCardPrice } from '../utils/prices'
 import TcgdexLanguageSelect from '../components/TcgdexLanguageSelect'
+import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
 import { tcgdexLanguageLabel } from '../utils/tcgdexLanguages'
 import { invalidateCardState, invalidateCollectionPhotoState, invalidateTcgdexFilterLanguages } from '../utils/queryInvalidation'
 import { useVisibleTcgdexLanguages } from '../hooks/useVisibleTcgdexLanguages'
@@ -1506,8 +1507,15 @@ export default function Collection() {
             </div>
             <fieldset className="col-span-2 sm:col-span-3 lg:col-span-2">
               <legend className="text-xs text-text-muted mb-1 block">{t('collection.filterCardCategory')}</legend>
-              <div className="min-h-[34px] rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5">
-                {cardCategories.map(category => (
+              <SearchableCheckboxList
+                items={cardCategories}
+                selectedCount={filterCategories.length}
+                searchPlaceholder="Search categories…"
+                searchLabel="Search card categories"
+                emptyMessage="No matching categories."
+                listClassName="min-h-[34px] rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5"
+              >
+                {visibleCategories => visibleCategories.map(category => (
                   <label key={category} className="inline-flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
                     <input
                       type="checkbox"
@@ -1518,12 +1526,19 @@ export default function Collection() {
                     <span>{category}</span>
                   </label>
                 ))}
-              </div>
+              </SearchableCheckboxList>
             </fieldset>
             <fieldset className="col-span-2 sm:col-span-3 lg:col-span-3">
               <legend className="text-xs text-text-muted mb-1 block">{t('collection.filterSubtype')}</legend>
-              <div className="min-h-[34px] rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5">
-                {cardSubtypes.map(subtype => (
+              <SearchableCheckboxList
+                items={cardSubtypes}
+                selectedCount={filterSubtypes.length}
+                searchPlaceholder="Search subtypes…"
+                searchLabel="Search card subtypes"
+                emptyMessage="No matching subtypes."
+                listClassName="min-h-[34px] max-h-36 overflow-y-auto rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5"
+              >
+                {visibleSubtypes => visibleSubtypes.map(subtype => (
                   <label key={subtype} className="inline-flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
                     <input
                       type="checkbox"
@@ -1534,7 +1549,7 @@ export default function Collection() {
                     <span>{subtype}</span>
                   </label>
                 ))}
-              </div>
+              </SearchableCheckboxList>
             </fieldset>
             <div>
               <label htmlFor="collection-filter-legality" className="text-xs text-text-muted mb-1 block">{t('collection.filterLegality')}</label>

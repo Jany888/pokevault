@@ -142,6 +142,11 @@ Do not start the app against the user's live database just to verify a code edit
 - Use existing React Query/API helpers and translation conventions. Add or
   update translations when introducing user-facing copy.
 - Preserve accessibility, responsive layouts, and all selectable styles.
+- **Searchable multi-checkbox lists**: Whenever a UI introduces a multi-checkbox
+  option list that can have 6 or more options, wrap it in
+  [SearchableCheckboxList.jsx](../build/frontend/src/components/ui/SearchableCheckboxList.jsx)
+  so a search bar, clear button, and selected count appear automatically at 6+
+  options while preserving checked state across searches.
 - Before implementing new UI, consult the [design reference](../build/docs/design-reference.html)
   and record the selected reference IDs, role and style in the plan/PR notes.
   The catalog is a reference, not permission to copy a second implementation.

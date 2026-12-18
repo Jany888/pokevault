@@ -593,9 +593,13 @@ test('Binder Planner: 68x97mm pocket centers 63x88mm card, removes In text, show
       collections: [
         { kind: 'collection', id: 'sv1_en', name: 'Scarlet & Violet — Very Long Special Edition Expansion Name (EN)', claimed_by: null },
         { kind: 'collection', id: 'sv2_en', name: 'SV2', claimed_by: null },
+        { kind: 'collection', id: 'sv3_en', name: 'Obsidian Flames (EN)', claimed_by: null },
       ],
       binders: [{ kind: 'binder', id: '1', name: 'Main Trade & Showcase Collection Binder With Long Title', claimed_by: null }],
-      pokedex: [{ kind: 'pokedex', id: 'gen:1', name: 'Gen 1 · Kanto', claimed_by: null }],
+      pokedex: [
+        { kind: 'pokedex', id: 'gen:1', name: 'Gen 1 · Kanto', claimed_by: null },
+        { kind: 'pokedex', id: 'gen:2', name: 'Gen 2 · Johto', claimed_by: null },
+      ],
     }),
   }))
   await page.route('**/api/binder-planner/by-source**', route => {
@@ -728,17 +732,25 @@ test('Binder Planner: 68x97mm pocket centers 63x88mm card, removes In text, show
   await expect(tray.getByText('Charizard ex SIR')).toBeVisible()
   await expect(tray.getByText('#TG01 · Trainer Gallery')).toBeVisible()
 
-  // 6. Checkboxes in Linked & Merged Sources all have identical width & height regardless of label length
+  // 6. Checkboxes in Linked & Merged Sources all have identical width & height regardless of label length, and 6+ options show a search bar
   await page.getByRole('button', { name: 'Binder settings', exact: true }).click()
-  const sourceCheckboxes = page.getByRole('dialog', { name: 'Binder Planner Settings' }).locator('input[type="checkbox"]')
+  const settingsDialog = page.getByRole('dialog', { name: 'Binder Planner Settings' })
+  const sourceCheckboxes = settingsDialog.locator('input[type="checkbox"]')
   const cbCount = await sourceCheckboxes.count()
-  expect(cbCount).toBeGreaterThanOrEqual(4)
+  expect(cbCount).toBeGreaterThanOrEqual(6)
   const firstCb = await sourceCheckboxes.nth(0).boundingBox()
   for (let i = 1; i < cbCount; i++) {
     const box = await sourceCheckboxes.nth(i).boundingBox()
     expect(Math.abs(box.width - firstCb.width)).toBeLessThanOrEqual(1)
     expect(Math.abs(box.height - firstCb.height)).toBeLessThanOrEqual(1)
   }
+  const sourceSearch = settingsDialog.getByLabel('Search linked sources', { exact: true })
+  await expect(sourceSearch).toBeVisible()
+  await sourceSearch.fill('Johto')
+  await expect(settingsDialog.getByText('Gen 2 · Johto')).toBeVisible()
+  await expect(settingsDialog.getByText('SV2')).toHaveCount(0)
+  await settingsDialog.getByRole('button', { name: 'Clear search linked sources', exact: true }).click()
+  await expect(settingsDialog.getByText('SV2')).toBeVisible()
 })
 
 test('Binder Planner: Auto-add fills empty binder in order, Shift turns X X X O into X O X X, and Clear cards / Remove card work', async ({ page }) => {

@@ -49,6 +49,7 @@ import { extractArtworkGroups, groupArtworksForSelect } from '../../utils/binder
 import Checkbox from '../ui/Checkbox'
 import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
+import SearchableCheckboxList from '../ui/SearchableCheckboxList'
 import BinderFlipBook from './BinderFlipBook'
 import ArtworkToolModal from './ArtworkToolModal'
 import ArtworkManagerModal from './ArtworkManagerModal'
@@ -1303,42 +1304,59 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 Merge multiple Collections, Binders, or Pokédex generations into this single binder book. It will appear in every linked view.
               </p>
 
-              {linkableSources && (
-                <div className="grid max-h-56 gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
-                  {[
-                    ['Collections', linkableSources.collections || []],
-                    ['Binders', linkableSources.binders || []],
-                    ['Pokédex', linkableSources.pokedex || []],
-                  ].map(([groupTitle, list]) => (
-                    <div key={groupTitle} className="space-y-1">
-                      <p className="text-[10px] font-black uppercase tracking-wider text-text-muted">{groupTitle}</p>
-                      {list.map(item => {
-                        const checked = (planner.linked_sources || []).some(
-                          src => src.kind === item.kind && String(src.id) === String(item.id),
-                        )
-                        const claimed = Boolean(item.claimed_by) && !checked
-                        return (
-                          <label
-                            key={`${item.kind}:${item.id}`}
-                            className={`flex items-start gap-2 rounded-lg p-1 text-xs ${claimed ? 'opacity-50' : 'cursor-pointer hover:bg-bg-card'}`}
-                            title={claimed ? `Already linked to ${item.claimed_by.name}` : item.name}
-                          >
-                            <Checkbox
-                              checked={checked}
-                              disabled={claimed || updateMutation.isPending}
-                              onChange={() => handleToggleLinkedSource(item.kind, item.id)}
-                            />
-                            <span className="min-w-0 truncate text-text-secondary">
-                              {item.name}
-                              {claimed && <span className="block text-[10px] text-text-muted">In: {item.claimed_by.name}</span>}
-                            </span>
-                          </label>
-                        )
-                      })}
-                    </div>
-                  ))}
-                </div>
-              )}
+              {linkableSources && (() => {
+                const allSources = [
+                  ...(linkableSources.collections || []).map(item => ({ ...item, _group: 'Collections' })),
+                  ...(linkableSources.binders || []).map(item => ({ ...item, _group: 'Binders' })),
+                  ...(linkableSources.pokedex || []).map(item => ({ ...item, _group: 'Pokédex' })),
+                ]
+                return (
+                  <SearchableCheckboxList
+                    items={allSources}
+                    selectedCount={(planner.linked_sources || []).length}
+                    getSearchText={item => `${item.name || ''} ${item._group} ${item.claimed_by?.name || ''}`}
+                    searchPlaceholder="Search collections, binders, or Pokédex…"
+                    searchLabel="Search linked sources"
+                    emptyMessage="No matching sources."
+                  >
+                    {(filteredSources, { isSearching }) => (
+                      <div className="grid max-h-56 gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
+                        {['Collections', 'Binders', 'Pokédex']
+                          .map(groupTitle => [groupTitle, filteredSources.filter(item => item._group === groupTitle)])
+                          .filter(([, list]) => !isSearching || list.length > 0)
+                          .map(([groupTitle, list]) => (
+                            <div key={groupTitle} className="space-y-1">
+                              <p className="text-[10px] font-black uppercase tracking-wider text-text-muted">{groupTitle}</p>
+                              {list.map(item => {
+                                const checked = (planner.linked_sources || []).some(
+                                  src => src.kind === item.kind && String(src.id) === String(item.id),
+                                )
+                                const claimed = Boolean(item.claimed_by) && !checked
+                                return (
+                                  <label
+                                    key={`${item.kind}:${item.id}`}
+                                    className={`flex items-start gap-2 rounded-lg p-1 text-xs ${claimed ? 'opacity-50' : 'cursor-pointer hover:bg-bg-card'}`}
+                                    title={claimed ? `Already linked to ${item.claimed_by.name}` : item.name}
+                                  >
+                                    <Checkbox
+                                      checked={checked}
+                                      disabled={claimed || updateMutation.isPending}
+                                      onChange={() => handleToggleLinkedSource(item.kind, item.id)}
+                                    />
+                                    <span className="min-w-0 truncate text-text-secondary">
+                                      {item.name}
+                                      {claimed && <span className="block text-[10px] text-text-muted">In: {item.claimed_by.name}</span>}
+                                    </span>
+                                  </label>
+                                )
+                              })}
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </SearchableCheckboxList>
+                )
+              })()}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">

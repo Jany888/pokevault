@@ -28,6 +28,7 @@ import PriceChartingSettings from '../components/PriceChartingSettings'
 import CatalogueTransfer from '../components/CatalogueTransfer'
 import ContactSettings from '../components/ContactSettings'
 import BinderPlannerSizesSettings from '../components/BinderPlannerSizesSettings'
+import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
 import { formatDistanceToNow } from 'date-fns'
 import toast from 'react-hot-toast'
 import { CARD_DOWNLOAD_LANGUAGE_CODES, TCGDEX_LANGUAGES, normalizeTcgdexLanguageCsv } from '../utils/tcgdexLanguages'
@@ -135,8 +136,16 @@ function TcgdexLanguageControl({ value, onChange, onDownload, disabled, running,
 
   return (
     <div className="space-y-2">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-        {languages.map((language) => (
+      <SearchableCheckboxList
+        items={languages}
+        selectedCount={selected.size}
+        getSearchText={language => `${language.name} ${language.code}`}
+        searchPlaceholder="Search languages…"
+        searchLabel={`Search ${checkboxAction.toLowerCase()} languages`}
+        emptyMessage="No matching languages."
+        listClassName="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"
+      >
+        {filteredLanguages => filteredLanguages.map((language) => (
           <label
             key={language.code}
             className={`flex min-w-0 items-center gap-2 px-2 py-2 rounded-lg text-xs font-semibold text-left transition-colors border ${
@@ -151,7 +160,7 @@ function TcgdexLanguageControl({ value, onChange, onDownload, disabled, running,
             <span className="min-w-0 break-words">{language.name}</span>
           </label>
         ))}
-      </div>
+      </SearchableCheckboxList>
       <button type="button" className="btn-primary w-full whitespace-normal text-xs" disabled={disabled} onClick={onDownload}>
         <Download size={15} className="shrink-0" /> {running ? runningLabel : downloadLabel}
       </button>
