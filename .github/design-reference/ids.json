@@ -1,5 +1,5 @@
 {
-  "next": 7662,
+  "next": 7708,
   "entries": [
     {
       "id": "EL-000001",
@@ -9838,7 +9838,7 @@
     {
       "id": "EL-001640",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|div|div",
-      "fingerprint": "53073f6de025456468bb1daf0e4b21dedec8710f01e6583afa616c92afd75a03",
+      "fingerprint": "b0f9683fc9d256ca4723b1145ae0be82d60120fbbdc5588401677e5578dc0601",
       "active": true
     },
     {
@@ -10270,7 +10270,7 @@
     {
       "id": "EL-001712",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|ProxyGenerator|ProxyGenerator",
-      "fingerprint": "1a864109e0c79429249c158c5681d925d48ad1d042dfcbed3085cb405356e8e4",
+      "fingerprint": "b36d0f8f43102e3990189234e97f0056dac21df9d58c4a6b074755442364f789",
       "active": true
     },
     {
@@ -11993,13 +11993,13 @@
       "id": "EL-001999",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
       "fingerprint": "48bf652df662f3a380ced30ed5064c2bdbffafe44e3edab07e937957577b882b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002000",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
       "fingerprint": "0faa512e30478da263d0c6be891e7b189e663e6f0c19d325eb7a2ea870ffddc8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002001",
@@ -12011,13 +12011,13 @@
       "id": "EL-002002",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
       "fingerprint": "debd30e92a6d2c306bd44c20bd8132f87f11360874ecb74f6b7678b3fd5c912e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002003",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
       "fingerprint": "96c962ce6f723e1a33ffe11243574c29499752470c992618b8a468b5dd565221",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002004",
@@ -12040,13 +12040,13 @@
     {
       "id": "EL-002007",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cards to include All cards",
-      "fingerprint": "14864f96dd095679dfce46c73a0f440ea427b9c7bfdba5c44c27db8470a31570",
+      "fingerprint": "ec083eafeda31a0693a09be12ded44cd481b32948692171fc3d06ad39085c2c3",
       "active": true
     },
     {
       "id": "EL-002008",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|All cards",
-      "fingerprint": "cb6dc7b08fb9cb5452d12f5062d3c131ed4ae933c5f071e485c5496145092d66",
+      "fingerprint": "1fb6b9716d8cbac05251d81ed1f9e3d116d2d6ee162a457f21296303f95fcad8",
       "active": true
     },
     {
@@ -12208,26 +12208,26 @@
     {
       "id": "EL-002035",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|ProxyPreviewGallery|ProxyPreviewGallery",
-      "fingerprint": "1773ae6e7bb8d5436fa5b8765555673550e1be98cf1874b959cfd729463b36f2",
+      "fingerprint": "8490bfe33c7886e1a3784153666a025c42e2b2fb8b90593154226afe97654899",
       "active": true
     },
     {
       "id": "EL-002036",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
       "fingerprint": "6dac8e23d1d7d76fc98cf89a527d4ee915cea67e15240675f42be706366ece5f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002037",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|· · per page",
       "fingerprint": "42220e26f931ed4dbae6ed71dd87b5cd16591c2a3dcae70dc36c1262ff7a9808",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002038",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
       "fingerprint": "36b1190c796320a36c1052aae105c47a36a37c968d2f8b3e9edc15318800999c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002039",
@@ -12322,7 +12322,7 @@
     {
       "id": "EL-002054",
       "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|section|aria-label:All proxy previews",
-      "fingerprint": "c1142d6630b1cf16040c99915f1bdc197baaba3c8c66939e0a5c6089c30372b4",
+      "fingerprint": "05c35c66f9ed9e0936cf8abc8ddbfd9f078d4b1b673f67d558bba33072891ce5",
       "active": true
     },
     {
@@ -12352,7 +12352,7 @@
     {
       "id": "EL-002059",
       "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|div|div",
-      "fingerprint": "328aec27b669c6e015cb7946973fa1617cf750f07c9fb32b419cffb30b34af07",
+      "fingerprint": "c81afab7552ed80fad16e68af5f848a75fa9247f068e4a420ea5f20a92dc7889",
       "active": true
     },
     {
@@ -31264,7 +31264,7 @@
     {
       "id": "EL-005211",
       "identity": "pages/Pokedex.jsx|Pokedex|div|PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
-      "fingerprint": "ab0260936773cfc7ec4c8c1514fc53ce9b84885e5cae406a189ebaedb5c2b740",
+      "fingerprint": "27b7f244be5d929eb03dc16ab930bb10988f2a0b15c906005aab28c7f4c8ee6b",
       "active": true
     },
     {
@@ -31594,7 +31594,7 @@
     {
       "id": "EL-005266",
       "identity": "pages/Pokedex.jsx|Pokedex|ProxyGenerator|ProxyGenerator",
-      "fingerprint": "bdb317614226b0528ace7d3c51489d4da70e90da8d6a5bd104cae360dd974a41",
+      "fingerprint": "358cf7bd364b2a3970971bb7c7d856e02f08fdf957b69609cd73eab835034aac",
       "active": true
     },
     {
@@ -45965,6 +45965,282 @@
       "id": "EL-007661",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
       "fingerprint": "a02bb88f7ab06fbf9ea314a0270247df7d39d50c65a99fdcb3e927b214c1e228",
+      "active": true
+    },
+    {
+      "id": "EL-007662",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Appearance / Ink saver Full color Faded (60%) Grays",
+      "fingerprint": "7566090bce0493acde53f0a47f685e1fe985eed854d6793b9f93c2bc10c4445e",
+      "active": false
+    },
+    {
+      "id": "EL-007663",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Appearance / Ink saver Full color Faded (60%) Grays",
+      "fingerprint": "b9837e366971d2fecd2e4923d27d04977f39180d793b4459273d54e0095d9c92",
+      "active": false
+    },
+    {
+      "id": "EL-007664",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Appearance / Ink saver Full color Faded (60%) Grays",
+      "fingerprint": "d11a07d4dc7b64f94999d0a32f725d5a6b6c0f14e4c5f3621e3c6738a9385d55",
+      "active": false
+    },
+    {
+      "id": "EL-007665",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Appearance / Ink saver Full color Faded (60%) Grays",
+      "fingerprint": "ac3977a28e71c5ee799282198d725b07f370c6682f2b1a10bc6590ca1cb2f912",
+      "active": false
+    },
+    {
+      "id": "EL-007666",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded Cut ",
+      "fingerprint": "113c3a9f13a08ef24fd996768ed038339bbf2e0c967f64e58da306d860d27229",
+      "active": true
+    },
+    {
+      "id": "EL-007667",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+      "fingerprint": "f0772b3f23912d8c2d40a7d5c81e77422b206b6986f21da33b4539cf16eb03ba",
+      "active": true
+    },
+    {
+      "id": "EL-007668",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+      "fingerprint": "a15370373d5188dfcc24d18091332e41271baad4b3d506243e032dd1f822c814",
+      "active": true
+    },
+    {
+      "id": "EL-007669",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Full color",
+      "fingerprint": "e0d299659827c676edebc7158c57803db2d466be1ba8e0cd7ec757812c62fbbd",
+      "active": true
+    },
+    {
+      "id": "EL-007670",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Faded (60%)",
+      "fingerprint": "98d63a60707bb1463ba10015807e85446362d3712edb1785b98e6aaf2f717451",
+      "active": true
+    },
+    {
+      "id": "EL-007671",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Grayscale (ink saver)",
+      "fingerprint": "89ec5b3a9a1b5b93c4b33ca22af25d820de6430e9e30bf71a7d5c54d52f467b7",
+      "active": true
+    },
+    {
+      "id": "EL-007672",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Grayscale & faded",
+      "fingerprint": "1e56cd7ba105a3986399855052870c2347c2e35bc61b184e00a10ffb26e46031",
+      "active": true
+    },
+    {
+      "id": "EL-007673",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cut guides Corner crop marks + spacing Dashed border (no spacing)",
+      "fingerprint": "0a587bb64aa73194736c10d7f2a195f36d1a809782f066d2327e526329b05da5",
+      "active": false
+    },
+    {
+      "id": "EL-007674",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Corner crop marks + spacing Dashed border (no spacing)",
+      "fingerprint": "4eb6124d283a5eb813023c6c65bcc23780c7d0fe6e8c133c53dc293146138698",
+      "active": false
+    },
+    {
+      "id": "EL-007675",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Corner crop marks + spacing",
+      "fingerprint": "2e07b8782c035969820da1610498529e9ba4331315609df461e68f464d88b897",
+      "active": false
+    },
+    {
+      "id": "EL-007676",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Dashed border (no spacing)",
+      "fingerprint": "b53401c540233355368ec8aecc39da56b4b0b008a6d2615d191803e5afbe7550",
+      "active": false
+    },
+    {
+      "id": "EL-007677",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Include double-sided card backs (mirrored back pages)",
+      "fingerprint": "5c3401638bdc63ae9468571d2600f07b1603eb80c29e2bca3e304bbd3f0c6f5a",
+      "active": true
+    },
+    {
+      "id": "EL-007678",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+      "fingerprint": "6057b56c62c63707954466c8c9cb34f55a921126d1078f182abb950290ea2b7e",
+      "active": true
+    },
+    {
+      "id": "EL-007679",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Include double-sided card backs (mirrored back pages)",
+      "fingerprint": "6cb582ead3203a8d57adcd9bb43ecb04d6a525e3718108578e97a77abbcf0880",
+      "active": true
+    },
+    {
+      "id": "EL-007680",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+      "fingerprint": "1ce31e74f929ab97010da8fda255a4c03c72109edd559008d46a5d4e536d47ea",
+      "active": true
+    },
+    {
+      "id": "EL-007681",
+      "identity": "components/checklists/ProxyGenerator.jsx|module|p|· · per page",
+      "fingerprint": "d4bf2e2e87bb28c130718e8d19095e62a76a8d5b0f91889964a3f58de2af5f68",
+      "active": true
+    },
+    {
+      "id": "EL-007682",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+      "fingerprint": "86d33dfd6d9d7847430e7b379b873229ea874a28cf28b623b62859695b17f91e",
+      "active": true
+    },
+    {
+      "id": "EL-007683",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+      "fingerprint": "289e2b7d37ce0de04f4dc1a060f4bec77aebb7406fdfb12da98cb2e545adf8fe",
+      "active": true
+    },
+    {
+      "id": "EL-007684",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+      "fingerprint": "ca8bac8ddb1e14a0d53685b4e2a27ccfd659e64ed8250c9bae1809add2949569",
+      "active": true
+    },
+    {
+      "id": "EL-007685",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+      "fingerprint": "8e69089944258e3eccbb4ea690b5d440293a0a6034be9906a3bb9d12c7d04241",
+      "active": true
+    },
+    {
+      "id": "EL-007686",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+      "fingerprint": "1e99bfc73505db7ae6936599bd8d855ea453f3c523899827546d331929471c78",
+      "active": true
+    },
+    {
+      "id": "EL-007687",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Full-art layout Edge-to-edge (clean) Classic (white footer margin)",
+      "fingerprint": "0227a6a75fff81a8ec1b1beffac4a228f8887630462a40a287b71de90b08644d",
+      "active": true
+    },
+    {
+      "id": "EL-007688",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Edge-to-edge (clean) Classic (white footer margin)",
+      "fingerprint": "50524cb6f4435e05a08ddea60a0cdeee4c661e0d767b64b4601e579b84a62799",
+      "active": true
+    },
+    {
+      "id": "EL-007689",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Edge-to-edge (clean)",
+      "fingerprint": "f31dee42c9e86a5c34f8b8a8724fd37de3d12c5aa814c0b5a1ffa148058588c5",
+      "active": true
+    },
+    {
+      "id": "EL-007690",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Classic (white footer margin)",
+      "fingerprint": "9ef82859732e6a3496db9814663117835144152626ae62e4c2d4504ccf48ec80",
+      "active": true
+    },
+    {
+      "id": "EL-007691",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Show PROXY label",
+      "fingerprint": "1864a4f1776741d230d63c46e26ba8cc99639b2f1c5b0bc3c29263e5a24c46bc",
+      "active": true
+    },
+    {
+      "id": "EL-007692",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Show overlay badge",
+      "fingerprint": "bf5955fa5c05b2f7647f444b463faae97743c6b371ad6d3459b2473d8f047fee",
+      "active": true
+    },
+    {
+      "id": "EL-007693",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+      "fingerprint": "fa1baebf777dd677eccc2b183ef0d5d41277fd4a69aa0631cb286ca3ba58751b",
+      "active": true
+    },
+    {
+      "id": "EL-007694",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Show overlay badge",
+      "fingerprint": "4f9f006c4430620f2e226bf31aad33bd13a0820bcee7ba2ea15283a81ffc3ab5",
+      "active": true
+    },
+    {
+      "id": "EL-007695",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Show PROXY label",
+      "fingerprint": "6faae6ecf850b9127bc937809590b2d52531f79eacf88b09415923ce6649237b",
+      "active": true
+    },
+    {
+      "id": "EL-007696",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+      "fingerprint": "d6d7ddf580dae01087949d5a7ef27684280b89eb1b0358e3cf2167af00e7d3c0",
+      "active": true
+    },
+    {
+      "id": "EL-007697",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Show PROXY label",
+      "fingerprint": "865f182e566a9a678fe596a8d40d309f58cfba9ca3e1c602ce5f92fd14c810c0",
+      "active": true
+    },
+    {
+      "id": "EL-007698",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cut guides Corner crop marks Dashed border",
+      "fingerprint": "84dc0f0cc8fa622face1b765a3c45587f077613c53348d72a7f80237677d2ab6",
+      "active": false
+    },
+    {
+      "id": "EL-007699",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Corner crop marks Dashed border",
+      "fingerprint": "8a86e985238cbd3dfa75dff249325114c98f26236791e6fe9bc9458bceab9b48",
+      "active": false
+    },
+    {
+      "id": "EL-007700",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Corner crop marks",
+      "fingerprint": "cc0b4cf4ff7b59d69e1877d891b19963623ed1051e80182a32445c49815396d1",
+      "active": true
+    },
+    {
+      "id": "EL-007701",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Dashed border",
+      "fingerprint": "c576f7d3d938ee2b19a6701865e30753185bb0948691e293a3fadb3704e99245",
+      "active": true
+    },
+    {
+      "id": "EL-007702",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Add spacing between cards Include double-sided card backs (mirrored back pages)",
+      "fingerprint": "b061e64b90feb6eb6ca49fd69039ac48d6026f9cf8bf5e3c864b18b9941a01c0",
+      "active": true
+    },
+    {
+      "id": "EL-007703",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Add spacing between cards",
+      "fingerprint": "2e7dfff2074846536b920dd15f42b2fba5cefb8ea8e131fc30f9e51cdf3393e4",
+      "active": true
+    },
+    {
+      "id": "EL-007704",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+      "fingerprint": "d2af44b8e9eb69c56bd85662fa8dce9a5ccbf673149f620b9542ca9572eda628",
+      "active": true
+    },
+    {
+      "id": "EL-007705",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Add spacing between cards",
+      "fingerprint": "feee876bec70083dde0cf9f72780e712537cc24f387dea9a8c59cff332d4dc5a",
+      "active": true
+    },
+    {
+      "id": "EL-007706",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cut guides Dashed border Corner crop marks",
+      "fingerprint": "1648ad21064019206a520f2204eda4b99b9fb629a6ce71ccc02badac5b352ac3",
+      "active": true
+    },
+    {
+      "id": "EL-007707",
+      "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Dashed border Corner crop marks",
+      "fingerprint": "b4d93aac4e08f6d74f3e40a931ae8f71c469607eed28d230e019a9494fe4c124",
       "active": true
     }
   ]

@@ -4,17 +4,37 @@ import { resolveChecklistImageUrl } from './imageUrl'
 export const MAX_PROXY_CARDS = 2000
 export const PROXY_PLACEHOLDER_URL = '/proxy-placeholder.png'
 
-export function proxyLayout(paper = 'a4', size = 'template') {
+export function proxyLayout(paper = 'a4', size = 'template', options = 'dashed') {
   const [pageWidth, pageHeight] = paper === 'letter' ? [215.9, 279.4] : [210, 297]
   const [width, height] = size === 'standard' ? [63, 88] : [65, 90]
   const columns = Math.floor(pageWidth / width)
   const rows = Math.floor(pageHeight / height)
+  const isObj = options && typeof options === 'object'
+  const cutGuides = (isObj ? options.cutGuides : options) === 'crop' ? 'crop' : 'dashed'
+  const useSpacing = isObj ? Boolean(options.spacing) : cutGuides === 'crop'
+  let gutter = 0
+  if (useSpacing) {
+    const fits2mm = columns * width + (columns - 1) * 2 <= pageWidth - 4
+      && rows * height + (rows - 1) * 2 <= pageHeight - 4
+    gutter = fits2mm ? 2 : 1.5
+  }
+  const totalWidth = columns * width + Math.max(0, columns - 1) * gutter
+  const totalHeight = rows * height + Math.max(0, rows - 1) * gutter
   return {
     paper: paper === 'letter' ? 'letter' : 'a4', width, height, columns, rows,
     perPage: columns * rows,
-    offsetX: (pageWidth - columns * width) / 2,
-    offsetY: (pageHeight - rows * height) / 2,
+    gutter,
+    spacing: useSpacing,
+    cutGuides,
+    offsetX: (pageWidth - totalWidth) / 2,
+    offsetY: (pageHeight - totalHeight) / 2,
   }
+}
+
+export function mirroredBackSlot(slot, columns) {
+  const row = Math.floor(slot / columns)
+  const col = slot % columns
+  return { row, col: columns - 1 - col }
 }
 
 function proxyVariantIdentity(entry, index) {

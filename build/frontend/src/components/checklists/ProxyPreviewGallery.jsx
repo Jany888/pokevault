@@ -4,7 +4,17 @@ import { proxyLabels, proxyPreviewPage } from '../../utils/proxyCards'
 import { drawProxy, proxyArtwork } from '../../utils/proxyCanvas'
 import Pagination from '../ui/Pagination'
 
-export default function ProxyPreviewGallery({ selection, layout, artwork, onEnlarge }) {
+export default function ProxyPreviewGallery({
+  selection,
+  layout,
+  artwork,
+  fullLayout = 'edge',
+  showOverlayPill = true,
+  showProxyTag = true,
+  tone = 'normal',
+  cutGuides = 'dashed',
+  onEnlarge,
+}) {
   const [page, setPage] = useState(0)
   const [status, setStatus] = useState('Loading preview…')
   const [error, setError] = useState('')
@@ -23,7 +33,13 @@ export default function ProxyPreviewGallery({ selection, layout, artwork, onEnla
       for (const [index, item] of cards.entries()) {
         const { image, fallback } = await proxyArtwork(item.entry, artwork, controller.signal, cache)
         controller.signal.throwIfAborted()
-        drawProxy(canvases.current[index], item.entry, layout, image, fallback ? 'minimal' : artwork)
+        drawProxy(canvases.current[index], item.entry, layout, image, fallback ? 'minimal' : artwork, {
+          tone,
+          cutGuides,
+          fullLayout,
+          showOverlayPill,
+          showProxyTag,
+        })
         fallbackUsed ||= fallback
       }
       if (!controller.signal.aborted) setStatus(fallbackUsed ? 'Card image unavailable. A minimal proxy will be used.' : 'Preview ready')
@@ -32,7 +48,7 @@ export default function ProxyPreviewGallery({ selection, layout, artwork, onEnla
       if (!controller.signal.aborted) { setStatus(''); setError('Could not load the preview image. Please try again.') }
     })
     return () => controller.abort()
-  }, [cards, layout, artwork])
+  }, [cards, layout, artwork, fullLayout, showOverlayPill, showProxyTag, tone, cutGuides])
 
   if (!selection.count) return <p className="rounded-lg border border-border p-3 text-xs text-text-muted">No cards match this selection.</p>
   return <section aria-label="All proxy previews" className="min-w-0 space-y-3">
@@ -41,7 +57,7 @@ export default function ProxyPreviewGallery({ selection, layout, artwork, onEnla
       <p className="text-xs text-text-muted">Page {current + 1} of {pages}</p>
     </div>
     <Pagination page={current + 1} pages={pages} onChange={value => setPage(value - 1)} label="Proxy preview" previousLabel="Previous proxy preview page" nextLabel="Next proxy preview page" position="top" />
-    <div className="grid grid-cols-3 gap-1 rounded-lg border border-border bg-bg-elevated/40 p-2">
+    <div className={`grid grid-cols-3 rounded-lg border border-border bg-bg-elevated/40 p-2 ${layout.gutter > 0 ? 'gap-2' : 'gap-0.5'}`}>
       {cards.map(({ entry, index }, position) => {
         const labels = proxyLabels(entry)
         const alt = `Proxy preview: ${labels.name}, ${labels.variant}, ${labels.number}, ${labels.language}`

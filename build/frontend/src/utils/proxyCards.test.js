@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pokedexProxyEntries, proxyFilename, proxyLabels, proxyLayout, proxyPreviewPage, proxySelection } from './proxyCards'
+import { mirroredBackSlot, pokedexProxyEntries, proxyFilename, proxyLabels, proxyLayout, proxyPreviewPage, proxySelection } from './proxyCards'
 
 const entries = [
   { id: 1, card: { id: 'card_en', name: 'Buneary', number: '83', lang: 'en', set_ref: { name: 'Phantasmal Flames', printed_total: 94 } }, variant: 'Normal', required_quantity: 2, owned_quantity: 2 },
@@ -64,17 +64,40 @@ describe('printable checklist proxies', () => {
     expect(proxyLabels(entries[0]).imageUrl).toBe('/api/images/card/card_en/large')
   })
 
-  it.each(['a4', 'letter'])('centers nine original-size or standard-size cards on %s', paper => {
+  it.each(['a4', 'letter'])('centers nine original-size or standard-size cards on %s with optional crop gutter', paper => {
     for (const size of ['template', 'standard']) {
       const layout = proxyLayout(paper, size)
       expect(layout.perPage).toBe(9)
       expect(layout.columns).toBe(3)
       expect(layout.rows).toBe(3)
+      expect(layout.gutter).toBe(0)
       expect(layout.offsetX).toBeGreaterThan(0)
       expect(layout.offsetY).toBeGreaterThan(0)
       expect(layout.width).toBe(size === 'standard' ? 63 : 65)
       expect(layout.height).toBe(size === 'standard' ? 88 : 90)
+
+      const cropLayout = proxyLayout(paper, size, { cutGuides: 'crop', spacing: true })
+      expect(cropLayout.cutGuides).toBe('crop')
+      expect(cropLayout.gutter).toBeGreaterThan(0)
+      expect(cropLayout.offsetX).toBeGreaterThan(0)
+      expect(cropLayout.offsetY).toBeGreaterThan(0)
+
+      const cropNoSpace = proxyLayout(paper, size, { cutGuides: 'crop', spacing: false })
+      expect(cropNoSpace.cutGuides).toBe('crop')
+      expect(cropNoSpace.gutter).toBe(0)
+
+      const dashedWithSpace = proxyLayout(paper, size, { cutGuides: 'dashed', spacing: true })
+      expect(dashedWithSpace.cutGuides).toBe('dashed')
+      expect(dashedWithSpace.gutter).toBeGreaterThan(0)
     }
+  })
+
+  it('mirrors front-page slots horizontally for double-sided back pages', () => {
+    expect(mirroredBackSlot(0, 3)).toEqual({ row: 0, col: 2 })
+    expect(mirroredBackSlot(1, 3)).toEqual({ row: 0, col: 1 })
+    expect(mirroredBackSlot(2, 3)).toEqual({ row: 0, col: 0 })
+    expect(mirroredBackSlot(3, 3)).toEqual({ row: 1, col: 2 })
+    expect(mirroredBackSlot(8, 3)).toEqual({ row: 2, col: 0 })
   })
 
   it('creates safe download names without paths or control characters', () => {

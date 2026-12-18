@@ -4,6 +4,7 @@ import { Download, } from 'lucide-react'
 import { logFeatureEvent } from '../../api/client'
 import { useQuery } from '@tanstack/react-query'
 import Modal from '../ui/Modal'
+import Checkbox from '../ui/Checkbox'
 import { MAX_PROXY_CARDS, pokedexProxyEntries, proxyLayout, proxySelection } from '../../utils/proxyCards'
 import { sortChecklistEntries } from '../../utils/checklistSorting'
 import { getPokedex } from '../../api/client'
@@ -12,12 +13,19 @@ import ProxyPreviewGallery from './ProxyPreviewGallery'
 import ImageZoomOverlay from '../ImageZoomOverlay'
 import { useImagePreview } from '../../hooks/useImagePreview'
 
-export default function ProxyGenerator({ name, entries = [], visibleEntries = [], sort, initialScope = 'missing', selectedPokedexEntries, pokedexContext: initialPokedexContext, onClose }) {
+export default function ProxyGenerator({ name, entries = [], visibleEntries = [], sort, initialScope = 'all', selectedPokedexEntries, pokedexContext: initialPokedexContext, onClose }) {
   // Keep an export consistent if a guest poll refreshes the underlying checklist.
   const [source] = useState(() => ({ entries, visibleEntries, sort, pokedexContext: initialPokedexContext }))
   const pokedexContext = source.pokedexContext
   const [scope, setScope] = useState(initialScope)
   const [artwork, setArtwork] = useState('full')
+  const [fullLayout, setFullLayout] = useState('edge')
+  const [showOverlayPill, setShowOverlayPill] = useState(true)
+  const [showProxyTag, setShowProxyTag] = useState(true)
+  const [tone, setTone] = useState('normal')
+  const [cutGuides, setCutGuides] = useState('dashed')
+  const [spacing, setSpacing] = useState(true)
+  const [includeBacks, setIncludeBacks] = useState(false)
   const [paper, setPaper] = useState('a4')
   const [size, setSize] = useState('template')
   const [busy, setBusy] = useState(false)
@@ -36,9 +44,9 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
     ? proxySelection(pokedexProxyEntries(selectedPokedexEntries ? selectedPokedexEntries.filter(entry => entry.generation === generation) : dexQuery.data?.entries || [], pokedexContext.language, generation), [], scope)
     : proxySelection(sortChecklistEntries(source.entries, source.sort), source.visibleEntries, scope),
   [source, scope, pokedexContext, dexQuery.data, generation, selectedPokedexEntries])
-  const layout = useMemo(() => proxyLayout(paper, size), [paper, size])
+  const layout = useMemo(() => proxyLayout(paper, size, { cutGuides, spacing }), [paper, size, cutGuides, spacing])
   useEffect(() => () => job.current?.abort(), [])
-  useEffect(() => { setResult(null); setError('') }, [scope, artwork, layout, generation])
+  useEffect(() => { setResult(null); setError('') }, [scope, artwork, fullLayout, showOverlayPill, showProxyTag, tone, cutGuides, spacing, includeBacks, layout, generation])
 
   const close = () => { job.current?.abort(); onClose() }
   const generate = async () => {
@@ -51,7 +59,20 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
     setProgress({ completed: 0, name: '' })
     try {
       const { downloadProxyPdf } = await import('../../utils/proxyPdf')
-      const downloaded = await downloadProxyPdf({ selection, layout, artwork, name: pokedexContext ? `${name} Gen ${generation}` : name, signal: controller.signal, onProgress: setProgress })
+      const downloaded = await downloadProxyPdf({
+        selection,
+        layout,
+        artwork,
+        fullLayout,
+        showOverlayPill,
+        showProxyTag,
+        tone,
+        cutGuides,
+        includeBacks,
+        name: pokedexContext ? `${name} Gen ${generation}` : name,
+        signal: controller.signal,
+        onProgress: setProgress,
+      })
       if (!controller.signal.aborted) setResult(downloaded)
       logFeatureEvent('proxy', 'completed', selection.count)
     } catch (cause) {
@@ -75,8 +96,8 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
           </label>}
           <label className="block text-xs font-semibold text-text-secondary">Cards to include
             <select className="select mt-1 w-full" value={scope} onChange={event => setScope(event.target.value)}>
-              <option value="missing">{pokedexContext ? 'Missing Pokémon' : 'Missing cards (including partly owned)'}</option>
               <option value="all">All cards</option>
+              <option value="missing">{pokedexContext ? 'Missing Pokémon' : 'Missing cards (including partly owned)'}</option>
               {!pokedexContext && <option value="view">Current filtered view</option>}
               <option value="owned">{pokedexContext ? 'Owned Pokémon' : 'Owned cards (including partly owned)'}</option>
             </select>
@@ -89,7 +110,53 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
               <option value="minimal">{pokedexContext ? 'Pokémon artwork (placeholder)' : 'Minimal placeholder (your template)'}</option>
             </select>
           </label>
+          {artwork === 'full' && (
+            <label className="block text-xs font-semibold text-text-secondary">Full-art layout
+              <select className="select mt-1 w-full" value={fullLayout} onChange={event => setFullLayout(event.target.value)}>
+                <option value="edge">Edge-to-edge (clean)</option>
+                <option value="footer">Classic (white footer margin)</option>
+              </select>
+            </label>
+          )}
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            {artwork === 'full' && fullLayout === 'edge' && (
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                <Checkbox checked={showOverlayPill} onChange={event => setShowOverlayPill(event.target.checked)} />
+                <span>Show overlay badge</span>
+              </label>
+            )}
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+              <Checkbox checked={showProxyTag} onChange={event => setShowProxyTag(event.target.checked)} />
+              <span>Show PROXY label</span>
+            </label>
+          </div>
           <p className="text-xs text-text-muted">{pokedexContext ? 'Choose Pokémon artwork or your preferred card. Entries without an available preferred card use Pokémon artwork. No card is chosen automatically.' : artwork === 'full' ? 'Uses the large card image, including your uploaded corrections. Unavailable images use the minimal template and are reported after download.' : 'Uses your Poké Ball placeholder with the card name, set, number, variant, and language.'}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block text-xs font-semibold text-text-secondary">Appearance / Ink saver
+              <select className="select mt-1 w-full" value={tone} onChange={event => setTone(event.target.value)}>
+                <option value="normal">Full color</option>
+                <option value="faded">Faded (60%)</option>
+                <option value="grayscale">Grayscale (ink saver)</option>
+                <option value="grayscale_faded">Grayscale & faded</option>
+              </select>
+            </label>
+            <label className="block text-xs font-semibold text-text-secondary">Cut guides
+              <select className="select mt-1 w-full" value={cutGuides} onChange={event => setCutGuides(event.target.value)}>
+                <option value="dashed">Dashed border</option>
+                <option value="crop">Corner crop marks</option>
+              </select>
+            </label>
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-2">
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+              <Checkbox checked={spacing} onChange={event => setSpacing(event.target.checked)} />
+              <span>Add spacing between cards</span>
+            </label>
+            <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+              <Checkbox checked={includeBacks} onChange={event => setIncludeBacks(event.target.checked)} />
+              <span>Include double-sided card backs (mirrored back pages)</span>
+            </label>
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <label className="block text-xs font-semibold text-text-secondary">Paper
               <select className="select mt-1 w-full" value={paper} onChange={event => setPaper(event.target.value)}>
@@ -105,11 +172,20 @@ export default function ProxyGenerator({ name, entries = [], visibleEntries = []
         </fieldset>
         {pokedexContext && !selectedPokedexEntries && dexQuery.isFetching ? <p role="status" className="text-xs text-text-muted">Loading generation…</p>
           : pokedexContext && !selectedPokedexEntries && dexQuery.isError ? <p role="alert" className="text-sm text-brand-red">Could not load this generation.</p>
-          : !tooMany && <ProxyPreviewGallery selection={selection} layout={layout} artwork={artwork} onEnlarge={showPreview} />}
+          : !tooMany && <ProxyPreviewGallery selection={selection} layout={layout} artwork={artwork} fullLayout={fullLayout} showOverlayPill={showOverlayPill} showProxyTag={showProxyTag} tone={tone} cutGuides={cutGuides} onEnlarge={showPreview} />}
       </div>
       <div className="space-y-2 rounded-lg border border-border bg-bg-elevated/40 p-3 text-xs text-text-secondary">
-        <p role="status" className="font-semibold text-text-primary">{selection.count} {selection.count === 1 ? 'proxy' : 'proxies'} · {Math.ceil(selection.count / layout.perPage)} {Math.ceil(selection.count / layout.perPage) === 1 ? 'page' : 'pages'} · {layout.perPage} per page</p>
-        <p>Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed borders. Proxies do not change ownership or collection progress.</p>
+        {(() => {
+          const frontPages = Math.ceil(selection.count / layout.perPage)
+          const totalPages = includeBacks ? frontPages * 2 : frontPages
+          return (
+            <p role="status" className="font-semibold text-text-primary">
+              {selection.count} {selection.count === 1 ? 'proxy' : 'proxies'} · {totalPages} {totalPages === 1 ? 'page' : 'pages'}
+              {includeBacks && frontPages > 0 ? ` (${frontPages} front + ${frontPages} back)` : ''} · {layout.perPage} per page
+            </p>
+          )
+        })()}
+        <p>Print the PDF at 100% / actual size, with page scaling disabled. {cutGuides === 'crop' ? 'Cut along the corner crop marks.' : 'Cut along the dashed borders.'}{includeBacks ? ' Flip on the long edge for double-sided printing.' : ''} Proxies do not change ownership or collection progress.</p>
       </div>
       {tooMany && <p role="alert" className="text-xs text-brand-red">A PDF can contain up to {MAX_PROXY_CARDS} proxies. Use the current filtered view to reduce the selection.</p>}
       {busy && <div className="space-y-1">

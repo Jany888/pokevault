@@ -473,7 +473,7 @@ export default function Pokedex() {
       })}
       </>}
       {generatingProxies && <ProxyGenerator key={`${cardLanguage}:${mode}:${formFamily}`} name={`Pokédex ${cardLanguage.toUpperCase()}`}
-        selectedPokedexEntries={Array.isArray(generatingProxies) ? generatingProxies : undefined} initialScope={Array.isArray(generatingProxies) ? 'all' : 'missing'} pokedexContext={{ language: cardLanguage, generation, mode, formFamily }} onClose={() => setGeneratingProxies(false)} />}
+        selectedPokedexEntries={Array.isArray(generatingProxies) ? generatingProxies : undefined} initialScope="all" pokedexContext={{ language: cardLanguage, generation, mode, formFamily }} onClose={() => setGeneratingProxies(false)} />}
       {preview && <ImageZoomOverlay src={preview.src} alt={preview.alt} onClose={closePreview} caption={preview.card ? <CardPrice card={preview.card} /> : null} />}
     </div>
   )

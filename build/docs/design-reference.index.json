@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.3.0",
-  "sourceHash": "cebbd8951d1247a01ae6d0a61b7a33b134856f94950587b71a7b2cb40cda3be6",
+  "sourceHash": "fc5bb46c1d9223707b0537a2464a6a1ac1f46329336fb5af5192ef82c2735fc9",
   "sourceHashes": {
     "build/VERSION": "a42caf4a54bbbe27aa45b6efbc6356c5e299b19763e728b6cdb7201b02ebbe36",
     "build/frontend/package-lock.json": "74b2ee27789c829c0bbb21ca9a22f337f7ed238301bd9aac5d3580016095972f",
@@ -127,7 +127,7 @@
     "build/frontend/src/components/checklists/ChecklistHome.jsx": "ecef5c7999dae0a6bc7e04566ce48d2069229f236011f5b6c1223f34830724d6",
     "build/frontend/src/components/checklists/ChecklistManager.jsx": "db5ad5b8d60a34b05920586c485b7a9b1f9541e695e8f7a7dd3591cbba9d18e8",
     "build/frontend/src/components/checklists/ChecklistNav.jsx": "e5b0b61056b7da34690512410e398418f21d3388cf5398493c4870d1085a11a1",
-    "build/frontend/src/components/checklists/ChecklistPage.jsx": "28e1891f6ede4481a495663f31073399323601f8528afe97fe96c73bc389bc6f",
+    "build/frontend/src/components/checklists/ChecklistPage.jsx": "beedb458b94292e7716f5c81f16c2601e694c1116515a7f7786b7dd6058eed04",
     "build/frontend/src/components/checklists/ChecklistQrCode.jsx": "97e5ed489a4e6c9250f09e8b74c5301bd22074061332851a078637c99a99562f",
     "build/frontend/src/components/checklists/CollectionExportDialog.jsx": "2862c68c56d0e2e6128947d6c3c3fb1d17584e08e2bf21a427126aa5eaa00e6a",
     "build/frontend/src/components/checklists/CollectionProgress.jsx": "bfe34758204ab1032ad77bb504e0534a24ced5b0602f8184dde77513c1dca9ec",
@@ -137,8 +137,8 @@
     "build/frontend/src/components/checklists/GradedCollectionPage.jsx": "0f032396d09326e1dd053dc233edaf45496f6e6a884eeb066b806adecd8a228a",
     "build/frontend/src/components/checklists/ImageOverrideEditor.jsx": "7e203c6868d8281e24a57468b50ad673ef4298e73bfaa47f5e77811e44316a5b",
     "build/frontend/src/components/checklists/ListCover.jsx": "3a752eebf64c51639bad2743ad8cc41c3635c04b552118cdd9996fcbb0f21c15",
-    "build/frontend/src/components/checklists/ProxyGenerator.jsx": "4649499a552d3cebfa6df4e1f6d6ac98cd9fe3b23920f3cca586a169e7d1e4f3",
-    "build/frontend/src/components/checklists/ProxyPreviewGallery.jsx": "a8eb244c2275c4d46dd5f46935fccc87bf54d252e9e8e1b3f27a01828a9de412",
+    "build/frontend/src/components/checklists/ProxyGenerator.jsx": "7a937349e4ffe773e035cd94a5fef2a3067ea7328f9084b2ffb16ef597f86680",
+    "build/frontend/src/components/checklists/ProxyPreviewGallery.jsx": "ec8f3f638d6c67197e7a1c41bc8a1ff131c9b4c708c50bf9d9f8217e5050ced8",
     "build/frontend/src/components/checklists/PublicCardDetails.jsx": "54142e25ec64e36c5801fe268b3e0ebdf1985c4fd16d408d214831e222474258",
     "build/frontend/src/components/checklists/SaveViewButton.jsx": "b8bd4d32d9c7f0618c388735675af9a10a2b8c38281be0f780b2bbe30850a7ff",
     "build/frontend/src/components/checklists/SavedViewMetadata.jsx": "cffe31544e11109de53d298c287c166b3c2e35bd55dce7a96024d473e4d57553",
@@ -217,7 +217,7 @@
     "build/frontend/src/pages/FetchLogs.jsx": "5b4aee032f803f4d3151dc3e1daa3da5df0e2eada1e154e665119e29c906bc3f",
     "build/frontend/src/pages/HomeScreen.jsx": "fd464a24b6a83f8a0c78dde009e4bafc2d43a9fde7483bae59c87d1c59b6a71d",
     "build/frontend/src/pages/Login.jsx": "6398c8639a890594f903bb582bde27026b11ea1e24eec8658cd3501279cf378a",
-    "build/frontend/src/pages/Pokedex.jsx": "d4494ef0060251e36c5bcc0708db8593e0bdf8c06901e67f263f6308483e4586",
+    "build/frontend/src/pages/Pokedex.jsx": "9de7d1532cbe2ccb39c20aabe8c6754f087ad0b9714783ee711431ee3e2c70b8",
     "build/frontend/src/pages/PokedexSpecies.jsx": "f8f7bae7d6c04503106e765379a22695808ac614a91aea08392307bd0cffecef",
     "build/frontend/src/pages/Products.jsx": "f88d89fb01aca76c20746f7c5ceb3383de794b5bbc5ed982259af815b66979c7",
     "build/frontend/src/pages/PublicBinderView.jsx": "400a6845ba64aaf314dc3d060cd5cebe8af59d27a855dd22ffbc67c8dadc19dc",
@@ -270,9 +270,9 @@
     "build/frontend/src/utils/printingDetails.js": "409b0baa3af05af2729097d59b2f135bdef1c664c30265451f81965813e360ef",
     "build/frontend/src/utils/productBatches.js": "c1b62e2c1309bbd00c62d1ad3d11a4e2fdec33c814426c7c4ec7930885a3eada",
     "build/frontend/src/utils/productCardPicker.js": "432b4884173d42005abc598d0792e2f8b95d5207ae40c190a8f20181ad87adf8",
-    "build/frontend/src/utils/proxyCanvas.js": "c58d5100d3e25d217691d7e1049ef18e62f06325553307902a579f209fc2fe62",
-    "build/frontend/src/utils/proxyCards.js": "3a2d2e34f4255194d77ee1062c5143ec51ce93a8f7775cff636b302c47f68d79",
-    "build/frontend/src/utils/proxyPdf.js": "da461faeafe055673fde4ce288009f72f43c0ac8341732a604fa8972af1fb5b7",
+    "build/frontend/src/utils/proxyCanvas.js": "949341ff73f9a9fa508f7d3de7e8c3e6ded7d6f508eb367e49e23855545fbb43",
+    "build/frontend/src/utils/proxyCards.js": "348c6e77bfc2b209e1e1502841a956731912cf9e3a213e15de728a46a07f7756",
+    "build/frontend/src/utils/proxyPdf.js": "6dbac43c37829ff079a7f979a1be7eb12807d9fbd73cbc95b1018be9506a3287",
     "build/frontend/src/utils/publicCardSearch.js": "9f791f43cf355119c0ccda6b10d0ee0485f43dd26c0ea6e74b00f8420bc7a077",
     "build/frontend/src/utils/publicRoutes.js": "09b48b9b3a2e2172dfad408c8c25fb7c58fa353aed12c4a3363e1dcb8f2280ad",
     "build/frontend/src/utils/queryInvalidation.js": "ea4b0af57a7818690513af1b81aff863c01e1eeb3f8c9ebbec7bbf6cc683de1c",
@@ -41612,7 +41612,7 @@
       "file": "components/checklists/ChecklistPage.jsx",
       "name": "ChecklistPage",
       "id": "SRC-components-checklists-checklistpage",
-      "hash": "28e1891f6ede4481a495663f31073399323601f8528afe97fe96c73bc389bc6f",
+      "hash": "beedb458b94292e7716f5c81f16c2601e694c1116515a7f7786b7dd6058eed04",
       "routes": [
         {
           "path": "/collection/:setId",
@@ -42540,7 +42540,7 @@
           "owner": "ChecklistPage",
           "semantic": "div",
           "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|div|div",
-          "fingerprint": "53073f6de025456468bb1daf0e4b21dedec8710f01e6583afa616c92afd75a03",
+          "fingerprint": "b0f9683fc9d256ca4723b1145ae0be82d60120fbbdc5588401677e5578dc0601",
           "line": 195,
           "roles": [
             "admin",
@@ -42549,7 +42549,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 14360,
+          "sourceLength": 14340,
           "truncated": true,
           "id": "EL-001640"
         },
@@ -44099,7 +44099,7 @@
           "owner": "ChecklistPage",
           "semantic": "ProxyGenerator",
           "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|ProxyGenerator|ProxyGenerator",
-          "fingerprint": "1a864109e0c79429249c158c5681d925d48ad1d042dfcbed3085cb405356e8e4",
+          "fingerprint": "b36d0f8f43102e3990189234e97f0056dac21df9d58c4a6b074755442364f789",
           "line": 321,
           "roles": [
             "admin",
@@ -44110,7 +44110,7 @@
           ],
           "kind": "component",
           "label": "ProxyGenerator",
-          "sourceLength": 352,
+          "sourceLength": 332,
           "truncated": false,
           "id": "EL-001712"
         },
@@ -49642,51 +49642,51 @@
       "file": "components/checklists/ProxyGenerator.jsx",
       "name": "ProxyGenerator",
       "id": "SRC-components-checklists-proxygenerator",
-      "hash": "4649499a552d3cebfa6df4e1f6d6ac98cd9fe3b23920f3cca586a169e7d1e4f3",
+      "hash": "7a937349e4ffe773e035cd94a5fef2a3067ea7328f9084b2ffb16ef597f86680",
       "routes": [],
       "category": "Components",
       "roles": [
         "admin",
         "guest"
       ],
-      "previewId": "EL-002000",
+      "previewId": "EL-007684",
       "visibility": "guest-visible",
       "elements": [
         {
           "tag": "Modal",
           "owner": "ProxyGenerator",
-          "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "fingerprint": "48bf652df662f3a380ced30ed5064c2bdbffafe44e3edab07e937957577b882b",
-          "line": 66,
+          "semantic": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Modal|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "fingerprint": "289e2b7d37ce0de04f4dc1a060f4bec77aebb7406fdfb12da98cb2e545adf8fe",
+          "line": 87,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "component",
-          "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "sourceLength": 6281,
+          "label": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "sourceLength": 9678,
           "truncated": true,
-          "id": "EL-001999"
+          "id": "EL-007683"
         },
         {
           "tag": "div",
           "owner": "ProxyGenerator",
-          "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "fingerprint": "0faa512e30478da263d0c6be891e7b189e663e6f0c19d325eb7a2ea870ffddc8",
-          "line": 67,
+          "semantic": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "fingerprint": "ca8bac8ddb1e14a0d53685b4e2a27ccfd659e64ed8250c9bae1809add2949569",
+          "line": 88,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm ",
-          "sourceLength": 6168,
+          "label": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "sourceLength": 9565,
           "truncated": true,
-          "id": "EL-002000"
+          "id": "EL-007684"
         },
         {
           "tag": "p",
@@ -49694,7 +49694,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "d80ab489b8cb271652a92a21bcc9052e82ff43f2e1ba864d1bb20e90ee164728",
-          "line": 68,
+          "line": 89,
           "roles": [
             "admin",
             "guest"
@@ -49709,38 +49709,38 @@
         {
           "tag": "div",
           "owner": "ProxyGenerator",
-          "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "fingerprint": "debd30e92a6d2c306bd44c20bd8132f87f11360874ecb74f6b7678b3fd5c912e",
-          "line": 69,
+          "semantic": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "fingerprint": "8e69089944258e3eccbb4ea690b5d440293a0a6034be9906a3bb9d12c7d04241",
+          "line": 90,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "sourceLength": 3872,
+          "label": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "sourceLength": 6849,
           "truncated": true,
-          "id": "EL-002002"
+          "id": "EL-007685"
         },
         {
           "tag": "fieldset",
           "owner": "ProxyGenerator",
-          "semantic": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "fingerprint": "96c962ce6f723e1a33ffe11243574c29499752470c992618b8a468b5dd565221",
-          "line": 70,
+          "semantic": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|fieldset|Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "fingerprint": "1e99bfc73505db7ae6936599bd8d855ea453f3c523899827546d331929471c78",
+          "line": 91,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Cards to include All cards Image style Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
-          "sourceLength": 3357,
+          "label": "Cards to include All cards Image style Show PROXY label Appearance / Ink saver Full color ",
+          "sourceLength": 6214,
           "truncated": true,
-          "id": "EL-002003"
+          "id": "EL-007686"
         },
         {
           "tag": "label",
@@ -49748,7 +49748,7 @@
           "semantic": "Generation",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Generation",
           "fingerprint": "962ffe4009a74f33e71dee94534800194e4e313d4370b436758074b33d46cf85",
-          "line": 71,
+          "line": 92,
           "roles": [
             "admin",
             "guest"
@@ -49768,7 +49768,7 @@
           "semantic": "select",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|select",
           "fingerprint": "ae8bc64534516b9091f7768a3e89b4f5f8b6d9bd98c34701af9ad20e2f17adff",
-          "line": 72,
+          "line": 93,
           "roles": [
             "admin",
             "guest"
@@ -49788,7 +49788,7 @@
           "semantic": "Generation · ( )",
           "identity": "components/checklists/ProxyGenerator.jsx|module|option|Generation · ( )",
           "fingerprint": "d85ddc542be6fdd3e8726caec5c0d9f103a0e82f207e6de885c1ad5c668607ca",
-          "line": 73,
+          "line": 94,
           "roles": [
             "admin",
             "guest"
@@ -49807,8 +49807,8 @@
           "owner": "ProxyGenerator",
           "semantic": "Cards to include All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cards to include All cards",
-          "fingerprint": "14864f96dd095679dfce46c73a0f440ea427b9c7bfdba5c44c27db8470a31570",
-          "line": 76,
+          "fingerprint": "ec083eafeda31a0693a09be12ded44cd481b32948692171fc3d06ad39085c2c3",
+          "line": 97,
           "roles": [
             "admin",
             "guest"
@@ -49825,8 +49825,8 @@
           "owner": "ProxyGenerator",
           "semantic": "All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|All cards",
-          "fingerprint": "cb6dc7b08fb9cb5452d12f5062d3c131ed4ae933c5f071e485c5496145092d66",
-          "line": 77,
+          "fingerprint": "1fb6b9716d8cbac05251d81ed1f9e3d116d2d6ee162a457f21296303f95fcad8",
+          "line": 98,
           "roles": [
             "admin",
             "guest"
@@ -49841,28 +49841,10 @@
         {
           "tag": "option",
           "owner": "ProxyGenerator",
-          "semantic": "option",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
-          "fingerprint": "06dca3109d67be73d5710a8454c9b3b3022f838c0bd8d99b8db4f4b661988f0c",
-          "line": 78,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [],
-          "kind": "markup",
-          "label": "option",
-          "sourceLength": 112,
-          "truncated": false,
-          "id": "EL-002009"
-        },
-        {
-          "tag": "option",
-          "owner": "ProxyGenerator",
           "semantic": "All cards",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|All cards",
           "fingerprint": "11ebdc0107d36bf16dbb4e4d9346f349e7a58f802a383dc96f0e8f18ecbe78f0",
-          "line": 79,
+          "line": 99,
           "roles": [
             "admin",
             "guest"
@@ -49877,10 +49859,28 @@
         {
           "tag": "option",
           "owner": "ProxyGenerator",
+          "semantic": "option",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
+          "fingerprint": "06dca3109d67be73d5710a8454c9b3b3022f838c0bd8d99b8db4f4b661988f0c",
+          "line": 100,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "option",
+          "sourceLength": 112,
+          "truncated": false,
+          "id": "EL-002009"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
           "semantic": "Current filtered view",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Current filtered view",
           "fingerprint": "93ae2c3580b8727554d814641da4aa7055e3efc1019bac6221f347094b8a4f24",
-          "line": 80,
+          "line": 101,
           "roles": [
             "admin",
             "guest"
@@ -49900,7 +49900,7 @@
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "3f924148cb081a87df2cb56558af3a1b0c3e662c5600aacd4aafb655d452fa0a",
-          "line": 81,
+          "line": 102,
           "roles": [
             "admin",
             "guest"
@@ -49918,7 +49918,7 @@
           "semantic": "Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Each matching card variant is printed once (multiple copies and duplicates are excluded). ",
           "fingerprint": "5abaee5f5e0c605e7bceb36219744a5588c0f0f058b16c8c3ced14e131cf62c1",
-          "line": 84,
+          "line": 105,
           "roles": [
             "admin",
             "guest"
@@ -49938,7 +49938,7 @@
           "semantic": "One proxy per Pokémon entry in the selected generation and language. Uses this Pokédex's c",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|One proxy per Pokémon entry in the selected generation and language. Uses this Pokédex's c",
           "fingerprint": "2f45bed9ddc0dc88f21511de8968932e874e12826c890955dd0151348cbbf7ab",
-          "line": 85,
+          "line": 106,
           "roles": [
             "admin",
             "guest"
@@ -49958,7 +49958,7 @@
           "semantic": "Image style",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Image style",
           "fingerprint": "9a590f5c0641df0d40b33507aac01da12acbba8f5eb8fed33a02d296d0b92199",
-          "line": 86,
+          "line": 107,
           "roles": [
             "admin",
             "guest"
@@ -49976,7 +49976,7 @@
           "semantic": "select",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|select",
           "fingerprint": "800a4d515040af586b41a266ef682a1489aa42070d9d286a37f9ddf172f69ccc",
-          "line": 87,
+          "line": 108,
           "roles": [
             "admin",
             "guest"
@@ -49994,7 +49994,7 @@
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "559b97bc41e7264e30253ea7a2523e6ef13abe02750b6d4c10035589c4a04f6a",
-          "line": 88,
+          "line": 109,
           "roles": [
             "admin",
             "guest"
@@ -50012,7 +50012,7 @@
           "semantic": "option",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|option",
           "fingerprint": "7df8442eda48aec877990c957f0f7a8f8a31f281786e7c46595867bc544f056b",
-          "line": 89,
+          "line": 110,
           "roles": [
             "admin",
             "guest"
@@ -50025,12 +50025,224 @@
           "id": "EL-002021"
         },
         {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Full-art layout Edge-to-edge (clean) Classic (white footer margin)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Full-art layout Edge-to-edge (clean) Classic (white footer margin)",
+          "fingerprint": "0227a6a75fff81a8ec1b1beffac4a228f8887630462a40a287b71de90b08644d",
+          "line": 114,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full')"
+          ],
+          "kind": "markup",
+          "label": "Full-art layout Edge-to-edge (clean) Classic (white footer margin)",
+          "sourceLength": 404,
+          "truncated": false,
+          "id": "EL-007687"
+        },
+        {
+          "tag": "select",
+          "owner": "ProxyGenerator",
+          "semantic": "Edge-to-edge (clean) Classic (white footer margin)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Edge-to-edge (clean) Classic (white footer margin)",
+          "fingerprint": "50524cb6f4435e05a08ddea60a0cdeee4c661e0d767b64b4601e579b84a62799",
+          "line": 115,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full')"
+          ],
+          "kind": "control",
+          "label": "Edge-to-edge (clean) Classic (white footer margin)",
+          "sourceLength": 284,
+          "truncated": false,
+          "id": "EL-007688"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Edge-to-edge (clean)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Edge-to-edge (clean)",
+          "fingerprint": "f31dee42c9e86a5c34f8b8a8724fd37de3d12c5aa814c0b5a1ffa148058588c5",
+          "line": 116,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full')"
+          ],
+          "kind": "markup",
+          "label": "Edge-to-edge (clean)",
+          "sourceLength": 50,
+          "truncated": false,
+          "id": "EL-007689"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Classic (white footer margin)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Classic (white footer margin)",
+          "fingerprint": "9ef82859732e6a3496db9814663117835144152626ae62e4c2d4504ccf48ec80",
+          "line": 117,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full')"
+          ],
+          "kind": "markup",
+          "label": "Classic (white footer margin)",
+          "sourceLength": 61,
+          "truncated": false,
+          "id": "EL-007690"
+        },
+        {
+          "tag": "div",
+          "owner": "ProxyGenerator",
+          "semantic": "Show PROXY label",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Show PROXY label",
+          "fingerprint": "1864a4f1776741d230d63c46e26ba8cc99639b2f1c5b0bc3c29263e5a24c46bc",
+          "line": 121,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Show PROXY label",
+          "sourceLength": 713,
+          "truncated": false,
+          "id": "EL-007691"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Show overlay badge",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Show overlay badge",
+          "fingerprint": "bf5955fa5c05b2f7647f444b463faae97743c6b371ad6d3459b2473d8f047fee",
+          "line": 123,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full' && fullLayout === 'edge')"
+          ],
+          "kind": "markup",
+          "label": "Show overlay badge",
+          "sourceLength": 276,
+          "truncated": false,
+          "id": "EL-007692"
+        },
+        {
+          "tag": "Checkbox",
+          "owner": "ProxyGenerator",
+          "semantic": "Checkbox",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+          "fingerprint": "fa1baebf777dd677eccc2b183ef0d5d41277fd4a69aa0631cb286ca3ba58751b",
+          "line": 124,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full' && fullLayout === 'edge')"
+          ],
+          "kind": "component",
+          "label": "Checkbox",
+          "sourceLength": 99,
+          "truncated": false,
+          "id": "EL-007693"
+        },
+        {
+          "tag": "span",
+          "owner": "ProxyGenerator",
+          "semantic": "Show overlay badge",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Show overlay badge",
+          "fingerprint": "4f9f006c4430620f2e226bf31aad33bd13a0820bcee7ba2ea15283a81ffc3ab5",
+          "line": 125,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(artwork === 'full' && fullLayout === 'edge')"
+          ],
+          "kind": "markup",
+          "label": "Show overlay badge",
+          "sourceLength": 31,
+          "truncated": false,
+          "id": "EL-007694"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Show PROXY label",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Show PROXY label",
+          "fingerprint": "6faae6ecf850b9127bc937809590b2d52531f79eacf88b09415923ce6649237b",
+          "line": 128,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Show PROXY label",
+          "sourceLength": 262,
+          "truncated": false,
+          "id": "EL-007695"
+        },
+        {
+          "tag": "Checkbox",
+          "owner": "ProxyGenerator",
+          "semantic": "Checkbox",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+          "fingerprint": "d6d7ddf580dae01087949d5a7ef27684280b89eb1b0358e3cf2167af00e7d3c0",
+          "line": 129,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Checkbox",
+          "sourceLength": 93,
+          "truncated": false,
+          "id": "EL-007696"
+        },
+        {
+          "tag": "span",
+          "owner": "ProxyGenerator",
+          "semantic": "Show PROXY label",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Show PROXY label",
+          "fingerprint": "865f182e566a9a678fe596a8d40d309f58cfba9ca3e1c602ce5f92fd14c810c0",
+          "line": 130,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Show PROXY label",
+          "sourceLength": 29,
+          "truncated": false,
+          "id": "EL-007697"
+        },
+        {
           "tag": "p",
           "owner": "ProxyGenerator",
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "35a170161a32e12293c46bbc555536b3f779a2067b75302ff4d044ddb41c67c3",
-          "line": 92,
+          "line": 133,
           "roles": [
             "admin",
             "guest"
@@ -50045,10 +50257,334 @@
         {
           "tag": "div",
           "owner": "ProxyGenerator",
+          "semantic": "Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded Cut ",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded Cut ",
+          "fingerprint": "113c3a9f13a08ef24fd996768ed038339bbf2e0c967f64e58da306d860d27229",
+          "line": 134,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded Cut ",
+          "sourceLength": 986,
+          "truncated": false,
+          "id": "EL-007666"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "fingerprint": "f0772b3f23912d8c2d40a7d5c81e77422b206b6986f21da33b4539cf16eb03ba",
+          "line": 135,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Appearance / Ink saver Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "sourceLength": 522,
+          "truncated": false,
+          "id": "EL-007667"
+        },
+        {
+          "tag": "select",
+          "owner": "ProxyGenerator",
+          "semantic": "Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "fingerprint": "a15370373d5188dfcc24d18091332e41271baad4b3d506243e032dd1f822c814",
+          "line": 136,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "Full color Faded (60%) Grayscale (ink saver) Grayscale & faded",
+          "sourceLength": 395,
+          "truncated": false,
+          "id": "EL-007668"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Full color",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Full color",
+          "fingerprint": "e0d299659827c676edebc7158c57803db2d466be1ba8e0cd7ec757812c62fbbd",
+          "line": 137,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Full color",
+          "sourceLength": 42,
+          "truncated": false,
+          "id": "EL-007669"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Faded (60%)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Faded (60%)",
+          "fingerprint": "98d63a60707bb1463ba10015807e85446362d3712edb1785b98e6aaf2f717451",
+          "line": 138,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Faded (60%)",
+          "sourceLength": 42,
+          "truncated": false,
+          "id": "EL-007670"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Grayscale (ink saver)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Grayscale (ink saver)",
+          "fingerprint": "89ec5b3a9a1b5b93c4b33ca22af25d820de6430e9e30bf71a7d5c54d52f467b7",
+          "line": 139,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Grayscale (ink saver)",
+          "sourceLength": 56,
+          "truncated": false,
+          "id": "EL-007671"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Grayscale & faded",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Grayscale & faded",
+          "fingerprint": "1e56cd7ba105a3986399855052870c2347c2e35bc61b184e00a10ffb26e46031",
+          "line": 140,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Grayscale & faded",
+          "sourceLength": 58,
+          "truncated": false,
+          "id": "EL-007672"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Cut guides Dashed border Corner crop marks",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Cut guides Dashed border Corner crop marks",
+          "fingerprint": "1648ad21064019206a520f2204eda4b99b9fb629a6ce71ccc02badac5b352ac3",
+          "line": 143,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Cut guides Dashed border Corner crop marks",
+          "sourceLength": 378,
+          "truncated": false,
+          "id": "EL-007706"
+        },
+        {
+          "tag": "select",
+          "owner": "ProxyGenerator",
+          "semantic": "Dashed border Corner crop marks",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Dashed border Corner crop marks",
+          "fingerprint": "b4d93aac4e08f6d74f3e40a931ae8f71c469607eed28d230e019a9494fe4c124",
+          "line": 144,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "Dashed border Corner crop marks",
+          "sourceLength": 263,
+          "truncated": false,
+          "id": "EL-007707"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Dashed border",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Dashed border",
+          "fingerprint": "c576f7d3d938ee2b19a6701865e30753185bb0948691e293a3fadb3704e99245",
+          "line": 145,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Dashed border",
+          "sourceLength": 45,
+          "truncated": false,
+          "id": "EL-007701"
+        },
+        {
+          "tag": "option",
+          "owner": "ProxyGenerator",
+          "semantic": "Corner crop marks",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|Corner crop marks",
+          "fingerprint": "cc0b4cf4ff7b59d69e1877d891b19963623ed1051e80182a32445c49815396d1",
+          "line": 146,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Corner crop marks",
+          "sourceLength": 47,
+          "truncated": false,
+          "id": "EL-007700"
+        },
+        {
+          "tag": "div",
+          "owner": "ProxyGenerator",
+          "semantic": "Add spacing between cards Include double-sided card backs (mirrored back pages)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Add spacing between cards Include double-sided card backs (mirrored back pages)",
+          "fingerprint": "b061e64b90feb6eb6ca49fd69039ac48d6026f9cf8bf5e3c864b18b9941a01c0",
+          "line": 150,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Add spacing between cards Include double-sided card backs (mirrored back pages)",
+          "sourceLength": 654,
+          "truncated": false,
+          "id": "EL-007702"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Add spacing between cards",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Add spacing between cards",
+          "fingerprint": "2e7dfff2074846536b920dd15f42b2fba5cefb8ea8e131fc30f9e51cdf3393e4",
+          "line": 151,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Add spacing between cards",
+          "sourceLength": 261,
+          "truncated": false,
+          "id": "EL-007703"
+        },
+        {
+          "tag": "Checkbox",
+          "owner": "ProxyGenerator",
+          "semantic": "Checkbox",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+          "fingerprint": "d2af44b8e9eb69c56bd85662fa8dce9a5ccbf673149f620b9542ca9572eda628",
+          "line": 152,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Checkbox",
+          "sourceLength": 83,
+          "truncated": false,
+          "id": "EL-007704"
+        },
+        {
+          "tag": "span",
+          "owner": "ProxyGenerator",
+          "semantic": "Add spacing between cards",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Add spacing between cards",
+          "fingerprint": "feee876bec70083dde0cf9f72780e712537cc24f387dea9a8c59cff332d4dc5a",
+          "line": 153,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Add spacing between cards",
+          "sourceLength": 38,
+          "truncated": false,
+          "id": "EL-007705"
+        },
+        {
+          "tag": "label",
+          "owner": "ProxyGenerator",
+          "semantic": "Include double-sided card backs (mirrored back pages)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Include double-sided card backs (mirrored back pages)",
+          "fingerprint": "5c3401638bdc63ae9468571d2600f07b1603eb80c29e2bca3e304bbd3f0c6f5a",
+          "line": 155,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Include double-sided card backs (mirrored back pages)",
+          "sourceLength": 299,
+          "truncated": false,
+          "id": "EL-007677"
+        },
+        {
+          "tag": "Checkbox",
+          "owner": "ProxyGenerator",
+          "semantic": "Checkbox",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Checkbox|Checkbox",
+          "fingerprint": "6057b56c62c63707954466c8c9cb34f55a921126d1078f182abb950290ea2b7e",
+          "line": 156,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Checkbox",
+          "sourceLength": 93,
+          "truncated": false,
+          "id": "EL-007678"
+        },
+        {
+          "tag": "span",
+          "owner": "ProxyGenerator",
+          "semantic": "Include double-sided card backs (mirrored back pages)",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|span|Include double-sided card backs (mirrored back pages)",
+          "fingerprint": "6cb582ead3203a8d57adcd9bb43ecb04d6a525e3718108578e97a77abbcf0880",
+          "line": 157,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Include double-sided card backs (mirrored back pages)",
+          "sourceLength": 66,
+          "truncated": false,
+          "id": "EL-007679"
+        },
+        {
+          "tag": "div",
+          "owner": "ProxyGenerator",
           "semantic": "Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Paper A4 US Letter Card size 65 × 90 mm 63 × 88 mm",
           "fingerprint": "6b68cb66f4d08b73f0bb5d7357c8a06f7c9a8e409e94edd5a8132c193917f05c",
-          "line": 93,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -50066,7 +50602,7 @@
           "semantic": "Paper A4 US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Paper A4 US Letter",
           "fingerprint": "9b1847dfe1128c76132cdabf40abebc3925c9afd17c2c8243285bcbb3e9d8e9c",
-          "line": 94,
+          "line": 161,
           "roles": [
             "admin",
             "guest"
@@ -50084,7 +50620,7 @@
           "semantic": "A4 US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|A4 US Letter",
           "fingerprint": "2bcdc71b04600faa7ed53f7e0d9dfb79e6ed2fb536ce4fe9de75f263bd61443c",
-          "line": 95,
+          "line": 162,
           "roles": [
             "admin",
             "guest"
@@ -50102,7 +50638,7 @@
           "semantic": "A4",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|A4",
           "fingerprint": "97e8326a26cc4483a58ac0244fa0d952e02b3446a46f248ffdaaefae38921cc8",
-          "line": 96,
+          "line": 163,
           "roles": [
             "admin",
             "guest"
@@ -50120,7 +50656,7 @@
           "semantic": "US Letter",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|US Letter",
           "fingerprint": "f4703b82db4d6fc2a43eaf84a8dd9823655ea332515c0231dd98b0e9995fc28a",
-          "line": 96,
+          "line": 163,
           "roles": [
             "admin",
             "guest"
@@ -50138,7 +50674,7 @@
           "semantic": "Card size 65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|label|Card size 65 × 90 mm 63 × 88 mm",
           "fingerprint": "18a507c03425649dfa9262b678d21f7a4e4d2a2c234119b99587b8ddec9f45a7",
-          "line": 99,
+          "line": 166,
           "roles": [
             "admin",
             "guest"
@@ -50156,7 +50692,7 @@
           "semantic": "65 × 90 mm 63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|65 × 90 mm 63 × 88 mm",
           "fingerprint": "5e989bcbf3237a189b8648d01966297c81188df66bd4458f5a0818b2e1b7297a",
-          "line": 100,
+          "line": 167,
           "roles": [
             "admin",
             "guest"
@@ -50174,7 +50710,7 @@
           "semantic": "65 × 90 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|65 × 90 mm",
           "fingerprint": "6e2ef102929c5b43d9a2e80537a160813bb46d62e6c47ad3fd682973dd9cceb9",
-          "line": 101,
+          "line": 168,
           "roles": [
             "admin",
             "guest"
@@ -50192,7 +50728,7 @@
           "semantic": "63 × 88 mm",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|option|63 × 88 mm",
           "fingerprint": "d1ab0b1106f9584f7585d078c2a24f2af0c2d25ab15b30ae2c5f95ef183ac998",
-          "line": 101,
+          "line": 168,
           "roles": [
             "admin",
             "guest"
@@ -50210,7 +50746,7 @@
           "semantic": "Loading generation…",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Loading generation…",
           "fingerprint": "38b4897e1e4067ce6396411640cf60521b3405a1298e71737f85c9569dcfdd1f",
-          "line": 106,
+          "line": 173,
           "roles": [
             "admin",
             "guest"
@@ -50230,7 +50766,7 @@
           "semantic": "Could not load this generation.",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Could not load this generation.",
           "fingerprint": "e6af42bc289d9de963ec8950f18337b406ef42afc842f0636bc19ef22bd43aad",
-          "line": 107,
+          "line": 174,
           "roles": [
             "admin",
             "guest"
@@ -50250,8 +50786,8 @@
           "owner": "ProxyGenerator",
           "semantic": "ProxyPreviewGallery",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|ProxyPreviewGallery|ProxyPreviewGallery",
-          "fingerprint": "1773ae6e7bb8d5436fa5b8765555673550e1be98cf1874b959cfd729463b36f2",
-          "line": 108,
+          "fingerprint": "8490bfe33c7886e1a3784153666a025c42e2b2fb8b90593154226afe97654899",
+          "line": 175,
           "roles": [
             "admin",
             "guest"
@@ -50263,35 +50799,35 @@
           ],
           "kind": "component",
           "label": "ProxyPreviewGallery",
-          "sourceLength": 103,
+          "sourceLength": 223,
           "truncated": false,
           "id": "EL-002035"
         },
         {
           "tag": "div",
           "owner": "ProxyGenerator",
-          "semantic": "· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
-          "fingerprint": "6dac8e23d1d7d76fc98cf89a527d4ee915cea67e15240675f42be706366ece5f",
-          "line": 110,
+          "semantic": "Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "fingerprint": "1ce31e74f929ab97010da8fda255a4c03c72109edd559008d46a5d4e536d47ea",
+          "line": 177,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "· · per page Print the PDF at 100% / actual size, with page scaling disabled. Cut along th",
-          "sourceLength": 575,
+          "label": "Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "sourceLength": 995,
           "truncated": false,
-          "id": "EL-002036"
+          "id": "EL-007680"
         },
         {
           "tag": "p",
-          "owner": "ProxyGenerator",
+          "owner": "module",
           "semantic": "· · per page",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|· · per page",
-          "fingerprint": "42220e26f931ed4dbae6ed71dd87b5cd16591c2a3dcae70dc36c1262ff7a9808",
-          "line": 111,
+          "identity": "components/checklists/ProxyGenerator.jsx|module|p|· · per page",
+          "fingerprint": "d4bf2e2e87bb28c130718e8d19095e62a76a8d5b0f91889964a3f58de2af5f68",
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -50299,27 +50835,27 @@
           "conditions": [],
           "kind": "markup",
           "label": "· · per page",
-          "sourceLength": 275,
+          "sourceLength": 340,
           "truncated": false,
-          "id": "EL-002037"
+          "id": "EL-007681"
         },
         {
           "tag": "p",
           "owner": "ProxyGenerator",
-          "semantic": "Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
-          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
-          "fingerprint": "36b1190c796320a36c1052aae105c47a36a37c968d2f8b3e9edc15318800999c",
-          "line": 112,
+          "semantic": "Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "fingerprint": "86d33dfd6d9d7847430e7b379b873229ea874a28cf28b623b62859695b17f91e",
+          "line": 188,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Print the PDF at 100% / actual size, with page scaling disabled. Cut along the dashed bord",
-          "sourceLength": 157,
+          "label": "Print the PDF at 100% / actual size, with page scaling disabled. Proxies do not change own",
+          "sourceLength": 294,
           "truncated": false,
-          "id": "EL-002038"
+          "id": "EL-007682"
         },
         {
           "tag": "p",
@@ -50327,7 +50863,7 @@
           "semantic": "A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|A PDF can contain up to proxies. Use the current filtered view to reduce the selection.",
           "fingerprint": "a02bb88f7ab06fbf9ea314a0270247df7d39d50c65a99fdcb3e927b214c1e228",
-          "line": 114,
+          "line": 190,
           "roles": [
             "admin",
             "guest"
@@ -50347,7 +50883,7 @@
           "semantic": "Preparing /",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Preparing /",
           "fingerprint": "d004fae2c4c8b925da610544ee8c9cde54fc7686c7b616eea23f668009ea2163",
-          "line": 115,
+          "line": 191,
           "roles": [
             "admin",
             "guest"
@@ -50367,7 +50903,7 @@
           "semantic": "aria-label:Proxy generation progress",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|progress|aria-label:Proxy generation progress",
           "fingerprint": "cd796988fe8ec1339d9daee0b577179f0abc41a16062aeeb42e4c8449d2ad66e",
-          "line": 116,
+          "line": 192,
           "roles": [
             "admin",
             "guest"
@@ -50387,7 +50923,7 @@
           "semantic": "Preparing /",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Preparing /",
           "fingerprint": "a88deaeaa2cedaa4fdd3018efbb24de020b2103aa52dd6036234c46c05d9a8bd",
-          "line": 117,
+          "line": 193,
           "roles": [
             "admin",
             "guest"
@@ -50407,7 +50943,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|p",
           "fingerprint": "cceffa97d849b8bb554dbab1910415952437183be1197e96becc9738ee1cc116",
-          "line": 119,
+          "line": 195,
           "roles": [
             "admin",
             "guest"
@@ -50427,7 +50963,7 @@
           "semantic": "Downloaded .",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|Downloaded .",
           "fingerprint": "439bdb9566156c704a7f0f7ac8a6f86503c18d7fe1cf872e72fe2731ae87d5d5",
-          "line": 120,
+          "line": 196,
           "roles": [
             "admin",
             "guest"
@@ -50447,7 +50983,7 @@
           "semantic": "Downloaded .",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|Downloaded .",
           "fingerprint": "4480e7da0f0373bfd47e56bd4b6376117ee48b57c5bd75ebc2d06afcdb1d9f32",
-          "line": 121,
+          "line": 197,
           "roles": [
             "admin",
             "guest"
@@ -50467,7 +51003,7 @@
           "semantic": "the minimal template because the card image was unavailable.",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|p|the minimal template because the card image was unavailable.",
           "fingerprint": "0fd64ad0e67c9f4aa485a490e60dca9d537d59110e23979e143d85e946875a9b",
-          "line": 122,
+          "line": 198,
           "roles": [
             "admin",
             "guest"
@@ -50488,7 +51024,7 @@
           "semantic": "div",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|div|div",
           "fingerprint": "1996cf723973e1e8c14829d097db3ebdea8b93b91ace24d29ce96e395fd5294a",
-          "line": 124,
+          "line": 200,
           "roles": [
             "admin",
             "guest"
@@ -50506,7 +51042,7 @@
           "semantic": "button",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|button|button",
           "fingerprint": "d4354e9c2702f050bd4717e0123b9e4a48652193b481846be3b46b19a986df2f",
-          "line": 125,
+          "line": 201,
           "roles": [
             "admin",
             "guest"
@@ -50524,7 +51060,7 @@
           "semantic": "button",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|button|button",
           "fingerprint": "4f1b5a39f45ea052556805ab9b8fd17bc051dbfcdbf128a7f806e0bbf6ad1118",
-          "line": 126,
+          "line": 202,
           "roles": [
             "admin",
             "guest"
@@ -50542,7 +51078,7 @@
           "semantic": "PokeBallLoader",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|PokeBallLoader|PokeBallLoader",
           "fingerprint": "37c871f180ebe91f5ee58f977b1fcf1afa51e2c48dc0b74de1c9ef1250c7aaf3",
-          "line": 127,
+          "line": 203,
           "roles": [
             "admin",
             "guest"
@@ -50562,7 +51098,7 @@
           "semantic": "Download",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|Download|Download",
           "fingerprint": "96820a98e7822b9ff250baec750d301549f52def105e3a381aad3bc837449b2a",
-          "line": 127,
+          "line": 203,
           "roles": [
             "admin",
             "guest"
@@ -50582,7 +51118,7 @@
           "semantic": "ImageZoomOverlay",
           "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|ImageZoomOverlay|ImageZoomOverlay",
           "fingerprint": "81ea77d4336be1b4cf8e25c889e4ef6f252147c8e158d008d9cec43c131ca97a",
-          "line": 131,
+          "line": 207,
           "roles": [
             "admin",
             "guest"
@@ -50602,7 +51138,7 @@
       "file": "components/checklists/ProxyPreviewGallery.jsx",
       "name": "ProxyPreviewGallery",
       "id": "SRC-components-checklists-proxypreviewgallery",
-      "hash": "a8eb244c2275c4d46dd5f46935fccc87bf54d252e9e8e1b3f27a01828a9de412",
+      "hash": "ec8f3f638d6c67197e7a1c41bc8a1ff131c9b4c708c50bf9d9f8217e5050ced8",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -50618,7 +51154,7 @@
           "semantic": "No cards match this selection.",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|p|No cards match this selection.",
           "fingerprint": "b52ba4fe647282f3ab2560bdef9d1b3c52c571b504cb633df95ea75bfce520a6",
-          "line": 37,
+          "line": 53,
           "roles": [
             "admin",
             "guest"
@@ -50635,8 +51171,8 @@
           "owner": "ProxyPreviewGallery",
           "semantic": "aria-label:All proxy previews",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|section|aria-label:All proxy previews",
-          "fingerprint": "c1142d6630b1cf16040c99915f1bdc197baaba3c8c66939e0a5c6089c30372b4",
-          "line": 38,
+          "fingerprint": "05c35c66f9ed9e0936cf8abc8ddbfd9f078d4b1b673f67d558bba33072891ce5",
+          "line": 54,
           "roles": [
             "admin",
             "guest"
@@ -50644,7 +51180,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "All proxy previews",
-          "sourceLength": 2946,
+          "sourceLength": 2985,
           "truncated": true,
           "id": "EL-002054"
         },
@@ -50654,7 +51190,7 @@
           "semantic": "All proxy previews Page of",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|div|All proxy previews Page of",
           "fingerprint": "45cf6e904a4ecc41418ff9f50956b8ee2e7ae38b42ceed1f354c14f1f583d448",
-          "line": 39,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -50672,7 +51208,7 @@
           "semantic": "All proxy previews",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|h3|All proxy previews",
           "fingerprint": "81b1086181b921498b3b7c47be2958d4327e57e8011362bf416e89131a0ad31e",
-          "line": 40,
+          "line": 56,
           "roles": [
             "admin",
             "guest"
@@ -50690,7 +51226,7 @@
           "semantic": "Page of",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|p|Page of",
           "fingerprint": "537c568743d214f3c68a480a903b8918a9ee93a97d1a732fd31181a268774c54",
-          "line": 41,
+          "line": 57,
           "roles": [
             "admin",
             "guest"
@@ -50708,7 +51244,7 @@
           "semantic": "Pagination",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|Pagination|Pagination",
           "fingerprint": "6f90e0d4dd2c93a0bc2dbf221f4a7139a78c8b53bea7b158d6a9c894b38e19ea",
-          "line": 43,
+          "line": 59,
           "roles": [
             "admin",
             "guest"
@@ -50725,8 +51261,8 @@
           "owner": "ProxyPreviewGallery",
           "semantic": "div",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|div|div",
-          "fingerprint": "328aec27b669c6e015cb7946973fa1617cf750f07c9fb32b419cffb30b34af07",
-          "line": 44,
+          "fingerprint": "c81afab7552ed80fad16e68af5f848a75fa9247f068e4a420ea5f20a92dc7889",
+          "line": 60,
           "roles": [
             "admin",
             "guest"
@@ -50734,7 +51270,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1243,
+          "sourceLength": 1282,
           "truncated": true,
           "id": "EL-002059"
         },
@@ -50744,7 +51280,7 @@
           "semantic": "button",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|module|button|button",
           "fingerprint": "8ee73b8ff24e839680f87afe1cf0bc47fef0d43c720aa8259544aa884adf133e",
-          "line": 48,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -50762,7 +51298,7 @@
           "semantic": "canvas",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|module|canvas|canvas",
           "fingerprint": "5f4c731a1baf20f177dd0409d068f472d146d7d323cc4d81ed3d60bf673477fd",
-          "line": 51,
+          "line": 67,
           "roles": [
             "admin",
             "guest"
@@ -50780,7 +51316,7 @@
           "semantic": "ZoomIn",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|module|ZoomIn|ZoomIn",
           "fingerprint": "bfb0b1386f4b85983a1943a4bb295f5592b6d02ef85bc8f47740da283480aade",
-          "line": 53,
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -50798,7 +51334,7 @@
           "semantic": "Preview page",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|div|Preview page",
           "fingerprint": "a1a780b1f2f3d55d5ddc39565737df035be33cfd77727ee8229908a2764532db",
-          "line": 57,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -50816,7 +51352,7 @@
           "semantic": "aria-label:Previous proxy preview page",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|button|aria-label:Previous proxy preview page",
           "fingerprint": "823ee275ccfec775610d0630bbf902238743eb16d9b1e4b2f3ae50bbf7e5138b",
-          "line": 58,
+          "line": 74,
           "roles": [
             "admin",
             "guest"
@@ -50834,7 +51370,7 @@
           "semantic": "ChevronLeft",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|ChevronLeft|ChevronLeft",
           "fingerprint": "ee50550c3acb8c22dc2130a2181e2d3efb416043bbd4c304c5c98339b35c22bb",
-          "line": 58,
+          "line": 74,
           "roles": [
             "admin",
             "guest"
@@ -50852,7 +51388,7 @@
           "semantic": "Preview page",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|label|Preview page",
           "fingerprint": "e2d507d20037c26f7da9c0757501172a3249e84992603cce77be3d40900e28d0",
-          "line": 59,
+          "line": 75,
           "roles": [
             "admin",
             "guest"
@@ -50870,7 +51406,7 @@
           "semantic": "select",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|select|select",
           "fingerprint": "e145482468d54aa766a51110d44b1ab1e0cba2e6a826ba1c36dee5160e252a9f",
-          "line": 60,
+          "line": 76,
           "roles": [
             "admin",
             "guest"
@@ -50888,7 +51424,7 @@
           "semantic": "Page ( – )",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|module|option|Page ( – )",
           "fingerprint": "95c64633958d32236c38ffe07c884d5c3d0254672afdf187dd08c3f6ec04c7f7",
-          "line": 61,
+          "line": 77,
           "roles": [
             "admin",
             "guest"
@@ -50906,7 +51442,7 @@
           "semantic": "aria-label:Next proxy preview page",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|button|aria-label:Next proxy preview page",
           "fingerprint": "818b93abbc93ad85f3f8c1f2e1164e9ef5236d5b528979b39cd7fd4100fc6e2c",
-          "line": 64,
+          "line": 80,
           "roles": [
             "admin",
             "guest"
@@ -50924,7 +51460,7 @@
           "semantic": "ChevronRight",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|ChevronRight|ChevronRight",
           "fingerprint": "6f0bd2c5e7126c0b8f4976c0384d3fe224fd92a75b0d9f1cada10cae4656706b",
-          "line": 64,
+          "line": 80,
           "roles": [
             "admin",
             "guest"
@@ -50942,7 +51478,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|p|p",
           "fingerprint": "c70843feada81b3e2f77b230a43b4d7a97e99d098bf050cf40311162b49934b1",
-          "line": 66,
+          "line": 82,
           "roles": [
             "admin",
             "guest"
@@ -50960,7 +51496,7 @@
           "semantic": "Browse every page and click any proxy to enlarge it.",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|p|Browse every page and click any proxy to enlarge it.",
           "fingerprint": "a4e121275352415ae84c6e33207b2b5c5ade1b96bcf49cbb385ff3c24fa8005d",
-          "line": 67,
+          "line": 83,
           "roles": [
             "admin",
             "guest"
@@ -50978,7 +51514,7 @@
           "semantic": "p",
           "identity": "components/checklists/ProxyPreviewGallery.jsx|ProxyPreviewGallery|p|p",
           "fingerprint": "5f1c68618eebedd46fa131c7c337e66f589bd9fc0abea43d0b254428779395ce",
-          "line": 68,
+          "line": 84,
           "roles": [
             "admin",
             "guest"
@@ -117055,7 +117591,7 @@
       "file": "pages/Pokedex.jsx",
       "name": "Pokedex",
       "id": "SRC-pages-pokedex",
-      "hash": "d4494ef0060251e36c5bcc0708db8593e0bdf8c06901e67f263f6308483e4586",
+      "hash": "9de7d1532cbe2ccb39c20aabe8c6754f087ad0b9714783ee711431ee3e2c70b8",
       "routes": [
         {
           "path": "/pokedex",
@@ -117444,7 +117980,7 @@
           "owner": "Pokedex",
           "semantic": "PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
           "identity": "pages/Pokedex.jsx|Pokedex|div|PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
-          "fingerprint": "ab0260936773cfc7ec4c8c1514fc53ce9b84885e5cae406a189ebaedb5c2b740",
+          "fingerprint": "27b7f244be5d929eb03dc16ab930bb10988f2a0b15c906005aab28c7f4c8ee6b",
           "line": 221,
           "roles": [
             "admin",
@@ -117453,7 +117989,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
-          "sourceLength": 14974,
+          "sourceLength": 14925,
           "truncated": true,
           "id": "EL-005211"
         },
@@ -118747,7 +119283,7 @@
           "owner": "Pokedex",
           "semantic": "ProxyGenerator",
           "identity": "pages/Pokedex.jsx|Pokedex|ProxyGenerator|ProxyGenerator",
-          "fingerprint": "bdb317614226b0528ace7d3c51489d4da70e90da8d6a5bd104cae360dd974a41",
+          "fingerprint": "358cf7bd364b2a3970971bb7c7d856e02f08fdf957b69609cd73eab835034aac",
           "line": 475,
           "roles": [
             "admin",
@@ -118758,7 +119294,7 @@
           ],
           "kind": "component",
           "label": "ProxyGenerator",
-          "sourceLength": 396,
+          "sourceLength": 347,
           "truncated": false,
           "id": "EL-005266"
         },
