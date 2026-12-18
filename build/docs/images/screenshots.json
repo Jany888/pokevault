@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "5d4366b4bcce62e385be20c5f71fb416435e872da686efd0f4c33f428042e5fe",
+  "sourceHash": "6ca5b8620e87f57a5279d66d4a4078253efeae7144d2995c86278d2321de81bb",
   "specHash": "e32f27a2c882dfb4fda13815e99af6d8f31f67fd9e8b92cf088599f583c2de0d",
   "renderer": "158.0.8127.108",
   "role": "admin",
@@ -15,7 +15,7 @@
       "width": 1440,
       "height": 1480,
       "fullPage": true,
-      "sha256": "8dc6d29d742e310afdef56673ff3cf9e6c60e34877030f73ee04d57ece8e9383"
+      "sha256": "fb0e2b56680b4c3529c604a5fe60fda4c1cf043973f986f5c0634bfa57e4746c"
     },
     {
       "file": "homepage-guest.png",
@@ -25,7 +25,7 @@
       "width": 1440,
       "height": 1512,
       "fullPage": true,
-      "sha256": "e8af560a0cabf35daf5a9a9c47b3055ed252b9aec2a5f0a51776ed7ac09b0b45"
+      "sha256": "2788f043ea3f837275fa0570201ab3ba53cfd7f3401a12536e7c2aaeac30a5b2"
     },
     {
       "file": "binders.png",
@@ -155,7 +155,7 @@
       "width": 1440,
       "height": 900,
       "fullPage": false,
-      "sha256": "db0b9f4f7e2e9ac99b19076c5c31e21bfbaf776b48c14c2d69b74a5d61c4bb86"
+      "sha256": "acabe06566bd3f696c84be7d918a260987887dd04891dc58256124ab36794e77"
     },
     {
       "file": "pokedex.png",
@@ -175,7 +175,7 @@
       "width": 1440,
       "height": 960,
       "fullPage": false,
-      "sha256": "94206ed8bba8959371f58c145c5949b04a888e287dcc7377580d6b2a376ba185"
+      "sha256": "e78aa299b1ffafedb8420ea72d775a0ace69f0b8365b58f1c3c58e972965b895"
     },
     {
       "file": "binder-planner.png",
@@ -215,7 +215,7 @@
       "width": 1440,
       "height": 920,
       "fullPage": false,
-      "sha256": "8d6af9a1a603ec448101bc8169ee635bbe4dfc4b1822544d91e8deeae9eaa4ea"
+      "sha256": "e8e426a3f1871c3f5ab3af9b9ac172899245a9fd3b01976a2b3d79e95ab9925d"
     }
   ]
 }

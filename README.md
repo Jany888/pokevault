@@ -1,64 +1,102 @@
-# PokeVault
+<h1 align="center">PokeVault</h1>
 
-A self-hosted Pokémon card collection app for **Collections, Binders, Decks,
-custom variants and card values**. One administrator manages the collection;
-guests can browse the content you publish. Built with React, FastAPI and SQLite.
+<p align="center">
+  A self-hosted Pokémon card collection manager for <strong>Official Sets, Binders, 3D Binder Planning, Decks, Graded Slabs, Pokédex, Cardmarket Shops, Saved Views, and Printable Proxies</strong>.
+</p>
 
-## Build and run
+<p align="center">
+  <a href="https://jany888.github.io/pokevault/"><img src="https://img.shields.io/badge/Live_Demo-Launch_Interactive_App-e3000b?style=for-the-badge" alt="Launch Live Interactive Demo" /></a>
+  &nbsp;
+  <a href="https://github.com/Jany888/pokevault/releases"><img src="https://img.shields.io/badge/Releases-Card_Database_%26_Updates-2563eb?style=for-the-badge" alt="GitHub Releases and Card Database" /></a>
+</p>
 
-Requires **Docker with Compose v2** (Docker Desktop: use Linux containers).
-Run the following from the repository root:
+<p align="center">
+  <strong>📖 Overview</strong>
+  &nbsp;|&nbsp;
+  <a href="docs/FEATURES.md">✨ Features &amp; Screenshots</a>
+  &nbsp;|&nbsp;
+  <a href="docs/INSTALL.md">🛠️ Install, Build &amp; Database</a>
+  &nbsp;|&nbsp;
+  <a href="docs/SELF_HOSTING.md">🌐 Self-Hosting &amp; Sharing</a>
+  &nbsp;|&nbsp;
+  <a href="docs/FAQ.md">❓ FAQ &amp; Troubleshooting</a>
+</p>
 
-1. Copy [build/.env.example](build/.env.example) to `.env` **only if you do not
-   already have one**. Keep existing configuration and data. For a fresh install,
-   leave `ADMIN_PASSWORD` blank to choose your password in the first-run browser setup.
-2. Build the application and start it:
+---
 
-   ```sh
-   docker compose -f docker-compose.yml -f build/docker-compose.build.yml up -d --build
-   ```
+## Try the Live Demo
 
-3. Open **<http://localhost:3000>** (or your configured `FRONTEND_PORT`).
+Explore the real PokeVault interface directly in your browser with offline mock data — no installation or server needed:
 
-After the first build, start the installed image with `docker compose up -d`.
-Re-run the build command after source updates. Stop without deleting data using
-`docker compose stop`. Docker builds the frontend and installs backend dependencies;
-you do not need Node.js or Python on the host for this workflow.
+👉 **[Open the Interactive Live Demo](https://jany888.github.io/pokevault/)**
 
-Existing database? Read the [installation and upgrade notes](build/README.md)
-before rebuilding against it. Keep the database, uploads and private environment
-configuration out of Git.
+In the demo top bar you can switch between **Admin** and **Guest** views, test all **9 themes**, flip through the **3D Binder Planner**, browse **Cardmarket Shops**, build a printable sheet in the **Proxy Generator**, or try the virtual **Quick Card Scanner**. All changes stay in memory and reset on reload.
 
-## A look inside
+---
 
-Screenshots are captured from the actual UI components with **demo data**, using
-the default style and administrator view.
+## What PokeVault Does
 
-### Home
+- **One administrator, optional public guest browsing:** Manage your private collection, prices, trades, and decks as admin, while sharing published official collections, selected binders, graded showcases, saved views, shopping carts, tracked shops, and the Proxy Generator with guests.
+- **Full card & set tracking:** Multilingual card catalogue, official set checklists (Normal, Holo, Reverse Holo, Poké Ball / Master Ball, Stamped & custom variants), portfolio valuation, and a Generation 1–9 **Pokédex**.
+- **3D Binder Planner:** Lay out physical 2×2 to 4×4 binders page-by-page with realistic flipbook spreads, custom cover artwork, and owned/missing indicators.
+- **Tools built for collectors & players:**
+  - **External Cardmarket Shops:** Track seller inventories on a daily schedule, spot newly added singles, compare prices across shops, and see green store availability badges beside your own spare-copy `!` hints.
+  - **Public Proxy Generator (`/proxies`):** Build printable A4/Letter proxy PDFs from official sets, card search, saved views, shopping cart, or pasted/uploaded Pokémon TCG Live & Limitless decklists — with per-card copy counts, filtering/excluding, and decklist export.
+- **Multi-filter Saved Views & Shopping Cart:** Combine OR/AND/Exclude filters across sets, binders, rarities, conditions, and shop prices, with by-shop shipping breakdown and QR-shareable shopping carts.
+- **Self-hosted & lightweight:** Runs in a single Docker container (React + FastAPI + SQLite) with 9 selectable themes. A **pre-built card database will be provided in [GitHub Releases](https://github.com/Jany888/pokevault/releases)** so you can get started quickly without waiting for an initial full sync.
 
-![PokeVault Home: portfolio totals and navigation tiles for Collections, Binders, Decks and more](build/docs/images/homepage.png)
+---
 
-| Binders | Settings |
+## Highlights & Screenshots
+
+> Screenshots below are captured automatically from the real UI components using **offline demo data** (default theme). See the full 21-screen tour in **[✨ Features & Screenshots](docs/FEATURES.md)**.
+
+### Home — Admin vs. Guest View
+
+| Admin View | Public Guest View |
 | --- | --- |
-| ![Binder overview with progress, values and visibility controls](build/docs/images/binders.png) | ![Settings with theme choices and appearance controls](build/docs/images/settings.png) |
+| ![PokeVault Home Admin: portfolio totals and full navigation tiles](build/docs/images/homepage.png) | ![PokeVault Home Guest: public portfolio totals and shared tiles](build/docs/images/homepage-guest.png) |
 
-For interactive pages, controls, card states and admin/guest comparison,
-download [the self-contained UI reference](build/docs/design-reference.html)
-and open it locally in a browser. Use **Pages & flows** or **Card windows**;
-demo changes reset on reload.
+### Collection Management, Tools & Settings
 
-## More information
+| Binders | 3D Binder Planner |
+| --- | --- |
+| ![Binder overview with progress, values and visibility controls](build/docs/images/binders.png) | ![3D Binder Planner flipbook view](build/docs/images/binder-planner.png) |
 
-- [Detailed setup, maintenance and troubleshooting](build/README.md)
-- [Architecture](build/docs/ARCHITECTURE.md) · [UI reference guide](build/docs/DESIGN_REFERENCE.md)
-- [Current application version](build/VERSION) · [AI contributor guide](AGENTS.md)
+| Cardmarket Shops | Public Proxy Generator |
+| --- | --- |
+| ![Tracked Cardmarket shops with favourites and new offer badges](build/docs/images/shops.png) | ![Standalone Proxy Generator with card search, filter/exclude queue, and live print preview](build/docs/images/proxies.png) |
 
-To refresh the README images after a design change, run from the frontend folder:
+| Settings & 9 Themes |
+| --- |
+| ![Settings with theme choices and appearance controls](build/docs/images/settings.png) |
+
+👉 **[Browse all 21 feature screenshots →](docs/FEATURES.md)**
+
+---
+
+## Quick Start
+
+Requires **Docker with Compose v2** (Docker Desktop: Linux containers). Run from the repository root:
 
 ```sh
-npm run docs:screenshots
+# 1. Create .env (only if you do not already have one)
+cp build/.env.example .env
+
+# 2. Build and start PokeVault on http://localhost:3000
+docker compose -f docker-compose.yml -f build/docker-compose.build.yml up -d --build
 ```
 
-This regenerates the UI reference and replaces the same screenshot files.
-See the [screenshot-maintenance skill](.github/skills/readme-screenshots/SKILL.md)
-for prerequisites and verification.
+- **Pre-built Card Database:** Download the ready-made Pokémon card database archive from **[GitHub Releases](https://github.com/Jany888/pokevault/releases)** (once published) or populate it directly from **Settings → Data & Sync**.
+- Full build, database, upgrade, and FlareSolverr instructions are in **[🛠️ Install, Build & Database](docs/INSTALL.md)**.
+
+---
+
+## More Documentation
+
+- **[✨ Features & Screenshots](docs/FEATURES.md)** — Complete visual walkthrough of all 21 screens
+- **[🛠️ Install, Build & Database](docs/INSTALL.md)** — Docker build commands, pre-built database from Releases, syncing & backups
+- **[🌐 Self-Hosting & Sharing](docs/SELF_HOSTING.md)** — Reverse proxy, HTTPS, and public guest access
+- **[❓ FAQ & Troubleshooting](docs/FAQ.md)** — Common issues, password reset, and FlareSolverr tips
+- **[Detailed operating guide](build/README.md)** · **[Architecture](build/docs/ARCHITECTURE.md)** · **[Current version](build/VERSION)** · **[AI contributor guide](AGENTS.md)**
+- For component-level UI inspection across all 9 themes, open [the offline UI design reference](build/docs/design-reference.html) locally in a browser.

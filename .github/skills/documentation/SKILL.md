@@ -20,11 +20,7 @@ the relevant admin/guest states and styles. The normal frontend `npm test` also
 runs the stale-preview guard. If tools/checks are unavailable, report the preview
 as blocked/unverified instead of claiming the UI task is fully verified.
 
-Keep the concise root README linked to the detailed guide and interactive UI
-reference. For UI/design changes, also follow [README screenshots](../readme-screenshots/SKILL.md):
-`docs:screenshots` regenerates the reference and the three source-backed images;
-`docs:screenshots:check` validates both. Do not leave README images stale or
-replace user edits to the detailed guide as part of routine screenshot maintenance.
+Keep the multi-tab user documentation ([README.md](../../../README.md), [docs/FEATURES.md](../../../docs/FEATURES.md), [docs/INSTALL.md](../../../docs/INSTALL.md), [docs/SELF_HOSTING.md](../../../docs/SELF_HOSTING.md), [docs/FAQ.md](../../../docs/FAQ.md)) linked to the detailed operating guide and static Live Demo. For UI/design or feature changes, also follow [README screenshots & Live Demo](../readme-screenshots/SKILL.md): add/update demo fixtures and routes, regenerate screenshots via `docs:screenshots`, verify `docs:screenshots:check` and `demo:build`, and update affected `docs/*.md` tabs in the same task. Do not leave screenshots stale or replace unrelated user edits to the detailed guide.
 
 ## Find impacted guidance from the actual diff
 
@@ -38,11 +34,11 @@ check found no required update instead of inventing busywork.
 | Changed source or contract | Check/update |
 | --- | --- |
 | Theme IDs, labels, count, CSS tokens, persistence or settings | [Styles skill](../styles.md), AI guide theme references, feature prompt assumptions, frontend/settings docs and per-style tests |
-| UI markup, components, roles, routes or design tokens | [Design-reference skill](../design-reference/SKILL.md), HTML/source-index regeneration, stable ID registry and any affected curated examples |
-| API, schema, user-visible behavior or permissions | Relevant product docs, examples, acceptance criteria and API/test guidance |
+| UI markup, components, roles, routes or design tokens | [Design-reference skill](../design-reference/SKILL.md), [README screenshots & Live Demo](../readme-screenshots/SKILL.md), HTML/source-index regeneration, `build/docs/images/*.png`, `live-demo/app.jsx`, `README.md` and `docs/FEATURES.md` |
+| API, schema, user-visible behavior or permissions | Relevant product docs (`build/docs/`), user doc tabs (`README.md`, `docs/FEATURES.md`, `docs/SELF_HOSTING.md`, `docs/FAQ.md`), examples, acceptance criteria and API/test guidance |
 | Paths, modules or folder layout | AI guide folder map, prompt/skill source links, imports/commands shown in docs |
-| Test/build/install commands or dependencies | [Testing skill](../testing.md), AI guide commands and relevant prompts |
-| Compose services, endpoints or fetch/cooldown behavior | [Docker skill](../docker.md), [FlareSolverr skill](../flaresolverr/SKILL.md) and deployment docs |
+| Test/build/install commands or dependencies | [Testing skill](../testing.md), AI guide commands, `docs/INSTALL.md`, and relevant prompts |
+| Compose services, endpoints or fetch/cooldown behavior | [Docker skill](../docker.md), [FlareSolverr skill](../flaresolverr/SKILL.md), `docs/INSTALL.md`, `docs/FAQ.md`, and deployment docs |
 | Release/version files or automation | [Versioning skill](../versioning/SKILL.md), versioning docs, README current-version fields and PR description |
 | AI workflow decisions or contributor rules | Canonical AI guide, affected prompts and skills; keep root guide a pointer |
 

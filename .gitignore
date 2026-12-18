@@ -75,6 +75,7 @@ test-results-*/
 
 # Generated builds; build/ is deliberately NOT ignored: it contains source
 dist/
+dist-demo/
 out/
 .next/
 .nuxt/

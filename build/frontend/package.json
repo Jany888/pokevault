@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "demo:build": "node scripts/build-live-demo.mjs",
     "check:translations": "node scripts/check-translations.mjs",
     "preview": "vite preview",
     "design:generate": "node scripts/generate-design-reference.mjs",

@@ -44,7 +44,9 @@ unrelated work.
 | [build/backend/data/](../build/backend/data/) | Legacy bundled JSON fixtures plus ignored local database storage |
 | [build/scripts/](../build/scripts/), [build/backend/scripts/](../build/backend/scripts/) | Existing automation and maintenance scripts |
 | [build/docs/](../build/docs/) | Architecture and domain documentation |
-| [build/docs/images/](../build/docs/images/) | Source-backed README screenshots and freshness manifest |
+| [build/docs/images/](../build/docs/images/) | Source-backed app screenshots (21 views) and freshness manifest |
+| [docs/](../docs/) | User-facing GitHub documentation tabs (`FEATURES.md`, `INSTALL.md`, `SELF_HOSTING.md`, `FAQ.md`) |
+| [.github/workflows/pages.yml](workflows/pages.yml) | GitHub Actions workflow building & deploying the offline static Live Demo to GitHub Pages |
 | [.github/prompts/](prompts/), [.github/skills/](skills/) | Reusable task templates and focused contributor guidance |
 | [docker-compose.yml](../docker-compose.yml) | Tracked base local deployment configuration |
 | [data/](../data/), [db/](../db/), [backups/](../backups/) | Private runtime files; never commit |
@@ -89,7 +91,7 @@ when it is not listed in a client's installed skill catalog.
 | Files, behavior, commands, settings, or architecture change | [Documentation](skills/documentation/SKILL.md): update affected product docs, AI guide, prompts and skill docs in the same change |
 | Adding/changing external fetches or diagnosing blocked pages | [FlareSolverr](skills/flaresolverr/SKILL.md): choose the existing direct transport or bounded browser fallback appropriately |
 | Implementing or changing UI / new features | [Design reference](skills/design-reference/SKILL.md): review existing designs by stable ID, inspect their source, reuse components/tokens, and regenerate the catalog for UI changes |
-| README UI images or any UI/design change | [README screenshots](skills/readme-screenshots/SKILL.md): regenerate source-backed Home/Binders/Settings images and verify the combined preview/image freshness guard |
+| README/docs pages, screenshots, Live Demo or any UI/feature change | [README screenshots & Live Demo](skills/readme-screenshots/SKILL.md): add/update offline demo routes & fixtures, regenerate/add/replace source-backed screenshots (`docs:screenshots`), update affected `README.md` & `docs/*.md` tabs, and verify `docs:screenshots:check` + `demo:build` |
 
 Initialize the PR description at the start of an editing task and reconcile it
 before finishing. Keep one current change-set summary, not a growing history of
@@ -113,6 +115,8 @@ Run root Docker commands from the repository root. Run frontend commands from
 | Frontend install | `npm ci` |
 | Frontend dev | `npm run dev` (Vite proxies `/api` to port 8000) |
 | Frontend build | `npm run build` |
+| Static Live Demo build | `npm run demo:build` (outputs GitHub Pages static bundle to `build/frontend/dist-demo/`) |
+| Screenshots & design checks | `npm run docs:screenshots`, `npm run docs:screenshots:check`, `npm run test:design` |
 | Frontend checks/tests | `npm test` (translations, stale-preview guard, Node tests, Vitest) |
 | Focused frontend unit tests | `npx vitest run src/path/to/file.test.js` |
 | Browser tests | `npx playwright install chromium`, then `npm run test:visual` |
