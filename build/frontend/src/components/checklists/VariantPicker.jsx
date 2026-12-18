@@ -166,7 +166,7 @@ export default function VariantPicker({ card, listId, collection = false, onClos
                         label={`Include ${variant.name}`}>{variant.included ? 'Included' : choice.include ? 'Selected' : 'Select'}</SelectionButton>
                       <VariantTags variants={[variant]} />
                     </div>
-                    <AvailabilityHint sources={variant.availability} cardName={`${card.name} ${variant.name}`} />
+                    <AvailabilityHint sources={variant.availability} shopSources={variant.shop_availability} cardName={`${card.name} ${variant.name}`} />
                     <div className="flex flex-wrap items-center gap-2"><PriceValue amount={variant.price} quote={variant.price_quote} currency={variant.currency} className="card-price-highlight" />
                       {!variant.is_custom && variant.variant_id && <button type="button" className="btn-ghost min-h-9 min-w-9 p-2" aria-label={`Edit ${variant.name} price`} title="Set manual price or restore fetched price" onClick={() => setEditingPrice(variant)}><Pencil size={14} /></button>}
                     </div>

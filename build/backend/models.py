@@ -896,3 +896,90 @@ class ScannerProviderLimitState(Base):
     blocked_until = Column(DateTime, nullable=True, index=True)
     blocked_reason = Column(String, nullable=True)
     updated_at = Column(DateTime, default=func.now(), nullable=False)
+
+
+class Shop(Base):
+    """External card shop (e.g. Cardmarket seller offers page) tracked for availability."""
+
+    __tablename__ = "shops"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    slug = Column(String, nullable=False, unique=True, index=True)
+    provider = Column(String, nullable=False, default="cardmarket")
+    url = Column(String, nullable=False, unique=True)
+    seller_username = Column(String, nullable=False, index=True)
+    icon = Column(String, nullable=True)
+    description = Column(Text, nullable=True)
+    is_hidden = Column(Boolean, nullable=False, default=False)
+    is_public = Column(Boolean, nullable=False, default=False)
+    is_favorite = Column(Boolean, nullable=False, default=False)
+    last_synced_at = Column(DateTime, nullable=True)
+    last_checked_at = Column(DateTime, nullable=True)
+    last_sync_status = Column(String, nullable=False, default="idle")
+    last_sync_error = Column(Text, nullable=True)
+    last_sync_counts = Column(JSON, nullable=True)
+    created_at = Column(DateTime, default=func.now(), nullable=False)
+    updated_at = Column(DateTime, default=func.now(), onupdate=func.now(), nullable=False)
+
+    offers = relationship("ShopOffer", back_populates="shop", cascade="all, delete-orphan")
+
+    __table_args__ = (
+        CheckConstraint(
+            "last_sync_status IN ('idle', 'running', 'ok', 'error')",
+            name="ck_shops_last_sync_status",
+        ),
+    )
+
+
+class ShopOffer(Base):
+    """Individual offer scraped from an external shop, optionally matched to a catalogue card."""
+
+    __tablename__ = "shop_offers"
+
+    id = Column(Integer, primary_key=True, index=True)
+    shop_id = Column(Integer, ForeignKey("shops.id", ondelete="CASCADE"), nullable=False, index=True)
+    external_offer_key = Column(String, nullable=False)
+    category = Column(String, nullable=False, default="singles")
+    category_label = Column(String, nullable=True)
+    product_name = Column(String, nullable=False)
+    set_name = Column(String, nullable=True)
+    card_number = Column(String, nullable=True)
+    cardmarket_product_id = Column(Integer, nullable=True, index=True)
+    product_url = Column(String, nullable=True)
+    language = Column(String, nullable=True)
+    condition = Column(String, nullable=True)
+    is_reverse_holo = Column(Boolean, nullable=False, default=False)
+    is_foil = Column(Boolean, nullable=False, default=False)
+    is_first_edition = Column(Boolean, nullable=False, default=False)
+    is_signed = Column(Boolean, nullable=False, default=False)
+    is_altered = Column(Boolean, nullable=False, default=False)
+    comment = Column(Text, nullable=True)
+    price = Column(Float, nullable=True)
+    currency = Column(String, nullable=False, default="EUR")
+    quantity = Column(Integer, nullable=False, default=1)
+    card_id = Column(String, ForeignKey("cards.id", ondelete="SET NULL"), nullable=True, index=True)
+    variant_key = Column(String, nullable=True)
+    match_confidence = Column(String, nullable=False, default="unmatched")
+    is_active = Column(Boolean, nullable=False, default=True)
+    first_seen_at = Column(DateTime, default=func.now(), nullable=False)
+    last_seen_at = Column(DateTime, default=func.now(), nullable=False)
+    updated_at = Column(DateTime, default=func.now(), onupdate=func.now(), nullable=False)
+
+    shop = relationship("Shop", back_populates="offers")
+    card = relationship("Card")
+
+    __table_args__ = (
+        UniqueConstraint("shop_id", "external_offer_key", name="uq_shop_offer_external_key"),
+        CheckConstraint("quantity >= 0", name="ck_shop_offers_quantity_non_negative"),
+        CheckConstraint(
+            "category IN ('singles', 'other')",
+            name="ck_shop_offers_category",
+        ),
+        CheckConstraint(
+            "match_confidence IN ('exact_product', 'set_number', 'card_only', 'unmatched')",
+            name="ck_shop_offers_match_confidence",
+        ),
+        Index("ix_shop_offers_shop_active_cat", "shop_id", "is_active", "category"),
+        Index("ix_shop_offers_card_active", "card_id", "is_active"),
+    )

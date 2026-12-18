@@ -85,6 +85,8 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         bootstrap_admin(db)
+        from services.shop_sync import ensure_default_shops
+        ensure_default_shops(db)
         from models import Setting
         from services.debug_logging import configure_debug_logging
         debug_setting = db.query(Setting).filter(Setting.key == "debug_mode").first()
@@ -120,7 +122,7 @@ app.add_middleware(SlowAPIMiddleware)
 @app.middleware("http")
 async def prevent_failed_public_response_caching(request: Request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith(("/api/public", "/api/checklists/lists", "/api/pokedex")) and response.status_code >= 400:
+    if request.url.path.startswith(("/api/public", "/api/checklists/lists", "/api/pokedex", "/api/shops")) and response.status_code >= 400:
         response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -129,7 +131,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=os.environ.get("CORS_ORIGINS", "").split(",") if os.environ.get("CORS_ORIGINS") else ["*"],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
@@ -170,6 +172,7 @@ from api.prices import router as prices_router
 from api.catalogue_transfer import router as catalogue_transfer_router
 from api.saved_views import router as saved_views_router
 from api.binder_planner import router as binder_planner_router
+from api.shops import router as shops_router
 
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 
@@ -223,6 +226,7 @@ app.include_router(graded_collections_router, prefix="/api/graded", tags=["grade
 app.include_router(shopping_cart_router, prefix="/api/cart", tags=["cart"])
 app.include_router(saved_views_router, prefix="/api/saved-views", tags=["saved-views"])
 app.include_router(binder_planner_router, prefix="/api/binder-planner", tags=["binder-planner"])
+app.include_router(shops_router, prefix="/api/shops", tags=["shops"])
 app.include_router(prices_router, prefix="/api/prices", tags=["prices"])
 app.include_router(profile.router, prefix="/api/profile", tags=["profile"])
 

@@ -31,4 +31,10 @@ describe('saved view definitions', () => {
     for (const fields of [{ min_price: '-1' }, { min_price: 'NaN' }, { min_price: '11', max_price: '10' }, { max_price: '1.23456' }]) expect(() => normalizeSavedDefinition(source(fields))).toThrow()
     expect(() => normalizeSavedDefinition({ operation: 'any', operands: Array.from({ length: 21 }, () => source({})) })).toThrow(/20/)
   })
+
+  it('normalizes and validates shop availability filters', () => {
+    expect(normalizeSavedDefinition(source({ shop_availability: 'any' })).source).toMatchObject({ shop_availability: 'any', shop_ids: [] })
+    expect(normalizeSavedDefinition(source({ shop_availability: 'selected', shop_ids: [3, 1, 3] })).source).toMatchObject({ shop_availability: 'selected', shop_ids: [1, 3] })
+    expect(() => normalizeSavedDefinition(source({ shop_availability: 'selected', shop_ids: [] }))).toThrow(/at least one shop/i)
+  })
 })

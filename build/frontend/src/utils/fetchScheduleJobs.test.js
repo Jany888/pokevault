@@ -7,8 +7,9 @@ describe('fetch schedule job status', () => {
       { id: 'slab', kind: 'pricecharting_details', automatic: true }, { id: 'pcraw', kind: 'pricecharting_raw' },
       { id: 'art', kind: 'variant_artwork' }, { id: 'disk', kind: 'catalogue_images' },
       { id: 'full', kind: 'catalogue' }, { id: 'new', kind: 'discovery' }, { id: 'details', kind: 'metadata' },
+      { id: 'shops', kind: 'shop_offers' },
     ] }
-    for (const [source, id] of [['pricecharting_raw', 'pcraw'], ['prices', 'raw'], ['graded_prices', 'slab'], ['variant_images', 'art'], ['images', 'disk'], ['catalogue', 'full'], ['discovery', 'new'], ['metadata', 'details']]) {
+    for (const [source, id] of [['pricecharting_raw', 'pcraw'], ['prices', 'raw'], ['graded_prices', 'slab'], ['variant_images', 'art'], ['images', 'disk'], ['catalogue', 'full'], ['discovery', 'new'], ['metadata', 'details'], ['shop_offers', 'shops']]) {
       expect(fetchScheduleJobs(source, state, 100).map(item => item.job.id)).toEqual([id])
     }
     expect(fetchScheduleJobs('prices', state, 100)[0].phase).toBe('running')

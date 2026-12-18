@@ -43,6 +43,11 @@ cooldowns, cached results and cancellation behavior.
 - The transport allows HTTPS GET to `www.pricecharting.com` on the standard port,
   with `/game/pokemon-` or `/console/pokemon-` paths; it is not a generic client
   for arbitrary destinations. Do not weaken this allowlist to add a provider.
+- Cardmarket shop offer syncing uses its own dedicated adapter in
+  [cardmarket_http.py](../../../build/backend/services/cardmarket_http.py),
+  strictly allowlisting HTTPS GET to `www.cardmarket.com` under
+  `/<lang>/Pokemon/Users/<seller>/Offers` (reusing `CARDMARKET_FLARESOLVERR_URL`
+  or `PRICECHARTING_FLARESOLVERR_URL` on detected Cloudflare challenges).
 
 ## Request/response contract
 

@@ -20,9 +20,12 @@ Do not read, print, or copy live credentials into prompts, tests, or examples.
 - Use reviewed migration code/SQL and tests, not committed database snapshots.
 - No initialized Alembic/migrations directory was found, despite Alembic being a
   dependency. Do not invent or run `alembic upgrade head` as if it were configured.
-- Existing SQLite initialization creates a fresh schema or validates an existing
-  schema without automatic schema migration. Legacy migration helpers also exist
-  in the module; do not run them against live storage.
+- Existing SQLite initialization (`SCHEMA_VERSION = 3`) creates a fresh schema,
+  performs explicit transactional migrations (v1 → v2 adding `shops` and
+  `shop_offers` tables/indexes; v2 → v3 adding `shops.is_favorite DEFAULT 0`),
+  and validates the resulting schema without modifying or resetting existing
+  tables. Legacy PostgreSQL migration helpers also exist in `database.py`; do
+  not run them against live storage.
 - If a feature needs schema evolution, propose and implement an explicit,
   versioned migration workflow with tests on disposable databases. Document
   compatibility, backup/restore and rollback before any authorized application.

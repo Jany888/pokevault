@@ -3,6 +3,7 @@ const JOB_KINDS = {
   pricecharting_raw: 'pricecharting_raw',
   graded_prices: 'pricecharting_details', metadata: 'metadata',
   images: 'catalogue_images', variant_images: 'variant_artwork',
+  shop_offers: 'shop_offers',
 }
 
 const timestamp = value => Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0

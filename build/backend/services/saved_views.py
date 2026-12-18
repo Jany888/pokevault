@@ -11,7 +11,7 @@ from sqlalchemy import or_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload, selectinload
 
-from models import Binder, BinderCard, Card, CardVariant, ChecklistEntry, Set, Setting
+from models import Binder, BinderCard, Card, CardVariant, ChecklistEntry, Set, Setting, Shop, ShopOffer
 from services import pricecharting_prices as storage, shopping_cart as cart
 from services.catalogue_prices import PricingContext
 from services.checklists import card_payload, get_list, variant_options
@@ -40,6 +40,8 @@ class Source(BaseModel):
     min_number: str | None = Field(None, pattern=r'^[A-Za-z0-9]{1,30}$')
     max_number: str | None = Field(None, pattern=r'^[A-Za-z0-9]{1,30}$')
     price_currency: str = Field('EUR', pattern=r'^[A-Z]{3}$')
+    shop_availability: Literal['all', 'any', 'selected'] = 'all'
+    shop_ids: list[int] = Field(default_factory=list, max_length=50)
     public_only: bool = False
 
     @model_validator(mode='after')
@@ -63,6 +65,13 @@ class Source(BaseModel):
                 raise ValueError('Card-number ranges are available only for official collections')
             if self.min_number and self.max_number and natural_card_number_key(self.min_number) > natural_card_number_key(self.max_number):
                 raise ValueError('First card number must not exceed last card number')
+        cleaned_shops = sorted({int(sid) for sid in self.shop_ids if isinstance(sid, int) and sid >= 1})
+        if self.shop_availability == 'selected':
+            if not cleaned_shops:
+                raise ValueError('Choose at least one shop')
+            self.shop_ids = cleaned_shops
+        else:
+            self.shop_ids = []
         return self
 
 
@@ -209,6 +218,16 @@ def public_definition(db, definition, owner, *, publishing=False):
                 raise
             if binder.binder_type not in {'binder', 'graded'}:
                 raise HTTPException(422, 'Share decks as a cart snapshot; live links require a published binder or graded collection')
+        if source.shop_availability == 'selected' and source.shop_ids:
+            visible_shops = {
+                sid for (sid,) in db.query(Shop.id).filter(
+                    Shop.id.in_(source.shop_ids),
+                    Shop.is_public.is_(True),
+                    Shop.is_hidden.is_(False),
+                )
+            }
+            if publishing and len(visible_shops) != len(set(source.shop_ids)):
+                raise HTTPException(422, 'Publish the selected shop(s) before sharing a live view filtered by them.')
     return result
 
 
@@ -372,7 +391,7 @@ def _pokedex_rows(db, source, owner, *, public=False, quotes_required=False):
                      **({'_summary_quote': quote} if quotes_required else {})})
     # Pokedex search already matched species/form names above.
     filters = source.model_copy(update={'q': '', 'status': 'missing' if source.status == 'missing_preferred' else source.status})
-    return _filter(db, filters, rows)
+    return _filter(db, filters, rows, public=public)
 
 
 def _source_rows(db, source, owner, *, public=False, prices_required=False, quotes_required=False):
@@ -421,7 +440,7 @@ def _source_rows(db, source, owner, *, public=False, prices_required=False, quot
                              'required_quantity': quantity, 'is_hidden': False, 'entry_id': entry_id, 'is_custom_variant': custom,
                              **({'_summary_quote': amount} if quotes_required else {}),
                              '_search': f"{data.get('company', '')} {data.get('grade', '')} {data.get('certificate', '')}"})
-            return _filter(db, source, rows)
+            return _filter(db, source, rows, public=public)
         query = query.filter(Card.id.in_(db.query(CardVariant.card_id).join(ChecklistEntry).filter(ChecklistEntry.binder_id == binder.id)))
     if source.q.strip() and source.scope == 'catalogue':
         term = '%' + source.q.strip() + '%'
@@ -436,13 +455,44 @@ def _source_rows(db, source, owner, *, public=False, prices_required=False, quot
         rows = [row for row in rows if (row['card_id'], row['variant_key']) in inventory]
     for row in rows:
         row.update(inventory.get((row['card_id'], row['variant_key']), {'owned_quantity': 0, 'required_quantity': 1, 'is_hidden': False}))
-    return _filter(db, source, rows)
+    return _filter(db, source, rows, public=public)
 
 
-def _filter(db, source, rows):
+def _shop_matched_keys(db, source, ids, *, public=False):
+    if source.shop_availability == 'all' or not ids:
+        return None
+    exact_keys = set()
+    card_level_ids = set()
+    require_public = bool(public or source.public_only)
+    for start in range(0, len(ids), 700):
+        query = (
+            db.query(ShopOffer.card_id, ShopOffer.variant_key)
+            .join(Shop, Shop.id == ShopOffer.shop_id)
+            .filter(
+                ShopOffer.card_id.in_(ids[start:start + 700]),
+                ShopOffer.is_active.is_(True),
+                ShopOffer.quantity > 0,
+                ShopOffer.category == 'singles',
+                Shop.is_hidden.is_(False),
+            )
+        )
+        if require_public:
+            query = query.filter(Shop.is_public.is_(True))
+        if source.shop_availability == 'selected':
+            query = query.filter(ShopOffer.shop_id.in_(source.shop_ids))
+        for card_id, variant_key in query.distinct().all():
+            if variant_key is None:
+                card_level_ids.add(card_id)
+            else:
+                exact_keys.add((card_id, variant_key))
+    return exact_keys, card_level_ids
+
+
+def _filter(db, source, rows, *, public=False):
     ids = list({row['card_id'] for row in rows})
     names = {}
     numbers = {}
+    shop_match = _shop_matched_keys(db, source, ids, public=public)
     for start in range(0, len(ids) if source.q.strip() or source.min_number or source.max_number else 0, 700):
         keys = ids[start:start + 700]
         for key, name, number in db.query(Card.id, Card.name, Card.number).filter(Card.id.in_(keys)):
@@ -450,6 +500,10 @@ def _filter(db, source, rows):
             numbers[key] = str(number or '').split('/')[0].strip()
     result = {}
     for row in rows:
+        if shop_match is not None:
+            exact_keys, card_level_ids = shop_match
+            if (row['card_id'], row['variant_key']) not in exact_keys and row['card_id'] not in card_level_ids:
+                continue
         if source.min_number or source.max_number:
             number = numbers.get(row['card_id'])
             if not number or source.min_number and natural_card_number_key(number) < natural_card_number_key(source.min_number) or source.max_number and natural_card_number_key(number) > natural_card_number_key(source.max_number):

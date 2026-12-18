@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Bookmark, Copy, Download, Eye, EyeOff, Merge, Pencil, Plus, Share2, ShoppingCart, Trash2 } from 'lucide-react'
+import { Bookmark, Copy, Download, Eye, EyeOff, Merge, Pencil, Plus, Share2, ShoppingCart, Star, Trash2 } from 'lucide-react'
 import toast from 'react-hot-toast'
-import { adoptSavedView, getApiErrorMessage, getChecklistLists, getOfficialCollectionLanguages, getOfficialCollections, getSharedSavedView, getSavedViewCartItems, resolveSavedView, summarizeSavedView, savedViewCartSnapshot, shareSavedView } from '../api/client'
+import { adoptSavedView, getApiErrorMessage, getChecklistLists, getOfficialCollectionLanguages, getOfficialCollections, getSharedSavedView, getSavedViewCartItems, getShops, resolveSavedView, summarizeSavedView, savedViewCartSnapshot, shareSavedView } from '../api/client'
 import { useSavedViews } from '../hooks/useSavedViews'
 import { useCatalogueDetailNavigation } from '../hooks/useCatalogueDetailNavigation'
 import { useSettings } from '../contexts/SettingsContext'
@@ -25,24 +25,32 @@ import LoadingImage from '../components/ui/LoadingImage'
 import Modal from '../components/ui/Modal'
 import Pagination from '../components/ui/Pagination'
 import SearchableSelect from '../components/ui/SearchableSelect'
+import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
 import CardRangeFilter from '../components/ui/CardRangeFilter'
 import SavedViewMetadata from '../components/checklists/SavedViewMetadata'
 import { POKEDEX_FORM_FAMILIES } from '../utils/pokedexUrlState'
 import { useShoppingCart } from '../contexts/ShoppingCartContext'
 
-const initialDefinition = () => ({ operation: 'source', sort: 'release_desc', source: { scope: 'catalogue', language: 'all', status: 'all', q: '', variant: '', min_price: null, max_price: null, price_currency: 'EUR' } })
+const initialDefinition = () => ({ operation: 'source', sort: 'release_desc', source: { scope: 'catalogue', language: 'all', status: 'all', q: '', variant: '', min_price: null, max_price: null, price_currency: 'EUR', shop_availability: 'all', shop_ids: [] } })
 const errorMessage = error => error.response ? getApiErrorMessage(error) : error.message
 
 function validDefinition(definition) {
   try { normalizeSavedDefinition(definition); return true } catch { return false }
 }
 
-function SourceFilters({ source, onChange, lists, languages, label }) {
+function SourceFilters({ source, onChange, lists, languages, shops = [], label }) {
   const { currency } = useSettings()
   const pokedex = source.scope === 'pokedex'
   const { data: sets = [] } = useQuery({ queryKey: ['saved-view-set-options', source.language], queryFn: () => getOfficialCollections({ lang: source.language, include_checklist: false }), enabled: ['catalogue', 'collection'].includes(source.scope) })
   const update = patch => onChange({ ...source, ...patch })
   const selectedList = lists.find(item => item.id === source.list_id)
+  const activeShops = shops.filter(shop => !shop.is_hidden)
+  const selectedShopIds = Array.isArray(source.shop_ids) ? source.shop_ids : []
+  const shopMode = source.shop_availability || 'all'
+  const toggleShopId = id => {
+    const next = selectedShopIds.includes(id) ? selectedShopIds.filter(item => item !== id) : [...selectedShopIds, id]
+    update({ shop_ids: next })
+  }
   return <fieldset className="min-w-0 space-y-3 rounded-xl border border-border p-3">
     <legend className="px-1 text-xs font-semibold text-text-secondary">{label}</legend>
     <label className="block text-xs text-text-secondary">Source<select className="select mt-1 w-full" value={source.scope === 'list' ? `list:${source.list_id || ''}` : source.scope} onChange={event => {
@@ -65,13 +73,58 @@ function SourceFilters({ source, onChange, lists, languages, label }) {
     <div className="grid gap-3 sm:grid-cols-2"><label className="block text-xs text-text-secondary">Search cards<input className="input mt-1 w-full" maxLength={255} value={source.q || ''} placeholder="Name or number" onChange={event => update({ q: event.target.value })} /></label><label className="block text-xs text-text-secondary">Variant contains<input className="input mt-1 w-full" maxLength={100} value={source.variant || ''} placeholder="For example Reverse Holo" onChange={event => update({ variant: event.target.value })} /></label></div>
     <div className="grid gap-3 sm:grid-cols-3"><label className="block text-xs text-text-secondary">Minimum price<input className="input mt-1 w-full" inputMode="decimal" maxLength={14} value={source.min_price ?? ''} onChange={event => update({ min_price: event.target.value || null })} /></label><label className="block text-xs text-text-secondary">Maximum price<input className="input mt-1 w-full" inputMode="decimal" maxLength={14} value={source.max_price ?? ''} onChange={event => update({ max_price: event.target.value || null })} /></label><label className="block text-xs text-text-secondary">Filter currency<select className="select mt-1 w-full" value={source.price_currency || 'EUR'} onChange={event => update({ price_currency: event.target.value })}>{[...new Set(['EUR', 'USD', 'JPY', currency, source.price_currency].filter(Boolean))].map(code => <option key={code}>{code}</option>)}</select></label></div>
     {source.scope === 'collection' && <CardRangeFilter label="Card number" kind="number" from={source.min_number} to={source.max_number} onFromChange={value => update({ min_number: value || null })} onToChange={value => update({ max_number: value || null })} />}
+    <div className="space-y-2 rounded-lg border border-border bg-bg-elevated/40 p-2.5">
+      <label className="block text-xs text-text-secondary">
+        Shop availability
+        <select
+          className="select mt-1 w-full"
+          value={shopMode}
+          onChange={event => {
+            const next = event.target.value
+            update({ shop_availability: next, shop_ids: next === 'selected' ? selectedShopIds : [] })
+          }}
+        >
+          <option value="all">All cards (ignore shops)</option>
+          <option value="any">Available in any active shop</option>
+          <option value="selected">Available in selected shops</option>
+        </select>
+      </label>
+      {shopMode === 'selected' && (
+        activeShops.length === 0 ? (
+          <p className="text-xs text-text-muted">No active shops available. Add or unhide a shop under Tools → Shops.</p>
+        ) : (
+          <SearchableCheckboxList
+            items={activeShops}
+            selectedCount={selectedShopIds.length}
+            getSearchText={shop => `${shop.name} ${shop.seller_username}`}
+            searchPlaceholder="Search shops…"
+            searchLabel="Search shops"
+            emptyMessage="No matching shops."
+            listClassName="grid gap-1.5 sm:grid-cols-2"
+          >
+            {visibleShops => visibleShops.map(shop => (
+              <label key={shop.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-1.5 text-xs text-text-primary">
+                <input
+                  type="checkbox"
+                  checked={selectedShopIds.includes(shop.id)}
+                  onChange={() => toggleShopId(shop.id)}
+                />
+                {shop.is_favorite && <Star size={11} className="shrink-0 fill-current text-yellow" aria-hidden="true" />}
+                <span className="min-w-0 flex-1 truncate">{shop.name}</span>
+                <span className="shrink-0 text-[10px] text-text-muted">{shop.offer_counts?.singles ?? 0} singles</span>
+              </label>
+            ))}
+          </SearchableCheckboxList>
+        )
+      )}
+    </div>
     <p className="text-xs text-text-muted">Bounds include their endpoints. Unknown prices are excluded when a price bound is set. Display prices follow the administrator's currency setting.</p>
   </fieldset>
 }
 
-function DefinitionFilters({ definition, onChange, lists, languages, label = 'Filters' }) {
-  if (definition.operation === 'source') return <SourceFilters source={definition.source} onChange={source => onChange({ ...definition, source })} lists={lists} languages={languages} label={label} />
-  return <section className="space-y-3 rounded-xl border border-border p-3"><p className="text-xs font-semibold">{definition.operation === 'any' ? 'Cards matching either view' : 'Cards matching every view'}</p>{definition.operands.map((child, index) => <DefinitionFilters key={index} definition={child} label={`${label} ${index + 1}`} lists={lists} languages={languages} onChange={next => onChange({ ...definition, operands: definition.operands.map((value, position) => position === index ? next : value) })} />)}</section>
+function DefinitionFilters({ definition, onChange, lists, languages, shops = [], label = 'Filters' }) {
+  if (definition.operation === 'source') return <SourceFilters source={definition.source} onChange={source => onChange({ ...definition, source })} lists={lists} languages={languages} shops={shops} label={label} />
+  return <section className="space-y-3 rounded-xl border border-border p-3"><p className="text-xs font-semibold">{definition.operation === 'any' ? 'Cards matching either view' : 'Cards matching every view'}</p>{definition.operands.map((child, index) => <DefinitionFilters key={index} definition={child} label={`${label} ${index + 1}`} lists={lists} languages={languages} shops={shops} onChange={next => onChange({ ...definition, operands: definition.operands.map((value, position) => position === index ? next : value) })} />)}</section>
 }
 
 function ViewVisibility({ view, store }) {
@@ -86,11 +139,13 @@ function ViewEditor({ view, store, onClose, onSaved }) {
   const [definition, setDefinition] = useState(() => structuredClone(view?.definition || initialDefinition()))
   const { data: lists = [] } = useQuery({ queryKey: ['saved-view-lists', store.admin], queryFn: () => getChecklistLists() })
   const { data: languages = [] } = useQuery({ queryKey: ['checklists', 'collection-languages'], queryFn: getOfficialCollectionLanguages })
+  const { data: shopsPayload } = useQuery({ queryKey: ['saved-view-shops', store.admin], queryFn: () => getShops({ active_only: true }) })
+  const shops = shopsPayload?.shops || []
   const save = useMutation({ mutationFn: () => store.save({ ...view, name: name.trim(), definition }), onSuccess: onSaved, onError: error => toast.error(errorMessage(error)) })
   const valid = validDefinition(definition)
   return <Modal isOpen title={view?.id ? 'Edit saved view' : 'New live view'} onClose={save.isPending ? undefined : onClose} size="lg"><form className="min-w-0 space-y-4 p-4 sm:p-5" onSubmit={event => { event.preventDefault(); if (valid) save.mutate() }}>
     <label className="block text-xs text-text-secondary">View name<input autoFocus className="input mt-1 w-full" maxLength={80} value={name} required onChange={event => setName(event.target.value)} /></label>
-    <DefinitionFilters definition={definition} onChange={setDefinition} lists={lists} languages={languages} />
+    <DefinitionFilters definition={definition} onChange={setDefinition} lists={lists} languages={languages} shops={shops} />
     <label className="block text-xs text-text-secondary">View order<select className="select mt-1 w-full" value={definition.sort} onChange={event => setDefinition({ ...definition, sort: event.target.value })}>{CARD_SORT_OPTIONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
     {!valid && <p role="alert" className="text-xs text-brand-red">Enter valid price bounds with the minimum no greater than the maximum, and choose an available source.</p>}
     <p className="text-xs text-text-muted">{store.admin ? 'Saved to your account.' : 'Kept for this browser session.'} Views stay live as prices, ownership and catalogue data change.</p>
@@ -160,7 +215,7 @@ function ViewResults({ view, admin }) {
     {pagination('top')}
     {isPending ? <LoadingIndicator label="Loading live view" /> : <div data-testid="saved-view-grid" aria-busy={isFetching} className={`grid auto-rows-fr grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 ${isFetching ? 'opacity-60' : ''}`}>{rows.map(row => <article key={row.key} data-ownership={checklistOwnership(row)} className="checklist-card card-summary-container flex min-w-0 flex-col rounded-xl border border-border bg-bg-card p-2">
       <button type="button" className="block w-full cursor-zoom-in" aria-label={`Enlarge ${row.card.name} ${row.variant} image`} onClick={() => preview.open(row)}><LoadingImage className="card-grid-image" src={resolveChecklistImageUrl(row)} alt={`${row.card.name} ${row.variant}`} loading="lazy" /></button>
-      <CardSummary className="my-3" card={row.card} availability={row.is_hidden ? [] : row.availability} variants={[row.variant]} onNameClick={() => details.open(row)} price={<PriceValue quote={row.price_quote} className="card-price-highlight" />} accessory={row.kind === 'graded' ? <span className="badge-yellow text-[10px]">{row.company} {Number(row.grade)}</span> : row.is_hidden ? <span className="badge-gray text-[10px]">Hidden</span> : null} />
+      <CardSummary className="my-3" card={row.card} availability={row.is_hidden ? [] : row.availability} shopAvailability={row.is_hidden ? [] : row.shop_availability} variants={[row.variant]} onNameClick={() => details.open(row)} price={<PriceValue quote={row.price_quote} className="card-price-highlight" />} accessory={row.kind === 'graded' ? <span className="badge-yellow text-[10px]">{row.company} {Number(row.grade)}</span> : row.is_hidden ? <span className="badge-gray text-[10px]">Hidden</span> : null} />
       {!row.card.is_custom && !row.is_custom_variant && <CartAddButton className="mt-auto min-h-11" card={row.card} variantKey={row.variant_key} condition={row.kind === 'graded' ? row : undefined} />}
     </article>)}</div>}
     {!isPending && !isError && !rows.length && <p className="py-8 text-center text-sm text-text-muted">No cards match this view.</p>}

@@ -632,3 +632,15 @@ export const getLatestImageHashLab = () => api.get('/settings/scanner/image-hash
 export const runImageHashLab = formData => api.post('/settings/scanner/image-hash/lab', formData, {
   headers: { 'Content-Type': 'multipart/form-data' },
 }).then(r => r.data)
+
+export const getShops = (params = {}) => api.get('/shops', { params }).then(r => r.data)
+export const getShop = shopId => api.get(`/shops/${encodeURIComponent(shopId)}`).then(r => r.data)
+export const createShop = body => api.post('/shops', body).then(r => r.data)
+export const updateShop = (shopId, body) => api.patch(`/shops/${encodeURIComponent(shopId)}`, body).then(r => r.data)
+export const deleteShop = shopId => api.delete(`/shops/${encodeURIComponent(shopId)}`).then(r => r.data)
+export const getShopOffers = (shopId, params = {}, signal) => api.get(`/shops/${encodeURIComponent(shopId)}/offers`, { params, signal }).then(r => r.data)
+export const searchAllShopOffers = (params = {}, signal) => api.get('/shops/offers', { params, signal }).then(r => r.data)
+export const refreshShop = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/refresh`).then(r => r.data)
+export const checkNewShopOffers = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/check-new`).then(r => r.data)
+export const refreshAllShops = () => api.post('/shops/refresh-all').then(r => r.data)
+export const rematchShop = shopId => api.post(`/shops/${encodeURIComponent(shopId)}/rematch`).then(r => r.data)

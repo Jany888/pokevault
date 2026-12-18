@@ -100,6 +100,10 @@ def run_variant_image_sync():
     return _run_scheduled("variant_images")
 
 
+def run_shop_offers_sync():
+    return _run_scheduled("shop_offers")
+
+
 def _run_scheduled(key):
     from database import SessionLocal
     from models import User
@@ -242,7 +246,8 @@ def start_scheduler():
         callbacks = {"catalogue": run_full_sync, "discovery": run_catalogue_discovery, "prices": run_price_sync,
                      "pricecharting_raw": run_pricecharting_raw_sync,
                      "graded_prices": run_graded_price_sync, "metadata": run_metadata_sync,
-                     "images": run_image_sync, "variant_images": run_variant_image_sync}
+                     "images": run_image_sync, "variant_images": run_variant_image_sync,
+                     "shop_offers": run_shop_offers_sync}
         for key, value in schedules.items():
             first = max(now_utc, deadlines[key])
             scheduler.add_job(callbacks[key], trigger=IntervalTrigger(minutes=value["interval_minutes"], start_date=first),

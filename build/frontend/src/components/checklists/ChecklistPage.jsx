@@ -55,7 +55,7 @@ function Entry({ entry, editable, collection, binder, trade, busy, onUpdate, onR
         <LoadingImage src={resolveChecklistImageUrl(entry)} alt={`${entry.card.name} ${entry.variant}`} loading="lazy" className="card-grid-image" />
         <span aria-hidden="true" className="absolute bottom-1 right-1 rounded-full border border-border bg-bg/90 p-1 text-text-secondary transition-colors group-hover:text-text-primary"><ZoomIn size={14} /></span>
       </button>
-      <CardSummary className="my-3" card={entry.card} availability={entry.owned_quantity > 0 || entry.is_hidden ? [] : entry.availability} variants={[{ key: entry.variant_key, name: entry.variant, type: entry.variant_details?.type, is_custom: entry.is_custom_variant }]} onNameClick={onDetails} nameLabel={`View ${entry.card.name} ${entry.variant} card details`}
+      <CardSummary className="my-3" card={entry.card} availability={entry.owned_quantity > 0 || entry.is_hidden ? [] : entry.availability} shopAvailability={entry.is_hidden ? [] : entry.shop_availability} variants={[{ key: entry.variant_key, name: entry.variant, type: entry.variant_details?.type, is_custom: entry.is_custom_variant }]} onNameClick={onDetails} nameLabel={`View ${entry.card.name} ${entry.variant} card details`}
         price={<PriceValue className="card-price-highlight" amount={entry.price} quote={entry.price_quote} currency={entry.currency} />} />
       {!trade && <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
         <span className="checklist-ownership-label font-semibold">{complete ? 'Owned' : ownership === 'partial' ? 'Partly owned' : 'Missing'}</span>

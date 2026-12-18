@@ -28,7 +28,7 @@ export function VariantTags({ variants = [], max = 4, className = '' }) {
 }
 
 /** Shared card identity at left; source-aware price and finish tags at right. */
-export default function CardSummary({ card = {}, name = card.name, setNumber, languageLabel, price, variants = [], availability = card.availability || [], detail, accessory, onNameClick, nameLabel, heading: Heading = 'h2', className = '' }) {
+export default function CardSummary({ card = {}, name = card.name, setNumber, languageLabel, price, variants = [], availability = card.availability || [], shopAvailability = card.shop_availability || [], detail, accessory, onNameClick, nameLabel, heading: Heading = 'h2', className = '' }) {
   const set = card.set_ref?.name || card.set?.name || card.set_id
   const number = card.localId ?? card.number
   const identity = [setNumber || (number != null ? `#${number}` : ''), languageLabel || card.lang?.toUpperCase()].filter(Boolean).join(' · ')
@@ -36,9 +36,18 @@ export default function CardSummary({ card = {}, name = card.name, setNumber, la
     const key = typeof variant === 'object' ? variant.key || variant.variant_key : null
     return key ? source.variant_key === key : source.variant === (typeof variant === 'string' ? variant : variant.name || variant.label)
   })) : availability
+  const shopSources = variants.length ? shopAvailability.filter(source => {
+    if (!source.variant_key) return true
+    return variants.some(variant => {
+      const key = typeof variant === 'object' ? variant.key || variant.variant_key : null
+      if (key) return source.variant_key === key
+      const label = (typeof variant === 'string' ? variant : variant.name || variant.label || '').toLowerCase()
+      return source.variant_key === label || (source.variant_key === 'reverse' && label.includes('reverse')) || (source.variant_key === 'holo' && label.includes('holo') && !label.includes('reverse'))
+    })
+  }) : shopAvailability
   return <div className={`card-summary grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] items-start gap-2 ${className}`}>
     <div className="card-summary-identity min-w-0 space-y-1">
-      {name && <div className="flex min-w-0 items-center gap-1.5"><Heading className="min-w-0 flex-1 truncate text-sm font-bold leading-tight text-text-primary" title={name}>{onNameClick ? <button type="button" className="block w-full truncate text-left hover:text-brand-red focus-visible:outline-brand-red" aria-label={nameLabel} onClick={onNameClick}>{name}</button> : name}</Heading><AvailabilityHint sources={sources} cardName={name} /></div>}
+      {name && <div className="flex min-w-0 items-center gap-1.5"><Heading className="min-w-0 flex-1 truncate text-sm font-bold leading-tight text-text-primary" title={name}>{onNameClick ? <button type="button" className="block w-full truncate text-left hover:text-brand-red focus-visible:outline-brand-red" aria-label={nameLabel} onClick={onNameClick}>{name}</button> : name}</Heading><AvailabilityHint sources={sources} shopSources={shopSources} cardName={name} /></div>}
       {set && <p className="truncate text-[10px] leading-tight text-text-muted" title={set}>{set}</p>}
       {identity && <p className="truncate text-[10px] font-semibold leading-tight text-text-secondary" title={identity}>{identity}</p>}
       <SetReleaseDate card={card} compact className="truncate leading-tight" />

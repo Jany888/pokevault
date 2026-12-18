@@ -15,6 +15,7 @@ DEFINITIONS = {
     "metadata": ("Missing card details", "Fill missing descriptions, Pokédex data, image links and variants. Complete records are skipped.", 2, True, "metadata_sync_job"),
     "images": ("Card images on disk", "Check thumbnails, full-size scans and set artwork. Existing files and corrections are kept.", 1440, True, "catalogue_image_sync_job"),
     "variant_images": ("Reverse-holo images", "Look for missing verified reverse-holo images. Uploads and confirmed images are kept.", 10080, False, "variant_image_sync_job"),
+    "shop_offers": ("External shop offers", "Refresh active (non-hidden) Cardmarket shop offers and match singles to your catalogue.", 1440, True, "shop_offers_sync_job"),
 }
 
 
@@ -134,7 +135,8 @@ def save(db, key, interval_minutes, enabled, *, commit=True, unit=None, amount=N
         from services.sync_jobs import _change
         kind = {"discovery": "discovery", "catalogue": "catalogue", "prices": "prices", "graded_prices": "pricecharting_details",
                 "pricecharting_raw": "pricecharting_raw",
-                "metadata": "metadata", "images": "catalogue_images", "variant_images": "variant_artwork"}[key]
+                "metadata": "metadata", "images": "catalogue_images", "variant_images": "variant_artwork",
+                "shop_offers": "shop_offers"}[key]
         def cancel_automatic(value):
             value["queue"] = [job for job in value["queue"] if not (job.get("automatic") and job["kind"] == kind)]
             if value.get("active") and value["active"].get("automatic") and value["active"]["kind"] == kind:
@@ -163,6 +165,8 @@ def job_options(db, key, *, automatic=False):
         return "catalogue_images", {"set_id": None, "lang": None, "replace": False}
     if key == "variant_images":
         return "variant_artwork", {"set_id": None, "lang": None, "replace": False, "refresh_index": True, "include_standard": False}
+    if key == "shop_offers":
+        return "shop_offers", {"mode": "full", "schedule_run": True}
     raise ValueError("Unknown fetch schedule")
 
 

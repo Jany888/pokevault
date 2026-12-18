@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Search, ShoppingCart, Star, Tags } from 'lucide-react'
-import { getChecklistSummary } from '../../api/client'
+import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Search, ShoppingCart, Star, Store, Tags } from 'lucide-react'
+import { getChecklistSummary, getShops } from '../../api/client'
 import { useAuth } from '../../contexts/AuthContext'
 import { useSettings } from '../../contexts/SettingsContext'
 import SyncStatus from '../SyncStatus'
@@ -23,6 +23,10 @@ const NAVIGATION = [
   { path: '/trades', label: 'Trades', description: 'Make room for something new', icon: ArrowRightLeft, tone: '#70d6cb' },
 ]
 
+const TOOLS_NAVIGATION = [
+  { path: '/shops', label: 'Shops', description: 'Track Cardmarket seller offers and availability', icon: Store, tone: '#22c55e' },
+]
+
 export default function ChecklistHome() {
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -33,9 +37,16 @@ export default function ChecklistHome() {
     queryFn: () => getChecklistSummary({ price_field: pricePrimaryField }),
     refetchInterval: 30000,
   })
+  const { data: shopsData } = useQuery({
+    queryKey: ['shops', 'home-visibility', Boolean(user)],
+    queryFn: () => getShops(),
+    enabled: !user,
+    retry: false,
+  })
   const values = isError ? null : data
   const trainerName = user ? settings.trainer_name?.trim() || 'Trainer' : 'Trainer'
   const navigation = user ? NAVIGATION : NAVIGATION.filter(item => ['/collection', '/binders', '/graded', '/cart', '/search', '/views'].includes(item.path) || item.path === '/pokedex' && visibility.data?.is_public)
+  const toolsNavigation = user ? TOOLS_NAVIGATION : ((shopsData?.shops || []).length > 0 ? TOOLS_NAVIGATION : [])
   const breakdown = navigation.filter(item => item.value)
   const money = value => isLoading ? '…' : isError ? '—' : formatCataloguePrice(value || 0, values?.currency)
   const count = value => isLoading || isError ? '—' : Number(value || 0).toLocaleString('en')
@@ -95,6 +106,19 @@ export default function ChecklistHome() {
         </button>{user?.role === 'admin' && path === '/pokedex' && <div className="absolute right-2 top-2"><PokedexVisibilityButton compact /></div>}</div>)}
       </nav>
     </section>
+
+    {toolsNavigation.length > 0 && <section className="mt-8 sm:mt-9" aria-labelledby="home-tools-title">
+      <div className="mb-4"><h2 id="home-tools-title" className="text-sm font-extrabold text-text-primary">Tools</h2><p className="mt-1 text-xs text-text-secondary">{user ? 'Manage external shop trackers and sourcing helpers.' : 'Browse published external shops.'}</p></div>
+      <nav aria-label="Tools navigation" className={`grid grid-cols-2 gap-3 ${user ? 'sm:grid-cols-3' : ''}`}>
+        {toolsNavigation.map(({ path, label, description, icon: Icon, tone }) => <div key={path} className="relative min-w-0"><button type="button" aria-label={label}
+          className="home-navigation-card group flex h-full min-h-28 w-full min-w-0 flex-col items-start gap-3 rounded-2xl border border-border p-4 text-left sm:flex-row sm:items-center sm:p-5"
+          style={{ '--home-tone': tone }} onClick={() => navigate(path)}>
+          <span className="home-navigation-icon grid size-11 shrink-0 place-items-center rounded-xl"><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
+          <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-text-primary">{label}</span><span className="mt-1 block text-[11px] leading-relaxed text-text-secondary">{description}</span></span>
+          <ArrowRight size={16} aria-hidden="true" className="hidden shrink-0 text-text-muted transition-transform group-hover:translate-x-0.5 sm:block" />
+        </button></div>)}
+      </nav>
+    </section>}
     <HomeContacts />
     <p className="mt-6 text-center text-[11px] text-text-secondary">Every card has a story. Keep yours together.</p>
   </div>

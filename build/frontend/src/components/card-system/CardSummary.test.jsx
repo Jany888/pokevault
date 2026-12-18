@@ -27,4 +27,40 @@ describe('exact variant availability', () => {
     expect(render({ variants: ['Reverse Holo'] })).toContain('Availability for Pokemon help')
     expect(render({ card: { name: 'Unknown' } })).not.toContain('Availability for')
   })
+
+  it('shows a distinct shop availability indicator separately from personal copies', () => {
+    const shopOffer = {
+      offer_id: 10,
+      shop_id: 1,
+      shop_name: 'SpaceCardsKE',
+      variant_key: 'reverse',
+      variant_match: 'exact',
+      quantity: 2,
+      price: 12.5,
+      currency: 'EUR',
+      product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pokemon',
+    }
+    const htmlBoth = render({
+      variants: [{ key: 'reverse', name: 'Reverse Holo' }],
+      availability: [{ ...source, variant_key: 'reverse' }],
+      shopAvailability: [shopOffer],
+    })
+    expect(htmlBoth).toContain('aria-label="Availability for Pokemon help"')
+    expect(htmlBoth).toContain('aria-label="Shop availability for Pokemon help"')
+
+    const htmlShopOnly = render({
+      variants: [{ key: 'reverse', name: 'Reverse Holo' }],
+      availability: [],
+      shopAvailability: [shopOffer],
+    })
+    expect(htmlShopOnly).not.toContain('aria-label="Availability for Pokemon help"')
+    expect(htmlShopOnly).toContain('aria-label="Shop availability for Pokemon help"')
+
+    const htmlCardLevelMatch = render({
+      variants: [{ key: 'normal', name: 'Normal' }],
+      availability: [],
+      shopAvailability: [{ ...shopOffer, variant_key: null, variant_match: 'card' }],
+    })
+    expect(htmlCardLevelMatch).toContain('aria-label="Shop availability for Pokemon help"')
+  })
 })

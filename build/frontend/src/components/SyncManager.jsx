@@ -8,7 +8,7 @@ import Checkbox from './ui/Checkbox'
 import LoadingIndicator from './ui/LoadingIndicator'
 
 const GROUPS = [['metadata', 'Card details & Pokédex'], ['images', 'Catalogue image links'], ['variants', 'Official variants']]
-const kindLabel = { catalogue: 'Sets & card lists', discovery: 'New and upcoming sets', prices: 'TCGCollector prices', pricecharting_raw: 'PriceCharting RAW prices', metadata: 'Card data', catalogue_images: 'Download images to disk', variant_artwork: 'Variant images', pricecharting_details: 'PriceCharting graded guides' }
+const kindLabel = { catalogue: 'Sets & card lists', discovery: 'New and upcoming sets', prices: 'TCGCollector prices', pricecharting_raw: 'PriceCharting RAW prices', metadata: 'Card data', catalogue_images: 'Download images to disk', variant_artwork: 'Variant images', pricecharting_details: 'PriceCharting graded guides', shop_offers: 'External shop offers' }
 const statusLabel = { complete: 'Complete', complete_with_errors: 'Finished with unavailable data', error: 'Failed', waiting: 'Waiting to retry', cancelled: 'Cancelled', queued: 'Queued', running: 'Running' }
 
 export default function SyncManager() {

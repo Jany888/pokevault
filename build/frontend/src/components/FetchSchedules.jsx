@@ -46,7 +46,7 @@ export function ScheduleJob({ item, label }) {
         disabled={busy} onClick={() => cancel.mutate()}><X size={15} className="shrink-0" />{cancel.isPending ? 'Cancelling…' : stopping ? 'Stopping…' : 'Cancel job'}</button>
     </div>
     <p className="break-words text-xs text-text-secondary">{phase === 'stopping' ? 'Stopping after the current request finishes. Completed updates are kept.' : job.message || (phase === 'running' ? 'Fetching data…' : phase === 'waiting' ? 'Waiting for the source cooldown to end.' : 'Waiting for its turn in the shared queue.')}</p>
-    <p className="text-[11px] text-text-muted">{job.automatic ? 'Automatic' : 'Manual'} · {job.set_id ? 'Selected collection' : job.card_ids?.length ? 'Selected cards' : 'All enabled collections'}{job.lang ? ` · ${String(job.lang).toUpperCase()}` : ''}</p>
+    <p className="text-[11px] text-text-muted">{job.automatic ? 'Automatic' : 'Manual'} · {job.kind === 'shop_offers' ? (job.shop_id ? `Selected shop${job.mode === 'check_new' ? ' · Check new' : ''}` : 'All active shops') : job.set_id ? 'Selected collection' : job.card_ids?.length ? 'Selected cards' : 'All enabled collections'}{job.lang ? ` · ${String(job.lang).toUpperCase()}` : ''}</p>
     {(current > 0 || total > 0) && <p className="text-xs text-text-secondary">{current.toLocaleString()}{total ? ` / ${total.toLocaleString()}` : ''} processed</p>}
     {total > 0 && <div role="progressbar" aria-label={`${label} job progress`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(current, total)} className="h-1.5 overflow-hidden rounded-full bg-bg-card">
       <div className={`h-full transition-all ${phase === 'running' ? 'bg-green' : 'bg-yellow'}`} style={{ width: `${Math.min(100, current / total * 100)}%` }} />

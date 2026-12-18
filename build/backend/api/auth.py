@@ -241,6 +241,8 @@ def require_admin_api_access(
             return
         if path in {'/api/binder-planner/sizes', '/api/binder-planner/by-source'} or re.fullmatch(r'/api/binder-planner/artworks/[A-Za-z0-9_-]+/image', path):
             return
+        if path in {'/api/shops', '/api/shops/offers'} or re.fullmatch(r'/api/shops/[0-9]+(?:/offers)?', path):
+            return
     return get_current_user(token=token, db=db)
 
 

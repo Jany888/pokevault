@@ -283,6 +283,39 @@ export async function requestDemo(name, args = []) {
       }
       return name === 'getLatestImageHashLab' ? { report: demoReport } : demoReport
     }
+    case 'getShops': return copy({
+      shops: [
+        { id: 1, name: 'SpaceCardsKE', slug: 'spacecardske', provider: 'cardmarket', url: 'https://www.cardmarket.com/en/Pokemon/Users/SpaceCardsKE/Offers', seller_username: 'SpaceCardsKE', icon: 'store', description: 'Cardmarket seller offers for SpaceCardsKE.', is_hidden: false, is_public: true, is_favorite: true, last_synced_at: '2030-01-01T10:00:00Z', last_checked_at: '2030-01-01T10:00:00Z', last_sync_status: 'ok', offer_counts: { total: 42, singles: 38, other: 4, matched: 31, new: 3, total_quantity: 56 } },
+        { id: 2, name: 'Kartovo-net', slug: 'kartovo-net', provider: 'cardmarket', url: 'https://www.cardmarket.com/en/Pokemon/Users/Kartovo-net/Offers', seller_username: 'Kartovo-net', icon: 'sparkles', description: 'Cardmarket seller offers for Kartovo-net.', is_hidden: false, is_public: false, is_favorite: false, last_synced_at: '2030-01-01T09:30:00Z', last_checked_at: '2030-01-01T09:30:00Z', last_sync_status: 'ok', offer_counts: { total: 19, singles: 17, other: 2, matched: 14, new: 0, total_quantity: 22 } },
+      ].filter(shop => role === 'admin' || shop.is_public),
+      available_icons: ['store', 'shopping-bag', 'sparkles', 'tag', 'package', 'flame', 'zap', 'shield', 'gem', 'star'],
+      schedule: role === 'admin' ? { id: 'shop_offers', label: 'External shop offers', interval_minutes: 1440, enabled: true, unit: 'hours', amount: 24 } : undefined,
+    })
+    case 'getShopOffers': return copy({
+      shop: { id: 1, name: 'SpaceCardsKE', slug: 'spacecardske', provider: 'cardmarket', url: 'https://www.cardmarket.com/en/Pokemon/Users/SpaceCardsKE/Offers', seller_username: 'SpaceCardsKE', icon: 'store', description: 'Cardmarket seller offers for SpaceCardsKE.', is_hidden: false, is_public: true, is_favorite: true, last_synced_at: '2030-01-01T10:00:00Z', last_sync_status: 'ok', offer_counts: { total: 2, singles: 1, other: 1, matched: 1, new: 1, total_quantity: 4 } },
+      offers: [
+        { id: 101, shop_id: 1, category: 'singles', category_label: 'Singles', product_name: 'Pikachu (DEMO 001)', set_name: 'Demo collection', card_number: '1', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pikachu', language: 'en', condition: 'NM', is_reverse_holo: false, is_foil: true, is_first_edition: false, price: 11.5, currency: 'EUR', quantity: 2, card_id: demoCards[0].id, variant_key: 'holo', match_confidence: 'exact_product', is_active: true, is_new: true, ownership: role === 'admin' ? { owned_quantity: 0, needed_quantity: 1, wishlisted: false, status: 'needed' } : null, card: { ...demoCards[0], rarity: 'Rare' } },
+        { id: 102, shop_id: 1, category: 'other', category_label: 'Boosters', product_name: 'Demo Booster Pack', set_name: 'Demo collection', card_number: null, product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Boosters/Demo', language: 'en', condition: 'NM', is_reverse_holo: false, is_foil: false, is_first_edition: false, price: 4.9, currency: 'EUR', quantity: 2, card_id: null, variant_key: null, match_confidence: 'unmatched', is_active: true, is_new: false, ownership: null, card: null },
+      ],
+      filters: {
+        sets: ['Demo collection'],
+        rarities: ['Rare'],
+        conditions: ['NM'],
+        languages: ['en'],
+        price_bounds: { min: 4.9, max: 11.5 },
+      },
+      total: 2,
+      page: 1,
+      page_size: 48,
+    })
+    case 'searchAllShopOffers': return copy({
+      offers: [
+        { id: 101, shop_id: 1, shop: { id: 1, name: 'SpaceCardsKE', icon: 'store', url: 'https://www.cardmarket.com/en/Pokemon/Users/SpaceCardsKE/Offers', seller_username: 'SpaceCardsKE' }, category: 'singles', category_label: 'Singles', product_name: 'Pikachu (DEMO 001)', set_name: 'Demo collection', card_number: '1', product_url: 'https://www.cardmarket.com/en/Pokemon/Products/Singles/Demo/Pikachu', language: 'en', condition: 'NM', is_reverse_holo: false, is_foil: true, is_first_edition: false, price: 11.5, currency: 'EUR', quantity: 2, card_id: demoCards[0].id, variant_key: 'holo', match_confidence: 'exact_product', is_active: true, is_new: true, ownership: role === 'admin' ? { owned_quantity: 0, needed_quantity: 1, wishlisted: false, status: 'needed' } : null, card: { ...demoCards[0], rarity: 'Rare' } },
+      ],
+      total: 1,
+      page: 1,
+      page_size: 36,
+    })
     default:
       if (/^(download|export|restore|trigger|deleteAll|test|scan|sync|fetch)/i.test(name)) { notifyDemo('This external operation is disabled in the offline preview'); throw new Error('Offline preview: no external operation was performed') }
       return name.startsWith('get') ? {} : { ok: true, preview: true }

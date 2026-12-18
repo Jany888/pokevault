@@ -109,7 +109,8 @@ def save_cart(body: cart.CartSave, db=Depends(get_db), user=Depends(get_current_
 
 @router.get("/catalogue")
 def catalogue(response: Response, q: str = Query("", max_length=255), lang: str = "en", set_id: str | None = None,
-              page: int = Query(1, ge=1), sort: str = "release_desc", page_size: int = Query(24, ge=1, le=100), db=Depends(get_db)):
+              page: int = Query(1, ge=1), sort: str = "release_desc", page_size: int = Query(24, ge=1, le=100),
+              db=Depends(get_db), current_user=Depends(get_optional_user)):
     from sqlalchemy import or_
     from sqlalchemy.orm import joinedload, selectinload
     from models import Set
@@ -142,19 +143,22 @@ def catalogue(response: Response, q: str = Query("", max_length=255), lang: str 
     from api.auth import get_admin
     from services.card_availability import annotate_availability
     payloads = [cart.card_options(db, card, collection_set=collection_set) for card in cards]
-    annotate_availability(db, payloads, get_admin(db).id, public=True)
+    is_admin = current_user is not None and current_user.role == "admin"
+    annotate_availability(db, payloads, get_admin(db).id, public=not is_admin)
     response.headers["Cache-Control"] = "no-store"
     return {"cards": payloads, "total": total, "page": page, "page_size": page_size}
 
 
 @router.get("/cards/{card_id}")
-def card_details(card_id: str, response: Response, variant_hint: str | None = Query(None, max_length=100), db=Depends(get_db)):
+def card_details(card_id: str, response: Response, variant_hint: str | None = Query(None, max_length=100),
+                 db=Depends(get_db), current_user=Depends(get_optional_user)):
     response.headers["Cache-Control"] = "no-store"
     card = cart.get_card(db, card_id)
     payload = cart.card_options(db, card, include_details=True)
     from api.auth import get_admin
     from services.card_availability import annotate_availability
-    annotate_availability(db, [payload], get_admin(db).id, public=True)
+    is_admin = current_user is not None and current_user.role == "admin"
+    annotate_availability(db, [payload], get_admin(db).id, public=not is_admin)
     if variant_hint:
         from services.pricecharting_prices import resolve_name
         name = resolve_name(card, variant_hint)

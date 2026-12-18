@@ -3,17 +3,71 @@
 from sqlalchemy import Integer, String, and_, case, cast, func, literal, or_
 from sqlalchemy.orm import joinedload
 
-from models import Binder, CardVariant, ChecklistEntry, Set, UserSetting
+from models import Binder, CardVariant, ChecklistEntry, Set, Shop, ShopOffer, UserSetting
 from services.card_visibility import visible_set_filter
 from services.checklist_quantities import PREFIX as TARGET_PREFIX
 from services.collection_hidden_cards import is_hidden
 from services.trade_binders import is_trade_binder, trade_binder_ids
 
 
+def _shop_availability_by_card(db, card_ids, *, public=False):
+    if not card_ids:
+        return {}
+    by_card = {}
+    ids = sorted(card_ids)
+    for start in range(0, len(ids), 500):
+        query = (
+            db.query(ShopOffer, Shop)
+            .join(Shop, Shop.id == ShopOffer.shop_id)
+            .filter(
+                ShopOffer.card_id.in_(ids[start:start + 500]),
+                ShopOffer.is_active.is_(True),
+                ShopOffer.quantity > 0,
+                ShopOffer.category == 'singles',
+                Shop.is_hidden.is_(False),
+            )
+        )
+        if public:
+            query = query.filter(Shop.is_public.is_(True))
+        query = query.order_by(Shop.is_favorite.desc(), Shop.name, ShopOffer.price.is_(None), ShopOffer.price, ShopOffer.id)
+        for offer, shop in query.all():
+            by_card.setdefault(offer.card_id, []).append({
+                'source_type': 'shop',
+                'shop_id': shop.id,
+                'shop_name': shop.name,
+                'shop_slug': shop.slug,
+                'shop_icon': shop.icon,
+                'shop_is_favorite': bool(shop.is_favorite),
+                'offer_id': offer.id,
+                'product_url': offer.product_url or shop.url,
+                'variant_key': offer.variant_key,
+                'variant_match': 'exact' if offer.variant_key else 'card',
+                'quantity': offer.quantity,
+                'price': offer.price,
+                'currency': offer.currency,
+                'condition': offer.condition,
+                'language': offer.language,
+                'is_reverse_holo': bool(offer.is_reverse_holo),
+                'is_foil': bool(offer.is_foil),
+                'is_first_edition': bool(offer.is_first_edition),
+                'last_synced_at': shop.last_synced_at.isoformat() if shop.last_synced_at else None,
+            })
+    return by_card
+
+
+def _matching_shop_offers(offers, variant_key):
+    if not offers:
+        return []
+    if variant_key is None:
+        return list(offers)
+    return [row for row in offers if row['variant_key'] is None or row['variant_key'] == variant_key]
+
+
 def annotate_availability(db, items, user_id, *, target=None, target_entries=None, public=False):
     card_ids = {item.get('card', item).get('id') for item in items}
     card_ids.discard(None)
     sources = {}
+    shop_sources = _shop_availability_by_card(db, card_ids, public=public)
     trade_ids = trade_binder_ids(db, user_id)
     allowed_target = target is None or target.binder_type in {'collection', 'binder', 'deck'} and not is_trade_binder(target)
     excluded = set()
@@ -62,8 +116,11 @@ def annotate_availability(db, items, user_id, *, target=None, target_entries=Non
     for item in items:
         card_id = item.get('card', item).get('id')
         matches = sources.get(card_id, [])
+        shop_matches = shop_sources.get(card_id, [])
         key = item.get('variant_key')
         item['availability'] = [row for row in matches if key is None or row['variant_key'] == key]
+        item['shop_availability'] = _matching_shop_offers(shop_matches, key)
         for option in item.get('variants', []):
             option['availability'] = [row for row in matches if row['variant_key'] == option['key']]
+            option['shop_availability'] = _matching_shop_offers(shop_matches, option['key'])
     return items

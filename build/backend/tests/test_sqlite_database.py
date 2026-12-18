@@ -10,7 +10,7 @@ try:
     from sqlalchemy import Column, ForeignKey, Integer, String, inspect, text
     from sqlalchemy.exc import IntegrityError
     from sqlalchemy.orm import declarative_base, sessionmaker
-    from services.sqlite_database import apply_pending_restore, create_snapshot, create_sqlite_engine, initialize_schema, pending_restore_path, stage_restore, validate_snapshot
+    from services.sqlite_database import SCHEMA_VERSION, apply_pending_restore, create_snapshot, create_sqlite_engine, initialize_schema, pending_restore_path, stage_restore, validate_snapshot
     DEPS_AVAILABLE = True
 except ModuleNotFoundError:
     DEPS_AVAILABLE = False
@@ -137,6 +137,16 @@ class SQLiteDatabaseTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Unsupported SQLite schema"):
             stage_restore(self.engine, incompatible, self.base.metadata)
         self.assertEqual(pending_restore_path(self.engine).read_bytes(), staged_bytes)
+
+    def test_v1_schema_upgrades_cleanly_to_current(self):
+        with self.sessions.begin() as db:
+            db.add(self.job(id=1, status="keep-me"))
+        with self.engine.begin() as connection:
+            connection.exec_driver_sql("PRAGMA user_version=1")
+        initialize_schema(self.engine, self.base.metadata)
+        with self.engine.connect() as connection:
+            self.assertEqual(connection.exec_driver_sql("PRAGMA user_version").scalar_one(), SCHEMA_VERSION)
+            self.assertEqual(connection.execute(text("SELECT status FROM jobs WHERE id=1")).scalar_one(), "keep-me")
 
 
 if __name__ == "__main__":

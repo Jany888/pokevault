@@ -1,5 +1,5 @@
 {
-  "next": 7708,
+  "next": 8079,
   "entries": [
     {
       "id": "EL-000001",
@@ -154,13 +154,13 @@
     {
       "id": "EL-000026",
       "identity": "App.jsx|ApplicationRoutes|Routes|Routes",
-      "fingerprint": "88a3f6ae3bcf8a22c98dcbd89adaf842df6de57a864c794f46813f0ba97ed670",
+      "fingerprint": "81aa706ce1e14a2b0cd025bc9dcbb2d676deb96204748cfbf98cf972494ffb80",
       "active": true
     },
     {
       "id": "EL-000027",
       "identity": "App.jsx|ApplicationRoutes|Route|Route",
-      "fingerprint": "a28f83c176be00b31d1b6f456ca6fc4fccf27b5d10e225dd838a9f800b680f34",
+      "fingerprint": "d40efc8c39f122da9ebacafdba50712247bc40efbf350514b9e3548d9bf3edbb",
       "active": true
     },
     {
@@ -3106,19 +3106,19 @@
     {
       "id": "EL-000518",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "b773c03cf14eb563d8afe093c978cee18f50e831d251d07d0a3dde294d1fb88f",
+      "fingerprint": "e704900d6a6ccbbc718dc6aba3df14326ee73a6e9d6515323f307f7712c5b2c8",
       "active": true
     },
     {
       "id": "EL-000519",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "16baf6f24aee481b4dfe692676e193304dffa0d4e27d2ac3504c04bd9b9983a3",
+      "fingerprint": "2992884643a035e71fa854536095b684d9b35a7235aa5564dc4796148329a551",
       "active": true
     },
     {
       "id": "EL-000520",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "4156b7611357ce21b23cc176f74d1e32a4ec0a1cd79584b32daa89e2f1270a9c",
+      "fingerprint": "d22b1fdd53926d6c8d236f58cc04446a7034dbaa173878d00a6a36c2774bcb11",
       "active": true
     },
     {
@@ -3136,7 +3136,7 @@
     {
       "id": "EL-000523",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|AvailabilityHint|AvailabilityHint",
-      "fingerprint": "8971ff646a616d449d7e1f70dac2fed2dd6709a8375203a27778044a21cbdfd8",
+      "fingerprint": "07243dac1b13a9f15b7ef4d65ee1f84a38ac9a5b735068fd5404af54d7c16e4c",
       "active": true
     },
     {
@@ -8518,7 +8518,7 @@
     {
       "id": "EL-001420",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|PokeVault A home for your collection Hello, ! 👋 Unique cards owned Total cards owned Expl",
-      "fingerprint": "73a528d00054da7218e22791b7bdd42443a7678b0b22918898e1c5b65f8206d9",
+      "fingerprint": "e2cc841b23b38e02ba3f0fa637fe38be3a19b826001e8f35d8eac4e673572a08",
       "active": true
     },
     {
@@ -9574,7 +9574,7 @@
     {
       "id": "EL-001596",
       "identity": "components/checklists/ChecklistPage.jsx|Entry|article|article",
-      "fingerprint": "6d70bbdcdb34cbb17b4c0e178503dc620bd9427f981e98c9999e4dd321baffba",
+      "fingerprint": "331932cdb2d4b4f10295d45148c6d004dd95f6cf3c9fed60bf7ac9edc8b4de50",
       "active": true
     },
     {
@@ -9622,7 +9622,7 @@
     {
       "id": "EL-001604",
       "identity": "components/checklists/ChecklistPage.jsx|Entry|CardSummary|CardSummary",
-      "fingerprint": "d659c0b2c5ef8441c5cbad70b0e751454ebf139d83569acc961d5168f2216db3",
+      "fingerprint": "65e3abde644851fd0bf93e186ade19a5e68c44dc734ebd30475038439c443269",
       "active": true
     },
     {
@@ -12820,13 +12820,13 @@
     {
       "id": "EL-002137",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|Modal|Custom variant",
-      "fingerprint": "875ae0982a0d2fbfb88be29fe82ebad0c7d95e0e1e2c108819da26566b5f1697",
+      "fingerprint": "8c27d5d7cd09d96e20f2d9f974dbaf1491f6ddd516af34062abc2e10eb27d3ed",
       "active": true
     },
     {
       "id": "EL-002138",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|Custom variant",
-      "fingerprint": "a99aeb548b3b4680ad118c68efe1ef904d05871c8270234a83b9ac16b0f15947",
+      "fingerprint": "e10732485b37cc08d52a62d7a310a673e52d19ed6e1ed1a566e5e4dacd64f10a",
       "active": true
     },
     {
@@ -12964,19 +12964,19 @@
     {
       "id": "EL-002161",
       "identity": "components/checklists/VariantPicker.jsx|VariantPicker|div|div",
-      "fingerprint": "3343491b79a460c5bd5acdc22bc7d4a9bb563e3b1126199f0fec558c4bd2b8c2",
+      "fingerprint": "9f29c33d7bc55c296f8e5c542296cdd1dcb03b5daf7805ffe9b8b6c21abb08df",
       "active": true
     },
     {
       "id": "EL-002162",
       "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-      "fingerprint": "7285b2c3aa6216b887a42dc7374d60dc283a9530c70aa800b3ff75f77da59e41",
+      "fingerprint": "6819a86ecfdb54761afb330841194f63445e86fc5beb455b24df158d60dd8626",
       "active": true
     },
     {
       "id": "EL-002163",
       "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-      "fingerprint": "d9adc000365e275b60dee23b7e59a930661f6685e6f5a60b4d02cdf58937e457",
+      "fingerprint": "ec89dd2efcba0ff67725697e2c18d657f2a47deec9e4a03653991564275c7233",
       "active": true
     },
     {
@@ -13000,7 +13000,7 @@
     {
       "id": "EL-002167",
       "identity": "components/checklists/VariantPicker.jsx|module|div|div",
-      "fingerprint": "d37b1de8dbfcfb7fd0d93ad31fd09fb317192f9e362d8d5e8895095ac9323a1e",
+      "fingerprint": "33585ff02b24493cb14edbe83a72e5f714d277652cae84e0c9e49ff553c3bd9b",
       "active": true
     },
     {
@@ -13024,7 +13024,7 @@
     {
       "id": "EL-002171",
       "identity": "components/checklists/VariantPicker.jsx|module|AvailabilityHint|AvailabilityHint",
-      "fingerprint": "48ec66859589fe667c647d5620e7fe6e3903503d398b9f4f544bf555328fc8e4",
+      "fingerprint": "0178370190a06d0ff6dd7b45ba67f90e8b97b69ca9003ff8c0475bce9fe2d80b",
       "active": true
     },
     {
@@ -15112,7 +15112,7 @@
     {
       "id": "EL-002519",
       "identity": "components/FetchSchedules.jsx|ScheduleJob|li|·",
-      "fingerprint": "fb2a9f83cb47c2c1c1b47460ac049d733aecfd7d4c4c2433fce3d7a36ef702fd",
+      "fingerprint": "92a08daa19182057c75482abee1e4ab660a2b08337a994d6af929a07a190958a",
       "active": true
     },
     {
@@ -15160,7 +15160,7 @@
     {
       "id": "EL-002527",
       "identity": "components/FetchSchedules.jsx|ScheduleJob|p|·",
-      "fingerprint": "a3ed1025cd3cf74f16db3c3ba8a2cdba17546f0845560650d16c32c75924bdd3",
+      "fingerprint": "0d0c6dd7b4c349efe93ac7548683b4d6cdb0ff107ec78126d8a2d9becf3921f1",
       "active": true
     },
     {
@@ -19270,13 +19270,13 @@
     {
       "id": "EL-003212",
       "identity": "components/ui/HelpTooltip.jsx|HelpTooltip|button|button",
-      "fingerprint": "bdc652a15f081a804544466521a0853de4ba8457ceffbc184ab067d55ef8eb5c",
+      "fingerprint": "66417b1471fe796c6bedce1928b55da53a898aed25170d30f831a6ac7b574827",
       "active": true
     },
     {
       "id": "EL-003213",
       "identity": "components/ui/HelpTooltip.jsx|HelpTooltip|div|div",
-      "fingerprint": "85c17c7b459c960f66f9a74ffeae920416ee302d1e9dbc78279a7120cadc6c6c",
+      "fingerprint": "8c8b7c8f40781843910dfeab619bae5b227e7f6597a9a1b4fa7c40e97b242689",
       "active": true
     },
     {
@@ -34894,7 +34894,7 @@
     {
       "id": "EL-005816",
       "identity": "pages/SavedViews.jsx|SourceFilters|fieldset|Source Card Search / catalogue Official collections Pokedex preferred cards Language Owner",
-      "fingerprint": "049eb80f21f0d606e5d32e0f5d3c965202c6aa18a069d5b7b8995886470ff7e8",
+      "fingerprint": "71cb8921cfcd849a0e7ccb14a7b95cb1ad374d5172d089b3aaa032c9c088ae44",
       "active": true
     },
     {
@@ -35224,13 +35224,13 @@
     {
       "id": "EL-005871",
       "identity": "pages/SavedViews.jsx|DefinitionFilters|SourceFilters|SourceFilters",
-      "fingerprint": "dc725b16a22d544a1f37e8917ed10b4608f94dee89729cab7333262b17d9d1c6",
+      "fingerprint": "6f544d010d6e2cc28e258ff89d72c13ff60355e324bf9a5eceb4015ff4d642de",
       "active": true
     },
     {
       "id": "EL-005872",
       "identity": "pages/SavedViews.jsx|DefinitionFilters|section|section",
-      "fingerprint": "79a902c85dbe9675488c8dd415441e1a7014325a52ccdfe8c4b0efa8f1b5a0fb",
+      "fingerprint": "6943ccf65fb340a9be7d0756bdbd4b170d29279eda5b43d3630a148e18d920fb",
       "active": true
     },
     {
@@ -35242,7 +35242,7 @@
     {
       "id": "EL-005874",
       "identity": "pages/SavedViews.jsx|module|DefinitionFilters|DefinitionFilters",
-      "fingerprint": "38521622975bfda93be8bddcb4e1c3de90d428c5a0d6e955c5da3dbb80c9d517",
+      "fingerprint": "731903a8241517677ffc9b99207d0757d8bdc7e57678512c66b8a4f6dc7f521d",
       "active": true
     },
     {
@@ -35266,13 +35266,13 @@
     {
       "id": "EL-005878",
       "identity": "pages/SavedViews.jsx|ViewEditor|Modal|View name View order Views stay live as prices, ownership and catalogue data change.",
-      "fingerprint": "1d82878bde51e97c9c1ac095977f795480ae74999427d1f70eb90f7554704d0e",
+      "fingerprint": "0db31a066a14cac2bb105bf10a2e648065dbc97694a772899f2994774b537429",
       "active": true
     },
     {
       "id": "EL-005879",
       "identity": "pages/SavedViews.jsx|ViewEditor|form|View name View order Views stay live as prices, ownership and catalogue data change.",
-      "fingerprint": "24b94f724bf75c18caaa2ddb06582c11a98171d818f1e312c779503b795f5e9c",
+      "fingerprint": "d0b37d5d0db09b9a55396bd0871cc34b52fde9a291f4df406f2e8e8a4f48e160",
       "active": true
     },
     {
@@ -35290,7 +35290,7 @@
     {
       "id": "EL-005882",
       "identity": "pages/SavedViews.jsx|ViewEditor|DefinitionFilters|DefinitionFilters",
-      "fingerprint": "78c035ae95b48d0bc896ad0599c28ab4aa2ee2dacf0aa0a0e02cff92dff1f541",
+      "fingerprint": "3027b57bebe7b3191fa9564f601e30decd3276b44f734234a6b0cc16b71761d7",
       "active": true
     },
     {
@@ -35518,7 +35518,7 @@
     {
       "id": "EL-005920",
       "identity": "pages/SavedViews.jsx|ViewResults|section|aria-label:Live view cards",
-      "fingerprint": "8cd1118c0d33dc62689e9b61081adf70f4633a16ae641a936a8e60e3f80ff6b5",
+      "fingerprint": "6de6728af13f77a755000b877aad117bbad5d15782805175d647a50b821559af",
       "active": true
     },
     {
@@ -35620,13 +35620,13 @@
     {
       "id": "EL-005937",
       "identity": "pages/SavedViews.jsx|ViewResults|div|data-testid:saved-view-grid",
-      "fingerprint": "1fd1b699115a4be60e7ec2ad455ac2224ff46dbca79a8cae30eff1410afb995d",
+      "fingerprint": "d9e11677d3f691f3a968d1ca2ad08e1fe3cd2e6d28b7ed940d8677b09e897e4e",
       "active": true
     },
     {
       "id": "EL-005938",
       "identity": "pages/SavedViews.jsx|module|article|article",
-      "fingerprint": "91b5efde8d8706f806aeabff5d83edf8e1f4e7e41bc82d9b04c074cccc638150",
+      "fingerprint": "5cba7acf370dace25014100d56bb28ce5b109cbc906ddbda06839ed702b2984b",
       "active": true
     },
     {
@@ -35644,7 +35644,7 @@
     {
       "id": "EL-005941",
       "identity": "pages/SavedViews.jsx|module|CardSummary|CardSummary",
-      "fingerprint": "1a32fbfc9b1538443948d876627e993ea0c2cd6ed0971bec86229fcfe9df63e3",
+      "fingerprint": "c76d40d02646ba90d8102a879f0deb0c4884c25323b48a63a184adf0e9c3f1ae",
       "active": true
     },
     {
@@ -46241,6 +46241,2232 @@
       "id": "EL-007707",
       "identity": "components/checklists/ProxyGenerator.jsx|ProxyGenerator|select|Dashed border Corner crop marks",
       "fingerprint": "b4d93aac4e08f6d74f3e40a931ae8f71c469607eed28d230e019a9494fe4c124",
+      "active": true
+    },
+    {
+      "id": "EL-007708",
+      "identity": "App.jsx|ApplicationRoutes|Route|Route",
+      "fingerprint": "e28364f2418d5c0237852b94cda1967fa5807cb939ba817ea7e8781d2fc3eb00",
+      "active": true
+    },
+    {
+      "id": "EL-007709",
+      "identity": "App.jsx|ApplicationRoutes|Shops|Shops",
+      "fingerprint": "ce1708e25ff045337f879592afd332a6978ee761c786c6fce73a785ab95c2ab4",
+      "active": true
+    },
+    {
+      "id": "EL-007710",
+      "identity": "App.jsx|ApplicationRoutes|Route|Route",
+      "fingerprint": "6618cbe31147e63a024e21db8ccc12c5fb0ec1f08213ad13e0ccda64ce60e856",
+      "active": true
+    },
+    {
+      "id": "EL-007711",
+      "identity": "App.jsx|ApplicationRoutes|Shops|Shops",
+      "fingerprint": "ce1708e25ff045337f879592afd332a6978ee761c786c6fce73a785ab95c2ab4",
+      "active": true
+    },
+    {
+      "id": "EL-007712",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|span|span",
+      "fingerprint": "2591a59be04869273d797790f1abe7f22322cb6b2558b329ac97e3600130b64a",
+      "active": true
+    },
+    {
+      "id": "EL-007713",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|HelpTooltip|Available at shops",
+      "fingerprint": "3ede21893b67619fa7b3984cbeacb31607c1f0d414a71a3f30f3c926c2a40aad",
+      "active": true
+    },
+    {
+      "id": "EL-007714",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|Store|Store",
+      "fingerprint": "c5f052c91ef8c18c5759816297839f6b259c24740b4c1e49232d68b8634fbe54",
+      "active": true
+    },
+    {
+      "id": "EL-007715",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|p|Available at shops",
+      "fingerprint": "a15c87d1179b653ac9207b7d62ec547aa4c1b86ea703817a13407d11a4083f97",
+      "active": true
+    },
+    {
+      "id": "EL-007716",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|Store|Store",
+      "fingerprint": "594bfc612b8c872ce5d2688e42922128b08d3c4ee9ecb5446ec2ee548a2a11d6",
+      "active": true
+    },
+    {
+      "id": "EL-007717",
+      "identity": "components/card-system/AvailabilityHint.jsx|AvailabilityHint|ul|ul",
+      "fingerprint": "7afa9bdf9b83bba2f9e777410fb463b2fa4f2ff8aff4c05eede78cbca692c216",
+      "active": true
+    },
+    {
+      "id": "EL-007718",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|li|in stock",
+      "fingerprint": "94a56500907b91dd4e27c5038319e08ea5072de2d4a983c31392e76ca2c98db1",
+      "active": true
+    },
+    {
+      "id": "EL-007719",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|div|in stock",
+      "fingerprint": "d3c25c44b9fa8f357493d8395e1e809053174639e7194f19216717b93cb80bb6",
+      "active": true
+    },
+    {
+      "id": "EL-007720",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|div|div",
+      "fingerprint": "cb13883a6c5f8eb953cbbcaaca153d6db650e2ec709676b816c6cbbfb243471e",
+      "active": true
+    },
+    {
+      "id": "EL-007721",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|p|p",
+      "fingerprint": "e3b74117e8198d17dc16739f64397c831f0f942e4d4cc124257243d9709df2e1",
+      "active": true
+    },
+    {
+      "id": "EL-007722",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|p|p",
+      "fingerprint": "78e70a3dc8e5066a2648b30ae6b03cc6805fe4a7a93cce6eae5f7273e196b137",
+      "active": false
+    },
+    {
+      "id": "EL-007723",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|div|in stock",
+      "fingerprint": "866bf32321e81b872b56e8f1e88c1e8874f0292a3695e43e838ffc0850c8c9a8",
+      "active": true
+    },
+    {
+      "id": "EL-007724",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|p|p",
+      "fingerprint": "28bc18845b034e7e3f266f982b22bf0be9a84b55df9f47b15afd1f3b1e671e91",
+      "active": true
+    },
+    {
+      "id": "EL-007725",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|p|in stock",
+      "fingerprint": "5e5bd248a59fe6aa213881e1961bd326730546d7d2ddfd9bfcc5750926a784fb",
+      "active": true
+    },
+    {
+      "id": "EL-007726",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|div|div",
+      "fingerprint": "f09e32d188b2b5e8b8a755971eb9212fe3b363583bf09061b154ea2e0fba5a74",
+      "active": true
+    },
+    {
+      "id": "EL-007727",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|span|span",
+      "fingerprint": "d8f3e397606c733f93206c5839638586762368095f70566088ffc08e81a63cf7",
+      "active": true
+    },
+    {
+      "id": "EL-007728",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|a|Open offer",
+      "fingerprint": "4cce84d1c6ad4d2d40cdf463bd07e1bb52860ff92b8d11f8d40d9a66741cd813",
+      "active": true
+    },
+    {
+      "id": "EL-007729",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|ExternalLink|ExternalLink",
+      "fingerprint": "30aa5ad5db13df0641f872e4f3ec8b46aeecfec462eef03e8e1ba891086340c2",
+      "active": true
+    },
+    {
+      "id": "EL-007730",
+      "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|section|Tools",
+      "fingerprint": "c7cf4f0eb729e3bea7f807c9779d8476789ecd56410d53359f0e101766eb7288",
+      "active": true
+    },
+    {
+      "id": "EL-007731",
+      "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|Tools",
+      "fingerprint": "5f312e5394a5f461cc7bc9dc2a431609a16c7fd6851cbffc1f8a5bf28f098b69",
+      "active": true
+    },
+    {
+      "id": "EL-007732",
+      "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|h2|id:home-tools-title",
+      "fingerprint": "b8cadfc1b01bc78d90670170baf58d8ccb90b99052cae75b846f01028cb79f29",
+      "active": true
+    },
+    {
+      "id": "EL-007733",
+      "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|p|p",
+      "fingerprint": "cbbe86fb04f9e4117b7bcf2a0e7084fd85182d9465d666893893a9847d88eb54",
+      "active": true
+    },
+    {
+      "id": "EL-007734",
+      "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|nav|aria-label:Tools navigation",
+      "fingerprint": "0fdf98c8004d7320f18055122fc019236f96dbc74cc358241401bf73e1205790",
+      "active": true
+    },
+    {
+      "id": "EL-007735",
+      "identity": "components/checklists/ChecklistHome.jsx|module|div|div",
+      "fingerprint": "08236b767eff83b0c05f4a511afd0132f3ea93ffdd2ebf7087755bffacd4bafb",
+      "active": true
+    },
+    {
+      "id": "EL-007736",
+      "identity": "components/checklists/ChecklistHome.jsx|module|button|button",
+      "fingerprint": "160151088e4dc340cbb27666517d908d4bb8183642f868346814775a1272dcd9",
+      "active": true
+    },
+    {
+      "id": "EL-007737",
+      "identity": "components/checklists/ChecklistHome.jsx|module|span|span",
+      "fingerprint": "07ea791562b72b82b6285e52349daa28f15864fe1c0fb73239e1a16dbaf14326",
+      "active": true
+    },
+    {
+      "id": "EL-007738",
+      "identity": "components/checklists/ChecklistHome.jsx|module|Icon|Icon",
+      "fingerprint": "53af6006b1aedadf9d332b842eeeeba36ed8733295e56ed400ee79a71b4e3c1b",
+      "active": true
+    },
+    {
+      "id": "EL-007739",
+      "identity": "components/checklists/ChecklistHome.jsx|module|span|span",
+      "fingerprint": "a7093f43234ce9167eab6fd69222a710065bf834e69e7df961e5d38642e59582",
+      "active": true
+    },
+    {
+      "id": "EL-007740",
+      "identity": "components/checklists/ChecklistHome.jsx|module|span|span",
+      "fingerprint": "3e700141acfc2cdee59886f2f55d6111061adca41167f1abe8e3407a221da5f9",
+      "active": true
+    },
+    {
+      "id": "EL-007741",
+      "identity": "components/checklists/ChecklistHome.jsx|module|span|span",
+      "fingerprint": "38f2da71b3d6bc73763128db734219400559120c8cf10d3a0753bf7b0ba3058c",
+      "active": true
+    },
+    {
+      "id": "EL-007742",
+      "identity": "components/checklists/ChecklistHome.jsx|module|ArrowRight|ArrowRight",
+      "fingerprint": "122011ee42da6ac5f03547630206a10e10681eb124e57e176171de763a6a2ae3",
+      "active": true
+    },
+    {
+      "id": "EL-007743",
+      "identity": "components/shops/ShopIcon.jsx|ShopIcon|Builtin|Builtin",
+      "fingerprint": "958f92169aed47f99a91d2fb9e1f3cece3495abf6a2fa4dcda40c91a22d547c1",
+      "active": true
+    },
+    {
+      "id": "EL-007744",
+      "identity": "components/shops/ShopIcon.jsx|ShopIcon|span|span",
+      "fingerprint": "96fd15ae61717e161bae416a826d90ed2e73543fa94191a2317091c988d220ab",
+      "active": true
+    },
+    {
+      "id": "EL-007745",
+      "identity": "components/shops/ShopIcon.jsx|ShopIcon|Store|Store",
+      "fingerprint": "db3757450008735e0c197f783ff71f4657a5f585578f4c645b8a185660f22e4c",
+      "active": true
+    },
+    {
+      "id": "EL-007746",
+      "identity": "pages/SavedViews.jsx|SourceFilters|div|Shop availability All cards (ignore shops) Available in any active shop Available in selec",
+      "fingerprint": "582140ef9016ae89da0f8f1777cbff0b9addc2021379d435a72b166c4e66d8ce",
+      "active": true
+    },
+    {
+      "id": "EL-007747",
+      "identity": "pages/SavedViews.jsx|SourceFilters|label|Shop availability All cards (ignore shops) Available in any active shop Available in selec",
+      "fingerprint": "b0596726f99b81eb62066334b23af79ec0ee9440989b8dfd5db00edc5fb4bbdc",
+      "active": true
+    },
+    {
+      "id": "EL-007748",
+      "identity": "pages/SavedViews.jsx|SourceFilters|select|All cards (ignore shops) Available in any active shop Available in selected shops",
+      "fingerprint": "dac54e98ab4cdde25d1b88601ecd4e805869c6e92905ff011adaef92b7de92fe",
+      "active": true
+    },
+    {
+      "id": "EL-007749",
+      "identity": "pages/SavedViews.jsx|SourceFilters|option|All cards (ignore shops)",
+      "fingerprint": "a121605fd4204c168499aa9ab08659efe64d66c0a3dfb7763c6c3f8d2b24b002",
+      "active": true
+    },
+    {
+      "id": "EL-007750",
+      "identity": "pages/SavedViews.jsx|SourceFilters|option|Available in any active shop",
+      "fingerprint": "7adf8c1932bf3d4aed675ad91b544bad5171f2b9f698bc6a864bbedb829d57e2",
+      "active": true
+    },
+    {
+      "id": "EL-007751",
+      "identity": "pages/SavedViews.jsx|SourceFilters|option|Available in selected shops",
+      "fingerprint": "d8cf73d8d9114e7d86e7a0169dfe04fb601e9b163fb0957f8ac799d51f8139f2",
+      "active": true
+    },
+    {
+      "id": "EL-007752",
+      "identity": "pages/SavedViews.jsx|SourceFilters|p|No active shops available. Add or unhide a shop under Tools → Shops.",
+      "fingerprint": "33b2be45c102e3e972c2b139bc7ee9676ef4e5c0bd1c7c80ae077451c347fa5d",
+      "active": true
+    },
+    {
+      "id": "EL-007753",
+      "identity": "pages/SavedViews.jsx|SourceFilters|SearchableCheckboxList|SearchableCheckboxList",
+      "fingerprint": "27d78443b265accd15f13787d3fa2964cd41befba66cba6748b39bb8ea816b99",
+      "active": true
+    },
+    {
+      "id": "EL-007754",
+      "identity": "pages/SavedViews.jsx|module|label|label",
+      "fingerprint": "9b39eb6e1b95aacee809bb703f573655e784b27e691c784d7cfb71f4c88e864b",
+      "active": false
+    },
+    {
+      "id": "EL-007755",
+      "identity": "pages/SavedViews.jsx|module|input|input",
+      "fingerprint": "bb90c1206b04f789bf51d6eb5196aeb91226766aa9081c450f4b9c0949f0ea6e",
+      "active": true
+    },
+    {
+      "id": "EL-007756",
+      "identity": "pages/SavedViews.jsx|module|span|span",
+      "fingerprint": "4eaae0b924234858e67e22dba9415b72d455ded6d42712316837c49ae0553f96",
+      "active": true
+    },
+    {
+      "id": "EL-007757",
+      "identity": "pages/SavedViews.jsx|module|span|span",
+      "fingerprint": "87fa058c156a3d3acf7c9310931abb501ea1b65093cb2303d91681eff991d606",
+      "active": false
+    },
+    {
+      "id": "EL-007758",
+      "identity": "pages/Shops.jsx|ShopFormModal|Modal|Cardmarket offers URL Display name (optional — defaults to seller username) Shop icon Or u",
+      "fingerprint": "db9bfc46b6b630ff7a319a28fc90bb04c3f47e14a78ec80eadf2804a347a05b9",
+      "active": true
+    },
+    {
+      "id": "EL-007759",
+      "identity": "pages/Shops.jsx|ShopFormModal|form|Cardmarket offers URL Display name (optional — defaults to seller username) Shop icon Or u",
+      "fingerprint": "c3eb028382ea215381a13f9decd7c1aa9e2ee88eeb12fc9df9f7436584b803ac",
+      "active": true
+    },
+    {
+      "id": "EL-007760",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Cardmarket offers URL",
+      "fingerprint": "5ec27dc5a8ef96e8434cc81ff2c029e75a9c9b851ca1b0b2d8fd5320a0ad985d",
+      "active": true
+    },
+    {
+      "id": "EL-007761",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "59a7595068f7de7d0cabd2901b5f9bc82841454ef095dde96567e088c388e128",
+      "active": true
+    },
+    {
+      "id": "EL-007762",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Display name (optional — defaults to seller username)",
+      "fingerprint": "50f0fcac32586578c83a2de8337dc9264979915e0502b65128defee11e460b41",
+      "active": true
+    },
+    {
+      "id": "EL-007763",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|(optional — defaults to seller username)",
+      "fingerprint": "72ee2647aba85f27ea101e3e6a484ae6c84cfc2cfaad2179c0197bb4a1e9be64",
+      "active": true
+    },
+    {
+      "id": "EL-007764",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "006d8ef150c66d3dfa2c6529552551397c53854c6ed9b6b591d1f2716f809072",
+      "active": true
+    },
+    {
+      "id": "EL-007765",
+      "identity": "pages/Shops.jsx|ShopFormModal|div|Shop icon Or use a custom emoji",
+      "fingerprint": "7b99531d2214d7fed0e6558019e65119c383e7c9dffaaf700336e39f30feafec",
+      "active": true
+    },
+    {
+      "id": "EL-007766",
+      "identity": "pages/Shops.jsx|ShopFormModal|p|Shop icon",
+      "fingerprint": "86844f2aa5b5544337a8c919517de187c127b3c936fceb9fea0e4574bbd59cc5",
+      "active": true
+    },
+    {
+      "id": "EL-007767",
+      "identity": "pages/Shops.jsx|ShopFormModal|div|div",
+      "fingerprint": "e244ecf4a1902a05b70f3ef1f1e188a97e544c629e0a682d0ffb49b000bb4e31",
+      "active": true
+    },
+    {
+      "id": "EL-007768",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "3c82f0bf300c08423cf27227332b54b10479d335c75ed40ffb2d570627b2a99f",
+      "active": true
+    },
+    {
+      "id": "EL-007769",
+      "identity": "pages/Shops.jsx|module|Icon|Icon",
+      "fingerprint": "c108920f85101ae0cde1f10aa135be7d4b492de0bb6ef1e852a5d39148aa28b8",
+      "active": true
+    },
+    {
+      "id": "EL-007770",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Or use a custom emoji",
+      "fingerprint": "39aa3cc4005725e40646bf12d928359b77d93cdb597f6be498cb20be73beab14",
+      "active": true
+    },
+    {
+      "id": "EL-007771",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "5aac83ac1297f39a4eb406d3e32cb9c52172975f99444f7e9154537e161f764f",
+      "active": true
+    },
+    {
+      "id": "EL-007772",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Description (optional)",
+      "fingerprint": "8cd0fa65c6de42143c1147129178586f0f49e61b7038241d8e296cb13a756273",
+      "active": true
+    },
+    {
+      "id": "EL-007773",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|(optional)",
+      "fingerprint": "e729b001f955572f8b605ba5eac7321c3c46f873c91ffaefa7874e0e985d6df6",
+      "active": true
+    },
+    {
+      "id": "EL-007774",
+      "identity": "pages/Shops.jsx|ShopFormModal|textarea|textarea",
+      "fingerprint": "0eec74a5227eb8c96435aed8a7d3dd7c4db8f3fad4ae1d9f429af7636cc4d8f5",
+      "active": true
+    },
+    {
+      "id": "EL-007775",
+      "identity": "pages/Shops.jsx|ShopFormModal|div|Hide from card availability &amp; auto-refresh Excludes this shop from availability hints,",
+      "fingerprint": "a3d1ed58aa3aa7eabd63d15f93e5bdfe10712406dc54d47e9535280af37defb0",
+      "active": false
+    },
+    {
+      "id": "EL-007776",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Hide from card availability &amp; auto-refresh Excludes this shop from availability hints,",
+      "fingerprint": "f62a2c66ba2623ac400d87c38169818e0358cbfe61a8b65fc034557dab226a67",
+      "active": true
+    },
+    {
+      "id": "EL-007777",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "07da984b35a16c8c4f09df1f27dcf6139b4d7c5752335709eb7c1de6e90dbc65",
+      "active": true
+    },
+    {
+      "id": "EL-007778",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Hide from card availability &amp; auto-refresh Excludes this shop from availability hints,",
+      "fingerprint": "65e7aabf44a0f62dd0e564cb67b857361a084472b96ced68b7dc4c00e222ed87",
+      "active": true
+    },
+    {
+      "id": "EL-007779",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Hide from card availability &amp; auto-refresh",
+      "fingerprint": "94418906306fa0a45844ccc24cbc297eccd1ff7fa9da7ecc04fdf39e0ef8e2f0",
+      "active": true
+    },
+    {
+      "id": "EL-007780",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Excludes this shop from availability hints, Saved Views, and scheduled refreshes while kee",
+      "fingerprint": "167284a4ca9adc8f61fd69f4fa72d61d8378f88ff7dc21d725c320853bb751f2",
+      "active": true
+    },
+    {
+      "id": "EL-007781",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Visible to public guests Allow visitors to browse this shop and see its stock indicators o",
+      "fingerprint": "47fcbc32c46c061c91951f3b2cdee9ce1fb1bd46ff9d4ff73775ac3a42eaf9d3",
+      "active": true
+    },
+    {
+      "id": "EL-007782",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "9ccf34ac5e190c785159ceb247a6911695e0f3fe48a05518ca8c4f105be9a3a3",
+      "active": true
+    },
+    {
+      "id": "EL-007783",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Visible to public guests Allow visitors to browse this shop and see its stock indicators o",
+      "fingerprint": "9920d67621bd1e78972517814fc7965564578eaca9a39818df0609888ce7c26b",
+      "active": true
+    },
+    {
+      "id": "EL-007784",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Visible to public guests",
+      "fingerprint": "99644297e5db9e79e635521f0c9bdfab4e22b814228e0de67ce794a1e92e36b5",
+      "active": true
+    },
+    {
+      "id": "EL-007785",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Allow visitors to browse this shop and see its stock indicators on public pages.",
+      "fingerprint": "ceed4920e0a35dfd13de57923aa8ee34fef546d1fd72587b199e1413ba64e7cd",
+      "active": true
+    },
+    {
+      "id": "EL-007786",
+      "identity": "pages/Shops.jsx|ShopFormModal|div|Cancel",
+      "fingerprint": "af1ff69035c35dc115b6866ecaa4b03e4b936d91d16669c98391b9ee9d09bc0f",
+      "active": true
+    },
+    {
+      "id": "EL-007787",
+      "identity": "pages/Shops.jsx|ShopFormModal|button|Cancel",
+      "fingerprint": "5d51280a9b9611b5864ad0bfab9cb0121685da53c36f9452ab78d6b47090efbe",
+      "active": true
+    },
+    {
+      "id": "EL-007788",
+      "identity": "pages/Shops.jsx|ShopFormModal|button|button",
+      "fingerprint": "c9e5bedf7704989b4be5387a231654f821563f9d791445088ec4d9240fa606d2",
+      "active": true
+    },
+    {
+      "id": "EL-007789",
+      "identity": "pages/Shops.jsx|ShopFormModal|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "c13bdb2464e5bfa95837c986c49e582912e8e06ddba40011eed04efed4a59556",
+      "active": true
+    },
+    {
+      "id": "EL-007790",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|div",
+      "fingerprint": "957510ba32e215def92091eb140d23b1e9161f8585f9230f3f61bb847b11fe8b",
+      "active": true
+    },
+    {
+      "id": "EL-007791",
+      "identity": "pages/Shops.jsx|ShopDetailView|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "6897f177495f69c5ed973f22f6861578e3c779dc6ef9d534774f318a11d4fb61",
+      "active": true
+    },
+    {
+      "id": "EL-007792",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Back to Shops Try again",
+      "fingerprint": "d096ee755c00c9eee3da6e633e8ea24c5caeee3848d49fb469be000e07093047",
+      "active": true
+    },
+    {
+      "id": "EL-007793",
+      "identity": "pages/Shops.jsx|ShopDetailView|Link|Back to Shops",
+      "fingerprint": "697af4142e1b7ef28a21878a57be0dbec58dad1c0f6774603f73311345732151",
+      "active": true
+    },
+    {
+      "id": "EL-007794",
+      "identity": "pages/Shops.jsx|ShopDetailView|ArrowLeft|ArrowLeft",
+      "fingerprint": "7223243b7b54b2c87f3cd779d17448d9e6c082a285d9af8cbd6ea35c05410422",
+      "active": true
+    },
+    {
+      "id": "EL-007795",
+      "identity": "pages/Shops.jsx|ShopDetailView|p|p",
+      "fingerprint": "c3ed8585f1f6f12fe8bc9e46c98adc36ed5d784dd82a88a8d2e239a9055a298b",
+      "active": true
+    },
+    {
+      "id": "EL-007796",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Try again",
+      "fingerprint": "614fae0deb78a2164eb5d02193dcc57d0de6568216b6f13641c9bb2cebd3ddb8",
+      "active": true
+    },
+    {
+      "id": "EL-007797",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|All Shops Open on Cardmarket Seller: Last full sync: Total active offers Singles (prioriti",
+      "fingerprint": "91ec5056172962eb06ec98fa929e3bb8ebfc18f93356c760abb18316b898f2e6",
+      "active": true
+    },
+    {
+      "id": "EL-007798",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|All Shops Open on Cardmarket",
+      "fingerprint": "e8153b6e2984ed60284105884a11d0accf25ef8f6c37fa463bdaa874a31135b0",
+      "active": true
+    },
+    {
+      "id": "EL-007799",
+      "identity": "pages/Shops.jsx|ShopDetailView|Link|All Shops",
+      "fingerprint": "0b4590808ac09f92a4b748cfadfb5e13a36e62ed140ae8ed7c15f05c49a5b018",
+      "active": true
+    },
+    {
+      "id": "EL-007800",
+      "identity": "pages/Shops.jsx|ShopDetailView|ArrowLeft|ArrowLeft",
+      "fingerprint": "7223243b7b54b2c87f3cd779d17448d9e6c082a285d9af8cbd6ea35c05410422",
+      "active": true
+    },
+    {
+      "id": "EL-007801",
+      "identity": "pages/Shops.jsx|ShopDetailView|a|Open on Cardmarket",
+      "fingerprint": "c89909c39078bb18f667d9dae762260adb7e18fd367f9dba819ec54b5ea44e06",
+      "active": true
+    },
+    {
+      "id": "EL-007802",
+      "identity": "pages/Shops.jsx|ShopDetailView|ExternalLink|ExternalLink",
+      "fingerprint": "c7a7d1044d8b8c742678e99ee97ec5ae0c00389aefd59c0324bdc950c6b3cfac",
+      "active": true
+    },
+    {
+      "id": "EL-007803",
+      "identity": "pages/Shops.jsx|ShopDetailView|section|Seller: Last full sync: Total active offers Singles (prioritized) Other products Matched t",
+      "fingerprint": "d9b1946d6c0c494822bcdf68edb30e60ab14b66951443d69c781989c4d792fc4",
+      "active": true
+    },
+    {
+      "id": "EL-007804",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Seller: Last full sync:",
+      "fingerprint": "36522c7bcee6b19dd6659f148c1769e520fdd6f41edabee72019168b68905400",
+      "active": true
+    },
+    {
+      "id": "EL-007805",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Seller: Last full sync:",
+      "fingerprint": "72ccbe1eec894b4d1cd50d98434693a93ac74ea593bddf6c8e0b0272329ef2a8",
+      "active": true
+    },
+    {
+      "id": "EL-007806",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|span",
+      "fingerprint": "b4b17245a64c33cf4d2f98e1866c8826ae48f5a1403b270bbf6e2374f8ccb607",
+      "active": true
+    },
+    {
+      "id": "EL-007807",
+      "identity": "pages/Shops.jsx|ShopDetailView|ShopIcon|ShopIcon",
+      "fingerprint": "93cc982ddaa4e443a5ecf26b22f69975a455e1b9359f310467daaf6892444337",
+      "active": true
+    },
+    {
+      "id": "EL-007808",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Seller: Last full sync:",
+      "fingerprint": "b3b9f219ea833120630c46d6a47a108ef209968d7167e95de15c5ea5d79bc449",
+      "active": true
+    },
+    {
+      "id": "EL-007809",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|div",
+      "fingerprint": "35213755579063d84f36356bd847629a439aefe3794dc2cb45b2259d2dc1baf2",
+      "active": true
+    },
+    {
+      "id": "EL-007810",
+      "identity": "pages/Shops.jsx|ShopDetailView|h1|h1",
+      "fingerprint": "c22e0df734b63bf08d0b627008f5868d8788be658dceca14106295398ffa3614",
+      "active": true
+    },
+    {
+      "id": "EL-007811",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Hidden from availability",
+      "fingerprint": "3c7fa965743870f12b091200e1a637a858f2587c506bedaa0147845a565c0848",
+      "active": true
+    },
+    {
+      "id": "EL-007812",
+      "identity": "pages/Shops.jsx|ShopDetailView|EyeOff|EyeOff",
+      "fingerprint": "c81621bd15f83e410c1eba59ed463246ba0bd69b353a9c826c89ecbf9d2b06c2",
+      "active": true
+    },
+    {
+      "id": "EL-007813",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Public",
+      "fingerprint": "e70c40ecd48d43fc0f1e7617f5324c9d4f84b21b50063551b0a745478c6c4d9a",
+      "active": true
+    },
+    {
+      "id": "EL-007814",
+      "identity": "pages/Shops.jsx|ShopDetailView|Eye|Eye",
+      "fingerprint": "168849f9d121b41cee4aac1905518cce38065317a7cc789d7b995fe79a663714",
+      "active": true
+    },
+    {
+      "id": "EL-007815",
+      "identity": "pages/Shops.jsx|ShopDetailView|p|p",
+      "fingerprint": "d24bb73acffd6f987a8b7b9c48f636e7eb86f9e9bfad8b67472130b920589473",
+      "active": true
+    },
+    {
+      "id": "EL-007816",
+      "identity": "pages/Shops.jsx|ShopDetailView|p|Seller: Last full sync:",
+      "fingerprint": "79aeeb1ea1f3126bca264b03b6f67da3ba772a2f948820da96d6f42c2e6d9ed8",
+      "active": true
+    },
+    {
+      "id": "EL-007817",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Seller:",
+      "fingerprint": "ae34672ae67922a1ea0c58833a29d4560fde696c3df90ceef45e6fd92bc4928e",
+      "active": true
+    },
+    {
+      "id": "EL-007818",
+      "identity": "pages/Shops.jsx|ShopDetailView|strong|strong",
+      "fingerprint": "c0857c2b74b28bdffa74268c10bb992dd45e0580a254b395db7b8d0d43458dd4",
+      "active": true
+    },
+    {
+      "id": "EL-007819",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Last full sync:",
+      "fingerprint": "646af0687c04ed4f7cf9e8b501122cb16d30215ff4e6f9282bef12c041f9dff7",
+      "active": true
+    },
+    {
+      "id": "EL-007820",
+      "identity": "pages/Shops.jsx|ShopDetailView|Clock|Clock",
+      "fingerprint": "a3c061001dc006775600b3297b928341080d1b347aca6d91aebab9c9e56438a1",
+      "active": true
+    },
+    {
+      "id": "EL-007821",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Checked:",
+      "fingerprint": "4020bf46dd212ab816daea561c13a7201e3332a7d18badbd2fdcb9fc1d7c3605",
+      "active": true
+    },
+    {
+      "id": "EL-007822",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Refresh all Check new Re-match cards Manage Delete",
+      "fingerprint": "446fb98e70a953488babf9a78bfa8fc9824935f34b233f2e50b1570a2f4edcab",
+      "active": true
+    },
+    {
+      "id": "EL-007823",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Refresh all",
+      "fingerprint": "e22b19812914d6417059f4a1f0f754bc8f8cd7135fd09725ddd9ddfbe781745f",
+      "active": true
+    },
+    {
+      "id": "EL-007824",
+      "identity": "pages/Shops.jsx|ShopDetailView|RefreshCw|RefreshCw",
+      "fingerprint": "2ec8f420da3e66ef81940c8748b9c7233146924e00879d08b61dcec408030231",
+      "active": true
+    },
+    {
+      "id": "EL-007825",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Check new",
+      "fingerprint": "3b56a6053cb129976e60c90570a765a8b36a677b9de877f6655013aa53b25e94",
+      "active": true
+    },
+    {
+      "id": "EL-007826",
+      "identity": "pages/Shops.jsx|ShopDetailView|Sparkles|Sparkles",
+      "fingerprint": "9c0210fccb4e39029ed61b4ab09fa3e7d4a99643ce4bd112e1fa8f399e977d7c",
+      "active": true
+    },
+    {
+      "id": "EL-007827",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Re-match cards",
+      "fingerprint": "fde8ad9c1c3bf4c74bb54a46a752bc59c40c45ba030fb9b5b002140fec21c296",
+      "active": true
+    },
+    {
+      "id": "EL-007828",
+      "identity": "pages/Shops.jsx|ShopDetailView|CheckCircle2|CheckCircle2",
+      "fingerprint": "c523843c47c463d56f81a736d54ad72233762bca65c7e0d4ac98f6b4ffe95fdd",
+      "active": true
+    },
+    {
+      "id": "EL-007829",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|button",
+      "fingerprint": "3afd1ca422e30698f1cdb33303c225e1c964ffc41ff965b37040c5f29162e1cf",
+      "active": true
+    },
+    {
+      "id": "EL-007830",
+      "identity": "pages/Shops.jsx|ShopDetailView|Eye|Eye",
+      "fingerprint": "2377f251343d16d805af4733da00f4a6a35cb0fa5624d71765397d7df6ec981e",
+      "active": true
+    },
+    {
+      "id": "EL-007831",
+      "identity": "pages/Shops.jsx|ShopDetailView|EyeOff|EyeOff",
+      "fingerprint": "d2600503530ff9ea35606611462267e815afbfd616df03d9b112eeca04cecf1a",
+      "active": true
+    },
+    {
+      "id": "EL-007832",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Manage",
+      "fingerprint": "09c670e47a0da8b9c2e906e95434629df15d2c4ab92cfc8003216846b032fc2b",
+      "active": true
+    },
+    {
+      "id": "EL-007833",
+      "identity": "pages/Shops.jsx|ShopDetailView|Settings2|Settings2",
+      "fingerprint": "09cef98afd809c4c8fc3b01b0a49fdc7c46de5c2cc403ac5a65947052aaf57f3",
+      "active": true
+    },
+    {
+      "id": "EL-007834",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Delete",
+      "fingerprint": "2e59c9e197db1988f8eafb4ddb4e58748cd2ef8343b59cf266245905ff711cf4",
+      "active": true
+    },
+    {
+      "id": "EL-007835",
+      "identity": "pages/Shops.jsx|ShopDetailView|Trash2|Trash2",
+      "fingerprint": "f9a90ec45a8dc6b416c3aa91ac7bee66b38eae91e494db9aaa10dcecccffadda",
+      "active": true
+    },
+    {
+      "id": "EL-007836",
+      "identity": "pages/Shops.jsx|ShopDetailView|p|Last refresh failed:",
+      "fingerprint": "08e0649ec0cfcb17d8899a21ed3695866a9f9a72037729932363d5195b90559c",
+      "active": true
+    },
+    {
+      "id": "EL-007837",
+      "identity": "pages/Shops.jsx|ShopDetailView|dl|Total active offers Singles (prioritized) Other products Matched to catalogue",
+      "fingerprint": "16454be9b1869ef3a99bdd9a8c930268aa369efc5e616e78d049d9724c847f2a",
+      "active": true
+    },
+    {
+      "id": "EL-007838",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Total active offers",
+      "fingerprint": "7bc7fd515ebeed354166119e5cb511523398d892dc115d346dc52945c3ba067e",
+      "active": true
+    },
+    {
+      "id": "EL-007839",
+      "identity": "pages/Shops.jsx|ShopDetailView|dt|Total active offers",
+      "fingerprint": "4e0454d317516a0e03069bd7e301787026813a0b6e0c8bba0b945d91da1a22a5",
+      "active": true
+    },
+    {
+      "id": "EL-007840",
+      "identity": "pages/Shops.jsx|ShopDetailView|dd|dd",
+      "fingerprint": "4aa43f46eb38654791ba104154794b014fb00e0dc645e6819a8b141b8c828b45",
+      "active": true
+    },
+    {
+      "id": "EL-007841",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Singles (prioritized)",
+      "fingerprint": "de7b1d5e8ba9d350e9eb5022eadd0afe7a177a42f62f572c838313c7447008c7",
+      "active": true
+    },
+    {
+      "id": "EL-007842",
+      "identity": "pages/Shops.jsx|ShopDetailView|dt|Singles (prioritized)",
+      "fingerprint": "0eacd377f368139cb1f67623d4d6308a7d1d7a52d7f804b667fbf53f35229bea",
+      "active": true
+    },
+    {
+      "id": "EL-007843",
+      "identity": "pages/Shops.jsx|ShopDetailView|dd|dd",
+      "fingerprint": "6de4490bfed25ff88e71606f94fd6f354d0bfc1502b9cde317fd7af542c1867c",
+      "active": true
+    },
+    {
+      "id": "EL-007844",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Other products",
+      "fingerprint": "6bff256ad0d0229751437fa31dc2f93e478c4ae1c491ada4bfc01728f0ed761a",
+      "active": true
+    },
+    {
+      "id": "EL-007845",
+      "identity": "pages/Shops.jsx|ShopDetailView|dt|Other products",
+      "fingerprint": "857830d679f662c799f1cf1f864cba1ef82a370ca234d9bd1dc91cbc7c4c93b4",
+      "active": true
+    },
+    {
+      "id": "EL-007846",
+      "identity": "pages/Shops.jsx|ShopDetailView|dd|dd",
+      "fingerprint": "7cfa8c49b17cd12c28034953c682d6eee341f7891ee7f04ee067363bf00a24d2",
+      "active": true
+    },
+    {
+      "id": "EL-007847",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Matched to catalogue",
+      "fingerprint": "3198d2980fcf412b57e8d4c32c49e8f6763c24f76046f3b189acf7c749e1bc5f",
+      "active": true
+    },
+    {
+      "id": "EL-007848",
+      "identity": "pages/Shops.jsx|ShopDetailView|dt|Matched to catalogue",
+      "fingerprint": "3f1a63d6925943bb2cf687b8245216d6d46a31485a1a9c2506f13cd34ec80d47",
+      "active": true
+    },
+    {
+      "id": "EL-007849",
+      "identity": "pages/Shops.jsx|ShopDetailView|dd|dd",
+      "fingerprint": "990359377496032be8c8d88b87335e316eb9a0a1248d28249394c294b62b34ff",
+      "active": true
+    },
+    {
+      "id": "EL-007850",
+      "identity": "pages/Shops.jsx|ShopDetailView|section|Matched cards only",
+      "fingerprint": "927536726c18617cf454d472f920ceb0bcb3249cd2e5d4bfd646efe9b1b67a40",
+      "active": false
+    },
+    {
+      "id": "EL-007851",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Matched cards only",
+      "fingerprint": "bbd50a5b17996e9d990a02d264028dcbb8a2c7c2d90daa3d48e738a7dacf863b",
+      "active": false
+    },
+    {
+      "id": "EL-007852",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Offer category",
+      "fingerprint": "9b1fd9f88fde9d8ee2690048263990bc38e6a8c2b8e88eed10e1f895429b4a57",
+      "active": true
+    },
+    {
+      "id": "EL-007853",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "26ee84f2578b3ebd8d5f2c37317ab3d4d7b6d6bce08df773f1821aa0f6d6604f",
+      "active": true
+    },
+    {
+      "id": "EL-007854",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|div",
+      "fingerprint": "75d8937db848a16926700b47443f0b6c9d049e836c50ebbe1a06c7ef343933ed",
+      "active": true
+    },
+    {
+      "id": "EL-007855",
+      "identity": "pages/Shops.jsx|ShopDetailView|Search|Search",
+      "fingerprint": "7170f54ac0bab1b6339e6c30a67c783d548de0314bfbd97abea8cb71bf8c986c",
+      "active": true
+    },
+    {
+      "id": "EL-007856",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|aria-label:Search shop offers",
+      "fingerprint": "ab8f6df3c2cecb715dbff4aa96b5f374ef9d331896acf35e6061d8c6c1ce6494",
+      "active": false
+    },
+    {
+      "id": "EL-007857",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|Matched cards only",
+      "fingerprint": "f702026990f120a79c0416ae5cb1bb968f2d3b6828120dc360e859d00f1bfa79",
+      "active": true
+    },
+    {
+      "id": "EL-007858",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|input",
+      "fingerprint": "c770fe8af617730f84874efa144fc5791963470f394b026f288aaa43ce900b88",
+      "active": true
+    },
+    {
+      "id": "EL-007859",
+      "identity": "pages/Shops.jsx|ShopDetailView|select|aria-label:Sort offers",
+      "fingerprint": "33ef11efe48af31c90d0715bf7a2df0ab847c721b9aa74ff9eaa96e6e31f9497",
+      "active": true
+    },
+    {
+      "id": "EL-007860",
+      "identity": "pages/Shops.jsx|module|option|option",
+      "fingerprint": "dc7b3f3fc6c7206fc2304fae4cff04a9228734f34c71eaf648bb2e372bb7307a",
+      "active": true
+    },
+    {
+      "id": "EL-007861",
+      "identity": "pages/Shops.jsx|ShopDetailView|Pagination|Pagination",
+      "fingerprint": "4d40ee44e27d1fec17bbd7cd89ed36b97ab29de4c4b0b182a31a74c5f0615fee",
+      "active": true
+    },
+    {
+      "id": "EL-007862",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|div",
+      "fingerprint": "62801e6556562fbfdbc843593516bd4bd19d67852fb86cff8456b405b724a093",
+      "active": true
+    },
+    {
+      "id": "EL-007863",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|div",
+      "fingerprint": "c650048cb33dd1756af32b5c941a89d62409195a335886d600c996aa7151f4e9",
+      "active": true
+    },
+    {
+      "id": "EL-007864",
+      "identity": "pages/Shops.jsx|module|article|Qty:",
+      "fingerprint": "cae0fa64fba40b574358ffa8e8adb26b2c9290f214f27b4ce48ffec699cc3f74",
+      "active": false
+    },
+    {
+      "id": "EL-007865",
+      "identity": "pages/Shops.jsx|module|LoadingImage|LoadingImage",
+      "fingerprint": "cdca142d05efec16571addfbd9a6c5f784d0442e8d152be133a3f070f19f80aa",
+      "active": false
+    },
+    {
+      "id": "EL-007866",
+      "identity": "pages/Shops.jsx|module|div|div",
+      "fingerprint": "fd6b3bba874874735f312658260d3ae9a6cad2afecc9f9905029601bb4d2f1cf",
+      "active": true
+    },
+    {
+      "id": "EL-007867",
+      "identity": "pages/Shops.jsx|module|Store|Store",
+      "fingerprint": "66f21a877cb714faa36ae8b407e3b9c236bd49664dcdc5e64650471a41d244e7",
+      "active": false
+    },
+    {
+      "id": "EL-007868",
+      "identity": "pages/Shops.jsx|module|div|Qty:",
+      "fingerprint": "5d4d729f8c3e4d1004fcfa3573c6d07fbe8e5b53ce296bb1ca850f6827a8a2fe",
+      "active": false
+    },
+    {
+      "id": "EL-007869",
+      "identity": "pages/Shops.jsx|module|div|Qty:",
+      "fingerprint": "e207876e8afd9262e4b9e68c6f5e09d0425f119b97299e8707620de7af2dd5ce",
+      "active": false
+    },
+    {
+      "id": "EL-007870",
+      "identity": "pages/Shops.jsx|module|div|div",
+      "fingerprint": "aba6c3d5cae52c2a93fbb086f000d3adc40a361b20aab53bb70d28a56cd5a082",
+      "active": true
+    },
+    {
+      "id": "EL-007871",
+      "identity": "pages/Shops.jsx|module|h2|h2",
+      "fingerprint": "5f29f9f15bb6d2e2039b5986d2a64740bf8cb1c5dfca3fd42ccc8c690710652a",
+      "active": false
+    },
+    {
+      "id": "EL-007872",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "b264fb415a9d6f9ad5cf5dc27d9ba219210c6def425c137687455925d24df7e9",
+      "active": true
+    },
+    {
+      "id": "EL-007873",
+      "identity": "pages/Shops.jsx|module|p|p",
+      "fingerprint": "bdf9f7acd44f96e1c63bb23e6c5cb4000f475bb1bbb406e4c379f06b954eaa58",
+      "active": false
+    },
+    {
+      "id": "EL-007874",
+      "identity": "pages/Shops.jsx|module|div|Qty:",
+      "fingerprint": "fdde800f14fb451e07245eeef0373893241b1d36ef095b4f778c32b7ab9d7685",
+      "active": false
+    },
+    {
+      "id": "EL-007875",
+      "identity": "pages/Shops.jsx|module|span|Qty:",
+      "fingerprint": "6e84b0cfcd0a6c731dbe0acaf880c863b5f79983148b198384729c00cf8b6878",
+      "active": false
+    },
+    {
+      "id": "EL-007876",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "f2d1b1b61792381637742017d6210cb993efd283af6d07633977e492ff4b36a5",
+      "active": true
+    },
+    {
+      "id": "EL-007877",
+      "identity": "pages/Shops.jsx|module|span|Matched",
+      "fingerprint": "dfeccda8134ae1111e2170bee954ec73b211ec4084df8391b6f22cbf47f62316",
+      "active": false
+    },
+    {
+      "id": "EL-007878",
+      "identity": "pages/Shops.jsx|module|div|div",
+      "fingerprint": "8a213c706f1b60b27001bd2c729028faf96d8dca14f208105bc7d3eed072143b",
+      "active": false
+    },
+    {
+      "id": "EL-007879",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "dcb2dc026be18e45d3711faa6f87004e9c79d870079d9acf8caf24caf8c09f2e",
+      "active": true
+    },
+    {
+      "id": "EL-007880",
+      "identity": "pages/Shops.jsx|module|a|Cardmarket",
+      "fingerprint": "71edc8c632615c32d3f0195072b3a889a95cefb01e0587d9b0c852b25e0a4881",
+      "active": false
+    },
+    {
+      "id": "EL-007881",
+      "identity": "pages/Shops.jsx|module|ExternalLink|ExternalLink",
+      "fingerprint": "01bb8d02a2755f42f6c8a18b754368fa9cc7d854ccf3dab4ea37f0d327942dbf",
+      "active": false
+    },
+    {
+      "id": "EL-007882",
+      "identity": "pages/Shops.jsx|ShopDetailView|Pagination|Pagination",
+      "fingerprint": "76ea86000564daea396164f46df606eafe6ae4d4982b158d771261ecc434051a",
+      "active": true
+    },
+    {
+      "id": "EL-007883",
+      "identity": "pages/Shops.jsx|ShopDetailView|ShopFormModal|ShopFormModal",
+      "fingerprint": "173cc91b5970dc24482efbd0c01112e6fb12256f873bcafa63f71ceacb785cce",
+      "active": true
+    },
+    {
+      "id": "EL-007884",
+      "identity": "pages/Shops.jsx|Shops|ShopDetailView|ShopDetailView",
+      "fingerprint": "13fe146d73b8108f011f7591787af600eda45b9354a9298daebfa87d69109fc5",
+      "active": true
+    },
+    {
+      "id": "EL-007885",
+      "identity": "pages/Shops.jsx|Shops|div|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
+      "fingerprint": "210b63b46e094b75f14705a164fb7615e29eca71fb7ffaf77fa5c17afebc28bb",
+      "active": true
+    },
+    {
+      "id": "EL-007886",
+      "identity": "pages/Shops.jsx|Shops|header|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
+      "fingerprint": "273301af8eaa68d92e69c91d85f40009029f3a90750741e40007e7ea707ffc62",
+      "active": true
+    },
+    {
+      "id": "EL-007887",
+      "identity": "pages/Shops.jsx|Shops|div|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
+      "fingerprint": "ccff39b1fff3ee3e2f03fdafc2597e34b5e964645d8cd563c2e5600b738107e3",
+      "active": true
+    },
+    {
+      "id": "EL-007888",
+      "identity": "pages/Shops.jsx|Shops|h1|Shops",
+      "fingerprint": "e97760327265283c549659f10cafcdb0ae8d9a57544d805d9ebd2de904b4a437",
+      "active": true
+    },
+    {
+      "id": "EL-007889",
+      "identity": "pages/Shops.jsx|Shops|p|Track Cardmarket seller offers, browse all listed items, and highlight available singles a",
+      "fingerprint": "07640dbee092e6cd18f2f0e0d03f9f9053ed86d0ee1015b5c6b655dbe2014fbe",
+      "active": true
+    },
+    {
+      "id": "EL-007890",
+      "identity": "pages/Shops.jsx|Shops|div|Refresh active shops Add shop",
+      "fingerprint": "788ec9754a1d7e6d2f91a70865d0331a451ccecd68c1c02ca37603f0dd719f89",
+      "active": true
+    },
+    {
+      "id": "EL-007891",
+      "identity": "pages/Shops.jsx|Shops|button|Refresh active shops",
+      "fingerprint": "a944e146a777ec28836e01e25699968ce489f95630c9d604196bf18defac6b44",
+      "active": true
+    },
+    {
+      "id": "EL-007892",
+      "identity": "pages/Shops.jsx|Shops|RefreshCw|RefreshCw",
+      "fingerprint": "132cbcbee933836f2a00ef3be451296dea9f4c9e56a95d05fb6129b76a3652f6",
+      "active": true
+    },
+    {
+      "id": "EL-007893",
+      "identity": "pages/Shops.jsx|Shops|button|Add shop",
+      "fingerprint": "5db8adc83b09df7554d5a9bd2bfa6922a5efdb10bfa1401a5cbe9f2c92a5e5ad",
+      "active": true
+    },
+    {
+      "id": "EL-007894",
+      "identity": "pages/Shops.jsx|Shops|Plus|Plus",
+      "fingerprint": "000177991722e30e15678e0e4e601d59e34b3473c935c2fa5b176d9ab3f11b35",
+      "active": true
+    },
+    {
+      "id": "EL-007895",
+      "identity": "pages/Shops.jsx|Shops|div|Scheduled refresh: (hidden shops are skipped automatically) Configure schedule",
+      "fingerprint": "092cbe32f845f5e11435347d23f3e350c0bfe3c93e76a5031d7e62bc31f3390d",
+      "active": true
+    },
+    {
+      "id": "EL-007896",
+      "identity": "pages/Shops.jsx|Shops|span|Scheduled refresh: (hidden shops are skipped automatically)",
+      "fingerprint": "da9c57e101d4864f2eb1ff2c54acf4a3253b45219538e8b69d30617e30b3a89d",
+      "active": true
+    },
+    {
+      "id": "EL-007897",
+      "identity": "pages/Shops.jsx|Shops|Clock|Clock",
+      "fingerprint": "5431e0091d4147e7d001a3083f76eb1021567dae258320fe823bcd05127427d2",
+      "active": true
+    },
+    {
+      "id": "EL-007898",
+      "identity": "pages/Shops.jsx|Shops|strong|strong",
+      "fingerprint": "cc49223d743212f39a3802ae3fc9c92058769278e1e42dacb5c7a34802dc0eeb",
+      "active": true
+    },
+    {
+      "id": "EL-007899",
+      "identity": "pages/Shops.jsx|Shops|span|(hidden shops are skipped automatically)",
+      "fingerprint": "ca15e40cc4e0c1fabc12d5e3d248adf4af993673ad3dc22dbd17880e4023b3a1",
+      "active": true
+    },
+    {
+      "id": "EL-007900",
+      "identity": "pages/Shops.jsx|Shops|Link|Configure schedule",
+      "fingerprint": "97ccea1ac4932eec65ca56781c73a61cf2b2dae9ab42e1af5fb88043ad010675",
+      "active": true
+    },
+    {
+      "id": "EL-007901",
+      "identity": "pages/Shops.jsx|Shops|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "f4243c3c8281836f2a4c2e18b75240a1894b9edd0738fc2e68cf4e33233dad36",
+      "active": true
+    },
+    {
+      "id": "EL-007902",
+      "identity": "pages/Shops.jsx|Shops|div|Try again",
+      "fingerprint": "70281bec9e370c44a00a1d48521526044e334b523b74593e113ed9ad07a217e6",
+      "active": true
+    },
+    {
+      "id": "EL-007903",
+      "identity": "pages/Shops.jsx|Shops|p|p",
+      "fingerprint": "239faf61c57d85889202f03a42647c3d5b5b7181cc65f72fe354c4ecac0923a5",
+      "active": true
+    },
+    {
+      "id": "EL-007904",
+      "identity": "pages/Shops.jsx|Shops|button|Try again",
+      "fingerprint": "614fae0deb78a2164eb5d02193dcc57d0de6568216b6f13641c9bb2cebd3ddb8",
+      "active": true
+    },
+    {
+      "id": "EL-007905",
+      "identity": "pages/Shops.jsx|Shops|div|No shops available yet.",
+      "fingerprint": "cbee6883e5aa8c3a3ca01deb05dd58eac2730c3508fb38b1290e984b952ed1cf",
+      "active": true
+    },
+    {
+      "id": "EL-007906",
+      "identity": "pages/Shops.jsx|Shops|p|No shops available yet.",
+      "fingerprint": "524bb9a47e76378a1cadd29ce39221de4b3ca5116d63fbda653e076a76d1386f",
+      "active": true
+    },
+    {
+      "id": "EL-007907",
+      "identity": "pages/Shops.jsx|Shops|button|Add your first shop",
+      "fingerprint": "e02bdfbeca7831a8ef33e55856d51072e4fb98083918ab8d85ec248ac8f1cbeb",
+      "active": true
+    },
+    {
+      "id": "EL-007908",
+      "identity": "pages/Shops.jsx|Shops|Plus|Plus",
+      "fingerprint": "000177991722e30e15678e0e4e601d59e34b3473c935c2fa5b176d9ab3f11b35",
+      "active": true
+    },
+    {
+      "id": "EL-007909",
+      "identity": "pages/Shops.jsx|Shops|div|div",
+      "fingerprint": "03606e8cee3f7e21e85b30b11a93bbbc036240766b621c32b661540cfa85ba60",
+      "active": true
+    },
+    {
+      "id": "EL-007910",
+      "identity": "pages/Shops.jsx|module|article|singles total matched Open",
+      "fingerprint": "40f59a1b42e570beea97f9f2c986f55d0aff5ff57b1763045c0d15c1ed77fab2",
+      "active": true
+    },
+    {
+      "id": "EL-007911",
+      "identity": "pages/Shops.jsx|module|div|singles total matched",
+      "fingerprint": "b78a9137e33b9e2743ce403df98526e3276d03396084f215be3f03503f745497",
+      "active": true
+    },
+    {
+      "id": "EL-007912",
+      "identity": "pages/Shops.jsx|module|div|div",
+      "fingerprint": "c763db8dcfee6ab7561f038ede092dabfc0564ec1e75a3b94d9995ca23e5bfa0",
+      "active": false
+    },
+    {
+      "id": "EL-007913",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "b399cba46c336ab75a9a3efb832028478d0ef5f5b6b9e6fcded4e5a161950a44",
+      "active": true
+    },
+    {
+      "id": "EL-007914",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "c881fa6133d7e082fef67738201d2b96b2a0a6b0aa1518607a4719b426c3784d",
+      "active": true
+    },
+    {
+      "id": "EL-007915",
+      "identity": "pages/Shops.jsx|module|ShopIcon|ShopIcon",
+      "fingerprint": "72b3ca676582471f382aa6470c60e28ed30104906efb28d552560d2d0a521d22",
+      "active": true
+    },
+    {
+      "id": "EL-007916",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "0a44bdbfe1cf9a41f7fc6a8e3275d93140447b9234756ca428406b8e8962285c",
+      "active": true
+    },
+    {
+      "id": "EL-007917",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "456ad3cff2f9b8f0fa93dcb3b36f06001f20688ab548008da0c9c9618d1f5a70",
+      "active": false
+    },
+    {
+      "id": "EL-007918",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "d2118104e2c48aaefe9987a3f230caf32207c225ed38c66ef48fdbc134c34bdd",
+      "active": true
+    },
+    {
+      "id": "EL-007919",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "18a175584285bd3d10c9ca48a9613388a34ae051ab789c8b7dd5bd765c1e222b",
+      "active": true
+    },
+    {
+      "id": "EL-007920",
+      "identity": "pages/Shops.jsx|module|Settings2|Settings2",
+      "fingerprint": "9bd6000b1a6272d372b6a2d96b91f86ad0837a045a7fe4fb83cdb25157a71049",
+      "active": true
+    },
+    {
+      "id": "EL-007921",
+      "identity": "pages/Shops.jsx|module|p|p",
+      "fingerprint": "43ec0d500eb01385580c182b44dc361d9cedb98edbafef90071ec963e40eaa00",
+      "active": true
+    },
+    {
+      "id": "EL-007922",
+      "identity": "pages/Shops.jsx|module|div|singles total matched",
+      "fingerprint": "5924ae30561e34cbaebfaa303234d9091f9740766a9613b2d9b6bc7d0b4c8296",
+      "active": true
+    },
+    {
+      "id": "EL-007923",
+      "identity": "pages/Shops.jsx|module|span|Hidden",
+      "fingerprint": "89b0a6a76d0772b2d7f058ede95b86a1db664543b09a812a48f6603f2827b810",
+      "active": true
+    },
+    {
+      "id": "EL-007924",
+      "identity": "pages/Shops.jsx|module|EyeOff|EyeOff",
+      "fingerprint": "67daaf0aac097c50f60aae4839733d888b5ae3f35adbd6e272a8581344e251bb",
+      "active": true
+    },
+    {
+      "id": "EL-007925",
+      "identity": "pages/Shops.jsx|module|span|Public",
+      "fingerprint": "4fc794dd079c7a4bdb0b90bc142a46a8159067aa8cc27beef949840c24d0382d",
+      "active": true
+    },
+    {
+      "id": "EL-007926",
+      "identity": "pages/Shops.jsx|module|Eye|Eye",
+      "fingerprint": "d797dce60a14cf086fb9313fc3709d6b269ad10496e51c518fbc4ebbe01fb777",
+      "active": true
+    },
+    {
+      "id": "EL-007927",
+      "identity": "pages/Shops.jsx|module|span|singles",
+      "fingerprint": "8720b1fdb4cef057c930fc3b59a43644d03086c1edb0f2ea97ef1ca4ebfdaf1f",
+      "active": true
+    },
+    {
+      "id": "EL-007928",
+      "identity": "pages/Shops.jsx|module|span|total",
+      "fingerprint": "3f6c70657b81e593fdf3bc09e2b6bdc01b64738ae521b50b17b66101edb9e0f4",
+      "active": true
+    },
+    {
+      "id": "EL-007929",
+      "identity": "pages/Shops.jsx|module|span|matched",
+      "fingerprint": "5ae9ed651cba62c4b5db2bddaabd4f66d250cab93e4141651766c3290233e853",
+      "active": true
+    },
+    {
+      "id": "EL-007930",
+      "identity": "pages/Shops.jsx|module|div|Open",
+      "fingerprint": "796e3259cf0309e1139d00764248c7850452d0b5febf8ffa06f382228cc04433",
+      "active": true
+    },
+    {
+      "id": "EL-007931",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "bb9a7aad1a4b97dffa1df9f3f5a4d12890e68b6e6705392851e19077b7f4cc1f",
+      "active": true
+    },
+    {
+      "id": "EL-007932",
+      "identity": "pages/Shops.jsx|module|div|Open",
+      "fingerprint": "6f9d867164e0a6698786b3964716ff0808e6fc3d53712b0f0e2ec259c4c94cf3",
+      "active": true
+    },
+    {
+      "id": "EL-007933",
+      "identity": "pages/Shops.jsx|module|a|a",
+      "fingerprint": "bc6241a7d236cba42439d5e4f1167184c5a9106fcbd4f99fca52a0e1953dde6b",
+      "active": true
+    },
+    {
+      "id": "EL-007934",
+      "identity": "pages/Shops.jsx|module|ExternalLink|ExternalLink",
+      "fingerprint": "939321b1b76a2110a0339566aefa652669439e6f9aadd301f20c4dd6a0735974",
+      "active": true
+    },
+    {
+      "id": "EL-007935",
+      "identity": "pages/Shops.jsx|module|button|Open",
+      "fingerprint": "9e7d89834bc288dcbe0ff7d8217c4ae7b40219c6e396c1ef807a3d64b42de17d",
+      "active": true
+    },
+    {
+      "id": "EL-007936",
+      "identity": "pages/Shops.jsx|Shops|ShopFormModal|ShopFormModal",
+      "fingerprint": "6eae5b303765faf3cd44bc4b457a73ed424ae64e6baf343e01a2bf45ec1a52ef",
+      "active": true
+    },
+    {
+      "id": "EL-007937",
+      "identity": "pages/Shops.jsx|ShopSyncProgress|section|aria-label:Shop sync progress",
+      "fingerprint": "0191781c76ed66bc0aca8a816ed33cecd4746c0029516c0411bd174fe40d3df8",
+      "active": true
+    },
+    {
+      "id": "EL-007938",
+      "identity": "pages/Shops.jsx|ShopSyncProgress|p|Shop sync activity",
+      "fingerprint": "3f76b1f6d66fcae1980f9542825316950e41a943047c6424f2fcbfab8a5464ec",
+      "active": true
+    },
+    {
+      "id": "EL-007939",
+      "identity": "pages/Shops.jsx|ShopSyncProgress|ul|ul",
+      "fingerprint": "3839ed3878e03315f349012616e03049fbfce549d9cf9f588084b8035f956ee9",
+      "active": true
+    },
+    {
+      "id": "EL-007940",
+      "identity": "pages/Shops.jsx|module|ScheduleJob|ScheduleJob",
+      "fingerprint": "04f7f388f60b5e00dee06657e9c006f807f296385588dadc7b5af51bb751d905",
+      "active": true
+    },
+    {
+      "id": "EL-007941",
+      "identity": "pages/Shops.jsx|ShopDetailView|ShopSyncProgress|ShopSyncProgress",
+      "fingerprint": "c7fec1b1534b28a3bbdea06bfba76a418d7bf18a9e232496e801dd15a0440b9a",
+      "active": true
+    },
+    {
+      "id": "EL-007942",
+      "identity": "pages/Shops.jsx|Shops|ShopSyncProgress|ShopSyncProgress",
+      "fingerprint": "34cf674c21e5aaa9317eb85054aa44e727d2f82aeb3dd08a9401fe6d00f08cd4",
+      "active": true
+    },
+    {
+      "id": "EL-007943",
+      "identity": "pages/Shops.jsx|module|p|Last refresh failed:",
+      "fingerprint": "5bed3e68bc0b2118a52af07ac5b5d1211cda1e3b40de27145a50aa9281d79082",
+      "active": true
+    },
+    {
+      "id": "EL-007944",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Last change:",
+      "fingerprint": "0a5a8a908f6b8bcc75c683ebb1d3c3afe4f1dccffb04c0457aa5bc9d83ffb7d9",
+      "active": true
+    },
+    {
+      "id": "EL-007945",
+      "identity": "pages/Shops.jsx|ShopDetailView|strong|+ added",
+      "fingerprint": "5397046a712f9928acbcd7521cf05fb68cb0a6a7570755744dd976710d606b1d",
+      "active": true
+    },
+    {
+      "id": "EL-007946",
+      "identity": "pages/Shops.jsx|ShopDetailView|strong|- removed",
+      "fingerprint": "eaadc60ad2dd8a12846fd34d092cdf3a939c5d61969cb81dda9fbdb02344de63",
+      "active": true
+    },
+    {
+      "id": "EL-007947",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|div|div",
+      "fingerprint": "e479ad28478c0e0aa4fc6a346f0881febcc2c4a32b0aba00ca333941e706dd35",
+      "active": true
+    },
+    {
+      "id": "EL-007948",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|span|span",
+      "fingerprint": "155c954ab4a4c2c99dfa095e551473807a7eeb7343033f63a057fdeca993780b",
+      "active": true
+    },
+    {
+      "id": "EL-007949",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|span|span",
+      "fingerprint": "8c661cae94fe154fa23489d58466916fc17005fa033f71bd05ab114d685fcf66",
+      "active": true
+    },
+    {
+      "id": "EL-007950",
+      "identity": "components/shops/ConditionBadge.jsx|ConditionBadge|button|button",
+      "fingerprint": "0b01fa859d871df4ab8f220eeb26622ce4e2bdbc80e59ec29cd16f5ceb8b4a5d",
+      "active": true
+    },
+    {
+      "id": "EL-007951",
+      "identity": "components/shops/ConditionBadge.jsx|ConditionBadge|span|span",
+      "fingerprint": "699a98e883c1755508ce2e2edcdf6c869e9722611cab8043bd14a0d9efdf9ccb",
+      "active": true
+    },
+    {
+      "id": "EL-007952",
+      "identity": "components/shops/ConditionBadge.jsx|ConditionBadge|div|Condition scale (best → worst)",
+      "fingerprint": "bdda81cab59962330b00f9cd2be1e13fc317f8457da77d58c62c32fac1ad0542",
+      "active": true
+    },
+    {
+      "id": "EL-007953",
+      "identity": "components/shops/ConditionBadge.jsx|ConditionBadge|p|Condition scale (best → worst)",
+      "fingerprint": "15dadb9f9ecf56ad328a39d8e64c15ff84327f72e0a941ec1fb33e8d581f872b",
+      "active": true
+    },
+    {
+      "id": "EL-007954",
+      "identity": "components/shops/ConditionBadge.jsx|ConditionBadge|ol|ol",
+      "fingerprint": "68d402c43010eecff88e8cf6d8ba0f376ccea8f442a88150e9388a2cfb90d93d",
+      "active": true
+    },
+    {
+      "id": "EL-007955",
+      "identity": "components/shops/ConditionBadge.jsx|module|li|li",
+      "fingerprint": "420a96956bb6a3a4773238994e528d1b563c48ad9ed74af7eebefa774ae3ddd8",
+      "active": true
+    },
+    {
+      "id": "EL-007956",
+      "identity": "components/shops/ConditionBadge.jsx|module|span|span",
+      "fingerprint": "e282b1c99a3c2c4afc774542fe207c52f403b229c60712e9a389cce751da557d",
+      "active": true
+    },
+    {
+      "id": "EL-007957",
+      "identity": "components/shops/ConditionBadge.jsx|module|span|span",
+      "fingerprint": "3d264f814a6554f04bad227d61803029fe89ceca44e8f60f4522840a655116ae",
+      "active": true
+    },
+    {
+      "id": "EL-007958",
+      "identity": "components/shops/ConditionBadge.jsx|module|span|span",
+      "fingerprint": "6d2903226594957a1db07dd84cb6a94cbd7158829f331310e47831b7c004bce3",
+      "active": true
+    },
+    {
+      "id": "EL-007959",
+      "identity": "components/shops/ConditionBadge.jsx|module|span|span",
+      "fingerprint": "136f67a3376fd50ac1aaec27c82cdd16aaa5a8d3a37a7fb497983d25d0249df3",
+      "active": true
+    },
+    {
+      "id": "EL-007960",
+      "identity": "pages/Shops.jsx|ShopDetailView|section|Sort by Min price (€) Max price (€) Condition: Matched cards only",
+      "fingerprint": "d81fa2a5bad559127b10cbe2fbdc127d6b763d19244a2b392348015d20c459cf",
+      "active": false
+    },
+    {
+      "id": "EL-007961",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Filter and sort shop offers",
+      "fingerprint": "bb29dfc71bbb6cf522bff394b35d52ce3e0d2e431ea3fd9a0957b52c89b2264d",
+      "active": true
+    },
+    {
+      "id": "EL-007962",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Sort by",
+      "fingerprint": "97c088cd884852fa6aa41b3111678d45084ec603405797724a72a87586480c4b",
+      "active": true
+    },
+    {
+      "id": "EL-007963",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|aria-label:Filter by name",
+      "fingerprint": "1234867a72a4374d71e84aa70265410590a4c59486dbd850e4ca5f8f622dfe28",
+      "active": true
+    },
+    {
+      "id": "EL-007964",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|Sort by",
+      "fingerprint": "6b3c1900e20dfffcc4ed0c355c3dbff166fe00d19bbfba7ca1a8fa4bbe9cf180",
+      "active": true
+    },
+    {
+      "id": "EL-007965",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Sort by",
+      "fingerprint": "63b1650188ef070903a1628bbb907fdf3ef82362c344d1691179a35c2b6433ae",
+      "active": true
+    },
+    {
+      "id": "EL-007966",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Min price (€) Max price (€)",
+      "fingerprint": "ae684ccd08aa061433dc570e7facda817ec34d730aba91f8ec0889a55cdd44be",
+      "active": true
+    },
+    {
+      "id": "EL-007967",
+      "identity": "pages/Shops.jsx|ShopDetailView|SearchableSelect|SearchableSelect",
+      "fingerprint": "ca666beea2ed7e58ae0f9212f0eaafb876ed1ecc347619ba83e3ce2c34560a9e",
+      "active": true
+    },
+    {
+      "id": "EL-007968",
+      "identity": "pages/Shops.jsx|ShopDetailView|SearchableSelect|SearchableSelect",
+      "fingerprint": "05a12a7aa7f0412be69af21488ba5c3c8741bc5d3931d6db26863fa60fc475e2",
+      "active": true
+    },
+    {
+      "id": "EL-007969",
+      "identity": "pages/Shops.jsx|ShopDetailView|SearchableSelect|SearchableSelect",
+      "fingerprint": "97456985a33c20c956e1c2f34210d5de710eb19821395dcdec8cbf02d957dcd7",
+      "active": true
+    },
+    {
+      "id": "EL-007970",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|Min price (€)",
+      "fingerprint": "9ed8c4c3beebf6c3b397af937a2cd47dd5abd3c634da03e3bd4b779466b3817a",
+      "active": true
+    },
+    {
+      "id": "EL-007971",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|aria-label:Minimum price",
+      "fingerprint": "72d46186bf771328aae57d904636e0072bb62dc0d7c2312f8609dd361c11266d",
+      "active": true
+    },
+    {
+      "id": "EL-007972",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|Max price (€)",
+      "fingerprint": "0e6714217ce807c89a485bed885ffe2b4a5419b453e5c707f6f8acba4bce13da",
+      "active": true
+    },
+    {
+      "id": "EL-007973",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|aria-label:Maximum price",
+      "fingerprint": "8a13c80c857bf662ce8d9035079c7177b07e9801104ae29420586a59d88cd741",
+      "active": true
+    },
+    {
+      "id": "EL-007974",
+      "identity": "pages/Shops.jsx|ShopDetailView|p|Enter valid non-negative prices with minimum no greater than maximum.",
+      "fingerprint": "ed591e6f267fdeeea8131c1d2cf8ee94337ce74175d7b1289c475a14c83583f7",
+      "active": true
+    },
+    {
+      "id": "EL-007975",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Condition: Matched cards only",
+      "fingerprint": "311b9189be13490c8a1a5c1adfa82eb1fd3d9cfd54254e8dbf77e690f296106d",
+      "active": false
+    },
+    {
+      "id": "EL-007976",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Filter by condition",
+      "fingerprint": "ec6abba5d97a44f2e3a22864e5af4c6b4b4588ffffa8968eaf65208c1e6805c4",
+      "active": true
+    },
+    {
+      "id": "EL-007977",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Condition:",
+      "fingerprint": "6018fd3604b36f73db56f81587911615a3823af14e90abe69bc849c177af468a",
+      "active": true
+    },
+    {
+      "id": "EL-007978",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "36e328d9f9f473a839915484e9007e1ff9e12c3f71d07236f616f817160c8f5a",
+      "active": true
+    },
+    {
+      "id": "EL-007979",
+      "identity": "pages/Shops.jsx|module|span|span",
+      "fingerprint": "bc179c6ea779e13b0ce757f102c1f98d4e11c2eaed74b74ad10502d3a6e5fac2",
+      "active": true
+    },
+    {
+      "id": "EL-007980",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|Clear filters",
+      "fingerprint": "6e536f8eaa25852f9d84049f0201c097677f9ca6017d367fc073cec6a39b9447",
+      "active": true
+    },
+    {
+      "id": "EL-007981",
+      "identity": "pages/Shops.jsx|ShopDetailView|RotateCcw|RotateCcw",
+      "fingerprint": "69a2e9cc4aaffc2e984fd38da95655bb3d73926454ba72b6f70e67c46e24b39a",
+      "active": true
+    },
+    {
+      "id": "EL-007982",
+      "identity": "pages/Shops.jsx|module|ConditionBadge|ConditionBadge",
+      "fingerprint": "7ff6ae5addd8f26a064127cd5aa4f4cbb470768fe4821ef15ac9c251d2c64c43",
+      "active": false
+    },
+    {
+      "id": "EL-007983",
+      "identity": "pages/Shops.jsx|ShopDetailView|section|Sort by Min price (€) Max price (€) Condition: New only Matched cards only",
+      "fingerprint": "89c4daab16dd191b8858dddd5da5a6c9de562b742834c2087b9a6cff7c101462",
+      "active": true
+    },
+    {
+      "id": "EL-007984",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Condition: New only Matched cards only",
+      "fingerprint": "342b126a98011747c0d43f0c32181abf79cf1513b745c292306f522ba5a609d0",
+      "active": true
+    },
+    {
+      "id": "EL-007985",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|New only Matched cards only",
+      "fingerprint": "ff93da1494515ec81e00e87d71b45e8a57e1cce0d453c3727ed0da05e5813935",
+      "active": true
+    },
+    {
+      "id": "EL-007986",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|New only",
+      "fingerprint": "fb43ceff8aef0d5d89aca15bea12beaac8998fe9cb7302b74313c20f7a6dcd52",
+      "active": true
+    },
+    {
+      "id": "EL-007987",
+      "identity": "pages/Shops.jsx|ShopDetailView|input|input",
+      "fingerprint": "5d5b7f7e550bdf0b46bd6199feedb111be9ba950257aec55554a88bd52982f3c",
+      "active": true
+    },
+    {
+      "id": "EL-007988",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|New only",
+      "fingerprint": "ff68c391e433722f962635d953bc29d44fd9d0b87181d92a972f490b3290f676",
+      "active": true
+    },
+    {
+      "id": "EL-007989",
+      "identity": "pages/Shops.jsx|module|div|div",
+      "fingerprint": "eb247b8261598260fb620eee804334a4923993a7b4ce1f66bfdca1b29a64e41a",
+      "active": false
+    },
+    {
+      "id": "EL-007990",
+      "identity": "pages/Shops.jsx|module|span|New",
+      "fingerprint": "3fb7369fdfd7c8a9f46c7e56ca7b2e2b06aa7e6c6a4d802116aa2d85cc244d9f",
+      "active": false
+    },
+    {
+      "id": "EL-007991",
+      "identity": "pages/Shops.jsx|module|Sparkles|Sparkles",
+      "fingerprint": "ccdd1116474ed05d8e7f03bab8a5f496775d9f8ff3ee28d906aed865abbaacc9",
+      "active": true
+    },
+    {
+      "id": "EL-007992",
+      "identity": "pages/Shops.jsx|module|span|new",
+      "fingerprint": "2615bbd3dbb98b347fc23b816091f88823366af17f25d9fd5a0df946bff6074c",
+      "active": false
+    },
+    {
+      "id": "EL-007993",
+      "identity": "pages/Shops.jsx|module|Sparkles|Sparkles",
+      "fingerprint": "ccdd1116474ed05d8e7f03bab8a5f496775d9f8ff3ee28d906aed865abbaacc9",
+      "active": false
+    },
+    {
+      "id": "EL-007994",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|ConditionBadge|ConditionBadge",
+      "fingerprint": "7ff6ae5addd8f26a064127cd5aa4f4cbb470768fe4821ef15ac9c251d2c64c43",
+      "active": true
+    },
+    {
+      "id": "EL-007995",
+      "identity": "pages/Shops.jsx|OwnershipPill|span|Matched",
+      "fingerprint": "dfeccda8134ae1111e2170bee954ec73b211ec4084df8391b6f22cbf47f62316",
+      "active": true
+    },
+    {
+      "id": "EL-007996",
+      "identity": "pages/Shops.jsx|OwnershipPill|span|span",
+      "fingerprint": "b4cf0b31fe60a903773541b84054acad54e67e2e16474622551a5b77c7f7ed7c",
+      "active": true
+    },
+    {
+      "id": "EL-007997",
+      "identity": "pages/Shops.jsx|OwnershipPill|span|Owned ×",
+      "fingerprint": "05385925e893592db8ae1aa88b670ac4c4759480852e1225bd7e7ed793841ea1",
+      "active": true
+    },
+    {
+      "id": "EL-007998",
+      "identity": "pages/Shops.jsx|OwnershipPill|span|Not owned",
+      "fingerprint": "bd5d74432e8db1fc62abb5eb6ed6c57617af8403ef372fb49f3bafdbe6deb445",
+      "active": true
+    },
+    {
+      "id": "EL-007999",
+      "identity": "pages/Shops.jsx|ShopOfferCard|article|Qty:",
+      "fingerprint": "27a5fd6b3b075af4a2f81e9f2e8317cf26e6069b55f8689857a80d55f88d0f48",
+      "active": true
+    },
+    {
+      "id": "EL-008000",
+      "identity": "pages/Shops.jsx|ShopOfferCard|button|button",
+      "fingerprint": "890398ea9a3821c7f9119d6827fba93b093ee3ab9653a0246903820c877f5bdb",
+      "active": true
+    },
+    {
+      "id": "EL-008001",
+      "identity": "pages/Shops.jsx|ShopOfferCard|LoadingImage|LoadingImage",
+      "fingerprint": "db66023a128516dbf7a93e7320710c70328677e79e3acf09fabf057ba731dd01",
+      "active": true
+    },
+    {
+      "id": "EL-008002",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "d3ac90b5e3babcf29f7f41ffa292fe1e1854fa596aaeae0600e0a787b439320c",
+      "active": true
+    },
+    {
+      "id": "EL-008003",
+      "identity": "pages/Shops.jsx|ShopOfferCard|Store|Store",
+      "fingerprint": "66f21a877cb714faa36ae8b407e3b9c236bd49664dcdc5e64650471a41d244e7",
+      "active": true
+    },
+    {
+      "id": "EL-008004",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|Qty:",
+      "fingerprint": "993a3a819a400fc23912847d3cc4482055cdbd5c8601cf9e1e8c7559f55c28af",
+      "active": true
+    },
+    {
+      "id": "EL-008005",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|Qty:",
+      "fingerprint": "3ea033c788a613db23115cdee58554106ca73a49cb0cb2991ebb6a67b8a38749",
+      "active": true
+    },
+    {
+      "id": "EL-008006",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "48bfa24c1588f156c77d4c28d5426f4a5cdce5273972f7164d164c10d9fcbf03",
+      "active": true
+    },
+    {
+      "id": "EL-008007",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "ffea81a42c910a9e7a527c8d872488047dbd55d8c6089225f5595259e2be0558",
+      "active": true
+    },
+    {
+      "id": "EL-008008",
+      "identity": "pages/Shops.jsx|ShopOfferCard|button|button",
+      "fingerprint": "174e233d31ec9c61efda23710f94b590703daa2250becdc391aba12b0392d1d2",
+      "active": true
+    },
+    {
+      "id": "EL-008009",
+      "identity": "pages/Shops.jsx|ShopOfferCard|h2|h2",
+      "fingerprint": "5f29f9f15bb6d2e2039b5986d2a64740bf8cb1c5dfca3fd42ccc8c690710652a",
+      "active": true
+    },
+    {
+      "id": "EL-008010",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|New",
+      "fingerprint": "3fb7369fdfd7c8a9f46c7e56ca7b2e2b06aa7e6c6a4d802116aa2d85cc244d9f",
+      "active": true
+    },
+    {
+      "id": "EL-008011",
+      "identity": "pages/Shops.jsx|ShopOfferCard|Sparkles|Sparkles",
+      "fingerprint": "ccdd1116474ed05d8e7f03bab8a5f496775d9f8ff3ee28d906aed865abbaacc9",
+      "active": true
+    },
+    {
+      "id": "EL-008012",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|span",
+      "fingerprint": "0225cdcbd5ccb5ecf815f48f79d5fea32ee22ecb4c70d4a06fd69ba825ced872",
+      "active": true
+    },
+    {
+      "id": "EL-008013",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "591cd159f4c1641c51212dc1503af952f81dba3107b0f3d67b171bb7c9ca0563",
+      "active": true
+    },
+    {
+      "id": "EL-008014",
+      "identity": "pages/Shops.jsx|ShopOfferCard|Link|Link",
+      "fingerprint": "25a4fbc6a20cb897fa4d5a7d253ccf30c07ddba4e210acd32d603ac27aa6d946",
+      "active": true
+    },
+    {
+      "id": "EL-008015",
+      "identity": "pages/Shops.jsx|ShopOfferCard|ShopIcon|ShopIcon",
+      "fingerprint": "5c34e100e699968e4bbe6904b3fa5e57f5c7650a601a6ec658709a5e3a851903",
+      "active": true
+    },
+    {
+      "id": "EL-008016",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|span",
+      "fingerprint": "695f04782de4c49568ced0107994d6cdd5206254a49d285670200bdd858f77ed",
+      "active": true
+    },
+    {
+      "id": "EL-008017",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|span",
+      "fingerprint": "1b32c54ed9447d6da1dcf18b4eca2cf068ccaa57c6b9469a953d326da8cecb4b",
+      "active": true
+    },
+    {
+      "id": "EL-008018",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|Qty:",
+      "fingerprint": "a606bccc47649ec20fde6812df691649d65a8ab4232d48945b783754d36ac4a4",
+      "active": true
+    },
+    {
+      "id": "EL-008019",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|Qty:",
+      "fingerprint": "6e84b0cfcd0a6c731dbe0acaf880c863b5f79983148b198384729c00cf8b6878",
+      "active": true
+    },
+    {
+      "id": "EL-008020",
+      "identity": "pages/Shops.jsx|ShopOfferCard|ConditionBadge|ConditionBadge",
+      "fingerprint": "7ff6ae5addd8f26a064127cd5aa4f4cbb470768fe4821ef15ac9c251d2c64c43",
+      "active": true
+    },
+    {
+      "id": "EL-008021",
+      "identity": "pages/Shops.jsx|ShopOfferCard|OwnershipPill|OwnershipPill",
+      "fingerprint": "b7a50e3a4dead9da7f591528f81f042208e3041b958a5b6b9e4096cd093630e9",
+      "active": true
+    },
+    {
+      "id": "EL-008022",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "40add50dca4f769940dd90ba67e09ae0c26b5679e1155ff4f7f0e020450dc559",
+      "active": true
+    },
+    {
+      "id": "EL-008023",
+      "identity": "pages/Shops.jsx|ShopOfferCard|span|span",
+      "fingerprint": "518eefbbb1173fbe71e1e0e9bdf73bbcb08cb6fc4094024ba5cf06afc2663c90",
+      "active": true
+    },
+    {
+      "id": "EL-008024",
+      "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
+      "fingerprint": "3431766b0491d163d32f539fb4f8ce4867cc77d088b6bc8e6c2d0c2f837689e0",
+      "active": true
+    },
+    {
+      "id": "EL-008025",
+      "identity": "pages/Shops.jsx|ShopOfferCard|button|Cart",
+      "fingerprint": "982c44a893ddefd3e6b0d1683a4d3fb6c4f4690a2c99147e2da36ca83bb2dff4",
+      "active": true
+    },
+    {
+      "id": "EL-008026",
+      "identity": "pages/Shops.jsx|ShopOfferCard|ShoppingCart|ShoppingCart",
+      "fingerprint": "f91f009ec48442789bdb21959f88f2174ad7b1b5da81ce9806788ef8b0abce53",
+      "active": true
+    },
+    {
+      "id": "EL-008027",
+      "identity": "pages/Shops.jsx|ShopOfferCard|a|Cardmarket",
+      "fingerprint": "899229183f39699e510d9e78f38f8ce5cea872de3f2135ed6f6312132a9bc3af",
+      "active": true
+    },
+    {
+      "id": "EL-008028",
+      "identity": "pages/Shops.jsx|ShopOfferCard|ExternalLink|ExternalLink",
+      "fingerprint": "01bb8d02a2755f42f6c8a18b754368fa9cc7d854ccf3dab4ea37f0d327942dbf",
+      "active": true
+    },
+    {
+      "id": "EL-008029",
+      "identity": "pages/Shops.jsx|ShopDetailView|label|Collection:",
+      "fingerprint": "3e960640ee1774419fa302da113b71ad7437cbc2d44e162cfe0f99a91a91fd7c",
+      "active": true
+    },
+    {
+      "id": "EL-008030",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Collection:",
+      "fingerprint": "72f1ff4c38142065ee8d16ab9b6587fd48c409140d63215364fafcc683740708",
+      "active": true
+    },
+    {
+      "id": "EL-008031",
+      "identity": "pages/Shops.jsx|ShopDetailView|select|aria-label:Filter by collection ownership",
+      "fingerprint": "efc2bad41fe2df0b01c15db6a38e4bf1729541d88459cbba5e9650de9133dffd",
+      "active": true
+    },
+    {
+      "id": "EL-008032",
+      "identity": "pages/Shops.jsx|module|option|option",
+      "fingerprint": "dc7b3f3fc6c7206fc2304fae4cff04a9228734f34c71eaf648bb2e372bb7307a",
+      "active": true
+    },
+    {
+      "id": "EL-008033",
+      "identity": "pages/Shops.jsx|module|ShopOfferCard|ShopOfferCard",
+      "fingerprint": "0a217fce1ffccbbe76f38b69e69bb80c134d37d9d6073a72b81a11cada48b742",
+      "active": true
+    },
+    {
+      "id": "EL-008034",
+      "identity": "pages/Shops.jsx|ShopDetailView|PublicCardDetails|PublicCardDetails",
+      "fingerprint": "c178cc161b0de3de33232b5fe696b789cdfdbfb30e8254eccacb3f7205572060",
+      "active": true
+    },
+    {
+      "id": "EL-008035",
+      "identity": "pages/Shops.jsx|CrossShopSearch|section|aria-label:Search across all shops",
+      "fingerprint": "ba94b85d101a212e8c1bf1556adfeeed4178196732e0e8ea199899b308484e41",
+      "active": true
+    },
+    {
+      "id": "EL-008036",
+      "identity": "pages/Shops.jsx|CrossShopSearch|div|New only",
+      "fingerprint": "135cdefa12bc61645a829888be84c8d2a306523017d60595ce43f0dc0b9e99ee",
+      "active": true
+    },
+    {
+      "id": "EL-008037",
+      "identity": "pages/Shops.jsx|CrossShopSearch|div|div",
+      "fingerprint": "c0272ce7d8819b7c3a9b64b8812ce0c52e90756699cdcdee1d47ba71c898c5ef",
+      "active": true
+    },
+    {
+      "id": "EL-008038",
+      "identity": "pages/Shops.jsx|CrossShopSearch|Search|Search",
+      "fingerprint": "7170f54ac0bab1b6339e6c30a67c783d548de0314bfbd97abea8cb71bf8c986c",
+      "active": true
+    },
+    {
+      "id": "EL-008039",
+      "identity": "pages/Shops.jsx|CrossShopSearch|input|aria-label:Search across all active shops",
+      "fingerprint": "4e3c3c87051f95b0a3673ee252b6cb1e421538800bd34e16a2c76fe64cd6cba4",
+      "active": true
+    },
+    {
+      "id": "EL-008040",
+      "identity": "pages/Shops.jsx|CrossShopSearch|button|New only",
+      "fingerprint": "77834486e4d6531468b87b28dfc0630cf3036ae6849a761cf20aad6ed8cc1243",
+      "active": true
+    },
+    {
+      "id": "EL-008041",
+      "identity": "pages/Shops.jsx|CrossShopSearch|Sparkles|Sparkles",
+      "fingerprint": "e7b688d58afc91d201156b94204206f0d2d2dad243e43173e76942f13cb9c9df",
+      "active": true
+    },
+    {
+      "id": "EL-008042",
+      "identity": "pages/Shops.jsx|CrossShopSearch|select|aria-label:Filter cross-shop results by ownership",
+      "fingerprint": "51ad40cc58d80e232590dda853dddecaebd1af6a4b1354139fbd1b53cbca12c6",
+      "active": true
+    },
+    {
+      "id": "EL-008043",
+      "identity": "pages/Shops.jsx|module|option|option",
+      "fingerprint": "dc7b3f3fc6c7206fc2304fae4cff04a9228734f34c71eaf648bb2e372bb7307a",
+      "active": true
+    },
+    {
+      "id": "EL-008044",
+      "identity": "pages/Shops.jsx|CrossShopSearch|select|aria-label:Sort cross-shop results",
+      "fingerprint": "0bf90ca73e332f2d8b197e4dc6800136adec6b6fb0e55035064564ccdc077030",
+      "active": true
+    },
+    {
+      "id": "EL-008045",
+      "identity": "pages/Shops.jsx|module|option|option",
+      "fingerprint": "dc7b3f3fc6c7206fc2304fae4cff04a9228734f34c71eaf648bb2e372bb7307a",
+      "active": true
+    },
+    {
+      "id": "EL-008046",
+      "identity": "pages/Shops.jsx|CrossShopSearch|button|Clear",
+      "fingerprint": "b234f9cee5a7c8503855680f3498e8beb6bce9e2900616d5386e4872f575dfb6",
+      "active": true
+    },
+    {
+      "id": "EL-008047",
+      "identity": "pages/Shops.jsx|CrossShopSearch|X|X",
+      "fingerprint": "227276a367db648dd0268ac7e5f067c34f2156dd1e57f64be256c17b71b8e35b",
+      "active": true
+    },
+    {
+      "id": "EL-008048",
+      "identity": "pages/Shops.jsx|CrossShopSearch|div|div",
+      "fingerprint": "56ca8ef4979068fc88d0f03fe641e7cff69c6fdb7a94f434fb675b7030393c2a",
+      "active": true
+    },
+    {
+      "id": "EL-008049",
+      "identity": "pages/Shops.jsx|CrossShopSearch|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "13134353394c8c427c1307520eb07808cca141868acdc4c6d8c8a2a12117d7fa",
+      "active": true
+    },
+    {
+      "id": "EL-008050",
+      "identity": "pages/Shops.jsx|CrossShopSearch|p|p",
+      "fingerprint": "e08623d4709699b4810b9cdf2f32c5ff917d0acf19a87f6dd72ec32990177234",
+      "active": true
+    },
+    {
+      "id": "EL-008051",
+      "identity": "pages/Shops.jsx|CrossShopSearch|p|No matching offers across active shops.",
+      "fingerprint": "84daf5e109d8140b3028b615c4d8a9b1f6d5e6e07c0c0512b71b9d572b1355af",
+      "active": true
+    },
+    {
+      "id": "EL-008052",
+      "identity": "pages/Shops.jsx|CrossShopSearch|div|matching offer across active shops",
+      "fingerprint": "73ae0168f46e667d38c391d635cbea87838e6bb86cb8ddbee3708e7cd3e066f2",
+      "active": true
+    },
+    {
+      "id": "EL-008053",
+      "identity": "pages/Shops.jsx|CrossShopSearch|span|matching offer across active shops",
+      "fingerprint": "25e68c0bf713116a264f5e4d1d6934f8fbba73007ebcc65ff30a47432b8d488e",
+      "active": true
+    },
+    {
+      "id": "EL-008054",
+      "identity": "pages/Shops.jsx|CrossShopSearch|strong|strong",
+      "fingerprint": "14e8e3cdd01b5ac529858952c6c3fce9d05bdeda27f03d0f04e8fb94bf95a24c",
+      "active": true
+    },
+    {
+      "id": "EL-008055",
+      "identity": "pages/Shops.jsx|CrossShopSearch|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "548c8d5259e68c413c5eef48cf7bdad94ff020a53ced3cfe3ed0fb252e5a527e",
+      "active": true
+    },
+    {
+      "id": "EL-008056",
+      "identity": "pages/Shops.jsx|CrossShopSearch|div|div",
+      "fingerprint": "8afbf210b4bce7c278a6aaee5bc82a4ae76c6e5b91940cb89624b6762140eda8",
+      "active": true
+    },
+    {
+      "id": "EL-008057",
+      "identity": "pages/Shops.jsx|module|ShopOfferCard|ShopOfferCard",
+      "fingerprint": "8db9cf44d93b1e0f84b8bd2b1feea6e39611887b1ba36b417a745cdc8dd95af6",
+      "active": true
+    },
+    {
+      "id": "EL-008058",
+      "identity": "pages/Shops.jsx|CrossShopSearch|Pagination|Pagination",
+      "fingerprint": "c4d7e6b8c206b6bb91d5792e08aea14ffb6aad55702ac4ca7cad52c065ceae82",
+      "active": true
+    },
+    {
+      "id": "EL-008059",
+      "identity": "pages/Shops.jsx|CrossShopSearch|PublicCardDetails|PublicCardDetails",
+      "fingerprint": "c178cc161b0de3de33232b5fe696b789cdfdbfb30e8254eccacb3f7205572060",
+      "active": true
+    },
+    {
+      "id": "EL-008060",
+      "identity": "pages/Shops.jsx|Shops|CrossShopSearch|CrossShopSearch",
+      "fingerprint": "0761a38daed703d758934a110efa178574b106131637d53700f10f4e7a9956a9",
+      "active": true
+    },
+    {
+      "id": "EL-008061",
+      "identity": "pages/Shops.jsx|module|Link|new",
+      "fingerprint": "a2e713d719b0e9eb6fb0e88b4fc7c05dda36afa9a699eecd947f194fb489f113",
+      "active": true
+    },
+    {
+      "id": "EL-008062",
+      "identity": "components/card-system/AvailabilityHint.jsx|module|Star|Star",
+      "fingerprint": "0e1ef679199becd33a9780e6f1ae5d384e48e9ebfdb2d63ab056d6352cf28f86",
+      "active": true
+    },
+    {
+      "id": "EL-008063",
+      "identity": "pages/Shops.jsx|ShopFormModal|div|Favourite shop (pin to top) Always displays this shop at the top of the Shops list and ava",
+      "fingerprint": "9ee208d049a7f41beab20eaf25fa4e2dcb97e9bc896b560fdd249e4bab1a3b70",
+      "active": true
+    },
+    {
+      "id": "EL-008064",
+      "identity": "pages/Shops.jsx|ShopFormModal|label|Favourite shop (pin to top) Always displays this shop at the top of the Shops list and ava",
+      "fingerprint": "2a2a54f26ca8654433079894d8369a5cc83020dcbf6069aac745f4995a44d7b8",
+      "active": true
+    },
+    {
+      "id": "EL-008065",
+      "identity": "pages/Shops.jsx|ShopFormModal|input|input",
+      "fingerprint": "5b0e381308fbeb20b85a0e1073bb556315f067297b80111509e5d0dc52d727a2",
+      "active": true
+    },
+    {
+      "id": "EL-008066",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Favourite shop (pin to top) Always displays this shop at the top of the Shops list and ava",
+      "fingerprint": "172a876c99904d415198bfe5e01737335b9d439c4207cb747d1765851b6864bb",
+      "active": true
+    },
+    {
+      "id": "EL-008067",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Favourite shop (pin to top)",
+      "fingerprint": "73bbd55082963661d79c107e0298931c7e988dac207362aa7e37fad6227be47a",
+      "active": true
+    },
+    {
+      "id": "EL-008068",
+      "identity": "pages/Shops.jsx|ShopFormModal|span|Always displays this shop at the top of the Shops list and availability popovers.",
+      "fingerprint": "29afbdc2b6538134c2147f1a56b4fcaa8d9ffc38f007605b8ede7ea3f8fb3ea7",
+      "active": true
+    },
+    {
+      "id": "EL-008069",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|button",
+      "fingerprint": "2be31f2a7f60596fd06b3f7d5bd9c6b5faf6080ef8523146ffa8c0dc5eac32ff",
+      "active": true
+    },
+    {
+      "id": "EL-008070",
+      "identity": "pages/Shops.jsx|ShopDetailView|Star|Star",
+      "fingerprint": "5c45c690753ce19ea80ac9fd22c8d67f374f54af3a7619af4852841f0ace77fe",
+      "active": true
+    },
+    {
+      "id": "EL-008071",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|span",
+      "fingerprint": "5ee479ba505d3cf487653d1b4d5c8d98d89d3ca28962cec6d4e204ab0b8b1f1a",
+      "active": true
+    },
+    {
+      "id": "EL-008072",
+      "identity": "pages/Shops.jsx|ShopDetailView|Star|Star",
+      "fingerprint": "7ef88e6bf109534e4591b8098515037954476657ca8f549291d796bd483a54f2",
+      "active": true
+    },
+    {
+      "id": "EL-008073",
+      "identity": "pages/Shops.jsx|module|Star|aria-label:Favourite shop",
+      "fingerprint": "359609e75156184d90af1612430fe7b2a0a46ac39fbd295d74541ba3c1db84cc",
+      "active": true
+    },
+    {
+      "id": "EL-008074",
+      "identity": "pages/Shops.jsx|module|button|button",
+      "fingerprint": "7310827e370353a4900a530b1fd829c0b0673c1e0a50554612cfe7203d7ff215",
+      "active": true
+    },
+    {
+      "id": "EL-008075",
+      "identity": "pages/Shops.jsx|module|Star|Star",
+      "fingerprint": "5c45c690753ce19ea80ac9fd22c8d67f374f54af3a7619af4852841f0ace77fe",
+      "active": true
+    },
+    {
+      "id": "EL-008076",
+      "identity": "pages/SavedViews.jsx|module|label|singles",
+      "fingerprint": "15bf75c4ed11481690dd88bc026692bdf5804c9dd421fa7dd569a9164c5dfb8b",
+      "active": true
+    },
+    {
+      "id": "EL-008077",
+      "identity": "pages/SavedViews.jsx|module|Star|Star",
+      "fingerprint": "0e1ef679199becd33a9780e6f1ae5d384e48e9ebfdb2d63ab056d6352cf28f86",
+      "active": true
+    },
+    {
+      "id": "EL-008078",
+      "identity": "pages/SavedViews.jsx|module|span|singles",
+      "fingerprint": "5ec6558dafba17c5b1a14ab02d03fb87071f20c7ed1756815b18d32f62a2b18b",
       "active": true
     }
   ]

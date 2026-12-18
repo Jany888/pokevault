@@ -138,7 +138,7 @@ def enqueue(db, kind, *, start=True, automatic=False, **options):
     if automatic:
         from services.fetch_schedules import configuration
         key = {"catalogue": "catalogue", "discovery": "discovery", "prices": "prices", "metadata": "metadata",
-               "catalogue_images": "images", "variant_artwork": "variant_images", "pricecharting_details": "graded_prices", "pricecharting_raw": "pricecharting_raw"}.get(kind)
+               "catalogue_images": "images", "variant_artwork": "variant_images", "pricecharting_details": "graded_prices", "pricecharting_raw": "pricecharting_raw", "shop_offers": "shop_offers"}.get(kind)
         if key and not configuration(db)[key]["enabled"]:
             return {"status": "disabled"}
     for key in ("groups", "card_ids"):
@@ -283,6 +283,9 @@ def drain(bind):
                     elif job["kind"] == "catalogue_images":
                         from services.catalogue_image_downloads import refresh_slice as image_slice
                         result = image_slice(db, job, progress)
+                    elif job["kind"] == "shop_offers":
+                        from services.shop_sync import refresh_slice as shop_slice
+                        result = shop_slice(db, job, progress)
                     else:
                         result = refresh_slice(db, job, progress)
                         if job["kind"] == "metadata" and not result.get("more"):
