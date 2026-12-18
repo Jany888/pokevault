@@ -27,7 +27,14 @@ def manual_variant_identity(card, name):
 
 
 def public_pricing_settings(db):
-    values = {row.key: row.value for row in db.query(Setting).filter(Setting.key.in_([DISPLAY_CURRENCY_KEY, "currency", "fx_rate_type", "cross_language_price_fallback", "preferred_price_source"])).all()}
+    tool_keys = [
+        "public_shops_enabled",
+        "public_proxies_enabled",
+        "public_scanner_enabled",
+        "public_binder_planner_enabled",
+        "public_trade_calculator_enabled",
+    ]
+    values = {row.key: row.value for row in db.query(Setting).filter(Setting.key.in_([DISPLAY_CURRENCY_KEY, "currency", "fx_rate_type", "cross_language_price_fallback", "preferred_price_source", *tool_keys])).all()}
     owner = db.query(User.id).filter(User.role == "admin", User.is_active.is_(True)).order_by(User.id).first()
     preferences = dict(db.query(UserSetting.key, UserSetting.value).filter(UserSetting.user_id == owner[0], UserSetting.key.in_(["currency", "price_primary"])).all()) if owner else {}
     try:
@@ -38,11 +45,17 @@ def public_pricing_settings(db):
     if primary not in {"trend", "market", "avg", "avg1", "avg7", "avg30", "low"}:
         primary = "trend"
     from services.scanner_availability import is_public_enabled
+    def _bool_default_true(key):
+        return "false" if str(values.get(key, "true")).strip().lower() in {"false", "0", "no", "off"} else "true"
     return {"currency": currency, "price_primary": primary,
             "preferred_price_source": values.get('preferred_price_source') if values.get('preferred_price_source') in {'pricecharting', 'tcgcollector'} else 'pricecharting',
             "fx_rate_type": values.get("fx_rate_type") if values.get("fx_rate_type") in RATE_TYPES else "exchangeRate",
             "cross_language_price_fallback": "true" if str(values.get("cross_language_price_fallback", "true")).lower() in {"true", "1", "yes", "on"} else "false",
-            "public_scanner_enabled": "true" if is_public_enabled(db) else "false"}
+            "public_shops_enabled": _bool_default_true("public_shops_enabled"),
+            "public_proxies_enabled": _bool_default_true("public_proxies_enabled"),
+            "public_scanner_enabled": "true" if is_public_enabled(db) else "false",
+            "public_binder_planner_enabled": _bool_default_true("public_binder_planner_enabled"),
+            "public_trade_calculator_enabled": _bool_default_true("public_trade_calculator_enabled")}
 
 
 def _number(value, *, zero=False):

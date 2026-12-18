@@ -20,6 +20,7 @@ backups/
 
 # AI files
 .github/PR_DESCRIPTION.md
+/build/tmp/
 
 # Reviewed, bundled source fixtures (not runtime data)
 !/build/backend/data/

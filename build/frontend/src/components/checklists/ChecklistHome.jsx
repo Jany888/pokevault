@@ -24,9 +24,11 @@ const NAVIGATION = [
 ]
 
 const TOOLS_NAVIGATION = [
-  { path: '/shops', label: 'Shops', description: 'Track Cardmarket seller offers and availability', icon: Store, tone: '#22c55e', publicOnlyIfPublishedShops: true },
-  { path: '/proxies', label: 'Proxy Generator', description: 'Build printable proxy PDFs, filter and exclude cards', icon: Printer, tone: '#38bdf8' },
-  { path: '/scanner', label: 'Card Scanner', description: 'Scan a card with camera or photo for prices, shops & proxies', icon: ScanLine, tone: '#f87171', requiresPublicScanner: true },
+  { path: '/shops', label: 'Shops', description: 'Track Cardmarket seller offers and availability', icon: Store, tone: '#22c55e', publicOnlyIfPublishedShops: true, settingKey: 'public_shops_enabled' },
+  { path: '/proxies', label: 'Proxy Generator', description: 'Build printable proxy PDFs, filter and exclude cards', icon: Printer, tone: '#38bdf8', settingKey: 'public_proxies_enabled' },
+  { path: '/scanner', label: 'Card Scanner', description: 'Scan a card with camera or photo for prices, shops & proxies', icon: ScanLine, tone: '#f87171', settingKey: 'public_scanner_enabled' },
+  { path: '/binder-planner', label: 'Binder / Page Planner', description: 'Plan 3D & 2D binder pages locally with export & import', icon: BookOpen, tone: '#a78bfa', settingKey: 'public_binder_planner_enabled' },
+  { path: '/trade-calculator', label: 'Trade Value Calculator', description: 'Compare trades, conditions, vendor % & share via QR', icon: ArrowRightLeft, tone: '#f59e0b', settingKey: 'public_trade_calculator_enabled' },
 ]
 
 export default function ChecklistHome() {
@@ -51,7 +53,7 @@ export default function ChecklistHome() {
   const hasPublishedShops = (shopsData?.shops || []).length > 0
   const toolsNavigation = user
     ? TOOLS_NAVIGATION
-    : TOOLS_NAVIGATION.filter(item => (!item.publicOnlyIfPublishedShops || hasPublishedShops) && (!item.requiresPublicScanner || settings.public_scanner_enabled !== 'false'))
+    : TOOLS_NAVIGATION.filter(item => (!item.publicOnlyIfPublishedShops || hasPublishedShops) && (!item.settingKey || settings[item.settingKey] !== 'false'))
   const breakdown = navigation.filter(item => item.value)
   const money = value => isLoading ? '…' : isError ? '—' : formatCataloguePrice(value || 0, values?.currency)
   const count = value => isLoading || isError ? '—' : Number(value || 0).toLocaleString('en')

@@ -82,6 +82,25 @@ class PublicScannerTests(unittest.TestCase):
                 require_public_enabled(db)
             self.assertEqual(ctx.exception.status_code, 403)
 
+    def test_all_public_tool_toggles_exposed_and_configurable(self):
+        from api.settings import ADMIN_ONLY_KEYS, DEFAULT_SETTINGS, PUBLIC_TOOL_SETTING_KEYS
+
+        with self.Session() as db:
+            pricing = public_pricing_settings(db)
+            for key in PUBLIC_TOOL_SETTING_KEYS:
+                self.assertIn(key, ADMIN_ONLY_KEYS)
+                self.assertEqual(DEFAULT_SETTINGS[key], 'true')
+                self.assertEqual(pricing[key], 'true')
+
+            db.add(Setting(key='public_binder_planner_enabled', value='false'))
+            db.add(Setting(key='public_trade_calculator_enabled', value='false'))
+            db.commit()
+
+            updated = public_pricing_settings(db)
+            self.assertEqual(updated['public_binder_planner_enabled'], 'false')
+            self.assertEqual(updated['public_trade_calculator_enabled'], 'false')
+            self.assertEqual(updated['public_proxies_enabled'], 'true')
+
     def test_public_scanner_mode_toggle_and_status_endpoint(self):
         from api.scanner_mode import PublicScannerToggle, get_public_scanner_status, set_public_scanner
 

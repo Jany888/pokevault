@@ -7,7 +7,11 @@ import {
   totalSpreads,
 } from '../../utils/binderPlannerGrid'
 
-function PocketPage({
+const defaultResolveArtworkUrl = id => (
+  id ? `/api/binder-planner/artworks/${encodeURIComponent(id)}/image` : null
+)
+
+export function PocketPage({
   pageNumber,
   planner,
   occupancy,
@@ -20,6 +24,7 @@ function PocketPage({
   onRemovePlacement,
   onEditArtwork,
   onDragStartPlacement,
+  resolveArtworkUrl = defaultResolveArtworkUrl,
 }) {
   const [hoverCell, setHoverCell] = useState(null)
   const [measuredArtRatios, setMeasuredArtRatios] = useState({})
@@ -160,7 +165,7 @@ function PocketPage({
                         <div style={artLayout.stageStyle}>
                           <div style={artLayout.transformStyle}>
                             <img
-                              src={`/api/binder-planner/artworks/${encodeURIComponent(placement.artwork_id)}/image`}
+                              src={resolveArtworkUrl(placement.artwork_id) || ''}
                               alt="Binder artwork"
                               loading="lazy"
                               decoding="async"
@@ -243,6 +248,7 @@ export default function BinderFlipBook({
   onRemovePlacement,
   onEditArtwork,
   onDragStartPlacement,
+  resolveArtworkUrl = defaultResolveArtworkUrl,
 }) {
   const { cols, rows, pages, outer_color: outerColor, inside_color: insideColor } = planner
   const sheetCount = Math.floor(pages / 2) + 2
@@ -383,9 +389,9 @@ export default function BinderFlipBook({
                     className="binder-cover-face relative flex h-full w-full flex-col gap-3 overflow-hidden text-white transition-opacity hover:opacity-95"
                     style={{ backgroundColor: outerColor || '#1e293b' }}
                   >
-                    {planner.cover_artwork_id && (
+                    {planner.cover_artwork_id && resolveArtworkUrl(planner.cover_artwork_id) && (
                       <img
-                        src={`/api/binder-planner/artworks/${encodeURIComponent(planner.cover_artwork_id)}/image`}
+                        src={resolveArtworkUrl(planner.cover_artwork_id)}
                         alt={`${planner.name} front cover`}
                         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                       />
@@ -433,6 +439,7 @@ export default function BinderFlipBook({
                     onRemovePlacement={onRemovePlacement}
                     onEditArtwork={onEditArtwork}
                     onDragStartPlacement={onDragStartPlacement}
+                    resolveArtworkUrl={resolveArtworkUrl}
                   />
                 )}
               </div>
@@ -480,6 +487,7 @@ export default function BinderFlipBook({
                     onRemovePlacement={onRemovePlacement}
                     onEditArtwork={onEditArtwork}
                     onDragStartPlacement={onDragStartPlacement}
+                    resolveArtworkUrl={resolveArtworkUrl}
                   />
                 )}
               </div>

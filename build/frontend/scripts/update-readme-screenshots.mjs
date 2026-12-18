@@ -96,6 +96,33 @@ const captures = [
       }, { timeout: 5000 })
     },
   },
+  {
+    file: 'public-binder-planner.png',
+    id: 'DS-VIEW-PUBLIC-BINDER-PLANNER',
+    kind: 'page',
+    role: 'guest',
+    route: '/binder-planner',
+    width: 1440,
+    height: 980,
+    fullPage: false,
+    ready: 'text=My Binder Plan',
+    afterOpen: async page => {
+      const scope = page.locator('.ref-full-page')
+      await scope.getByRole('button', { name: '2D Flat' }).click()
+      await scope.locator('[data-testid="binder-flat-spread"]').waitFor({ state: 'visible', timeout: 5000 })
+    },
+  },
+  {
+    file: 'trade-calculator.png',
+    id: 'DS-VIEW-TRADE-CALCULATOR',
+    kind: 'page',
+    role: 'guest',
+    route: '/trade-calculator',
+    width: 1440,
+    height: 980,
+    fullPage: false,
+    ready: 'text=Trade Value Calculator',
+  },
 
   // Browsing & Collection Tools (Saved Views, Cart, Card Search, Pokédex, Trades)
   { file: 'saved-views.png', id: 'DS-VIEW-SAVED-VIEWS', kind: 'page', role: 'admin', route: '/views', width: 1440, height: 900, fullPage: false, ready: 'text=Missing at SpaceCardsKE' },

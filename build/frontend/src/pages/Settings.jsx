@@ -623,6 +623,61 @@ export default function Settings() {
         <>
           <ContactSettings />
           <BinderPlannerSizesSettings />
+          {user?.role === 'admin' && (
+            <section className="space-y-1" aria-label="Public tools visibility">
+              <SectionHeader title="Public Tools (Guest Access)" />
+              <SettingsCard>
+                {[
+                  {
+                    key: 'public_shops_enabled',
+                    label: 'External Shops',
+                    description: 'Allow guests to browse published Cardmarket shops under Tools → Shops.',
+                  },
+                  {
+                    key: 'public_proxies_enabled',
+                    label: 'Proxy Generator',
+                    description: 'Allow guests to build printable proxy PDFs locally under Tools → Proxy Generator.',
+                  },
+                  {
+                    key: 'public_scanner_enabled',
+                    label: 'Card Scanner',
+                    description: 'Allow guests to scan cards using the free local Image Hash engine (/scanner & top bar icon).',
+                  },
+                  {
+                    key: 'public_binder_planner_enabled',
+                    label: 'Binder / Page Planner',
+                    description: 'Allow guests to plan binder spreads locally in their browser with zero server storage.',
+                  },
+                  {
+                    key: 'public_trade_calculator_enabled',
+                    label: 'Trade Value Calculator',
+                    description: 'Allow guests to compare trades, calculate fairness, and export/share locally in their browser.',
+                  },
+                ].map(tool => {
+                  const enabled = settings[tool.key] !== 'false'
+                  return (
+                    <SettingsRow key={tool.key} label={tool.label} description={tool.description}>
+                      <Toggle
+                        value={enabled}
+                        onChange={async next => {
+                          try {
+                            await updateSettings({ [tool.key]: next ? 'true' : 'false' })
+                            if (tool.key === 'public_scanner_enabled') {
+                              queryClient.invalidateQueries({ queryKey: ['scanner-mode'] })
+                              queryClient.invalidateQueries({ queryKey: ['public-scanner-status'] })
+                            }
+                            toast.success(`${tool.label} ${next ? 'enabled' : 'disabled'} for guests`)
+                          } catch (error) {
+                            toast.error(getApiErrorMessage(error, 'Could not update tool visibility'))
+                          }
+                        }}
+                      />
+                    </SettingsRow>
+                  )
+                })}
+              </SettingsCard>
+            </section>
+          )}
           {/* ── 2. THEME ── */}
           <section className="space-y-1">
             <SectionHeader title={t('settings.sectionTheme')} />

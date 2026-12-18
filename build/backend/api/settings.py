@@ -108,8 +108,17 @@ def _refuse_dedicated_setting(key: str) -> None:
         )
 
 
+PUBLIC_TOOL_SETTING_KEYS = (
+    "public_shops_enabled",
+    "public_proxies_enabled",
+    "public_scanner_enabled",
+    "public_binder_planner_enabled",
+    "public_trade_calculator_enabled",
+)
+
 ADMIN_ONLY_KEYS = {
     SCANNER_ENABLED_KEY,
+    *PUBLIC_TOOL_SETTING_KEYS,
     "contact_info",
     "pokedex_is_public",
     "pokedex_binder_mode",
@@ -123,7 +132,11 @@ ADMIN_ONLY_KEYS = {
 
 DEFAULT_SETTINGS = {
     SCANNER_ENABLED_KEY: "false",
+    "public_shops_enabled": "true",
+    "public_proxies_enabled": "true",
     "public_scanner_enabled": "true",
+    "public_binder_planner_enabled": "true",
+    "public_trade_calculator_enabled": "true",
     "trainer_name": "TRAINER",
     "full_sync_interval_days": "5",
     "price_sync_interval_minutes": "30",
@@ -188,7 +201,7 @@ def _coerce_setting_value(key: str, value) -> str:
             raise HTTPException(422, 'Select at least one supported display language') from error
     if key in {
         SCANNER_ENABLED_KEY,
-        "public_scanner_enabled",
+        *PUBLIC_TOOL_SETTING_KEYS,
         "debug_mode", "cross_language_price_fallback",
         "cross_language_image_fallback", DIGITAL_SETS_SETTING_KEY,
         PUBLIC_PROFILES_SETTING_KEY, SCAN_DIAGNOSTICS_SETTING_KEY,

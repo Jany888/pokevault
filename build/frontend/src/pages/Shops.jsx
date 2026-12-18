@@ -11,7 +11,9 @@ import {
   getShopOffers, getShops, getSyncStatus, refreshAllShops, refreshShop, rematchShop, searchAllShopOffers, updateShop,
 } from '../api/client'
 import { useAuth } from '../contexts/AuthContext'
+import { useSettings } from '../contexts/SettingsContext'
 import { useConfirmDialog } from '../contexts/ConfirmDialogContext'
+import PublicToolDisabledNotice from '../components/tools/PublicToolDisabledNotice'
 import { useShoppingCart } from '../contexts/ShoppingCartContext'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { resolveCardImageUrl } from '../utils/imageUrl'
@@ -1205,6 +1207,15 @@ function CrossShopSearch({ isAdmin }) {
 }
 
 export default function Shops() {
+  const { user } = useAuth()
+  const { settings } = useSettings()
+  if (!user && settings.public_shops_enabled === 'false') {
+    return <PublicToolDisabledNotice title="External Shops" />
+  }
+  return <ShopsInner />
+}
+
+function ShopsInner() {
   const { shopId } = useParams()
   const navigate = useNavigate()
   const queryClient = useQueryClient()

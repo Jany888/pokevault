@@ -34,6 +34,8 @@ const SavedViews = lazy(() => import('./pages/SavedViews'))
 const Shops = lazy(() => import('./pages/Shops'))
 const ProxyGeneratorPage = lazy(() => import('./pages/ProxyGeneratorPage'))
 const CardScannerPage = lazy(() => import('./pages/CardScannerPage'))
+const PublicBinderPlannerPage = lazy(() => import('./pages/PublicBinderPlannerPage'))
+const TradeCalculatorPage = lazy(() => import('./pages/TradeCalculatorPage'))
 
 function LegacyDeckBuildRedirect() {
   const { deckId } = useParams()
@@ -169,6 +171,8 @@ function ApplicationRoutes() {
         <Route path="shops/:shopId" element={lazyRoute(<Shops />)} />
         <Route path="proxies" element={lazyRoute(<ProxyGeneratorPage />)} />
         <Route path="scanner" element={lazyRoute(<CardScannerPage />)} />
+        <Route path="binder-planner" element={lazyRoute(<PublicBinderPlannerPage />)} />
+        <Route path="trade-calculator" element={lazyRoute(<TradeCalculatorPage />)} />
         <Route path="search" element={lazyRoute(<CardSearch embedded />)} />
         <Route element={<PokedexAccess />}>
           <Route path="pokedex" element={lazyRoute(<Pokedex />)} />

@@ -72,7 +72,7 @@ export default function AppNav() {
   const titleKey = Object.entries(PAGE_TITLE_KEYS).find(
     ([path]) => location.pathname.startsWith(path)
   )?.[1]
-  const title = location.pathname.startsWith('/cart') ? 'Shopping cart' : location.pathname.startsWith('/views') ? 'Saved views' : location.pathname.startsWith('/shops') ? 'Shops' : location.pathname.startsWith('/proxies') ? 'Proxy Generator' : location.pathname.startsWith('/scanner') ? 'Card Scanner' : titleKey ? t(titleKey) : ''
+  const title = location.pathname.startsWith('/cart') ? 'Shopping cart' : location.pathname.startsWith('/views') ? 'Saved views' : location.pathname.startsWith('/shops') ? 'Shops' : location.pathname.startsWith('/proxies') ? 'Proxy Generator' : location.pathname.startsWith('/scanner') ? 'Card Scanner' : location.pathname.startsWith('/binder-planner') ? 'Binder / Page Planner' : location.pathname.startsWith('/trade-calculator') ? 'Trade Value Calculator' : titleKey ? t(titleKey) : ''
 
   return (
     <>

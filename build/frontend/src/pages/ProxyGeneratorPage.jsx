@@ -16,7 +16,10 @@ import {
   resolveSavedView,
   searchProxyCards,
 } from '../api/client'
+import { useAuth } from '../contexts/AuthContext'
+import { useSettings } from '../contexts/SettingsContext'
 import { useConfirmDialog } from '../contexts/ConfirmDialogContext'
+import PublicToolDisabledNotice from '../components/tools/PublicToolDisabledNotice'
 import { useShoppingCart } from '../contexts/ShoppingCartContext'
 import { useSavedViews } from '../hooks/useSavedViews'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
@@ -147,6 +150,15 @@ function ProxyCardThumb({ card, imageUrl, subtitle, onZoom }) {
 }
 
 export default function ProxyGeneratorPage() {
+  const { user } = useAuth()
+  const { settings } = useSettings()
+  if (!user && settings.public_proxies_enabled === 'false') {
+    return <PublicToolDisabledNotice title="Proxy Generator" />
+  }
+  return <ProxyGeneratorPageInner />
+}
+
+function ProxyGeneratorPageInner() {
   const confirm = useConfirmDialog()
   const cart = useShoppingCart()
   const savedViews = useSavedViews()

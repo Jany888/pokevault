@@ -27,9 +27,11 @@ PokeVault is designed to be safe when exposed publicly so friends, trading partn
 | **Decks, Trades, Wishlist, Settings, Admin AI Scanner, Fetch Logs** | **Admin-only** (never visible or writable by guests) |
 | **Saved Views** | Only views you explicitly publish or share via link/QR |
 | **Shopping Cart** | Device-local guest cart + shared cart snapshots/editable links |
-| **Tools → Shops** | Visible only for shops you mark as **Public** (hidden/private shops stay invisible) |
-| **Tools → Proxy Generator (`/proxies`)** | Always available to guests (strictly read-only public catalogue; drafts stay in the guest's own browser `localStorage`) |
-| **Tools → Card Scanner (`/scanner` & top bar icon)** | Available to guests when enabled in **Settings → Scanner** (uses strictly the free local Image Hash engine — never paid AI keys — rate-limited at 20 scans/min) |
+| **Tools → Shops** | Visible when enabled in **Settings → General → Public Tools** and only for shops marked **Public** (hidden/private shops stay invisible) |
+| **Tools → Proxy Generator (`/proxies`)** | Available to guests when enabled in **Settings → General → Public Tools** (strictly read-only public catalogue; drafts stay in browser `localStorage`) |
+| **Tools → Card Scanner (`/scanner` & top bar icon)** | Available to guests when enabled in **Settings → General → Public Tools** or **Settings → Scanner** (uses strictly the free local Image Hash engine — never paid AI keys — rate-limited at 20 scans/min) |
+| **Tools → Binder / Page Planner (`/binder-planner`)** | Available to guests when enabled in **Settings → General → Public Tools** (100% browser-local `IndexedDB` + temporary local artwork + `.pokevault-binder.json` export/import; zero server writes or uploads) |
+| **Tools → Trade Value Calculator (`/trade-calculator`)** | Available to guests when enabled in **Settings → General → Public Tools** (100% browser-local `localStorage` + `.pokevault-trade.json` & stateless URL/QR sharing; zero server writes) |
 | **Pokédex** | Controlled by your Pokédex visibility toggle (`Public` / `Private`) |
 
 ---

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceHash": "a47359c9656204caafb459f765b57808f79e0631e75d7e63c7e4eb8dd34556ba",
-  "specHash": "c4609d0a9390b82d284bd99af9fa3ffc1350e6c92929e18c536b72b3674af100",
+  "sourceHash": "6ce0cf748ed1bfb380992c04a1d5992afd6bfe6889e782d513b19bd8af085d59",
+  "specHash": "e6f7d2fa631c7c1744e7c866ea72070c55217b1cb19e1be985dea179640af850",
   "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
@@ -13,9 +13,9 @@
       "route": "/",
       "role": "admin",
       "width": 1440,
-      "height": 1480,
+      "height": 1604,
       "fullPage": true,
-      "sha256": "253a0fb517e2dba1665ee835373aaa464c860b89f1662bc59964475aa2af45b3"
+      "sha256": "85d662d29c3cc5dd0f86637059ac5246b236dbe343c3f4e5dd24f854222a1bd0"
     },
     {
       "file": "homepage-guest.png",
@@ -23,9 +23,9 @@
       "route": "/",
       "role": "guest",
       "width": 1440,
-      "height": 1512,
+      "height": 1636,
       "fullPage": true,
-      "sha256": "17ee63dde6b7233aa1f9708b888719842909e689ebf92ee21c3b68dfa365b39c"
+      "sha256": "e6b361e921f911dbdcb9ed31e06725293ce5af86ac0fbf1aa8d8984391397e79"
     },
     {
       "file": "binders.png",
@@ -136,6 +136,26 @@
       "height": 980,
       "fullPage": false,
       "sha256": "946228fd6c2ec05d2efc8b8ba032fead8e7801a7552f6be19d02e92475f26707"
+    },
+    {
+      "file": "public-binder-planner.png",
+      "designId": "DS-VIEW-PUBLIC-BINDER-PLANNER",
+      "route": "/binder-planner",
+      "role": "guest",
+      "width": 1440,
+      "height": 980,
+      "fullPage": false,
+      "sha256": "ccd286a88e7bfee91a6d3161c468754a5765f053899c3aa54199eda94695bf76"
+    },
+    {
+      "file": "trade-calculator.png",
+      "designId": "DS-VIEW-TRADE-CALCULATOR",
+      "route": "/trade-calculator",
+      "role": "guest",
+      "width": 1440,
+      "height": 980,
+      "fullPage": false,
+      "sha256": "90fb36ef5cdf0e435771fe6d3ce396642f463b0ce80b034d959de2a0a9c34c1b"
     },
     {
       "file": "saved-views.png",

@@ -51,8 +51,15 @@ import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
 import SearchableCheckboxList from '../ui/SearchableCheckboxList'
 import BinderFlipBook from './BinderFlipBook'
+import BinderFlatSpread from './BinderFlatSpread'
 import ArtworkToolModal from './ArtworkToolModal'
 import ArtworkManagerModal from './ArtworkManagerModal'
+import {
+  downloadBinderSpreadPng,
+  parseBinderPlanFile,
+  serializeBinderPlanFile,
+  triggerFileDownload,
+} from '../../utils/binderLocalStore'
 
 const COLOR_SWATCHES = ['#1e293b', '#0f172a', '#7f1d1d', '#14532d', '#1e3a8a', '#4c1d95', '#78350f', '#18181b', '#f8fafc']
 
@@ -90,6 +97,19 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const autoOpenHandledRef = useRef(null)
   const autoOpenTimerRef = useRef(null)
   const [fullscreen, setFullscreen] = useState(false)
+  const [viewMode, setViewMode] = useState(() => {
+    try {
+      return localStorage.getItem('pokevault-binder-view-mode') === '2d' ? '2d' : '3d'
+    } catch {
+      return '3d'
+    }
+  })
+  const [jsonBusy, setJsonBusy] = useState(false)
+  const importPlanInputRef = useRef(null)
+  const handleChangeViewMode = nextMode => {
+    setViewMode(nextMode)
+    try { localStorage.setItem('pokevault-binder-view-mode', nextMode) } catch { /* ignore */ }
+  }
   const [showOwnership, setShowOwnership] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [cardSearch, setCardSearch] = useState('')
@@ -786,6 +806,26 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-lg border border-border bg-bg-elevated p-0.5" role="group" aria-label="Binder view mode">
+            {[
+              ['3d', '3D Book'],
+              ['2d', '2D Flat'],
+            ].map(([modeKey, label]) => (
+              <button
+                key={modeKey}
+                type="button"
+                aria-pressed={viewMode === modeKey}
+                onClick={() => handleChangeViewMode(modeKey)}
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  viewMode === modeKey
+                    ? 'bg-brand-red text-white'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-2.5 py-1.5 text-xs font-medium text-text-secondary">
             <Checkbox
               checked={showOwnership}
@@ -943,20 +983,37 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       {/* Main stage: Flipbook + optional collapsible Card Tray */}
       <div className={`relative flex min-h-0 flex-col gap-3 lg:flex-row ${fullscreen ? 'flex-1 overflow-hidden' : 'flex-none lg:h-[min(78vh,780px)] lg:max-h-[min(78vh,780px)] lg:overflow-hidden'}`}>
         <div className={`relative min-w-0 overflow-hidden rounded-xl border border-border/60 bg-black/25 ${fullscreen ? 'min-h-[320px] flex-1' : 'h-[380px] w-full flex-none sm:h-[480px] lg:h-full lg:w-auto lg:flex-1'}`}>
-          <BinderFlipBook
-            planner={planner}
-            spreadIndex={spreadIndex}
-            onChangeSpread={setSpreadManually}
-            ownershipByKey={ownershipByKey}
-            showOwnership={showOwnership}
-            readOnly={readOnly}
-            fullscreen={fullscreen}
-            pendingPlacement={pendingPlacement}
-            onDropAt={handleDropAt}
-            onSlotClick={handleSlotClick}
-            onRemovePlacement={handleRemovePlacement}
-            onEditArtwork={placement => { setEditingArtwork(placement); setArtworkModalOpen(true) }}
-          />
+          {viewMode === '2d' ? (
+            <BinderFlatSpread
+              planner={planner}
+              spreadIndex={spreadIndex}
+              onChangeSpread={setSpreadManually}
+              ownershipByKey={ownershipByKey}
+              showOwnership={showOwnership}
+              readOnly={readOnly}
+              fullscreen={fullscreen}
+              pendingPlacement={pendingPlacement}
+              onDropAt={handleDropAt}
+              onSlotClick={handleSlotClick}
+              onRemovePlacement={handleRemovePlacement}
+              onEditArtwork={placement => { setEditingArtwork(placement); setArtworkModalOpen(true) }}
+            />
+          ) : (
+            <BinderFlipBook
+              planner={planner}
+              spreadIndex={spreadIndex}
+              onChangeSpread={setSpreadManually}
+              ownershipByKey={ownershipByKey}
+              showOwnership={showOwnership}
+              readOnly={readOnly}
+              fullscreen={fullscreen}
+              pendingPlacement={pendingPlacement}
+              onDropAt={handleDropAt}
+              onSlotClick={handleSlotClick}
+              onRemovePlacement={handleRemovePlacement}
+              onEditArtwork={placement => { setEditingArtwork(placement); setArtworkModalOpen(true) }}
+            />
+          )}
         </div>
 
         {!readOnly && drawerOpen && (
@@ -1357,6 +1414,131 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                   </SearchableCheckboxList>
                 )
               })()}
+            </div>
+
+            {/* Portable .pokevault-binder.json Export / Import + Spread PNG */}
+            <div className="space-y-2 rounded-xl border border-border bg-bg-elevated/40 p-3">
+              <p className="text-xs font-bold text-text-primary">Portable Binder Plan File (.pokevault-binder.json)</p>
+              <p className="text-[11px] text-text-secondary">
+                Export this binder (including referenced artwork) to share or edit in the public Binder Planner, or import a `.pokevault-binder.json` file here.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  className="btn-secondary text-xs"
+                  disabled={jsonBusy}
+                  onClick={async () => {
+                    setJsonBusy(true)
+                    try {
+                      const referencedIds = new Set()
+                      if (planner.cover_artwork_id) referencedIds.add(String(planner.cover_artwork_id))
+                      for (const pl of planner.placements || []) {
+                        if (pl.type === 'artwork' && pl.artwork_id) referencedIds.add(String(pl.artwork_id))
+                      }
+                      const embeddedArtworks = []
+                      for (const art of artworks) {
+                        if (!referencedIds.has(String(art.id))) continue
+                        try {
+                          const resp = await fetch(`/api/binder-planner/artworks/${encodeURIComponent(art.id)}/image`)
+                          if (!resp.ok) continue
+                          const blob = await resp.blob()
+                          const dataUrl = await new Promise((resolve, reject) => {
+                            const reader = new FileReader()
+                            reader.onload = () => resolve(String(reader.result || ''))
+                            reader.onerror = () => reject(new Error('read failed'))
+                            reader.readAsDataURL(blob)
+                          })
+                          embeddedArtworks.push({ ...art, data_url: dataUrl })
+                        } catch { /* skip unreadable artwork */ }
+                      }
+                      const json = serializeBinderPlanFile({ planner, cards, artworks: embeddedArtworks })
+                      const slug = String(planner.name || 'binder').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'binder'
+                      triggerFileDownload(json, `${slug}.pokevault-binder.json`)
+                      toast.success('Exported .pokevault-binder.json')
+                    } catch (err) {
+                      toast.error(err?.message || 'Could not export binder file')
+                    } finally {
+                      setJsonBusy(false)
+                    }
+                  }}
+                >
+                  <Download size={14} aria-hidden="true" /> Export .json
+                </button>
+                <input
+                  ref={importPlanInputRef}
+                  type="file"
+                  accept=".json,application/json"
+                  className="hidden"
+                  onChange={async event => {
+                    const file = event.target.files?.[0]
+                    event.target.value = ''
+                    if (!file) return
+                    setJsonBusy(true)
+                    try {
+                      const text = await file.text()
+                      const imported = parseBinderPlanFile(text)
+                      const idMap = new Map()
+                      for (const art of imported.artworks || []) {
+                        if (!art.data_url) continue
+                        const resp = await fetch(art.data_url)
+                        const blob = await resp.blob()
+                        const ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg'
+                        const artFile = new File([blob], `${art.name || 'artwork'}.${ext}`, { type: blob.type || 'image/jpeg' })
+                        const uploaded = await uploadBinderArtwork({ file: artFile, name: art.name, group: art.group || undefined })
+                        idMap.set(String(art.id), String(uploaded.id))
+                      }
+                      const mappedPlacements = (imported.planner.placements || []).map(pl => (
+                        pl.type === 'artwork'
+                          ? { ...pl, artwork_id: idMap.get(String(pl.artwork_id)) || pl.artwork_id }
+                          : pl
+                      ))
+                      const mappedCover = imported.planner.cover_artwork_id
+                        ? (idMap.get(String(imported.planner.cover_artwork_id)) || null)
+                        : null
+                      await updateMutation.mutateAsync({
+                        name: imported.planner.name,
+                        cols: imported.planner.cols,
+                        rows: imported.planner.rows,
+                        pages: imported.planner.pages,
+                        outer_color: imported.planner.outer_color,
+                        inside_color: imported.planner.inside_color,
+                        cover_artwork_id: mappedCover,
+                        show_cover_title: imported.planner.show_cover_title,
+                        placements: mappedPlacements,
+                      })
+                      queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
+                      toast.success(`Imported "${imported.planner.name}" into this binder planner`)
+                    } catch (err) {
+                      toast.error(getApiErrorMessage(err, 'Could not import binder plan file'))
+                    } finally {
+                      setJsonBusy(false)
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  className="btn-secondary text-xs"
+                  disabled={jsonBusy || updateMutation.isPending}
+                  onClick={() => importPlanInputRef.current?.click()}
+                >
+                  <Upload size={14} aria-hidden="true" /> Import .json
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost text-xs"
+                  disabled={jsonBusy}
+                  onClick={async () => {
+                    try {
+                      await downloadBinderSpreadPng({ planner, spreadIndex, ownershipByKey })
+                      toast.success('Downloaded spread PNG')
+                    } catch (err) {
+                      toast.error(err?.message || 'Could not export spread PNG')
+                    }
+                  }}
+                >
+                  <ImageIcon size={14} aria-hidden="true" /> Export spread PNG
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">

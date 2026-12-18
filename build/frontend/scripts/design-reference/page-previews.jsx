@@ -10,6 +10,8 @@ import ScanQueue from '../../src/pages/ScanQueue'
 import Shops from '../../src/pages/Shops'
 import ProxyGeneratorPage from '../../src/pages/ProxyGeneratorPage'
 import CardScannerPage from '../../src/pages/CardScannerPage'
+import PublicBinderPlannerPage from '../../src/pages/PublicBinderPlannerPage'
+import TradeCalculatorPage from '../../src/pages/TradeCalculatorPage'
 import SavedViews from '../../src/pages/SavedViews'
 import ShoppingCart from '../../src/pages/ShoppingCart'
 import Pokedex from '../../src/pages/Pokedex'
@@ -39,6 +41,8 @@ export function PagePreview({ role, canvasMinHeight = 0 }) {
       <Route path="/shops/:shopId" element={<Shops />} />
       <Route path="/proxies" element={<ProxyGeneratorPage />} />
       <Route path="/scanner" element={<CardScannerPage />} />
+      <Route path="/binder-planner" element={<PublicBinderPlannerPage />} />
+      <Route path="/trade-calculator" element={<TradeCalculatorPage />} />
       <Route path="/views" element={<SavedViews />} />
       <Route path="/views/:viewId" element={<SavedViews />} />
       <Route path="/cart" element={<ShoppingCart />} />

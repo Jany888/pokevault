@@ -49,6 +49,7 @@ unrelated work.
 | [.github/workflows/pages.yml](workflows/pages.yml) | GitHub Actions workflow building & deploying the offline static Live Demo to GitHub Pages |
 | [.github/prompts/](prompts/), [.github/skills/](skills/) | Reusable task templates and focused contributor guidance |
 | [docker-compose.yml](../docker-compose.yml) | Tracked base local deployment configuration |
+| `build/tmp/` | Ignored local scratch folder for temporary agent questionnaires, draft plans, and working notes; never commit |
 | [data/](../data/), [db/](../db/), [backups/](../backups/) | Private runtime files; never commit |
 
 ## Styles Rule
@@ -170,6 +171,10 @@ Do not start the app against the user's live database just to verify a code edit
   directories. Prefer focused regression coverage over broad unrelated changes.
 - Document schema evolution explicitly; see [skills/database.md](skills/database.md).
   Do not assume the Alembic dependency means an initialized migration workflow.
+- **Temporary agent documents (`build/tmp/`):** Put temporary interview/question
+  sheets, draft design notes, and scratch markdown files in `build/tmp/`.
+  Everything inside `build/tmp/` is git-ignored; never commit files from it or
+  force-add it to Git.
 - Do not add duplicate root `src/`, `tests/`, `public/`, or migration folders
   without a concrete need.
 

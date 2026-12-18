@@ -96,6 +96,7 @@ export async function downloadBinderArtworkPdf({
   cutLines = true,
   signal,
   onProgress,
+  resolveArtworkUrl,
 }) {
   const artworks = (planner?.placements || []).filter(item => item.type === 'artwork')
   if (!artworks.length) throw new Error('Add at least one artwork to the binder before exporting.')
@@ -126,7 +127,10 @@ export async function downloadBinderArtworkPdf({
 
   for (const placement of artworks) {
     signal?.throwIfAborted()
-    const url = `/api/binder-planner/artworks/${encodeURIComponent(placement.artwork_id)}/image`
+    const url = resolveArtworkUrl
+      ? resolveArtworkUrl(placement.artwork_id)
+      : `/api/binder-planner/artworks/${encodeURIComponent(placement.artwork_id)}/image`
+    if (!url) continue
     let image = imageCache.get(url)
     if (!image) {
       image = await loadImage(url, signal)

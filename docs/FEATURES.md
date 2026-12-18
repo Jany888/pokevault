@@ -50,9 +50,9 @@ Track official multilingual sets, custom binders with guest visibility toggles, 
 
 ---
 
-## Tools — Cardmarket Shops, Proxy Generator & Public Card Scanner
+## Tools — Shops, Proxy Generator, Card Scanner, Binder Planner & Trade Calculator
 
-Under **Tools** on the Home screen, track external Cardmarket seller inventories, generate printable proxy sheets, and let visitors scan physical cards for instant prices, public shop availability, cart, and proxy lookup.
+Under **Tools** on the Home screen, track external Cardmarket seller inventories, generate printable proxy sheets, scan physical cards, plan binders locally in 3D or 2D, and compare trades with zero server persistence for guests. Every public tool can be toggled on or off by the admin in **Settings → General → Public Tools**.
 
 | Shops Overview | Single Shop Inventory |
 | --- | --- |
@@ -69,6 +69,14 @@ Accessible to both public guests and admins: load cards from Official Sets (all 
 Available to guests and admins from **Tools → Card Scanner** or the top header scanner icon (can be toggled on/off in **Settings → Scanner**). Runs strictly on the free local **Image Hash** engine (never exposes paid AI API keys, rate-limited at 20 scans/min) with live camera capture, photo upload, session scan history, and one-click **Details & prices**, **Add to cart**, and **Add to proxies** actions.
 
 ![Public Card Scanner](../build/docs/images/card-scanner.png)
+
+### Public Binder / Page Planner (`/binder-planner`) & Trade Value Calculator (`/trade-calculator`)
+
+Both tools run **100% locally in the visitor's browser** (`IndexedDB` / `localStorage`) with zero server database writes and zero server file uploads. Plan 2×2 to 4×4 binder spreads in **3D Book** or **2D Flat** mode (also available in admin Binder Planners), frame local artwork, and export/import `.pokevault-binder.json`, spread PNGs, or 300-DPI artwork PDFs. Compare two-sided trades with editable condition %, Vendor Trade-In %, camera/photo scanning, PNG receipts, and stateless QR share links.
+
+| Public Binder / Page Planner | Trade Value Calculator |
+| --- | --- |
+| ![Public Binder / Page Planner in 2D Flat mode](../build/docs/images/public-binder-planner.png) | ![Trade Value Calculator with fairness meter and vendor trade-in mode](../build/docs/images/trade-calculator.png) |
 
 ---
 
