@@ -105,15 +105,18 @@ export function TradeHealthBar({ outgoingValue, incomingValue, missingPrices, t,
 
 function MiniCardRow({ collectionItem = null, card, variant, meta, value, rightAction }) {
   const Identity = collectionItem ? CollectionCardIdentity : CardIdentity
+  const source = card?.card || card
+  const cardNumber = source?.number ? `#${source.number}` : undefined
   return (
     <div className="flex items-center gap-3 rounded-lg border border-border bg-bg-card p-2 min-w-0">
       <Identity
         className="flex-1"
+        showPrice={!value}
         {...(collectionItem ? { item: collectionItem } : {})}
         card={card}
         {...(!collectionItem ? { image: resolveCardImageUrl(card) } : {})}
         name={cardTitle(card)}
-        setNumber={cardSubtitle(card)}
+        setNumber={cardNumber}
         subtext={meta}
         variantEffectSource={variant}
       />
@@ -546,41 +549,41 @@ export default function Trades() {
           />
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <section className="space-y-3">
-              <div className="rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.give')}</h2>
-                  <span className="text-sm font-bold text-text-primary">{formatPrice(totals.outgoingValue)}</span>
-                </div>
-                <div className="relative">
-                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-                  <input
-                    value={collectionFilter}
-                    onChange={(event) => setCollectionFilter(event.target.value)}
-                    className="input pl-9"
-                    placeholder={t('trades.searchCollection')}
-                  />
-                </div>
-                <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
-                  {filteredCollection.map(item => (
-                    <MiniCardRow
-                      key={item.id}
-                      collectionItem={item}
-                      card={item.card}
-                      variant={item.variant}
-                      meta={`${item.variant} - ${item.condition} - ${t('common.quantity')}: ${item.quantity}`}
-                      value={formatPrice(getEffectiveCardPrice(item.card, item.variant, priceField))}
-                      rightAction={
-                        <button onClick={() => addOutgoing(item)} className="btn-ghost p-2" aria-label={t('common.add')}>
-                          <Plus size={15} />
-                        </button>
-                      }
-                    />
-                  ))}
-                  {filteredCollection.length === 0 && <p className="py-4 text-center text-sm text-text-muted">{t('common.noResults')}</p>}
-                </div>
+            <section className="order-1 flex flex-col rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs xl:order-1">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.give')}</h2>
+                <span className="text-sm font-bold text-text-primary">{formatPrice(totals.outgoingValue)}</span>
               </div>
+              <div className="relative">
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
+                <input
+                  value={collectionFilter}
+                  onChange={(event) => setCollectionFilter(event.target.value)}
+                  className="input pl-9"
+                  placeholder={t('trades.searchCollection')}
+                />
+              </div>
+              <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                {filteredCollection.map(item => (
+                  <MiniCardRow
+                    key={item.id}
+                    collectionItem={item}
+                    card={item.card}
+                    variant={item.variant}
+                    meta={`${item.variant} - ${item.condition} - ${t('common.quantity')}: ${item.quantity}`}
+                    value={formatPrice(getEffectiveCardPrice(item.card, item.variant, priceField))}
+                    rightAction={
+                      <button onClick={() => addOutgoing(item)} className="btn-ghost p-2" aria-label={t('common.add')}>
+                        <Plus size={15} />
+                      </button>
+                    }
+                  />
+                ))}
+                {filteredCollection.length === 0 && <p className="py-4 text-center text-sm text-text-muted">{t('common.noResults')}</p>}
+              </div>
+            </section>
 
+            <div className="order-2 xl:order-3">
               <SelectedPanel title={t('trades.selectedGive')} total={totals.outgoingValue} formatPrice={formatPrice}>
                 <CashInput value={outgoingCash} onChange={setOutgoingCash} t={t} />
                 {outgoing.map(item => (
@@ -600,50 +603,50 @@ export default function Trades() {
                   <p className="rounded-lg border border-dashed border-border py-5 text-center text-sm text-text-muted">{t('trades.noSelectedCards')}</p>
                 )}
               </SelectedPanel>
+            </div>
+
+            <section className="order-3 flex flex-col rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs xl:order-2">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.receive')}</h2>
+                <span className="text-sm font-bold text-text-primary">{formatPrice(totals.incomingValue)}</span>
+              </div>
+              <div className="flex gap-2">
+                <div className="relative min-w-0 flex-1">
+                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
+                  <input
+                    value={incomingSearch}
+                    onChange={(event) => setIncomingSearch(event.target.value)}
+                    className="input pl-9"
+                    placeholder={t('trades.searchIncoming')}
+                  />
+                </div>
+                <button onClick={() => setShowCustomModal(true)} className="btn-ghost flex-shrink-0">
+                  <PenLine size={15} />
+                  {t('trades.manualCard')}
+                </button>
+              </div>
+              <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                {incomingResults.map(card => (
+                  <MiniCardRow
+                    key={card.id}
+                    card={card}
+                    variant={getDefaultVariantOrNull(card)}
+                    meta={card.is_custom ? t('cardSearch.customCard') : undefined}
+                    value={formatPrice(getEffectiveCardPrice(card, getDefaultVariantOrNull(card), priceField))}
+                    rightAction={
+                      <button onClick={() => addIncomingCard(card)} className="btn-ghost p-2" aria-label={t('common.add')}>
+                        <Plus size={15} />
+                      </button>
+                    }
+                  />
+                ))}
+                {incomingSearch.trim().length >= 2 && incomingResults.length === 0 && (
+                  <p className="py-4 text-center text-sm text-text-muted">{t('common.noResults')}</p>
+                )}
+              </div>
             </section>
 
-            <section className="space-y-3">
-              <div className="rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.receive')}</h2>
-                  <span className="text-sm font-bold text-text-primary">{formatPrice(totals.incomingValue)}</span>
-                </div>
-                <div className="flex gap-2">
-                  <div className="relative min-w-0 flex-1">
-                    <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
-                    <input
-                      value={incomingSearch}
-                      onChange={(event) => setIncomingSearch(event.target.value)}
-                      className="input pl-9"
-                      placeholder={t('trades.searchIncoming')}
-                    />
-                  </div>
-                  <button onClick={() => setShowCustomModal(true)} className="btn-ghost flex-shrink-0">
-                    <PenLine size={15} />
-                    {t('trades.manualCard')}
-                  </button>
-                </div>
-                <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
-                  {incomingResults.map(card => (
-                    <MiniCardRow
-                      key={card.id}
-                      card={card}
-                      variant={getDefaultVariantOrNull(card)}
-                      meta={card.is_custom ? t('cardSearch.customCard') : cardSubtitle(card)}
-                      value={formatPrice(getEffectiveCardPrice(card, getDefaultVariantOrNull(card), priceField))}
-                      rightAction={
-                        <button onClick={() => addIncomingCard(card)} className="btn-ghost p-2" aria-label={t('common.add')}>
-                          <Plus size={15} />
-                        </button>
-                      }
-                    />
-                  ))}
-                  {incomingSearch.trim().length >= 2 && incomingResults.length === 0 && (
-                    <p className="py-4 text-center text-sm text-text-muted">{t('common.noResults')}</p>
-                  )}
-                </div>
-              </div>
-
+            <div className="order-4 xl:order-4">
               <SelectedPanel title={t('trades.selectedReceive')} total={totals.incomingValue} formatPrice={formatPrice}>
                 <CashInput value={incomingCash} onChange={setIncomingCash} t={t} />
                 {incoming.map(item => (
@@ -663,7 +666,7 @@ export default function Trades() {
                   <p className="rounded-lg border border-dashed border-border py-5 text-center text-sm text-text-muted">{t('trades.noSelectedCards')}</p>
                 )}
               </SelectedPanel>
-            </section>
+            </div>
           </div>
 
           <div ref={finalizeRef} id="trade-finalize" className="scroll-mt-24 rounded-lg border border-border bg-bg-card p-4 space-y-3">

@@ -25,6 +25,7 @@
     "test:e2e:ui": "playwright test --config=playwright.e2e.config.js --ui",
     "test:e2e:headed": "node scripts/run-e2e-headed.mjs",
     "test:e2e:fullstack": "node scripts/e2e-fullstack-smoke.mjs",
+    "test:mobile-audit": "node scripts/mobile-layout-audit.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {

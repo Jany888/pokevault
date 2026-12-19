@@ -269,11 +269,11 @@ export default function WebcamCapture({
 
         {status === 'live' && (
           <>
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden pb-7">
               <div
                 ref={guideRef}
                 data-camera-guide
-                className="relative aspect-[63/88] h-[92%] max-w-[94%] rounded-2xl border-2 border-yellow/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.88)]"
+                className="relative aspect-[63/88] h-[84%] max-w-[92%] rounded-2xl border-2 border-yellow/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.88)]"
               >
                 <span className="absolute left-2 top-2 h-5 w-5 border-l-2 border-t-2 border-white" />
                 <span className="absolute right-2 top-2 h-5 w-5 border-r-2 border-t-2 border-white" />
@@ -281,7 +281,7 @@ export default function WebcamCapture({
                 <span className="absolute bottom-2 right-2 h-5 w-5 border-b-2 border-r-2 border-white" />
               </div>
             </div>
-            <p className="pointer-events-none absolute bottom-2 left-0 right-0 px-3 text-center text-xs font-medium text-white/95 drop-shadow">
+            <p className="pointer-events-none absolute bottom-1.5 left-0 right-0 px-3 text-center text-[11px] font-medium text-white/95 drop-shadow sm:text-xs">
               {autoCapture ? t('scanner.webcamGuideText') : 'Fill the bright frame with the card, then press Capture'}
             </p>
           </>

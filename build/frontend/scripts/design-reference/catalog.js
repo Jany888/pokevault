@@ -5,10 +5,10 @@
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
   const elements = data.modules.flatMap(module => module.elements.map(element => ({ ...element, file: module.file, module: module.name, moduleId: module.id, category: module.category, title: `${element.tag} · ${element.label}` })))
   const params = new URLSearchParams(location.search)
-  const state = { section: ['showcase', 'cards', 'windows', 'pages', 'basic', 'modules', 'elements', 'tokens'].includes(params.get('section')) ? params.get('section') : 'showcase', role: params.get('role') === 'guest' ? 'guest' : 'admin', theme: data.themes.some(theme => theme.id === params.get('theme')) ? params.get('theme') : 'default', query: '', group: '', page: 1 }
+  const state = { section: ['showcase', 'cards', 'windows', 'pages', 'basic', 'modules', 'elements', 'tokens'].includes(params.get('section')) ? params.get('section') : 'showcase', role: params.get('role') === 'guest' ? 'guest' : 'admin', theme: data.themes.some(theme => theme.id === params.get('theme')) ? params.get('theme') : 'default', viewport: ['desktop', 'tablet', 'phone'].includes(params.get('viewport')) ? params.get('viewport') : 'desktop', query: '', group: '', page: 1 }
   const sections = [
     ['showcase', 'Combined designs', data.fixtures.filter(item => item.reviewGroup === 'combined').length, 'Complete cards, ownership and availability states, variant windows and page compositions. Open a real demo window or inspect/copy a reference ID.'],
-    ['pages', 'Pages & flows', data.fixtures.filter(item => item.livePage).length, 'Actual Home, Binders, Decks, Custom Entries and Settings pages. Navigate, open forms and edit demo data; changes are kept only in memory.'],
+    ['pages', 'Pages & flows', data.fixtures.filter(item => item.livePage).length, 'All active PokeVault pages rendered with offline demo data — Home, Collections, Binders, Decks, Graded, Shops, Proxy Generator, Card Scanner, Binder Planner, Trade Calculator, Saved Views, Cart, Search, Pokédex, Trades, and Settings. Changes stay in memory only.'],
     ['cards', 'Card states', data.fixtures.filter(item => item.group === 'Card states' || item.group === 'Cards' && item.reviewGroup === 'combined').length, 'Compare missing, partly owned and owned cards; review availability, unavailable selections and fallback frames separately.'],
     ['windows', 'Card windows', data.fixtures.filter(item => item.liveWindow).length, 'Open the actual source components with offline demo data. Admin variant management and guest card details are separate views.'],
     ['basic', 'Basic elements', data.fixtures.filter(item => item.reviewGroup === 'basic').length, 'Individual buttons, inputs, badges, surfaces and other building blocks. Combined designs are the main review surface.'],
@@ -32,7 +32,10 @@
     }
   }
   function updateUrl(id = location.hash.slice(1)) {
-    const url = new URL(location.href); url.searchParams.set('role', state.role); url.searchParams.set('theme', state.theme); url.searchParams.set('section', state.section); url.hash = id
+    const url = new URL(location.href); url.searchParams.set('role', state.role); url.searchParams.set('theme', state.theme); url.searchParams.set('section', state.section)
+    if (state.viewport && state.viewport !== 'desktop') url.searchParams.set('viewport', state.viewport)
+    else url.searchParams.delete('viewport')
+    url.hash = id
     try { history.replaceState(null, '', url.href) } catch { /* Some file viewers disallow history APIs; IDs still work. */ }
   }
   function themeAndRole() {
@@ -40,8 +43,16 @@
     else document.documentElement.setAttribute('data-theme', state.theme)
     $('reference-theme').value = state.theme
     document.querySelectorAll('[data-role]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.role === state.role)))
+    document.querySelectorAll('[data-viewport]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.viewport === state.viewport)))
     document.body.dataset.previewRole = state.role
+    document.body.dataset.previewViewport = state.viewport
     updateUrl()
+  }
+  function switchViewport(viewport) {
+    if (!['desktop', 'tablet', 'phone'].includes(viewport) || viewport === state.viewport) return
+    state.viewport = viewport
+    themeAndRole()
+    window.dispatchEvent(new CustomEvent('reference-viewport-changed', { detail: viewport }))
   }
   function safePreview(item, role = state.role) {
     const allowed = !item.roles || item.roles.includes(role)
@@ -225,6 +236,7 @@
     if (button.dataset.demoPage) { event.preventDefault(); const path = button.closest('.ref-design')?.querySelector('[data-reference-page]')?.dataset.demoRoute || button.dataset.demoPage; if ($('reference-detail').open) closeDetail(); window.dispatchEvent(new CustomEvent('reference-open-window', { detail: { kind: 'page', path, role: state.role } })) }
     else if (button.dataset.demoWindow) { event.preventDefault(); if ($('reference-detail').open) closeDetail(); window.dispatchEvent(new CustomEvent('reference-open-window', { detail: { kind: button.dataset.demoWindow, role: state.role } })) }
     else if (button.dataset.role) switchRole(button.dataset.role)
+    else if (button.dataset.viewport) switchViewport(button.dataset.viewport)
     else if (button.dataset.section) { state.section = button.dataset.section; state.page = 1; state.group = ''; render(true) }
     else if (button.dataset.copy) { event.preventDefault(); copy(button.dataset.copy) }
     else if (button.dataset.copyLink) { updateUrl(button.dataset.copyLink); copy(location.href) }

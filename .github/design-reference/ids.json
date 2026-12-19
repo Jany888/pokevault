@@ -1,5 +1,5 @@
 {
-  "next": 9603,
+  "next": 9624,
   "entries": [
     {
       "id": "EL-000001",
@@ -8518,7 +8518,7 @@
     {
       "id": "EL-001420",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|PokeVault A home for your collection Hello, ! 👋 Unique cards owned Total cards owned Expl",
-      "fingerprint": "6478cdda16012f9687180e5ec8c8f33e3b1f9c8ca5346807a817a1994060f6b1",
+      "fingerprint": "5edf78504031025ed22862629bd6b9addb6a20139f5a0f3c03ea4dfeed2817f3",
       "active": true
     },
     {
@@ -8596,13 +8596,13 @@
     {
       "id": "EL-001433",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|section|aria-label:Portfolio overview",
-      "fingerprint": "451b7973e41d9f6b87a3b767808c4cd1cce6c1dbac05b1b2b89aa0b45c020d37",
+      "fingerprint": "9de4a7c3b744fff35ae8282c09dcbfffd60689024c36ebaaf448f27e81b88e50",
       "active": true
     },
     {
       "id": "EL-001434",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|div|Hello, ! 👋 Unique cards owned Total cards owned",
-      "fingerprint": "30262ecbd5e89446e810207f342d2533afd2c362555591c8d6f8df3624407f71",
+      "fingerprint": "0b2a8e5f49794659113fc8387fc2601c5bb572827982d9b0447e87fd3fefa7c6",
       "active": true
     },
     {
@@ -8650,13 +8650,13 @@
     {
       "id": "EL-001442",
       "identity": "components/checklists/ChecklistHome.jsx|ChecklistHome|dl|aria-label:Portfolio breakdown",
-      "fingerprint": "8acf0d2206d0892d455b2c101c3483bb37305de6266a54cb804044f6cb12b6e2",
+      "fingerprint": "95f21d9d40e7a2aa3caedc15244329e219a0f1c258468e92a469a8e853fee55c",
       "active": true
     },
     {
       "id": "EL-001443",
       "identity": "components/checklists/ChecklistHome.jsx|module|div|div",
-      "fingerprint": "487dcd493a5342461704aa02fc96880e57af35779e4acebebd82d3bef6d55c5f",
+      "fingerprint": "f108497f706a858a2daf1e7b9047b10664a733b77bd2fbfa81f5cb326411f656",
       "active": true
     },
     {
@@ -15460,7 +15460,7 @@
     {
       "id": "EL-002577",
       "identity": "components/HeaderAccountActions.jsx|HeaderAccountActions|div|aria-label:Account actions",
-      "fingerprint": "6cd6cc9b31393af1d34dfcc1efb6e740824ad0db45526ac92f8446a0d4c2888f",
+      "fingerprint": "6e1a16ff27f290df1c957dfe0b39a3d50c5726a6e30a5af95e5be9ae8f7c4142",
       "active": true
     },
     {
@@ -15514,7 +15514,7 @@
     {
       "id": "EL-002586",
       "identity": "components/HeaderAccountActions.jsx|HeaderAccountActions|button|button",
-      "fingerprint": "90393251a1c33d968f62c32b9b214d1d6db76a64b54b369e4ca30951722d1c4a",
+      "fingerprint": "5eb573c0d81603c4cf0f6d5cf8f515dfaf9bed76c7d4d00dcb5d80e147c813f4",
       "active": true
     },
     {
@@ -15538,7 +15538,7 @@
     {
       "id": "EL-002590",
       "identity": "components/HeaderAccountActions.jsx|HeaderAccountActions|span|span",
-      "fingerprint": "ff666c20070ebe7f5f0c12dc16c00d8a9342a34dcedf106b8985f5d8d48c1b13",
+      "fingerprint": "20155007fdeebfba52f4fb258797300995d2f70fd1afbdfd5c41075a9a0a2087",
       "active": true
     },
     {
@@ -18856,13 +18856,13 @@
     {
       "id": "EL-003143",
       "identity": "components/TabNav.jsx|TabNav|div|div",
-      "fingerprint": "c6ff8eb79e8dfa8ffb60e375af3abe5417316246ca24b3fc56c06b9412825088",
+      "fingerprint": "12f682c1c220323df0805c7859365ff856154f8fd274dfc8dbe9a5e33b7da6cb",
       "active": true
     },
     {
       "id": "EL-003144",
       "identity": "components/TabNav.jsx|module|button|button",
-      "fingerprint": "faf39aa9eb13e79203d1c5f9aec49d726b340c144671543e9eaca67dcad93d24",
+      "fingerprint": "c035254a5c831488f3ec90b85ab0fe4067ab1e521e4f598ba2ceb71220374c2e",
       "active": true
     },
     {
@@ -21034,13 +21034,13 @@
     {
       "id": "EL-003506",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "fc12d663bf90656f290525575caca5949796e4b8b35c23bc5ae7e970231b4d81",
+      "fingerprint": "01ff52f7d8cf215ba739e3a35a501f13bd2d611a85e27b66fe2965f97087807f",
       "active": true
     },
     {
       "id": "EL-003507",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "073fc1dc77f0d860aac9417a34adf49dca7ccd5c6def0284a183ab50872e7995",
+      "fingerprint": "47949190a1ff1c9ab933dcbe328e6f2dea348fbdb4b73faaff60fc97c1ed5f35",
       "active": true
     },
     {
@@ -21052,13 +21052,13 @@
     {
       "id": "EL-003509",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "e34a75a4b2c6356cbbeba514be40445e44e6e8178db48ca1dcd405407deff783",
+      "fingerprint": "6934d73d7e6114ddf81628976e639909eb72e8a73ac85ccb1fae0d5d8e8dc8a5",
       "active": true
     },
     {
       "id": "EL-003510",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|div|div",
-      "fingerprint": "adf3767069061459cc079a8afe3fec6f6034d3218424782927d4b62e0d61c26e",
+      "fingerprint": "c50d097a378336e4db1243ad4f9a5b034c3ff7fb3c307e8de4b7cc7880b5be69",
       "active": true
     },
     {
@@ -21088,7 +21088,7 @@
     {
       "id": "EL-003515",
       "identity": "components/WebcamCapture.jsx|WebcamCapture|p|p",
-      "fingerprint": "bc0bdc8a79fa436572afe8d9f1c107cb5d5a19968469807e2c01f06f062bd90e",
+      "fingerprint": "2c96087ed263c001d4477a61406ba6390d5c2f7ca4f27639b1290978da0a96cf",
       "active": true
     },
     {
@@ -37564,7 +37564,7 @@
     {
       "id": "EL-006261",
       "identity": "pages/Settings.jsx|Settings|div|Fetch Logs",
-      "fingerprint": "29ad4d5905ac6d775441d596ada6d43134d2882b843f95f17e6eb802b60fa147",
+      "fingerprint": "2566bbbc33062b51596e5b15dd4772400811afb46aa7032fce29e91bdf77a4e4",
       "active": true
     },
     {
@@ -37600,7 +37600,7 @@
     {
       "id": "EL-006267",
       "identity": "pages/Settings.jsx|Settings|div|div",
-      "fingerprint": "7a9a737e2333fd48073633ef32cb0ef01ca75ae2e7da050d099e439f82e12ff5",
+      "fingerprint": "d462ea70889b345e6d988dc2689b1953e523ce0bba62fe6f38b129e3060c8826",
       "active": true
     },
     {
@@ -39460,13 +39460,13 @@
     {
       "id": "EL-006577",
       "identity": "pages/Trades.jsx|MiniCardRow|div|div",
-      "fingerprint": "ba95112d95cda91ea593946d2d5d046f5a4f10995562690559afa5f217345011",
+      "fingerprint": "46fd639b7a6db770d5ed86819e1a821d71de3cff6f77980890c72285b351f099",
       "active": true
     },
     {
       "id": "EL-006578",
       "identity": "pages/Trades.jsx|MiniCardRow|Identity|Identity",
-      "fingerprint": "c70f90667b672d4b81a34966a98b24aca28e6ccce846186901f6535af9e427ae",
+      "fingerprint": "b097d46aa60a28ffeae7ce51180b06e895cbee40266c2a7f0fa8fd8b0dfa59f5",
       "active": true
     },
     {
@@ -39706,7 +39706,7 @@
     {
       "id": "EL-006618",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "b98fbc923aa5395a3d8206a36752fb479cc79da766c80088ac41a68dac5726a2",
+      "fingerprint": "789edd76b43f34dcf7d97e58d800ba0ae72c18fafff12ed4045e0fba51af1614",
       "active": true
     },
     {
@@ -39760,20 +39760,20 @@
     {
       "id": "EL-006627",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "1bace2db1ebacc62c3124420c5720f144153df5893835a2506845d9601e4120f",
+      "fingerprint": "2802130af35d9361e48f60cc36bf2eeba269f488c284583896e1a7f8cb798e33",
       "active": true
     },
     {
       "id": "EL-006628",
       "identity": "pages/Trades.jsx|Trades|section|section",
-      "fingerprint": "f2f94927d6f1b6f8f5c1be65cdc3ae59ed578bc8203bb832cab840ab6b2cc8d6",
+      "fingerprint": "12c31ba58641de084594b1eca4275f8ae2e771afe91719413497c2025de410f1",
       "active": true
     },
     {
       "id": "EL-006629",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "1fc4a59d63c688a6b2f4927b461acf34e3acfbae8a4c865703d7eb74bfaae695",
-      "active": true
+      "fingerprint": "dbbf2fb4b012ec3e021e50b5bd7b2aa19e755d8258a0ef0506e3f00151203b88",
+      "active": false
     },
     {
       "id": "EL-006630",
@@ -39868,13 +39868,13 @@
     {
       "id": "EL-006645",
       "identity": "pages/Trades.jsx|Trades|section|section",
-      "fingerprint": "a198144a65c1fef132e7dbf56b546dcdb553d3fa6c01b54e82c840e99bc01bdf",
+      "fingerprint": "587596dbbc505a5495a718374c229bfd450fe8e78c4206f4eccef028eddb0aa7",
       "active": true
     },
     {
       "id": "EL-006646",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "83fabd9f286a4b3018081542f1771aff7dc0b3fdb38b0ed9a1a3f530e4b366f6",
+      "fingerprint": "2bce9ec34d6951f2f6e824859f2044dc6c175f1085f86c3ea3c0e8458e18d7c9",
       "active": true
     },
     {
@@ -39934,13 +39934,13 @@
     {
       "id": "EL-006656",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "148c9abfb0894e9f4b847f30ace35b07816ad4446f600d6bb6e26016d45fb43e",
-      "active": true
+      "fingerprint": "93dd4dfcc099caee43bf2262447ce22335ded896671650266f98edd3dd5159c9",
+      "active": false
     },
     {
       "id": "EL-006657",
       "identity": "pages/Trades.jsx|module|MiniCardRow|MiniCardRow",
-      "fingerprint": "219f48aa54f3c2c93fdc8b91f14c35b0b7dfde4b35f6e3fe9afc3d8558b6a446",
+      "fingerprint": "491e283d251645386645336c1e7dfd6c390a61a136daedd7054f1c254488b80f",
       "active": true
     },
     {
@@ -46780,7 +46780,7 @@
     {
       "id": "EL-007797",
       "identity": "pages/Shops.jsx|ShopDetailView|div|All Shops Open on Cardmarket Seller: Last full sync: Total active offers Singles (prioriti",
-      "fingerprint": "91ec5056172962eb06ec98fa929e3bb8ebfc18f93356c760abb18316b898f2e6",
+      "fingerprint": "d51e0e5c512b43be5d6d4243a1413cc6834415c107c5e6becdd5b3adbb4e1d96",
       "active": true
     },
     {
@@ -46816,13 +46816,13 @@
     {
       "id": "EL-007803",
       "identity": "pages/Shops.jsx|ShopDetailView|section|Seller: Last full sync: Total active offers Singles (prioritized) Other products Matched t",
-      "fingerprint": "d9b1946d6c0c494822bcdf68edb30e60ab14b66951443d69c781989c4d792fc4",
+      "fingerprint": "c7a2ad10e887819a7c463bd1aa3c2f77b3981dfee232d7ec9375ae75a404ef33",
       "active": true
     },
     {
       "id": "EL-007804",
       "identity": "pages/Shops.jsx|ShopDetailView|div|Seller: Last full sync:",
-      "fingerprint": "36522c7bcee6b19dd6659f148c1769e520fdd6f41edabee72019168b68905400",
+      "fingerprint": "8e1370fbce2e2b3168016ee93e59e33e2c67a01fa01f0e4a06e3454feae4e803",
       "active": true
     },
     {
@@ -46931,7 +46931,7 @@
       "id": "EL-007822",
       "identity": "pages/Shops.jsx|ShopDetailView|div|Refresh all Check new Re-match cards Manage Delete",
       "fingerprint": "446fb98e70a953488babf9a78bfa8fc9824935f34b233f2e50b1570a2f4edcab",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007823",
@@ -47764,7 +47764,7 @@
     {
       "id": "EL-007961",
       "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Filter and sort shop offers",
-      "fingerprint": "bb29dfc71bbb6cf522bff394b35d52ce3e0d2e431ea3fd9a0957b52c89b2264d",
+      "fingerprint": "8344fa0956660e24aeebe8c56a861d78b9c70ed1edfdea8acd8cace985ba0bb3",
       "active": true
     },
     {
@@ -47854,7 +47854,7 @@
     {
       "id": "EL-007976",
       "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Filter by condition",
-      "fingerprint": "ec6abba5d97a44f2e3a22864e5af4c6b4b4588ffffa8968eaf65208c1e6805c4",
+      "fingerprint": "87c9a9497484578613513ebd2ad7c2bef1b7dadfe112ad4f0e40f44d59b14dab",
       "active": true
     },
     {
@@ -47866,7 +47866,7 @@
     {
       "id": "EL-007978",
       "identity": "pages/Shops.jsx|module|button|button",
-      "fingerprint": "36e328d9f9f473a839915484e9007e1ff9e12c3f71d07236f616f817160c8f5a",
+      "fingerprint": "388bebe0dd1eeb4b36e886157ff81090a9091e9dba6659ab7035123642e31d73",
       "active": true
     },
     {
@@ -47896,19 +47896,19 @@
     {
       "id": "EL-007983",
       "identity": "pages/Shops.jsx|ShopDetailView|section|Sort by Min price (€) Max price (€) Condition: New only Matched cards only",
-      "fingerprint": "89c4daab16dd191b8858dddd5da5a6c9de562b742834c2087b9a6cff7c101462",
+      "fingerprint": "ec0e9f8f9e74aeb78ff00424f844b8b74e5307305eadf0cbea4dc50dd459b509",
       "active": true
     },
     {
       "id": "EL-007984",
       "identity": "pages/Shops.jsx|ShopDetailView|div|Condition: New only Matched cards only",
-      "fingerprint": "342b126a98011747c0d43f0c32181abf79cf1513b745c292306f522ba5a609d0",
+      "fingerprint": "7afdc317c102a20420f6536beff31b61d859b041946250f167610d64d5dc8d56",
       "active": true
     },
     {
       "id": "EL-007985",
       "identity": "pages/Shops.jsx|ShopDetailView|div|New only Matched cards only",
-      "fingerprint": "ff93da1494515ec81e00e87d71b45e8a57e1cce0d453c3727ed0da05e5813935",
+      "fingerprint": "1143dadf2bbda66e3058756dee2e85c444746330ac56b81df9efb2a30719ae28",
       "active": true
     },
     {
@@ -47992,7 +47992,7 @@
     {
       "id": "EL-007999",
       "identity": "pages/Shops.jsx|ShopOfferCard|article|Qty:",
-      "fingerprint": "27a5fd6b3b075af4a2f81e9f2e8317cf26e6069b55f8689857a80d55f88d0f48",
+      "fingerprint": "916c85052e75d4dad9b131d1e84e7f5ce285ceb10fcb28936bca8a4fe1891b61",
       "active": true
     },
     {
@@ -48022,7 +48022,7 @@
     {
       "id": "EL-008004",
       "identity": "pages/Shops.jsx|ShopOfferCard|div|Qty:",
-      "fingerprint": "993a3a819a400fc23912847d3cc4482055cdbd5c8601cf9e1e8c7559f55c28af",
+      "fingerprint": "e8780464287df84c6d8144c0c0d92770eca98d390ab3e1d69e1d2f153c815b9d",
       "active": true
     },
     {
@@ -48130,13 +48130,13 @@
     {
       "id": "EL-008022",
       "identity": "pages/Shops.jsx|ShopOfferCard|div|div",
-      "fingerprint": "40add50dca4f769940dd90ba67e09ae0c26b5679e1155ff4f7f0e020450dc559",
+      "fingerprint": "62897c4a54c2e260db6d6663db8ea8b9395b800cce35bb8c01619c2340c6ee0e",
       "active": true
     },
     {
       "id": "EL-008023",
       "identity": "pages/Shops.jsx|ShopOfferCard|span|span",
-      "fingerprint": "518eefbbb1173fbe71e1e0e9bdf73bbcb08cb6fc4094024ba5cf06afc2663c90",
+      "fingerprint": "23c7e6021f41963bb0d8dcdedf1d9e29ad045e1e02d3399e8da261876d5e7255",
       "active": true
     },
     {
@@ -48172,13 +48172,13 @@
     {
       "id": "EL-008029",
       "identity": "pages/Shops.jsx|ShopDetailView|label|Collection:",
-      "fingerprint": "3e960640ee1774419fa302da113b71ad7437cbc2d44e162cfe0f99a91a91fd7c",
+      "fingerprint": "1b258e8f1e723e709103c28ca9dc6b424a802078b6565dba3252d0933f666147",
       "active": true
     },
     {
       "id": "EL-008030",
       "identity": "pages/Shops.jsx|ShopDetailView|span|Collection:",
-      "fingerprint": "72f1ff4c38142065ee8d16ab9b6587fd48c409140d63215364fafcc683740708",
+      "fingerprint": "7629f62573ee2aa46f0ee886b696393e0ddf5992aa1c103f7929dd2cd4a36807",
       "active": true
     },
     {
@@ -52714,7 +52714,7 @@
     {
       "id": "EL-008786",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|data-testid:binder-flat-spread",
-      "fingerprint": "11e11e49924ef9676063dfbf319efac1fba68171302baf21771e5fa4c61f8c93",
+      "fingerprint": "493c6f5421c5a479a763eefedeb3a499359d6818c7107b5f222548e3ba167a21",
       "active": true
     },
     {
@@ -52774,13 +52774,13 @@
     {
       "id": "EL-008796",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|div",
-      "fingerprint": "19ebc583c840cb4ddf2b1f1ec27a7e1682faefda98fefb3f0cf4dddd0716e981",
+      "fingerprint": "2be6b3c25afe1483b90dcd4a3362ad4f60044eff84c7d48bcfe9f0e1f9b8344c",
       "active": true
     },
     {
       "id": "EL-008797",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|div",
-      "fingerprint": "e0defca3c6e4c4be632eb7987c2cb15ac5271a84fca9fe789c826ac8413297b4",
+      "fingerprint": "1f5cdbb085ff80098d315b3e6b367895986eacfaa743b3194411dfee0a56ce80",
       "active": true
     },
     {
@@ -52816,7 +52816,7 @@
     {
       "id": "EL-008803",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|div",
-      "fingerprint": "9feda29d11bbc7bfe6e0783e6a24c6ce410705bedf8c7c416d6e08809b00cb75",
+      "fingerprint": "9487fd211acbc8d0794c6452e05498e354aa02153f2f44ff20a063bbb43e8f48",
       "active": true
     },
     {
@@ -54802,19 +54802,19 @@
     {
       "id": "EL-009134",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Page Add cards Tray ( ) Artwork Art PDF Pages Settings",
-      "fingerprint": "8f815e5050c07b0126f4f4b66d5ce2e62f60f6bde71c7571d02014458a5c36de",
+      "fingerprint": "541f5fcc765d9da5440338160eed6b3ca8523544fb6003983d919d57af61d3ba",
       "active": true
     },
     {
       "id": "EL-009135",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|header|Browser-only · zero server storage Plan × binder pages in 3D or 2D, add cards from Search,",
-      "fingerprint": "cc2503a790a0169d13588f8621f9addac0774a6e9415ae5d91dca1e947fc359f",
+      "fingerprint": "1a4fa7a5da4d2e0b0968c580a6f0c6ac0fa606e6a0429efb16588540e35b96b2",
       "active": true
     },
     {
       "id": "EL-009136",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Browser-only · zero server storage Plan × binder pages in 3D or 2D, add cards from Search,",
-      "fingerprint": "e5dc4c9fa59571b7886ac61bc07fea61638cc4b15fb21421a3df1200ec777494",
+      "fingerprint": "41abe5131bb4f4c82c00ad6b0e819fee69b3f385472d69b28b1b5eebdd6abc48",
       "active": true
     },
     {
@@ -54844,14 +54844,14 @@
     {
       "id": "EL-009141",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|p|Plan × binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame",
-      "fingerprint": "015bcc160c97d49c2f8097cf6df23d9a3f53d12bb955b2a051e428b89355e938",
+      "fingerprint": "da06c49b6d14cd6b7b7dec9210866859c7e94e06f3e545990e18b3355527610a",
       "active": true
     },
     {
       "id": "EL-009142",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Import .json Export .json .txt Proxies Cart",
       "fingerprint": "4e851a02297b830c7ad5c0a394a9522b1bc3549b7ba526d2e3569515a2aaf753",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009143",
@@ -56260,19 +56260,19 @@
     {
       "id": "EL-009377",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
-      "fingerprint": "241e47e7614fff03670a05497d6a82d9cbe50f0d55b4c0b72b8de24a7c4b87c7",
+      "fingerprint": "b095bd6de851fe357e359f30890eb69b58f6c139cc4a634f20a0997b93b9209a",
       "active": true
     },
     {
       "id": "EL-009378",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|header|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
-      "fingerprint": "169686684cc65d57f8d7c5395efa5e60cca9d3a285b8c25929dce14c8cf2b078",
+      "fingerprint": "4582383ae1347d62decaf93d9c4b6bb735551903839201f6f7a7269ce5227ebc",
       "active": true
     },
     {
       "id": "EL-009379",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
-      "fingerprint": "e6ea7525ab8ddd422d3c332f816e3ff213568ede435082c6141b1ca5af1215c8",
+      "fingerprint": "4bf6e7c840db49bdedc8525306ea08dcecaec11e7d65c0eb70e3dbbea0d7ea33",
       "active": true
     },
     {
@@ -56303,7 +56303,7 @@
       "id": "EL-009384",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|p|Compare cards, conditions, cash, and vendor trade-in percentages live. Export `.pokevault-",
       "fingerprint": "03a055d499701ed8596e0a7890709cf87ae4b84daeb5990295ca9fe5171713c1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009385",
@@ -56392,31 +56392,31 @@
     {
       "id": "EL-009399",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|section|aria-label:Trade fairness and settings",
-      "fingerprint": "8690ccf80bd085c9e95f229b217483c688d26bf44fc0a72049c634b4c8a379f7",
+      "fingerprint": "4aef6567fd65549dcb08ceedef883f478c2733bec0b023d7fc754e864328e034",
       "active": true
     },
     {
       "id": "EL-009400",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Swap sides Condition % Reset Vendor / Trade-In Mode",
-      "fingerprint": "35913cd8599472b19396a43e40df06fc359c7355dcfd122fe9e946cbb3455c0e",
+      "fingerprint": "2b49e0781fcda18795f637d756341f9fc365a91acad3a9dfe602e2e12c612265",
       "active": true
     },
     {
       "id": "EL-009401",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Swap sides Condition % Reset",
-      "fingerprint": "163e2cc65b35c1dc8871d51954ae12602776a1912a5179be78d0e68d35e208fc",
+      "fingerprint": "065ac518672cbbefc5a269be936528c58d39182969b51ae443a4690a5b431bb0",
       "active": true
     },
     {
       "id": "EL-009402",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|input|aria-label:Trade title or partner name",
-      "fingerprint": "9928f646c009bfeee2ad0bb87861907c3f8c07af5b965340faae397ffce29f6c",
+      "fingerprint": "1758ac0402a2efb8487aa106d48271ecfbcfa3f61662dc56b5eb5b36011eff3c",
       "active": true
     },
     {
       "id": "EL-009403",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Swap sides",
-      "fingerprint": "f0517fb2ce2eb0d47324392d5284cec1c005fab39da7be38a4356b9246944fae",
+      "fingerprint": "7efde6b85345c6f1e11aade31a6b23e85bf24b906c8f8dd175cfcec1eb164588",
       "active": true
     },
     {
@@ -56428,7 +56428,7 @@
     {
       "id": "EL-009405",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Condition %",
-      "fingerprint": "d4f332582a9948d2397c9182f1e2e1530bf389e8e409e3261b502fb3c848b955",
+      "fingerprint": "936db166a2881f5f220cfaddbac9c5b9203d76ed952950725cb15f54e7edbfd3",
       "active": true
     },
     {
@@ -56440,7 +56440,7 @@
     {
       "id": "EL-009407",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Reset",
-      "fingerprint": "f145767283fcf91558197ab01e344045b3a3e9277d59740358eaee48f9adfb5e",
+      "fingerprint": "6e38e791eee0828ebfc85073bc6333c67a68c75f083e572ec5936955d561d8d4",
       "active": true
     },
     {
@@ -56452,7 +56452,7 @@
     {
       "id": "EL-009409",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Vendor / Trade-In Mode",
-      "fingerprint": "d570c8457553e35ff588d17d42a7b2dc918ccf413ecf6f638962dc9f217d9ec8",
+      "fingerprint": "45596536d9a8cc28f0202ecc4ea398f734b80ce236cfcc00173e95432e881aba",
       "active": true
     },
     {
@@ -57611,6 +57611,132 @@
       "id": "EL-009602",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|Plus|Plus",
       "fingerprint": "b89740f4ddda23408fdd48413edf17be4315a8ba0ff5c529a5a0ee515b18c55d",
+      "active": true
+    },
+    {
+      "id": "EL-009603",
+      "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|aria-label:Mobile spread page view",
+      "fingerprint": "d323fd792f5ce43435c038cbc085c2c7b5a173ea9ab4982087a3855b88973ad2",
+      "active": true
+    },
+    {
+      "id": "EL-009604",
+      "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Page",
+      "fingerprint": "51dbc40f2c01d492f03a77c105c014fc47655314664d0805fb1eab06db525ae0",
+      "active": true
+    },
+    {
+      "id": "EL-009605",
+      "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Page",
+      "fingerprint": "47f9e6d238de7e285f9439ccc819c8dd4e96da74a1b5fdc199a542d2f4bb0ff6",
+      "active": true
+    },
+    {
+      "id": "EL-009606",
+      "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Both",
+      "fingerprint": "c867b0634750c109059b968151917f72b60f9a66e959feea0025f9bf526bb718",
+      "active": true
+    },
+    {
+      "id": "EL-009607",
+      "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|div",
+      "fingerprint": "60d200c566ae4370a6054345b7e0080c2fb67c7d93683e38e367636ba06e377d",
+      "active": true
+    },
+    {
+      "id": "EL-009608",
+      "identity": "components/TabNav.jsx|TabNav|div|div",
+      "fingerprint": "f76c1c1df923d7be8dda514f21ed69c9ac857418e757073450974343952a077a",
+      "active": true
+    },
+    {
+      "id": "EL-009609",
+      "identity": "components/TabNav.jsx|TabNav|div|div",
+      "fingerprint": "505e767a6029bf081662689fbd8cb2985b547e83e3a0d8a9f12c2feaaf5b379d",
+      "active": true
+    },
+    {
+      "id": "EL-009610",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Import .json Export .json More .txt Proxies Cart",
+      "fingerprint": "79f670bb9bd4b35f58ccbcbcec9ca226397a10bccc38b39f0155336dea86eac0",
+      "active": true
+    },
+    {
+      "id": "EL-009611",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|More",
+      "fingerprint": "9f1d019ad504f640d61aef1905bd2dfdd366cb1ce7e8ad4897cd450ed25bccc7",
+      "active": true
+    },
+    {
+      "id": "EL-009612",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|ChevronDown|ChevronDown",
+      "fingerprint": "3d7baa8969863e0f2143b539b23162e63d0a5c70da447cf4f82be30fefd3e794",
+      "active": true
+    },
+    {
+      "id": "EL-009613",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|.txt Proxies Cart",
+      "fingerprint": "b5b1b6017be7de6b5e63b32e985aef32c9b4bdc94688f20342989ec98df7515c",
+      "active": true
+    },
+    {
+      "id": "EL-009614",
+      "identity": "pages/Settings.jsx|Settings|div|div",
+      "fingerprint": "99d518fd897e9b9a3bdab0f18bd900cdd3029ff4a33a8febbbec1559e5e834eb",
+      "active": true
+    },
+    {
+      "id": "EL-009615",
+      "identity": "pages/Settings.jsx|Settings|div|div",
+      "fingerprint": "505e767a6029bf081662689fbd8cb2985b547e83e3a0d8a9f12c2feaaf5b379d",
+      "active": true
+    },
+    {
+      "id": "EL-009616",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Refresh all Check new Manage More Re-match cards Delete",
+      "fingerprint": "518424e9b87862aa1355ece9060d6780b6924ccb1d93709fcebd9761087e4696",
+      "active": true
+    },
+    {
+      "id": "EL-009617",
+      "identity": "pages/Shops.jsx|ShopDetailView|button|More",
+      "fingerprint": "8743a4f535288e9b750c2fb017b3e79c3863d58369fba26dd2ecdff1617f2c66",
+      "active": true
+    },
+    {
+      "id": "EL-009618",
+      "identity": "pages/Shops.jsx|ShopDetailView|ChevronDown|ChevronDown",
+      "fingerprint": "4ceb91b9176cbb4928e4216bceeeb9652812c7cc278cddf2de5b92489b4b4421",
+      "active": true
+    },
+    {
+      "id": "EL-009619",
+      "identity": "pages/Shops.jsx|ShopDetailView|div|Re-match cards Delete",
+      "fingerprint": "26903a41b36a7271d807522490ad02f8be203ec4bec9b73d067fecbd90c6de90",
+      "active": true
+    },
+    {
+      "id": "EL-009620",
+      "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|p|Compare cards, conditions, cash, and vendor trade-in percentages live. Export .pokevault-t",
+      "fingerprint": "e1b48ee7b78923566308dc38a5e58cb99a78d1a6662f9881536ca27f4d42f319",
+      "active": true
+    },
+    {
+      "id": "EL-009621",
+      "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Swap sides Condition % Reset",
+      "fingerprint": "a4a092acc4fc1856c7b86266579037a1c6cfc8d262e688b5f929a875aa10c611",
+      "active": true
+    },
+    {
+      "id": "EL-009622",
+      "identity": "pages/Trades.jsx|Trades|div|div",
+      "fingerprint": "4867d4ce88776f79798d0aeceee19008df16d022c05390301a9a1648c1a5a506",
+      "active": true
+    },
+    {
+      "id": "EL-009623",
+      "identity": "pages/Trades.jsx|Trades|div|div",
+      "fingerprint": "f918ba5db1888a1962ae71f8678e9eb11488d760fccdd3579e1e4f106f278f4a",
       "active": true
     }
   ]

@@ -606,6 +606,34 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
       const visible = state.lists.filter(l => isAdminReq || l.is_public)
       return route.fulfill({ json: visible })
     }
+    const listDetailMatch = path.match(/^\/api\/checklists\/lists\/(\d+)$/)
+    if (listDetailMatch && method === 'GET') {
+      const targetId = Number(listDetailMatch[1])
+      const foundList = state.lists.find(l => l.id === targetId) || state.lists[0]
+      const entries = state.cards.slice(0, 3).map((card, idx) => ({
+        id: 1000 + idx,
+        card_id: card.id,
+        card,
+        variant_key: card.variants[0]?.key || 'normal',
+        variant: card.variants[0]?.name || 'Normal',
+        variant_id: card.variants[0]?.variant_id || 101 + idx,
+        image_url: card.variants[0]?.image_url || card.images_small,
+        required_quantity: 1,
+        owned_quantity: idx === 0 ? 1 : 0,
+        price: card.variants[0]?.price ?? card.price_market,
+        price_quote: card.variants[0]?.price_quote || { amount: card.price_market, currency: 'EUR', source: 'Sample' },
+      }))
+      return route.fulfill({
+        json: {
+          list: { ...foundList, currency: 'EUR' },
+          entries,
+          total: entries.length,
+          page: 1,
+          pages: 1,
+          page_size: 48,
+        },
+      })
+    }
     if (path === '/api/checklists/collections/languages') {
       return route.fulfill({ json: { languages: ['en'] } })
     }

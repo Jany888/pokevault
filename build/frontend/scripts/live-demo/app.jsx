@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'react-hot-toast'
-import { Camera, ExternalLink, RotateCcw, Sparkles } from 'lucide-react'
+import { Camera, ChevronDown, ExternalLink, RotateCcw, Sparkles } from 'lucide-react'
 import { ConfirmDialogProvider } from '../../src/contexts/ConfirmDialogContext'
 import ChecklistHome from '../../src/components/checklists/ChecklistHome'
 import ChecklistManager from '../../src/components/checklists/ChecklistManager'
@@ -102,13 +102,15 @@ class DemoBoundary extends React.Component {
 
 function DemoBanner({ role, onRoleChange, theme, themes, onThemeChange, onOpenScanner, onReset }) {
   const location = useLocation()
+  const [controlsOpen, setControlsOpen] = useState(false)
   return (
     <div className="sticky top-0 z-40 border-b border-border bg-bg-card/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-red/40 bg-brand-red/15 px-2.5 py-0.5 text-[11px] font-bold text-text-primary">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-1.5 sm:px-4 sm:py-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand-red/40 bg-brand-red/15 px-2.5 py-0.5 text-[11px] font-bold text-text-primary">
             <Sparkles size={12} className="text-yellow" aria-hidden="true" />
-            PokeVault Live Demo
+            <span className="sm:hidden">Demo</span>
+            <span className="hidden sm:inline">PokeVault Live Demo</span>
           </span>
           <span className="hidden text-[11px] text-text-muted md:inline">
             Offline mock data · changes reset on reload
@@ -134,35 +136,46 @@ function DemoBanner({ role, onRoleChange, theme, themes, onThemeChange, onOpenSc
             ))}
           </div>
 
-          <select
-            aria-label="Theme"
-            className="select w-auto min-w-[7.5rem] py-1 text-[11px]"
-            value={theme}
-            onChange={event => onThemeChange(event.target.value)}
+          <button
+            type="button"
+            className="btn-ghost border border-border px-2 py-1 text-[11px] sm:hidden"
+            aria-expanded={controlsOpen}
+            onClick={() => setControlsOpen(prev => !prev)}
           >
-            {themes.map(item => (
-              <option key={item.id} value={item.id}>{item.emoji ? `${item.emoji} ${item.label}` : item.label}</option>
-            ))}
-          </select>
-
-          {role === 'admin' && (
-            <button type="button" className="btn-ghost px-2 py-1 text-[11px]" onClick={onOpenScanner}>
-              <Camera size={12} aria-hidden="true" /> Scanner
-            </button>
-          )}
-
-          <button type="button" className="btn-ghost px-2 py-1 text-[11px]" onClick={onReset} title="Reset demo mock data">
-            <RotateCcw size={12} aria-hidden="true" /> Reset
+            Controls <ChevronDown size={12} className={`transition-transform ${controlsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
 
-          <a
-            href="https://github.com/Jany888/pokevault"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost px-2 py-1 text-[11px]"
-          >
-            GitHub <ExternalLink size={11} aria-hidden="true" />
-          </a>
+          <div className={`${controlsOpen ? 'flex w-full flex-wrap items-center gap-1.5 pt-1' : 'hidden'} sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5 sm:pt-0`}>
+            <select
+              aria-label="Theme"
+              className="select w-auto min-w-[7.5rem] py-1 text-[11px]"
+              value={theme}
+              onChange={event => onThemeChange(event.target.value)}
+            >
+              {themes.map(item => (
+                <option key={item.id} value={item.id}>{item.emoji ? `${item.emoji} ${item.label}` : item.label}</option>
+              ))}
+            </select>
+
+            {role === 'admin' && (
+              <button type="button" className="btn-ghost px-2 py-1 text-[11px]" onClick={onOpenScanner}>
+                <Camera size={12} aria-hidden="true" /> Scanner
+              </button>
+            )}
+
+            <button type="button" className="btn-ghost px-2 py-1 text-[11px]" onClick={onReset} title="Reset demo mock data">
+              <RotateCcw size={12} aria-hidden="true" /> Reset
+            </button>
+
+            <a
+              href="https://github.com/Jany888/pokevault"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost px-2 py-1 text-[11px]"
+            >
+              GitHub <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 

@@ -400,7 +400,7 @@ function TradeCalculatorPageInner() {
             </span>
           </div>
           <p className="text-xs text-text-secondary">
-            Compare cards, conditions, cash, and vendor trade-in percentages live. Export `.pokevault-trade.json`, copy a text summary, download a PNG receipt, or share a stateless QR link.
+            Compare cards, conditions, cash, and vendor trade-in percentages live. Export .pokevault-trade.json, copy a text summary, download a PNG receipt, or share a stateless QR link.
           </p>
         </div>
 
@@ -437,29 +437,31 @@ function TradeCalculatorPageInner() {
 
       {/* Trade Controls + Fairness Bar */}
       <section aria-label="Trade fairness and settings" className="rounded-2xl border border-border bg-bg-card p-4 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2 min-w-0 lg:flex-1">
             <input
               type="text"
               aria-label="Trade title or partner name"
-              className="input max-w-xs py-1.5 text-xs font-semibold"
+              className="input w-full sm:max-w-xs py-1.5 text-xs font-semibold"
               placeholder="Trade title / partner name…"
               value={state.title}
               onChange={event => setState(prev => ({ ...prev, title: event.target.value }))}
             />
-            <button type="button" className="btn-ghost px-2.5 py-1.5 text-xs" onClick={handleSwapSides} disabled={!totals.hasItems}>
-              <ArrowLeftRight size={13} aria-hidden="true" /> Swap sides
-            </button>
-            <button type="button" className="btn-ghost px-2.5 py-1.5 text-xs" onClick={() => setConditionsModalOpen(true)}>
-              <SlidersHorizontal size={13} aria-hidden="true" /> Condition %
-            </button>
-            <button type="button" className="btn-ghost px-2.5 py-1.5 text-xs text-brand-red" onClick={handleClearAll} disabled={!totals.hasItems}>
-              <RotateCcw size={13} aria-hidden="true" /> Reset
-            </button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button type="button" className="btn-ghost shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs" onClick={handleSwapSides} disabled={!totals.hasItems}>
+                <ArrowLeftRight size={13} aria-hidden="true" /> Swap sides
+              </button>
+              <button type="button" className="btn-ghost shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs" onClick={() => setConditionsModalOpen(true)}>
+                <SlidersHorizontal size={13} aria-hidden="true" /> Condition %
+              </button>
+              <button type="button" className="btn-ghost shrink-0 whitespace-nowrap px-2.5 py-1.5 text-xs text-brand-red" onClick={handleClearAll} disabled={!totals.hasItems}>
+                <RotateCcw size={13} aria-hidden="true" /> Reset
+              </button>
+            </div>
           </div>
 
           {/* Vendor Trade-In Mode */}
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-bg-elevated/50 px-3 py-1.5">
+          <div className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-border bg-bg-elevated/50 px-3 py-2 lg:w-auto lg:py-1.5">
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-text-primary">
               <Checkbox
                 checked={state.vendorMode}

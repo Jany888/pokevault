@@ -35,7 +35,11 @@ From [build/frontend/](../../../build/frontend/) with locked dependencies instal
 
 ```sh
 # Regenerate ONLY the specific affected screenshot(s) (fast, leaves others untouched):
-npm run docs:screenshots -- --only=homepage,homepage-guest,card-scanner
+npm run docs:screenshots -- --only=homepage,mobile/homepage,card-scanner
+
+# Regenerate only desktop or only mobile phone captures:
+npm run docs:screenshots -- --only=desktop
+npm run docs:screenshots -- --only=mobile
 
 # Full recapture (only when a global theme/shell change affects all views):
 npm run docs:screenshots
@@ -51,10 +55,11 @@ npm run test:design
 npm run demo:build
 ```
 
-The [capture script](../../../build/frontend/scripts/update-readme-screenshots.mjs) regenerates [design-reference.html](../../../build/docs/design-reference.html), opens only the selected real offline pages/windows with demo data (default theme), strips reference chrome, waits for fonts/images, compares RGBA pixels against existing on-disk PNGs (skipping writes when `<0.5%` of pixels changed), and updates [screenshots.json](../../../build/docs/images/screenshots.json):
+The [capture script](../../../build/frontend/scripts/update-readme-screenshots.mjs) regenerates [design-reference.html](../../../build/docs/design-reference.html), opens only the selected real offline pages/windows with demo data (default theme), strips reference chrome, waits for fonts/images (forcing eager decode on lazy images for tall full-page captures), compares RGBA pixels against existing on-disk PNGs (skipping writes when `<0.5%` of pixels changed), and updates [screenshots.json](../../../build/docs/images/screenshots.json):
 
 - **Core README-enforced images (`readme: true`):** `homepage.png`, `binders.png`, `settings.png` (plus `homepage-guest.png`, `binder-planner.png`, `shops.png`, `proxies.png`, `card-scanner.png` highlighted in `README.md`).
-- **Full gallery images (showcased in `docs/FEATURES.md`):** `homepage-guest.png`, `decks.png`, `binder-detail.png`, `custom-entries.png`, `collections.png`, `graded.png`, `shops.png`, `shop-detail.png`, `proxies.png`, `card-scanner.png`, `saved-views.png`, `cart.png`, `card-search.png`, `pokedex.png`, `trades.png`, `binder-planner.png`, `add-cards.png`, `quick-scanner.png`, `card-details.png`.
+- **Full-height desktop gallery (`1440px`, `fullPage: true` for pages; taller modal windows):** 20 full-height page captures + 4 interactive modal windows (`binder-planner.png`, `add-cards.png`, `quick-scanner.png`, `card-details.png`).
+- **Full-height phone gallery (`build/docs/images/mobile/*.png`, `390px`, `fullPage: true`):** 20 full-height mobile captures covering every active page view, showcased in [docs/FEATURES.md](../../../docs/FEATURES.md).
 
 ## When Adding a New Feature, Tool, or Page
 

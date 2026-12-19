@@ -28,10 +28,10 @@ export default function HeaderAccountActions({ showLabels = false }) {
     </Suspense>}
     {user?.role === 'admin' && <button type="button" className="home-header-button" title={t('nav.settings')} aria-label={t('nav.settings')}
       aria-current={pathname === '/settings' ? 'page' : undefined} onClick={() => navigate('/settings')}><Settings size={18} aria-hidden="true" /></button>}
-    <button type="button" className={`home-header-button gap-2 ${showLabels ? 'px-3' : 'px-2'}`} title={label} aria-label={label} onClick={() => user ? logout() : navigate('/login')}>
+    <button type="button" className={`home-header-button gap-2 ${showLabels ? 'px-2 sm:px-3' : 'px-2'}`} title={label} aria-label={label} onClick={() => user ? logout() : navigate('/login')}>
       {!showLabels && user?.avatar_id && <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${user.avatar_id}.gif`} alt="" className="h-5 w-5 pixelated" />}
       {user ? <LogOut size={16} aria-hidden="true" /> : <LogIn size={16} aria-hidden="true" />}
-      {showLabels && <span className="text-xs font-semibold">{label}</span>}
+      {showLabels && <span className="hidden text-xs font-semibold sm:inline">{label}</span>}
     </button>
   </div>
 }

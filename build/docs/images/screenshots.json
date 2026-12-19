@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceHash": "6ce0cf748ed1bfb380992c04a1d5992afd6bfe6889e782d513b19bd8af085d59",
-  "specHash": "e6f7d2fa631c7c1744e7c866ea72070c55217b1cb19e1be985dea179640af850",
+  "sourceHash": "d0705b3b9e2354d90b9a4729a16fc01d42f34228c8ca423974c2280492d1cf7d",
+  "specHash": "941cc4a2bc658a917680146af0014da5ee598d0ffe0af219ef43892d6ca0fa89",
   "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
@@ -33,9 +33,9 @@
       "route": "/binders",
       "role": "admin",
       "width": 1440,
-      "height": 820,
-      "fullPage": false,
-      "sha256": "e43db0592ac6a98226d4bfbf74efcb41e97b1e532fac9db0fe1bdab7eaca7d36"
+      "height": 900,
+      "fullPage": true,
+      "sha256": "fa69d86d1726e3ba44f4e69d28759452e24ffc06a9a1fdbf930e2d0243207b7e"
     },
     {
       "file": "settings.png",
@@ -43,9 +43,9 @@
       "route": "/settings",
       "role": "admin",
       "width": 1440,
-      "height": 1040,
-      "fullPage": false,
-      "sha256": "8dab2cbec009d6955fab457efe88781afe033f1954bf82d22961e39445963725"
+      "height": 2383,
+      "fullPage": true,
+      "sha256": "a62d27b8dbdee7049d069bf3f22f52a0b58267683e35a115c72defbe553377c1"
     },
     {
       "file": "decks.png",
@@ -53,9 +53,9 @@
       "route": "/decks",
       "role": "admin",
       "width": 1440,
-      "height": 820,
-      "fullPage": false,
-      "sha256": "c31cb287379bfca5b8e31e5a31f708400c68a985dd147c8ec7218729b961bc87"
+      "height": 900,
+      "fullPage": true,
+      "sha256": "1485f590786f0f8e34997a12f8fe00027d7a42e013e449bb7c8b1e3ae47d93f1"
     },
     {
       "file": "binder-detail.png",
@@ -63,9 +63,9 @@
       "route": "/binders/1",
       "role": "admin",
       "width": 1440,
-      "height": 960,
-      "fullPage": false,
-      "sha256": "49cd19961a94a9d17dc036490e0b5c2685e5b667e2285035c025f139024a3427"
+      "height": 1284,
+      "fullPage": true,
+      "sha256": "f4595a62b8cce7b94d71092b9fdebda0685b359d2fea34c4d6df7200b2768db1"
     },
     {
       "file": "custom-entries.png",
@@ -73,9 +73,9 @@
       "route": "/custom-entries",
       "role": "admin",
       "width": 1440,
-      "height": 820,
-      "fullPage": false,
-      "sha256": "f85edbb08f20eb4c5b34db3e15e69854928068d655217f10d8069767106fd014"
+      "height": 900,
+      "fullPage": true,
+      "sha256": "68b5906691c1d321fb72e3d1afe15d2b9c66002966a424514492b27770a6cc95"
     },
     {
       "file": "collections.png",
@@ -83,9 +83,9 @@
       "route": "/collection",
       "role": "admin",
       "width": 1440,
-      "height": 820,
-      "fullPage": false,
-      "sha256": "04726f94607dda9ebc8801a13b7806bf1622641eb760e609cc472954c53a98fd"
+      "height": 900,
+      "fullPage": true,
+      "sha256": "c4e6503437ca9437c3e5f5e9eeddcf6e246b13a48c81976f354b8226303b080d"
     },
     {
       "file": "graded.png",
@@ -93,9 +93,9 @@
       "route": "/graded",
       "role": "admin",
       "width": 1440,
-      "height": 820,
-      "fullPage": false,
-      "sha256": "e181706f0b70a815f65afe41b2e63f5380d0398314160fcb6078d407be600e5c"
+      "height": 900,
+      "fullPage": true,
+      "sha256": "925916a11d31c3bb44b500a5ef0ca44a10147b94c4abb6c6fd26070630039530"
     },
     {
       "file": "shops.png",
@@ -104,8 +104,8 @@
       "role": "admin",
       "width": 1440,
       "height": 920,
-      "fullPage": false,
-      "sha256": "55d5887439880b8d15ef07dbea8f24cbb315eb372efa0d3c295580d5368d5207"
+      "fullPage": true,
+      "sha256": "253ef5a24a711786ef0e8ecab70caa88fb9a99a56b8d4c754fe864dec18a8809"
     },
     {
       "file": "shop-detail.png",
@@ -114,8 +114,8 @@
       "role": "admin",
       "width": 1440,
       "height": 960,
-      "fullPage": false,
-      "sha256": "48317b7eb5df1a1bade0fcc4c1b5bfe646d088821baccc428b989b61a5a85c95"
+      "fullPage": true,
+      "sha256": "85b72c80d89741e2ba6c08b640500183ade9b16b5bdba1416d60ce99790a44f1"
     },
     {
       "file": "proxies.png",
@@ -123,9 +123,9 @@
       "route": "/proxies",
       "role": "admin",
       "width": 1440,
-      "height": 1120,
-      "fullPage": false,
-      "sha256": "ad4b159a13a4f3244266bc4260d5c503c020e33440c90313d8bf8d441c69bf95"
+      "height": 1549,
+      "fullPage": true,
+      "sha256": "b18862c5a4d397b36271ce38a70c41325bea507c3061d99c324cde6b142abb35"
     },
     {
       "file": "card-scanner.png",
@@ -133,9 +133,9 @@
       "route": "/scanner",
       "role": "guest",
       "width": 1440,
-      "height": 980,
-      "fullPage": false,
-      "sha256": "946228fd6c2ec05d2efc8b8ba032fead8e7801a7552f6be19d02e92475f26707"
+      "height": 1373,
+      "fullPage": true,
+      "sha256": "f6952e048b58113c289e0504c27771b5ff47d71cc71d9cd2f958cc8391d54722"
     },
     {
       "file": "public-binder-planner.png",
@@ -143,9 +143,9 @@
       "route": "/binder-planner",
       "role": "guest",
       "width": 1440,
-      "height": 980,
-      "fullPage": false,
-      "sha256": "ccd286a88e7bfee91a6d3161c468754a5765f053899c3aa54199eda94695bf76"
+      "height": 1030,
+      "fullPage": true,
+      "sha256": "7b7e2d307f202f3b68a279c426c0e0f9876595d52d25c028784b1c46a1301280"
     },
     {
       "file": "trade-calculator.png",
@@ -154,8 +154,8 @@
       "role": "guest",
       "width": 1440,
       "height": 980,
-      "fullPage": false,
-      "sha256": "90fb36ef5cdf0e435771fe6d3ce396642f463b0ce80b034d959de2a0a9c34c1b"
+      "fullPage": true,
+      "sha256": "df00e82bbf5e992b2aeafae70202b9b363d99f629bde4a1ce586d22862f5ea85"
     },
     {
       "file": "saved-views.png",
@@ -164,8 +164,8 @@
       "role": "admin",
       "width": 1440,
       "height": 900,
-      "fullPage": false,
-      "sha256": "5cb037f431e60bae4811bceb5733ddda2e45a0c238f8a2996b7f8d4a544083e7"
+      "fullPage": true,
+      "sha256": "d1d01e7738f91f3657fda87b3b3ac9ff1ee8afbf2c2086a0bf515fcd7678ecf7"
     },
     {
       "file": "cart.png",
@@ -173,9 +173,9 @@
       "route": "/cart",
       "role": "admin",
       "width": 1440,
-      "height": 960,
-      "fullPage": false,
-      "sha256": "625a52af9623d43a80065e013802612ffb2323a8bbec51ec98839398d87aa0f1"
+      "height": 1540,
+      "fullPage": true,
+      "sha256": "6015191870840b5ff1255f575be37e71f2eaffdb8dce1298cbaa0d01dcfd3d34"
     },
     {
       "file": "card-search.png",
@@ -183,9 +183,9 @@
       "route": "/search",
       "role": "admin",
       "width": 1440,
-      "height": 900,
-      "fullPage": false,
-      "sha256": "acabe06566bd3f696c84be7d918a260987887dd04891dc58256124ab36794e77"
+      "height": 1011,
+      "fullPage": true,
+      "sha256": "0bb83c25c9df4fb63d37aa144a19456d4540945adcc5c3204f0f1ce3a3b43f14"
     },
     {
       "file": "pokedex.png",
@@ -193,9 +193,9 @@
       "route": "/pokedex?generation=1",
       "role": "admin",
       "width": 1440,
-      "height": 960,
-      "fullPage": false,
-      "sha256": "2f34ceed0d3a2023817377e05e1c21b25201a1b215340fe441dc6622925bd382"
+      "height": 1721,
+      "fullPage": true,
+      "sha256": "ca136cc1f7438081ab930511cbdaafd4964b433ef3baf61c517b494d6e202025"
     },
     {
       "file": "trades.png",
@@ -203,9 +203,9 @@
       "route": "/trades",
       "role": "admin",
       "width": 1440,
-      "height": 960,
-      "fullPage": false,
-      "sha256": "e78aa299b1ffafedb8420ea72d775a0ace69f0b8365b58f1c3c58e972965b895"
+      "height": 1086,
+      "fullPage": true,
+      "sha256": "407945d8eb7af7eae5aead855c26509ee7e898531da5d62b9731f0c58146871e"
     },
     {
       "file": "binder-planner.png",
@@ -213,9 +213,9 @@
       "route": "window:binder-planner",
       "role": "admin",
       "width": 1440,
-      "height": 940,
+      "height": 1080,
       "fullPage": false,
-      "sha256": "75f0d73ff8fa3b5c2e9aee9ca065a7d17c0dd2ffd1aff6a2ee02e159215ab002"
+      "sha256": "6e675c07e467dd60f0f89042981128a0e40eb789b4e440006250a87698e740e9"
     },
     {
       "file": "add-cards.png",
@@ -223,9 +223,9 @@
       "route": "window:catalogue",
       "role": "admin",
       "width": 1440,
-      "height": 920,
+      "height": 1080,
       "fullPage": false,
-      "sha256": "4f88c333c1e4a8662e475b854a696c76cf6f5b9c8fb44b9a5c6ac3166a3736eb"
+      "sha256": "881c4a657c23f9f6500d9a5fa06265bc764d07cbe4a730b5a0933d0e5e26379e"
     },
     {
       "file": "quick-scanner.png",
@@ -233,9 +233,9 @@
       "route": "window:scanner",
       "role": "admin",
       "width": 1440,
-      "height": 920,
+      "height": 1040,
       "fullPage": false,
-      "sha256": "8bf65a1885bf25c1d68bca8e046f42e5c021fd4a03c606fb66ab195cb4976de7"
+      "sha256": "40cb8075cc4e97913d1af24ef67fec2bceb073b7e580e013f4702c39a8ffb16d"
     },
     {
       "file": "card-details.png",
@@ -243,9 +243,209 @@
       "route": "window:details",
       "role": "admin",
       "width": 1440,
-      "height": 920,
+      "height": 1040,
       "fullPage": false,
-      "sha256": "e8e426a3f1871c3f5ab3af9b9ac172899245a9fd3b01976a2b3d79e95ab9925d"
+      "sha256": "4be3607f76acdd4ffe0348c68cb8cfd65098dc5a36141e18aa634848e3997b56"
+    },
+    {
+      "file": "mobile/homepage.png",
+      "designId": "DS-VIEW-HOME",
+      "route": "/",
+      "role": "admin",
+      "width": 390,
+      "height": 2425,
+      "fullPage": true,
+      "sha256": "ecd2125e1c505dbd62aa818ebd4bed12f56bdeb89be7df15784d321e303bdb39"
+    },
+    {
+      "file": "mobile/homepage-guest.png",
+      "designId": "DS-VIEW-HOME",
+      "route": "/",
+      "role": "guest",
+      "width": 390,
+      "height": 2195,
+      "fullPage": true,
+      "sha256": "95560afa1e61f869790d4fffa13dcd08c38076f32f036d3d1fd720b2f1afb66f"
+    },
+    {
+      "file": "mobile/binders.png",
+      "designId": "DS-VIEW-BINDERS",
+      "route": "/binders",
+      "role": "admin",
+      "width": 390,
+      "height": 866,
+      "fullPage": true,
+      "sha256": "40d6bbdcb93628bf2c25355934f301ad792017142ce1acae7799db4f25e7d410"
+    },
+    {
+      "file": "mobile/settings.png",
+      "designId": "DS-VIEW-SETTINGS",
+      "route": "/settings",
+      "role": "admin",
+      "width": 390,
+      "height": 3770,
+      "fullPage": true,
+      "sha256": "1b4c1a2bebc3f05a87a4485193d7a6e6621857ebbe54a4d4348f5771da015afe"
+    },
+    {
+      "file": "mobile/decks.png",
+      "designId": "DS-VIEW-DECKS",
+      "route": "/decks",
+      "role": "admin",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "sha256": "401e8680825969dd67c0559a32be1123ec9ab9c0121460e6d7262db2d56cd92e"
+    },
+    {
+      "file": "mobile/binder-detail.png",
+      "designId": "DS-VIEW-COLLECTION",
+      "route": "/binders/1",
+      "role": "admin",
+      "width": 390,
+      "height": 1663,
+      "fullPage": true,
+      "sha256": "a265eb3b1cdcf659893a683fc575e345b61abd0e936bf47ad46dda0df5e87676"
+    },
+    {
+      "file": "mobile/custom-entries.png",
+      "designId": "DS-VIEW-CUSTOM-ENTRIES",
+      "route": "/custom-entries",
+      "role": "admin",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "sha256": "2524c2eca29b40107af0cc33aff974c8f1425ea2933bf29ca2a9f3bc7d86f60a"
+    },
+    {
+      "file": "mobile/collections.png",
+      "designId": "DS-VIEW-COLLECTIONS",
+      "route": "/collection",
+      "role": "admin",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "sha256": "007ec2808c0d235c7f336c883bd868668ce2ebcb7e8d3741448625d0fc0937f0"
+    },
+    {
+      "file": "mobile/graded.png",
+      "designId": "DS-VIEW-GRADED",
+      "route": "/graded",
+      "role": "admin",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "sha256": "ef9084e3c8334cf2eed8bf18a6971a0ac0648f977c342da6a54d268b388d9f78"
+    },
+    {
+      "file": "mobile/shops.png",
+      "designId": "DS-VIEW-SHOPS",
+      "route": "/shops",
+      "role": "admin",
+      "width": 390,
+      "height": 904,
+      "fullPage": true,
+      "sha256": "1872bd3ba958619891af2ea4413da357896730e1984e4667af11035cfec62295"
+    },
+    {
+      "file": "mobile/shop-detail.png",
+      "designId": "DS-VIEW-SHOP-DETAIL",
+      "route": "/shops/1",
+      "role": "admin",
+      "width": 390,
+      "height": 1591,
+      "fullPage": true,
+      "sha256": "505d2b98adf7d9da4a63ac379190cc210e830602e68095b5992a91ee96251858"
+    },
+    {
+      "file": "mobile/proxies.png",
+      "designId": "DS-VIEW-PROXIES",
+      "route": "/proxies",
+      "role": "admin",
+      "width": 390,
+      "height": 2796,
+      "fullPage": true,
+      "sha256": "ab021d64c1b25d502d9f7c3dd06ddc57fd33012408ffd53b9978d0207154d472"
+    },
+    {
+      "file": "mobile/card-scanner.png",
+      "designId": "DS-VIEW-SCANNER",
+      "route": "/scanner",
+      "role": "guest",
+      "width": 390,
+      "height": 2165,
+      "fullPage": true,
+      "sha256": "ed0bd3f78243a7fa34343ddb6f67b491cd9148bfc63161084c88f2f96a17f9b3"
+    },
+    {
+      "file": "mobile/public-binder-planner.png",
+      "designId": "DS-VIEW-PUBLIC-BINDER-PLANNER",
+      "route": "/binder-planner",
+      "role": "guest",
+      "width": 390,
+      "height": 1094,
+      "fullPage": true,
+      "sha256": "bc25b4a9da4e37078b8249ddc1655329b3b897aff5b0dee33b04ea4c8d465fef"
+    },
+    {
+      "file": "mobile/trade-calculator.png",
+      "designId": "DS-VIEW-TRADE-CALCULATOR",
+      "route": "/trade-calculator",
+      "role": "guest",
+      "width": 390,
+      "height": 1111,
+      "fullPage": true,
+      "sha256": "02edfab1dfe12b74a75d003990eeb52c0122a46fa9343ae35d79c316a20c0c8d"
+    },
+    {
+      "file": "mobile/saved-views.png",
+      "designId": "DS-VIEW-SAVED-VIEWS",
+      "route": "/views",
+      "role": "admin",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "sha256": "886bd6bf00d53d11b68076db8cce97ed283537c68d7134cf2e624bd077a887e9"
+    },
+    {
+      "file": "mobile/cart.png",
+      "designId": "DS-VIEW-CART",
+      "route": "/cart",
+      "role": "admin",
+      "width": 390,
+      "height": 2802,
+      "fullPage": true,
+      "sha256": "f4240682f31704f218f3842f05e120f066a6946f41e5d3ec899c6d0b5b6dd6a6"
+    },
+    {
+      "file": "mobile/card-search.png",
+      "designId": "DS-VIEW-SEARCH",
+      "route": "/search",
+      "role": "admin",
+      "width": 390,
+      "height": 1673,
+      "fullPage": true,
+      "sha256": "77b1d010c4c49d454d7d0786b4eae9b385f29cfc7ca7b8e6094dad9734fa422f"
+    },
+    {
+      "file": "mobile/pokedex.png",
+      "designId": "DS-VIEW-POKEDEX",
+      "route": "/pokedex?generation=1",
+      "role": "admin",
+      "width": 390,
+      "height": 2491,
+      "fullPage": true,
+      "sha256": "585cd1ef940003c39678b48b54e15388352013744eb7c9c01f2931f53892101f"
+    },
+    {
+      "file": "mobile/trades.png",
+      "designId": "DS-VIEW-TRADES",
+      "route": "/trades",
+      "role": "admin",
+      "width": 390,
+      "height": 1610,
+      "fullPage": true,
+      "sha256": "4feec02039f5edde02768cfcd6b72380c6f28ce0b680e1d46d7b97c286fe0ab1"
     }
   ]
 }

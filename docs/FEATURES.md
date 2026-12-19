@@ -104,6 +104,32 @@ Both tools run **100% locally in the visitor's browser** (`IndexedDB` / `localSt
 
 ---
 
+## Mobile / Phone Views (390px Full-Height)
+
+Every page adapts cleanly to phone screens (`390px`) with zero horizontal overflow, full-height responsive stacking, single-page 2D Binder Planner tabs, mobile Trade Calculator side tabs, and compact action menus.
+
+| Home (Admin) | Home (Guest) | Collections | Binders |
+| --- | --- | --- | --- |
+| ![Phone Admin Home](../build/docs/images/mobile/homepage.png) | ![Phone Guest Home](../build/docs/images/mobile/homepage-guest.png) | ![Phone Collections](../build/docs/images/mobile/collections.png) | ![Phone Binders](../build/docs/images/mobile/binders.png) |
+
+| Binder Detail | Decks | Graded Collection | Custom Entries |
+| --- | --- | --- | --- |
+| ![Phone Binder Detail](../build/docs/images/mobile/binder-detail.png) | ![Phone Decks](../build/docs/images/mobile/decks.png) | ![Phone Graded Collection](../build/docs/images/mobile/graded.png) | ![Phone Custom Entries](../build/docs/images/mobile/custom-entries.png) |
+
+| Shops Overview | Single Shop Inventory | Proxy Generator | Card Scanner |
+| --- | --- | --- | --- |
+| ![Phone Shops Overview](../build/docs/images/mobile/shops.png) | ![Phone Shop Inventory](../build/docs/images/mobile/shop-detail.png) | ![Phone Proxy Generator](../build/docs/images/mobile/proxies.png) | ![Phone Card Scanner](../build/docs/images/mobile/card-scanner.png) |
+
+| Public Binder Planner | Trade Value Calculator | Saved Views | Shopping Cart |
+| --- | --- | --- | --- |
+| ![Phone Public Binder Planner](../build/docs/images/mobile/public-binder-planner.png) | ![Phone Trade Value Calculator](../build/docs/images/mobile/trade-calculator.png) | ![Phone Saved Views](../build/docs/images/mobile/saved-views.png) | ![Phone Shopping Cart](../build/docs/images/mobile/cart.png) |
+
+| Card Search | Pokédex | Admin Trades | Settings |
+| --- | --- | --- | --- |
+| ![Phone Card Search](../build/docs/images/mobile/card-search.png) | ![Phone Pokédex](../build/docs/images/mobile/pokedex.png) | ![Phone Admin Trades](../build/docs/images/mobile/trades.png) | ![Phone Settings](../build/docs/images/mobile/settings.png) |
+
+---
+
 <p align="center">
   Ready to run it yourself? Continue to <strong><a href="INSTALL.md">🛠️ Install, Build &amp; Database →</a></strong>
 </p>

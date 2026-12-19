@@ -99,10 +99,12 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const [fullscreen, setFullscreen] = useState(false)
   const [viewMode, setViewMode] = useState(() => {
     try {
-      return localStorage.getItem('pokevault-binder-view-mode') === '2d' ? '2d' : '3d'
+      const saved = localStorage.getItem('pokevault-binder-view-mode')
+      if (saved === '2d' || saved === '3d') return saved
     } catch {
-      return '3d'
+      // ignore storage errors
     }
+    return typeof window !== 'undefined' && window.innerWidth < 768 ? '2d' : '3d'
   })
   const [jsonBusy, setJsonBusy] = useState(false)
   const importPlanInputRef = useRef(null)

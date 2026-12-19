@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  ArrowLeft, CheckCircle2, Clock, ExternalLink, Eye, EyeOff,
+  ArrowLeft, CheckCircle2, ChevronDown, Clock, ExternalLink, Eye, EyeOff,
   Plus, RefreshCw, RotateCcw, Search, Settings2, ShoppingCart, Sparkles, Star, Store, Trash2, X,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -238,7 +238,7 @@ function ShopOfferCard({ offer, isAdmin, showShop = false, onInspectCard, onAddT
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-border pt-1.5 text-[11px]">
           <span className="truncate text-text-muted" title={offer.comment || undefined}>
-            {offer.comment || (offer.card ? `${offer.card.set_name || offer.card.set_id} #${offer.card.number}` : 'External listing')}
+            {offer.comment || (offer.card ? [offer.card.set_name || offer.card.set_ref?.name || offer.set_name || offer.card.set_id, offer.card.number ? `#${offer.card.number}` : null].filter(Boolean).join(' ') : 'External listing')}
           </span>
           <div className="flex shrink-0 items-center gap-2">
             {offer.card && onAddToCart && (
@@ -523,6 +523,7 @@ function ShopDetailView({ shopId, isAdmin }) {
   const [maxPrice, setMaxPrice] = useState(urlMax)
   const [editing, setEditing] = useState(false)
   const [inspectOffer, setInspectOffer] = useState(null)
+  const [moreActionsOpen, setMoreActionsOpen] = useState(false)
 
   useEffect(() => { setQ(urlQ) }, [urlQ, shopId])
   useEffect(() => { setMinPrice(urlMin) }, [urlMin, shopId])
@@ -771,37 +772,47 @@ function ShopDetailView({ shopId, isAdmin }) {
               <button type="button" className="btn-ghost text-xs" disabled={checkNewMutation.isPending} onClick={() => checkNewMutation.mutate()}>
                 <Sparkles size={14} aria-hidden="true" /> Check new
               </button>
-              <button type="button" className="btn-ghost text-xs" disabled={rematchMutation.isPending} onClick={() => rematchMutation.mutate()}>
-                <CheckCircle2 size={14} aria-hidden="true" /> Re-match cards
-              </button>
-              <button
-                type="button"
-                className="btn-ghost text-xs"
-                disabled={toggleHiddenMutation.isPending}
-                onClick={() => toggleHiddenMutation.mutate(!shop.is_hidden)}
-              >
-                {shop.is_hidden ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
-                {shop.is_hidden ? 'Show in availability' : 'Hide from availability'}
-              </button>
               <button type="button" className="btn-ghost text-xs" onClick={() => setEditing(true)}>
                 <Settings2 size={14} aria-hidden="true" /> Manage
               </button>
               <button
                 type="button"
-                className="btn-ghost text-xs text-brand-red"
-                disabled={deleteMutation.isPending}
-                onClick={async () => {
-                  const ok = await confirm({
-                    title: `Delete ${shop.name}?`,
-                    message: 'This removes the shop and all of its stored offers from your database.',
-                    confirmLabel: 'Delete shop',
-                    destructive: true,
-                  })
-                  if (ok) deleteMutation.mutate()
-                }}
+                className="btn-ghost border border-border text-xs sm:hidden"
+                aria-expanded={moreActionsOpen}
+                onClick={() => setMoreActionsOpen(prev => !prev)}
               >
-                <Trash2 size={14} aria-hidden="true" /> Delete
+                More <ChevronDown size={13} className={`transition-transform ${moreActionsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
+              <div className={`${moreActionsOpen ? 'flex w-full flex-wrap items-center gap-2 pt-1' : 'hidden'} sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-2 sm:pt-0`}>
+                <button type="button" className="btn-ghost text-xs" disabled={rematchMutation.isPending} onClick={() => rematchMutation.mutate()}>
+                  <CheckCircle2 size={14} aria-hidden="true" /> Re-match cards
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost text-xs"
+                  disabled={toggleHiddenMutation.isPending}
+                  onClick={() => toggleHiddenMutation.mutate(!shop.is_hidden)}
+                >
+                  {shop.is_hidden ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+                  {shop.is_hidden ? 'Show in availability' : 'Hide from availability'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost text-xs text-brand-red"
+                  disabled={deleteMutation.isPending}
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: `Delete ${shop.name}?`,
+                      message: 'This removes the shop and all of its stored offers from your database.',
+                      confirmLabel: 'Delete shop',
+                      destructive: true,
+                    })
+                    if (ok) deleteMutation.mutate()
+                  }}
+                >
+                  <Trash2 size={14} aria-hidden="true" /> Delete
+                </button>
+              </div>
             </div>
           )}
         </div>
@@ -963,7 +974,7 @@ function ShopDetailView({ shopId, isAdmin }) {
                     aria-pressed={selected}
                     title={`${tier.code} — ${tier.name}: ${tier.summary}`}
                     onClick={() => toggleCondition(tier.code)}
-                    className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-red ${
+                    className={`inline-flex min-h-8 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-red ${
                       selected ? tier.activeClass : tier.badgeClass
                     } ${!availableInShop && !selected ? 'opacity-45' : ''}`}
                   >
@@ -977,7 +988,7 @@ function ShopDetailView({ shopId, isAdmin }) {
             <div className="flex flex-wrap items-center gap-3">
               {isAdmin && (
                 <label className="inline-flex items-center gap-1.5 text-xs text-text-secondary">
-                  <span className="font-semibold">Collection:</span>
+                  <span className="shrink-0 whitespace-nowrap font-semibold">Collection:</span>
                   <select
                     aria-label="Filter by collection ownership"
                     className="select py-1 text-xs"

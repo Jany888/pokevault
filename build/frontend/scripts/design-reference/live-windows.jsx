@@ -50,9 +50,11 @@ function Providers({ path = '/', children }) {
 
 function DemoWindows() {
   const [example, setExample] = useState(null)
+  const [viewport, setViewport] = useState(() => document.body.dataset.previewViewport || 'desktop')
   useEffect(() => {
     const open = event => { setDemoRole(event.detail.role); if (event.detail.kind === 'scanner') updateDemoSettings({ scanner_enabled: 'true' }); setExample(event.detail) }
     const close = () => setExample(null)
+    const changeViewport = event => setViewport(event.detail || 'desktop')
     const changeRole = event => {
       const overlay = document.querySelector('.ref-full-page')
       const height = overlay?.querySelector('.ref-role-page-content')?.scrollHeight || 0
@@ -63,11 +65,13 @@ function DemoWindows() {
     window.addEventListener('reference-open-window', open)
     window.addEventListener('reference-close-window', close)
     window.addEventListener('reference-role-changed', changeRole)
-    return () => { window.removeEventListener('reference-open-window', open); window.removeEventListener('reference-close-window', close); window.removeEventListener('reference-role-changed', changeRole) }
+    window.addEventListener('reference-viewport-changed', changeViewport)
+    document.body.dataset.referenceLiveReady = 'true'
+    return () => { window.removeEventListener('reference-open-window', open); window.removeEventListener('reference-close-window', close); window.removeEventListener('reference-role-changed', changeRole); window.removeEventListener('reference-viewport-changed', changeViewport) }
   }, [])
   if (!example) return null
   const close = () => setExample(null)
-  if (example.kind === 'page') return <div className="ref-full-page"><header><b>Interactive page preview · {example.role}</b><div className="ref-role-switch" role="group" aria-label="Page preview role"><button type="button" data-role="admin" aria-pressed={example.role === 'admin'}>Admin view</button><button type="button" data-role="guest" aria-pressed={example.role === 'guest'}>Guest view</button></div><button className="ref-mini-button" onClick={close}>Close page preview ×</button></header><Providers key={example.path} path={example.path}><PagePreview role={example.role} canvasMinHeight={example.canvasMinHeight} /></Providers></div>
+  if (example.kind === 'page') return <div className="ref-full-page"><header><b>Interactive page preview · {example.role}</b><div className="ref-role-switch" role="group" aria-label="Page preview role"><button type="button" data-role="admin" aria-pressed={example.role === 'admin'}>Admin view</button><button type="button" data-role="guest" aria-pressed={example.role === 'guest'}>Guest view</button></div><div className="ref-viewport-switch" role="group" aria-label="Page preview viewport"><button type="button" data-viewport="desktop" aria-pressed={viewport === 'desktop'}>Desktop</button><button type="button" data-viewport="tablet" aria-pressed={viewport === 'tablet'}>768px</button><button type="button" data-viewport="phone" aria-pressed={viewport === 'phone'}>390px</button></div><button className="ref-mini-button" onClick={close}>Close page preview ×</button></header><Providers key={example.path} path={example.path}><PagePreview role={example.role} canvasMinHeight={example.canvasMinHeight} /></Providers></div>
   return <div data-reference-live-window={example.kind}>
     <Providers key={`${example.kind}-${example.role}`} path={example.kind === 'scan-queue' ? '/scans/7' : '/'}>
     {example.kind === 'binder-planner'
@@ -88,28 +92,92 @@ class PreviewBoundary extends React.Component {
 
 const roots = new Map()
 const catalogueData = JSON.parse(document.getElementById('reference-data').textContent)
+const EAGER_PAGE_IDS = new Set([
+  'DS-VIEW-HOME',
+  'DS-VIEW-BINDERS',
+  'DS-VIEW-DECKS',
+  'DS-VIEW-CUSTOM-ENTRIES',
+  'DS-VIEW-SETTINGS',
+  'DS-VIEW-COLLECTION',
+])
+let lazyObserver = null
+
 function unmountPreviews(container) {
+  if (lazyObserver) {
+    lazyObserver.disconnect()
+    lazyObserver = null
+  }
   for (const [element, record] of roots) if (!element.isConnected || container?.contains(element)) { record.root.unmount(); roots.delete(element) }
 }
+
+function renderInteractiveElement(element, fixture, { compare = false } = {}) {
+  const role = document.body.dataset.previewRole || 'admin'
+  setDemoRole(role)
+  demoState.settings.theme = document.documentElement.getAttribute('data-theme') || 'default'
+  let record = roots.get(element)
+  if (record && !compare) return
+  if (!record) {
+    record = { root: createRoot(element, { identifierPrefix: fixture.id.toLowerCase() + '-' }), canvasMinHeight: 0, scrollTop: 0 }
+    roots.set(element, record)
+  }
+  const previousScroller = element.querySelector('.ref-page-content')
+  if (compare && previousScroller) {
+    record.canvasMinHeight = Math.max(record.canvasMinHeight, element.querySelector('.ref-role-page-content')?.scrollHeight || 0)
+    record.scrollTop = previousScroller.scrollTop
+  }
+  const allowed = fixture.roles.includes(role)
+  const content = !allowed
+    ? <div className="ref-empty ref-role-empty"><h3>Not visible to guests</h3><p>This view is absent from the guest layout. Its review space is kept for comparison.</p></div>
+    : fixture.livePage
+      ? <PagePreview role={role} canvasMinHeight={record.canvasMinHeight} />
+      : interactivePrimitiveIds.includes(fixture.id)
+        ? <InteractivePrimitive id={fixture.id} role={role} />
+        : <CombinedReference id={fixture.id} role={role} />
+  record.root.render(<PreviewBoundary><Providers path={fixture.livePage || '/'}>{content}</Providers></PreviewBoundary>)
+  if (compare) requestAnimationFrame(() => { const current = element.querySelector('.ref-page-content'); if (current) current.scrollTop = record.scrollTop })
+}
+
 function mountPreviews({ compare = false } = {}) {
   setDemoRole(document.body.dataset.previewRole || 'admin')
-  const role = document.body.dataset.previewRole || 'admin'
   demoState.settings.theme = document.documentElement.getAttribute('data-theme') || 'default'
   const data = catalogueData
-  unmountPreviews()
+  if (!compare) unmountPreviews()
+
+  const lazyTargets = []
   for (const element of document.querySelectorAll('[data-reference-interactive]')) {
-    let record = roots.get(element)
-    if (record && !compare) continue
     const id = element.dataset.referenceInteractive
     const fixture = data.fixtures.find(item => item.id === id)
     if (!fixture) continue
-    if (!record) { record = { root: createRoot(element, { identifierPrefix: id.toLowerCase() + '-' }), canvasMinHeight: 0, scrollTop: 0 }; roots.set(element, record) }
-    const previousScroller = element.querySelector('.ref-page-content')
-    if (compare && previousScroller) { record.canvasMinHeight = Math.max(record.canvasMinHeight, element.querySelector('.ref-role-page-content')?.scrollHeight || 0); record.scrollTop = previousScroller.scrollTop }
-    const allowed = fixture.roles.includes(role)
-    const content = !allowed ? <div className="ref-empty ref-role-empty"><h3>Not visible to guests</h3><p>This view is absent from the guest layout. Its review space is kept for comparison.</p></div> : fixture.livePage ? <PagePreview role={role} canvasMinHeight={record.canvasMinHeight} /> : interactivePrimitiveIds.includes(id) ? <InteractivePrimitive id={id} role={role} /> : <CombinedReference id={id} role={role} />
-    record.root.render(<PreviewBoundary><Providers path={fixture.livePage || '/'}>{content}</Providers></PreviewBoundary>)
-    if (compare) requestAnimationFrame(() => { const current = element.querySelector('.ref-page-content'); if (current) current.scrollTop = record.scrollTop })
+    const alreadyMounted = roots.has(element)
+    if (alreadyMounted && !compare) continue
+    if (alreadyMounted || !fixture.livePage || EAGER_PAGE_IDS.has(id)) {
+      renderInteractiveElement(element, fixture, { compare })
+    } else if (!compare) {
+      lazyTargets.push([element, fixture])
+    }
+  }
+
+  if (lazyTargets.length && typeof IntersectionObserver !== 'undefined') {
+    lazyObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const element = entry.target
+        lazyObserver?.unobserve(element)
+        const id = element.dataset.referenceInteractive
+        const fixture = data.fixtures.find(item => item.id === id)
+        if (fixture && element.isConnected) renderInteractiveElement(element, fixture)
+      }
+    }, { rootMargin: '250px 0px' })
+    for (const [element, fixture] of lazyTargets) {
+      element.innerHTML = `<div class="ref-lazy-placeholder"><p>Scroll to load interactive <b>${fixture.title}</b> preview</p><button type="button" class="ref-mini-button" data-lazy-mount="${fixture.id}">Load live preview now</button></div>`
+      element.querySelector('[data-lazy-mount]')?.addEventListener('click', () => {
+        lazyObserver?.unobserve(element)
+        renderInteractiveElement(element, fixture)
+      }, { once: true })
+      lazyObserver.observe(element)
+    }
+  } else {
+    for (const [element, fixture] of lazyTargets) renderInteractiveElement(element, fixture, { compare })
   }
 }
 window.addEventListener('reference-unmount-previews', event => unmountPreviews(event.detail))

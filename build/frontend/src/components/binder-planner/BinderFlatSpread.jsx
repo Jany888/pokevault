@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Image as ImageIcon } from 'lucide-react'
 import { buildOccupancyMap, spreadPages, totalSpreads } from '../../utils/binderPlannerGrid'
 import { PocketPage } from './BinderFlipBook'
@@ -30,6 +30,13 @@ export default function BinderFlatSpread({
   const { cols, rows, pages, outer_color: outerColor, inside_color: insideColor } = planner
   const maxSpread = totalSpreads(pages) - 1
   const spread = spreadPages(spreadIndex, pages)
+  const [mobilePageSide, setMobilePageSide] = useState('left')
+
+  useEffect(() => {
+    setMobilePageSide(spread.left ? 'left' : 'right')
+  }, [spreadIndex, spread.left, spread.right])
+
+  const hasBothPages = Boolean(spread.left && spread.right)
 
   const occupancy = useMemo(
     () => buildOccupancyMap(planner.placements || [], cols, rows, pages),
@@ -80,10 +87,52 @@ export default function BinderFlatSpread({
           <p className="text-xs text-white/75">Back cover · Click to reopen</p>
         </button>
       ) : (
-        <div className="grid h-full max-h-full w-full max-w-5xl grid-cols-1 items-center gap-3 md:grid-cols-2 md:gap-4">
+        <div className="flex h-full max-h-full w-full max-w-5xl flex-col items-center gap-2.5">
+          {hasBothPages && (
+            <div className="inline-flex shrink-0 items-center rounded-lg border border-border bg-bg-card p-0.5 md:hidden" role="group" aria-label="Mobile spread page view">
+              <button
+                type="button"
+                aria-pressed={mobilePageSide === 'left'}
+                onClick={() => setMobilePageSide('left')}
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                  mobilePageSide === 'left' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                Page {spread.left}
+              </button>
+              <button
+                type="button"
+                aria-pressed={mobilePageSide === 'right'}
+                onClick={() => setMobilePageSide('right')}
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                  mobilePageSide === 'right' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                Page {spread.right}
+              </button>
+              <button
+                type="button"
+                aria-pressed={mobilePageSide === 'both'}
+                onClick={() => setMobilePageSide('both')}
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
+                  mobilePageSide === 'both' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                Both
+              </button>
+            </div>
+          )}
+
+          <div className="grid min-h-0 flex-1 w-full grid-cols-1 items-center gap-3 md:grid-cols-2 md:gap-4">
           {/* Left Page / Inside Front Cover */}
           <div
-            className="mx-auto flex h-full max-h-full w-full max-w-[460px] flex-col overflow-hidden rounded-xl border border-white/15 shadow-lg"
+            className={`mx-auto flex h-full max-h-full w-full max-w-[460px] flex-col overflow-hidden rounded-xl border border-white/15 shadow-lg ${
+              !spread.left
+                ? 'hidden md:flex'
+                : hasBothPages && mobilePageSide === 'right'
+                  ? 'hidden md:flex'
+                  : ''
+            }`}
             style={{ aspectRatio: pageAspect }}
           >
             {spread.left ? (
@@ -124,7 +173,13 @@ export default function BinderFlatSpread({
 
           {/* Right Page / Inside Back Cover */}
           <div
-            className="mx-auto flex h-full max-h-full w-full max-w-[460px] flex-col overflow-hidden rounded-xl border border-white/15 shadow-lg"
+            className={`mx-auto flex h-full max-h-full w-full max-w-[460px] flex-col overflow-hidden rounded-xl border border-white/15 shadow-lg ${
+              !spread.right
+                ? 'hidden md:flex'
+                : hasBothPages && mobilePageSide === 'left'
+                  ? 'hidden md:flex'
+                  : ''
+            }`}
             style={{ aspectRatio: pageAspect }}
           >
             {spread.right ? (
@@ -159,6 +214,7 @@ export default function BinderFlatSpread({
                 </button>
               </div>
             )}
+          </div>
           </div>
         </div>
       )}

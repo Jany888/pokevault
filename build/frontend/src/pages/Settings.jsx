@@ -593,30 +593,36 @@ export default function Settings() {
         <p className="text-sm text-text-muted mt-1">{t('settings.appConfig')}</p>
         <button type="button" className="btn-ghost mt-3" onClick={() => navigate('/fetch-logs')}><FileText size={16} /> Fetch Logs</button>
       </div>
-      <div className="flex border-b border-border overflow-x-auto scrollbar-none -mx-4 px-4" style={{WebkitOverflowScrolling:"touch"}}>
-        {[
-          { key: 'general', label: t('settings.tabs.general') },
-          ...(user?.role === 'admin' ? [
-            { key: 'scanner', label: 'Scanner' },
-            { key: 'sync', label: t('settings.tabs.dataSync') },
-            { key: 'schedules', label: 'Schedules' },
-            { key: 'pricing', label: 'Pricing' },
-            { key: 'artwork', label: 'Card images' },
-            { key: 'cart-history', label: 'Cart history' },
-          ] : []),
-          { key: 'notifications', label: t('settings.tabs.notifications') },
-          { key: 'account', label: 'Account' },
-        ].map((tab) => (
-          <button
-            key={tab.key}
-            onClick={() => setActiveTab(tab.key)}
-            className={`px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border-b-2 flex-shrink-0 ${
-              activeTab === tab.key ? 'border-brand-red text-brand-red' : 'border-transparent text-text-muted hover:text-text-primary'
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="relative border-b border-border">
+        <div className="flex overflow-x-auto scrollbar-none pr-6" style={{ WebkitOverflowScrolling: 'touch' }}>
+          {[
+            { key: 'general', label: t('settings.tabs.general') },
+            ...(user?.role === 'admin' ? [
+              { key: 'scanner', label: 'Scanner' },
+              { key: 'sync', label: t('settings.tabs.dataSync') },
+              { key: 'schedules', label: 'Schedules' },
+              { key: 'pricing', label: 'Pricing' },
+              { key: 'artwork', label: 'Card images' },
+              { key: 'cart-history', label: 'Cart history' },
+            ] : []),
+            { key: 'notifications', label: t('settings.tabs.notifications') },
+            { key: 'account', label: 'Account' },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => setActiveTab(tab.key)}
+              className={`px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border-b-2 flex-shrink-0 ${
+                activeTab === tab.key ? 'border-brand-red text-brand-red' : 'border-transparent text-text-muted hover:text-text-primary'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bg to-transparent sm:hidden"
+        />
       </div>
 
       {activeTab === 'general' && (

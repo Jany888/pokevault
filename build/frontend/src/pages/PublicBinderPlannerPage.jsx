@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -97,8 +98,13 @@ function PublicBinderPlannerInner() {
   const [hydrated, setHydrated] = useState(false)
   const [spreadIndex, setSpreadIndex] = useState(1) // Open right on Page 1 for immediate editing
   const [viewMode, setViewMode] = useState(() => {
-    try { return localStorage.getItem('pokevault-binder-view-mode') === '2d' ? '2d' : '3d' } catch { return '3d' }
+    try {
+      const saved = localStorage.getItem('pokevault-binder-view-mode')
+      if (saved === '2d' || saved === '3d') return saved
+    } catch { /* ignore */ }
+    return typeof window !== 'undefined' && window.innerWidth < 768 ? '2d' : '3d'
   })
+  const [moreExportsOpen, setMoreExportsOpen] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(true)
   const [cardSearch, setCardSearch] = useState('')
@@ -559,7 +565,7 @@ function PublicBinderPlannerInner() {
               </span>
             </div>
             <p className="text-xs text-text-secondary">
-              Plan {planner.cols}×{planner.rows} binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame local artwork, and export `.pokevault-binder.json`, spread PNGs, printable PDFs, Proxies, or Cart.
+              Plan {planner.cols}×{planner.rows} binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame local artwork, and export .pokevault-binder.json, spread PNGs, printable PDFs, Proxies, or Cart.
             </p>
           </div>
 
@@ -571,18 +577,28 @@ function PublicBinderPlannerInner() {
             <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={handleExportJson}>
               <Download size={13} aria-hidden="true" /> Export .json
             </button>
-            <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" disabled={exportingPng} onClick={handleExportSpreadPng}>
-              <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'Spread PNG'}
+            <button
+              type="button"
+              className="btn-ghost border border-border px-2.5 py-1.5 text-xs sm:hidden"
+              aria-expanded={moreExportsOpen}
+              onClick={() => setMoreExportsOpen(prev => !prev)}
+            >
+              More <ChevronDown size={13} className={`transition-transform ${moreExportsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-            <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleExportDecklistTxt}>
-              <FileText size={13} aria-hidden="true" /> .txt
-            </button>
-            <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToProxies}>
-              <Printer size={13} aria-hidden="true" /> Proxies
-            </button>
-            <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToCart}>
-              <ShoppingCart size={13} aria-hidden="true" /> Cart
-            </button>
+            <div className={`${moreExportsOpen ? 'flex w-full flex-wrap items-center gap-1.5 pt-1' : 'hidden'} sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5 sm:pt-0`}>
+              <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" disabled={exportingPng} onClick={handleExportSpreadPng}>
+                <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'Spread PNG'}
+              </button>
+              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleExportDecklistTxt}>
+                <FileText size={13} aria-hidden="true" /> .txt
+              </button>
+              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToProxies}>
+                <Printer size={13} aria-hidden="true" /> Proxies
+              </button>
+              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToCart}>
+                <ShoppingCart size={13} aria-hidden="true" /> Cart
+              </button>
+            </div>
           </div>
         </header>
       )}
