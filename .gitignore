@@ -70,6 +70,7 @@ htmlcov/
 .vite/
 .vitest/
 playwright-report/
+playwright-report-*/
 blob-report/
 test-results/
 test-results-*/

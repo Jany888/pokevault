@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "version": "2.4.0",
-  "sourceHash": "6ce0cf748ed1bfb380992c04a1d5992afd6bfe6889e782d513b19bd8af085d59",
+  "sourceHash": "f6faf115ff498ddbb880779ff27f8b2ea590b029e15dcaa2e6af63234480cf5a",
   "sourceHashes": {
     "build/VERSION": "2ad7b0c3f0ede58c3165b7a8a5479e890a758d39bfe8683eaef50ce6afad7232",
     "build/frontend/package-lock.json": "5d90d604a9dc2e9f77e51bedf06f782facd2cbfeba53127b2fe3a1cd91260512",
-    "build/frontend/package.json": "5ce4c076e76d0d6e4f875c9c30f46fa42ad852c7eae82a39e59ce1a9b6f2dc23",
+    "build/frontend/package.json": "757c4b796e16b3699c7b558a5447679fce96cbe3508d9c406e9940f796169f7c",
     "build/frontend/public/fonts/inter.css": "f0237225a4034ca3bda59fea21cb35a67e2ab486bba9e312ddc3c7653dbb25af",
     "build/frontend/public/pokeball.svg": "d0ed1c9f20623c3662bc64bdbc8f2d7136c57416b80d7d1f0b53e9ed6c1ec547",
     "build/frontend/scripts/design-reference/catalog.css": "f19c07462f0262fa70cf1c985df0056951ee425c845482b58f3e294f22be5ab1",
@@ -230,7 +230,7 @@
     "build/frontend/src/pages/PokedexSpecies.jsx": "f8f7bae7d6c04503106e765379a22695808ac614a91aea08392307bd0cffecef",
     "build/frontend/src/pages/Products.jsx": "f88d89fb01aca76c20746f7c5ceb3383de794b5bbc5ed982259af815b66979c7",
     "build/frontend/src/pages/ProxyGeneratorPage.jsx": "ccbd4a05f0fa53ec3362e7924dee3c92aba6f4e144591a0741b420581119098b",
-    "build/frontend/src/pages/PublicBinderPlannerPage.jsx": "818982406d62c4a60c980a741dc8b47309699a7d3bb2f369f1223893d047d67e",
+    "build/frontend/src/pages/PublicBinderPlannerPage.jsx": "bd800e0a427ed33cdbd8eb19d90f36804cba4a350fa98c27135d75a5290b9454",
     "build/frontend/src/pages/PublicBinderView.jsx": "400a6845ba64aaf314dc3d060cd5cebe8af59d27a855dd22ffbc67c8dadc19dc",
     "build/frontend/src/pages/PublicDeckView.jsx": "758fa6dcd044b6feb319ba957b07aef64f3b81953adb3a75658e844d074391c5",
     "build/frontend/src/pages/PublicDirectory.jsx": "4c09a348a4669f3b7ce580610b816297f4abb1922b11e871b0fdde2f41d1f25d",
@@ -243,7 +243,7 @@
     "build/frontend/src/pages/Settings.jsx": "3e0d2bf111339e815caf480387a6a30b473ea5e6b5fe02ae7fa610c2054bd0a8",
     "build/frontend/src/pages/ShoppingCart.jsx": "70ab6e18dc03776f5bd05e626d7a3138a42873b60507ae909b88faaa3f96abec",
     "build/frontend/src/pages/Shops.jsx": "0af0de7bdf841bd77d5d2eecec318cf8a9eb8c139555a6a404b22cd553dc7f86",
-    "build/frontend/src/pages/TradeCalculatorPage.jsx": "bd34d41ab7e5a45f92a8be5d507d2e2efa731b13a7086fe475c96e9508f7f71a",
+    "build/frontend/src/pages/TradeCalculatorPage.jsx": "194b9089cae6290726777b9a7f9ba74665b532375acaa8ddae31f2eb9885b554",
     "build/frontend/src/pages/Trades.jsx": "5580d7cda8337f3acacbdb1839b9528030fb36b4bac0964f5362c1ad837230d6",
     "build/frontend/src/pages/UserCollection.jsx": "6c19406fdc3f4400cd817ba992535f0a8bc534340a887eb78b5b8df75585aadb",
     "build/frontend/src/pages/Wishlist.jsx": "ec567086a49d44c1c27d6d0fb037fdc53338bbf3fe8c09497735f4b3185ba6dd",
@@ -144101,7 +144101,7 @@
       "file": "pages/PublicBinderPlannerPage.jsx",
       "name": "PublicBinderPlannerPage",
       "id": "SRC-pages-publicbinderplannerpage",
-      "hash": "818982406d62c4a60c980a741dc8b47309699a7d3bb2f369f1223893d047d67e",
+      "hash": "bd800e0a427ed33cdbd8eb19d90f36804cba4a350fa98c27135d75a5290b9454",
       "routes": [
         {
           "path": "/binder-planner",
@@ -170473,7 +170473,7 @@
       "file": "pages/TradeCalculatorPage.jsx",
       "name": "TradeCalculatorPage",
       "id": "SRC-pages-tradecalculatorpage",
-      "hash": "bd34d41ab7e5a45f92a8be5d507d2e2efa731b13a7086fe475c96e9508f7f71a",
+      "hash": "194b9089cae6290726777b9a7f9ba74665b532375acaa8ddae31f2eb9885b554",
       "routes": [
         {
           "path": "/trade-calculator",

@@ -1172,7 +1172,7 @@ function BinderAddCardsModal({ onAddCards, onClose }) {
     if (!deckText.trim()) return
     setResolvingDeck(true)
     try {
-      const res = await resolveProxyDecklist({ text: deckText })
+      const res = await resolveProxyDecklist(deckText)
       const matched = res?.matched || []
       if (!matched.length) {
         toast.error('No matching cards found')

@@ -1,0 +1,55 @@
+name: Clickable E2E Tests (Sample Data)
+
+on:
+  pull_request:
+    paths:
+      - 'build/frontend/**'
+      - '.github/workflows/e2e.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          TARGET_REF="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-main}}"
+          git clone --depth 1 --branch "${TARGET_REF}" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: build/frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: build/frontend
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        working-directory: build/frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Run clickable E2E tests (Desktop + Mobile)
+        working-directory: build/frontend
+        run: npm run test:e2e
+
+      - name: Upload Playwright E2E report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-e2e-report
+          path: build/frontend/playwright-report-e2e
+          retention-days: 7

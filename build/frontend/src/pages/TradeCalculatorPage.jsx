@@ -1042,7 +1042,7 @@ function TradeItemPickerModal({
     if (!pasteText.trim()) return
     setPasteBusy(true)
     try {
-      const res = await resolveProxyDecklist({ text: pasteText })
+      const res = await resolveProxyDecklist(pasteText)
       const matched = res?.matched || []
       if (!matched.length) {
         toast.error('No matching cards found in that list')

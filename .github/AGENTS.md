@@ -121,6 +121,7 @@ Run root Docker commands from the repository root. Run frontend commands from
 | Frontend checks/tests | `npm test` (translations, stale-preview guard, Node tests, Vitest) |
 | Focused frontend unit tests | `npx vitest run src/path/to/file.test.js` |
 | Browser tests | `npx playwright install chromium`, then `npm run test:visual` |
+| Clickable E2E tests (sample data) | `npm run test:e2e` (headless Desktop + Mobile), `npm run test:e2e:ui`, `npm run test:e2e:headed`, `npm run test:e2e:fullstack` |
 | WebKit tests | Install WebKit, then `npm run test:visual:webkit` or `npm run test:visual:mobile-webkit` |
 | Backend install | Activate a dedicated virtualenv, then `python -m pip install -r requirements.txt` |
 | Backend dev | `python -m uvicorn main:app --reload --port 8000` (use a separate disposable database and runtime directories) |
