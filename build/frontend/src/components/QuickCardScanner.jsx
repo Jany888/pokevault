@@ -9,7 +9,7 @@ import LoadingIndicator from './ui/LoadingIndicator'
 import PublicCardDetails from './checklists/PublicCardDetails'
 import ScanMatchActions from './scanner/ScanMatchActions'
 
-export default function QuickCardScanner({ onExit, onObscuredChange, requestTimeoutSeconds, publicMode = false, language = 'auto', onRecognized }) {
+export default function QuickCardScanner({ onExit, onObscuredChange, requestTimeoutSeconds, publicMode = false, language = 'auto', setId = '', onRecognized }) {
   const { t } = useSettings()
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
@@ -26,8 +26,8 @@ export default function QuickCardScanner({ onExit, onObscuredChange, requestTime
     request.current = controller
     try {
       const data = publicMode
-        ? await recognizeCardPublic(file, { language, signal: controller.signal })
-        : await recognizeCard(file, requestTimeoutSeconds, { signal: controller.signal })
+        ? await recognizeCardPublic(file, { language, setId, signal: controller.signal })
+        : await recognizeCard(file, requestTimeoutSeconds, { signal: controller.signal, setId })
       if (active.current && !controller.signal.aborted) {
         setSelectedIndex(0)
         setResult(data)
@@ -36,7 +36,7 @@ export default function QuickCardScanner({ onExit, onObscuredChange, requestTime
     } catch (error) {
       if (active.current && !controller.signal.aborted) { blocked.current = false; toast.error(error?.response?.data?.detail || t('scanner.recognitionFailed')) }
     } finally { if (active.current) setBusy(false); request.current = null }
-  }, [language, onRecognized, publicMode, requestTimeoutSeconds, t])
+  }, [language, onRecognized, publicMode, requestTimeoutSeconds, setId, t])
   const resume = () => { setResult(null); setDetailCard(null); setSelectedIndex(0); blocked.current = false }
   const matches = result?.matches || []
   const selected = matches[selectedIndex] || matches[0] || null

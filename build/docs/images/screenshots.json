@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "d0705b3b9e2354d90b9a4729a16fc01d42f34228c8ca423974c2280492d1cf7d",
+  "sourceHash": "5962629e1c8dd475f92af45aa5b41202e9594fcdba773e691ed924fb7ef0a7c3",
   "specHash": "941cc4a2bc658a917680146af0014da5ee598d0ffe0af219ef43892d6ca0fa89",
   "renderer": "158.0.8127.108",
   "role": "admin",
@@ -135,7 +135,7 @@
       "width": 1440,
       "height": 1373,
       "fullPage": true,
-      "sha256": "f6952e048b58113c289e0504c27771b5ff47d71cc71d9cd2f958cc8391d54722"
+      "sha256": "42b53adf95c571383b07172e4e0ec13f2740dfa27310b0bddba63f83e8f640b1"
     },
     {
       "file": "public-binder-planner.png",
@@ -373,9 +373,9 @@
       "route": "/scanner",
       "role": "guest",
       "width": 390,
-      "height": 2165,
+      "height": 2288,
       "fullPage": true,
-      "sha256": "ed0bd3f78243a7fa34343ddb6f67b491cd9148bfc63161084c88f2f96a17f9b3"
+      "sha256": "0b1fa8da0a2367d9b4a6e8c9d1036db3c3eeebc4e371e0d78223dd8d3dfebe80"
     },
     {
       "file": "mobile/public-binder-planner.png",

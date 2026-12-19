@@ -2,7 +2,7 @@ import PokeBallLoader from './PokeBallLoader'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Camera, Check, HelpCircle, ImagePlus, Trash2, Upload, Video, X } from 'lucide-react'
+import { Camera, Check, Crop, HelpCircle, ImagePlus, Trash2, Upload, Video, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 import { enqueueScanJob, getScannerConfiguration } from '../api/client'
@@ -13,6 +13,8 @@ import ConfirmDialog from './ui/ConfirmDialog'
 import Modal from './ui/Modal'
 import WebcamCapture from './WebcamCapture'
 import QuickCardScanner from './QuickCardScanner'
+import ScannerSetHintSelect from './scanner/ScannerSetHintSelect'
+import PhotoCropRotateModal from './scanner/PhotoCropRotateModal'
 
 const isWebcamSupported = () => (
   typeof window !== 'undefined'
@@ -59,6 +61,8 @@ function AdminCardScanner({ isOpen, onClose }) {
   const [photoGuidePinned, setPhotoGuidePinned] = useState(false)
   const [photoGuideHovered, setPhotoGuideHovered] = useState(false)
   const [mode, setMode] = useState('staging')
+  const [quickSetId, setQuickSetId] = useState('')
+  const [editingStagedId, setEditingStagedId] = useState(null)
   const [quickResultOpen, setQuickResultOpen] = useState(false)
   const [webcamSupported] = useState(isWebcamSupported)
   const cameraRef = useRef()
@@ -120,6 +124,16 @@ function AdminCardScanner({ isOpen, onClose }) {
       return current.filter(item => item.id !== id)
     })
   }
+
+  const replaceStagedFile = (id, nextFile) => {
+    setStagedFiles(current => current.map(item => {
+      if (item.id !== id) return item
+      URL.revokeObjectURL(item.previewUrl)
+      return { ...item, file: nextFile, previewUrl: URL.createObjectURL(nextFile) }
+    }))
+  }
+
+  const editingStagedItem = stagedFiles.find(item => item.id === editingStagedId) || null
 
   const clearFiles = () => {
     stagedFilesRef.current.forEach(item => URL.revokeObjectURL(item.previewUrl))
@@ -204,14 +218,19 @@ function AdminCardScanner({ isOpen, onClose }) {
         onClose={closeScanner}
         title={t('scanner.title')}
         size="xl"
-        isObscured={Boolean(confirmation || quickResultOpen)}
+        isObscured={Boolean(confirmation || quickResultOpen || editingStagedItem)}
       >
         <div className="space-y-4 p-4 sm:p-5">
           {mode !== 'webcam' && mode !== 'quick' && <div className="grid grid-cols-2 gap-2" role="group" aria-label={t('scanner.scanMode')}>
             <button type="button" className={mode === 'quick' ? 'btn-primary' : 'btn-secondary'} disabled={Boolean(stagedFiles.length || submitting || !webcamSupported)} aria-pressed={mode === 'quick'} onClick={() => setMode('quick')}>{t('scanner.quickScan')}</button>
             <button type="button" className={mode === 'quick' ? 'btn-secondary' : 'btn-primary'} aria-pressed={mode !== 'quick'} onClick={() => setMode('staging')}>{t('scanner.batchScan')}</button>
           </div>}
-          {mode === 'quick' ? <QuickCardScanner onExit={() => setMode('staging')} onObscuredChange={setQuickResultOpen} requestTimeoutSeconds={scannerConfiguration?.request_timeout_seconds} /> : <>
+          {mode === 'quick' ? (
+            <div className="space-y-3">
+              <ScannerSetHintSelect value={quickSetId} onChange={setQuickSetId} compact />
+              <QuickCardScanner setId={quickSetId} onExit={() => setMode('staging')} onObscuredChange={setQuickResultOpen} requestTimeoutSeconds={scannerConfiguration?.request_timeout_seconds} />
+            </div>
+          ) : <>
           {mode !== 'webcam' && <p className="text-sm text-text-secondary">{t('scanner.subtitle')}</p>}
           {mode !== 'webcam' && scannerConfiguration?.provider === 'image_hash' && (
             <div role="status" className="space-y-1 rounded-xl border border-border bg-bg-elevated p-3 text-xs text-text-secondary">
@@ -285,6 +304,15 @@ function AdminCardScanner({ isOpen, onClose }) {
                     <span className="absolute bottom-1 left-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-bold text-white">
                       {index + 1}
                     </span>
+                    <button
+                      type="button"
+                      onClick={() => setEditingStagedId(item.id)}
+                      aria-label={`Crop or rotate photo ${index + 1}`}
+                      title="Crop or rotate photo"
+                      className="absolute left-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/75 text-white hover:bg-blue"
+                    >
+                      <Crop size={12} />
+                    </button>
                     <button
                       type="button"
                       onClick={() => removeFile(item.id)}
@@ -460,6 +488,19 @@ function AdminCardScanner({ isOpen, onClose }) {
         confirmLabel={confirmation === 'clear' ? t('scanner.clearBatch') : t('scanner.discardAndClose')}
         cancelLabel={t('common.cancel')}
         destructive
+      />
+
+      <PhotoCropRotateModal
+        isOpen={Boolean(editingStagedItem)}
+        file={editingStagedItem?.file || null}
+        title="Crop & rotate staged photo"
+        confirmLabel="Apply crop"
+        skipLabel={null}
+        onCancel={() => setEditingStagedId(null)}
+        onConfirm={croppedFile => {
+          if (editingStagedItem) replaceStagedFile(editingStagedItem.id, croppedFile)
+          setEditingStagedId(null)
+        }}
       />
     </>
   )

@@ -12,6 +12,8 @@ import WebcamCapture from '../components/WebcamCapture'
 import CardDisplay from '../components/card-system/CardDisplay'
 import PublicCardDetails from '../components/checklists/PublicCardDetails'
 import ScanMatchActions from '../components/scanner/ScanMatchActions'
+import ScannerSetHintSelect from '../components/scanner/ScannerSetHintSelect'
+import PhotoCropRotateModal from '../components/scanner/PhotoCropRotateModal'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
 
 const SESSION_HISTORY_KEY = 'pokevault-scanner-history-v1'
@@ -52,6 +54,8 @@ export default function CardScannerPage() {
   const [webcamSupported] = useState(isWebcamSupported)
   const [mode, setMode] = useState(() => (isWebcamSupported() ? 'camera' : 'upload'))
   const [language, setLanguage] = useState('auto')
+  const [setId, setSetId] = useState('')
+  const [pendingCropFile, setPendingCropFile] = useState(null)
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
   const [selectedIndex, setSelectedIndex] = useState(0)
@@ -94,7 +98,7 @@ export default function CardScannerPage() {
     requestRef.current = controller
     setBusy(true)
     try {
-      const data = await recognizeCardPublic(file, { language, signal: controller.signal })
+      const data = await recognizeCardPublic(file, { language, setId, signal: controller.signal })
       if (!activeRef.current || controller.signal.aborted) return
       setSelectedIndex(0)
       setResult(data)
@@ -118,7 +122,16 @@ export default function CardScannerPage() {
       if (activeRef.current) setBusy(false)
       requestRef.current = null
     }
-  }, [busy, language])
+  }, [busy, language, setId])
+
+  const openPhotoForCrop = useCallback(file => {
+    if (!file || busy) return
+    if (!isSupportedScannerImage(file)) {
+      toast.error('Please use a JPG, PNG, or WebP card image')
+      return
+    }
+    setPendingCropFile(file)
+  }, [busy])
 
   const matches = result?.matches || []
   const selected = matches[selectedIndex] || matches[0] || null
@@ -215,6 +228,8 @@ export default function CardScannerPage() {
                 )}
               </div>
 
+              <ScannerSetHintSelect value={setId} onChange={setSetId} language={language} />
+
               {status && status.indexed_cards === 0 && (
                 <p role="status" className="rounded-xl border border-yellow/40 bg-yellow/10 p-3 text-xs text-yellow">
                   The local visual card index currently has 0 indexed cards. Ask the administrator to build the Image Hash index in Settings → Scanner.
@@ -242,7 +257,7 @@ export default function CardScannerPage() {
                     event.preventDefault()
                     setDragActive(false)
                     const dropped = event.dataTransfer?.files?.[0]
-                    if (dropped) runScan(dropped)
+                    if (dropped) openPhotoForCrop(dropped)
                   }}
                   className={`flex min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
                     dragActive ? 'border-brand-red bg-brand-red/10' : 'border-border bg-bg-elevated/35'
@@ -254,7 +269,7 @@ export default function CardScannerPage() {
                   <div className="max-w-sm space-y-1">
                     <p className="text-sm font-bold text-text-primary">Drop a card photo here or choose a file</p>
                     <p className="text-xs text-text-secondary">
-                      Supports JPG, PNG, and WebP. Photos are analyzed in memory and never stored on the server.
+                      Supports JPG, PNG, and WebP. You can crop &amp; rotate out glare or busy backgrounds before matching. Photos stay in memory only.
                     </p>
                   </div>
                   <input
@@ -266,7 +281,7 @@ export default function CardScannerPage() {
                     onChange={event => {
                       const picked = event.target.files?.[0]
                       event.target.value = ''
-                      if (picked) runScan(picked)
+                      if (picked) openPhotoForCrop(picked)
                     }}
                   />
                   <button
@@ -399,6 +414,20 @@ export default function CardScannerPage() {
       )}
 
       {detailCard && <PublicCardDetails card={detailCard} onClose={() => setDetailCard(null)} />}
+
+      <PhotoCropRotateModal
+        isOpen={Boolean(pendingCropFile)}
+        file={pendingCropFile}
+        onCancel={() => setPendingCropFile(null)}
+        onConfirm={croppedFile => {
+          setPendingCropFile(null)
+          runScan(croppedFile)
+        }}
+        onUseOriginal={originalFile => {
+          setPendingCropFile(null)
+          runScan(originalFile)
+        }}
+      />
     </div>
   )
 }

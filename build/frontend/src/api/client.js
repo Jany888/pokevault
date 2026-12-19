@@ -118,10 +118,11 @@ export const deleteCustomCard = (cardId) => api.delete(`/cards/custom/${cardId}`
 export const getCustomCards = () => api.get('/cards/custom')
 export const cloneCustomCard = (cardId) => api.post(`/cards/custom/${cardId}/clone`).then(r => r.data)
 
-// Card recognition via Gemini Vision
-export const recognizeCard = (imageFile, requestTimeoutSeconds, { signal } = {}) => {
+// Card recognition via Gemini Vision or local Image Hash
+export const recognizeCard = (imageFile, requestTimeoutSeconds, { signal, setId = '' } = {}) => {
   const formData = new FormData()
   formData.append('file', imageFile)
+  if (setId) formData.append('set_id', setId)
   return api.post('/cards/recognize', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
     timeout: scannerRecognitionRequestTimeoutMs(requestTimeoutSeconds),
@@ -659,10 +660,11 @@ export const resolveProxyDecklist = (text, language = 'en') => api.post('/proxie
 export const searchProxyCards = (params, options = {}) => api.get('/proxies/search', { params, signal: options.signal }).then(r => r.data)
 export const getPublicScannerStatus = () => api.get('/settings/public-scanner').then(r => r.data)
 export const setPublicScannerEnabled = enabled => api.put('/settings/scanner/public', { enabled: Boolean(enabled) }).then(r => r.data)
-export const recognizeCardPublic = (file, { language = 'auto', signal } = {}) => {
+export const recognizeCardPublic = (file, { language = 'auto', setId = '', signal } = {}) => {
   const formData = new FormData()
   formData.append('file', file)
   formData.append('language', language || 'auto')
+  if (setId) formData.append('set_id', setId)
   return api.post('/recognize/public', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
     timeout: 30_000,

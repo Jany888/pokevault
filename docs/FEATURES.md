@@ -66,7 +66,7 @@ Accessible to both public guests and admins: load cards from Official Sets (all 
 
 ### Public Card Scanner (`/scanner` & Top Bar Icon)
 
-Available to guests and admins from **Tools → Card Scanner** or the top header scanner icon (can be toggled on/off in **Settings → Scanner**). Runs strictly on the free local **Image Hash** engine (never exposes paid AI API keys, rate-limited at 20 scans/min) with live camera capture, photo upload, session scan history, and one-click **Details & prices**, **Add to cart**, and **Add to proxies** actions.
+Available to guests and admins from **Tools → Card Scanner** or the top header scanner icon (can be toggled on/off in **Settings → Scanner**). Runs strictly on the free local **Image Hash** engine (never exposes paid AI API keys, rate-limited at 20 scans/min) with live camera capture, photo upload with manual **Crop & Rotate** framing (to remove glare or busy backgrounds), an optional **Set filter hint** for faster booster-pack matching, session scan history, and one-click **Details & prices**, **Add to cart**, and **Add to proxies** actions.
 
 ![Public Card Scanner](../build/docs/images/card-scanner.png)
 

@@ -93,6 +93,13 @@ Once downloaded from the latest release:
 3. Start PokeVault (`docker compose up -d`). Existing compatible schemas upgrade automatically on startup after taking a pre-upgrade safety backup.
 4. *(Optional)* Open **Settings → Data & Sync** to fetch only the newest sets, prices, or additional card languages.
 
+> **For maintainers — building a sanitized release database:** Use `build/scripts/export-release-db.py` to produce a privacy-safe `pokevault-catalogue.db.gz` (+ `.sha256` checksum) containing only allowlisted catalogue tables (sets, official cards, Pokédex metadata, official variants, price history, and catalogue images) with zero users, passwords, API keys, contacts, binders, collections, trades, or private shops:
+>
+> ```sh
+> python build/scripts/export-release-db.py --input path/to/pokevault.sqlite3 --output pokevault-catalogue.db.gz --include-corrected-art
+> python build/scripts/export-release-db.py --verify-only pokevault-catalogue.db.gz
+> ```
+
 ### Option B — Fill the Database from Scratch via Sync
 
 If you prefer to build the catalogue directly from scratch:

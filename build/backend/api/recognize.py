@@ -1174,8 +1174,15 @@ async def _search_and_rank_candidates(
     trace: ScanTrace | None = None,
     *,
     catalogue_fallback_budget: CatalogueFallbackBudget | None = None,
+    set_id: str | None = None,
 ) -> tuple[list[dict], int]:
     fallback_budget = catalogue_fallback_budget or CatalogueFallbackBudget()
+    hint_set = _resolve_set_hint(db, set_id)
+    hint_tcg_set_id = (
+        hint_set.tcg_set_id or strip_lang_suffix(hint_set.id)
+        if hint_set is not None
+        else (strip_lang_suffix(set_id.strip()) if isinstance(set_id, str) and set_id.strip() else None)
+    )
     card_name = re.sub(r"\s+", " ", str(card_info.get("name") or "").strip())
     card_name_en = (
         re.sub(r"\s+", " ", str(card_info.get("name_en") or card_name).strip())
@@ -1251,6 +1258,8 @@ async def _search_and_rank_candidates(
                     local_filters.append(
                         or_(Card.set_id.is_(None), ~Card.set_id.in_(digital_set_ids))
                     )
+                if hint_tcg_set_id:
+                    local_filters.append(Card.set_id == hint_tcg_set_id)
                 local_query = db.query(Card).filter(*local_filters)
                 rows = []
                 matching_rows = []
@@ -1503,6 +1512,19 @@ async def _search_and_rank_candidates(
     return deduped, number_match_count
 
 
+def _resolve_set_hint(db: Session, set_id: str | None) -> Set | None:
+    if not isinstance(set_id, str):
+        return None
+    clean = set_id.strip()
+    if not clean:
+        return None
+    exact = db.query(Set).filter(Set.id == clean).first()
+    if exact is not None:
+        return exact
+    base = strip_lang_suffix(clean)
+    return db.query(Set).filter(Set.tcg_set_id.in_({clean, base})).first()
+
+
 async def match_card_info(
     db: Session,
     card_info: dict,
@@ -1517,6 +1539,7 @@ async def match_card_info(
     request_timeout_seconds: int = DEFAULT_SCANNER_REQUEST_TIMEOUT_SECONDS,
     prewarm_candidates: bool = False,
     catalogue_fallback_budget: CatalogueFallbackBudget | None = None,
+    set_id: str | None = None,
 ) -> dict:
     """Shared deterministic matcher for both individual and composite scans.
 
@@ -1530,6 +1553,7 @@ async def match_card_info(
         card_info,
         trace,
         catalogue_fallback_budget=catalogue_fallback_budget,
+        set_id=set_id,
     )
     confident, decision = _metadata_decision(card_info, candidates)
 
@@ -1699,6 +1723,7 @@ async def _recognize_with_provider(
     trace: ScanTrace | None = None,
     prewarm_candidates: bool = False,
     on_recognized: Callable[[dict], None] | None = None,
+    set_id: str | None = None,
 ) -> dict:
     """Recognize one already-sanitized image with an explicit provider."""
     request_timeout_seconds = resolve_scanner_request_timeout(
@@ -1718,18 +1743,29 @@ async def _recognize_with_provider(
             detail=provider.missing_credential_message(),
         )
 
+    hint_set = _resolve_set_hint(db, set_id)
+    prompt_text = RECOGNIZE_PROMPT
+    if hint_set is not None:
+        hint_code = hint_set.abbreviation or hint_set.tcg_set_id or hint_set.id
+        prompt_text = (
+            f"{RECOGNIZE_PROMPT}\n\n"
+            f'USER SET HINT: The user indicated this card is likely from set "{hint_set.name}" '
+            f"(code: {hint_code}). Prefer this set if visually consistent, but still read every "
+            "printed number accurately."
+        )
+
     image_b64 = base64.b64encode(image_bytes).decode()
     try:
         async with httpx.AsyncClient(timeout=request_timeout_seconds) as client:
             response_text, usage = await provider.generate_text(
                 client,
                 api_key,
-                [text_part(RECOGNIZE_PROMPT), image_part(content_type, image_b64)],
+                [text_part(prompt_text), image_part(content_type, image_b64)],
             )
         response_text = response_text.strip()
         if trace:
             trace.record_extraction(
-                prompt=RECOGNIZE_PROMPT,
+                prompt=prompt_text,
                 raw_response=response_text,
                 usage=usage,
             )
@@ -1766,6 +1802,7 @@ async def _recognize_with_provider(
             provider=provider,
             request_timeout_seconds=request_timeout_seconds,
             prewarm_candidates=prewarm_candidates,
+            set_id=set_id,
         )
     except HTTPException as exc:
         if trace:
@@ -1787,6 +1824,7 @@ async def recognize_sanitized_card(
     prewarm_candidates: bool = False,
     on_recognized: Callable[[dict], None] | None = None,
     rate_limit_priority: str = "interactive",
+    set_id: str | None = None,
 ) -> dict:
     """Recognize one already-sanitized image for direct and queued scans.
 
@@ -1815,6 +1853,7 @@ async def recognize_sanitized_card(
         on_recognized=lambda card_info: notify_recognized(
             card_info, fallback_used=False
         ),
+        set_id=set_id,
     )
     if result.get("recognized") is not None:
         result["recognized"]["_gemini_fallback_used"] = False
@@ -1874,6 +1913,7 @@ async def recognize_sanitized_card(
                 on_recognized=lambda card_info: notify_recognized(
                     card_info, fallback_used=True
                 ),
+                set_id=set_id,
             )
         if fallback_result.get("recognized") is not None:
             fallback_result["recognized"]["_gemini_fallback_used"] = True
@@ -1908,6 +1948,7 @@ async def recognize_card_public(
     response: Response,
     file: UploadFile = File(...),
     language: str = Form("auto"),
+    set_id: str | None = Form(None),
     db: Session = Depends(get_db),
 ):
     """Public rate-limited card scanner strictly using the local Image-Hash engine (never paid AI keys)."""
@@ -1925,16 +1966,17 @@ async def recognize_card_public(
     if not is_available():
         raise HTTPException(status_code=503, detail="Local image-hash scanner is not available on this server.")
 
-    req_lang = (language or "auto").strip().lower()
+    req_lang = (language or "auto").strip().lower() if isinstance(language, str) else "auto"
     if req_lang != "auto" and not is_supported_tcgdex_language(req_lang):
         req_lang = "auto"
     if req_lang == "auto":
         req_lang = (db.get(Setting, "image_hash_language") or Setting(value="auto")).value
     minimum = clamp_minimum_match((db.get(Setting, "image_hash_minimum_match") or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
+    clean_set_id = set_id.strip() if isinstance(set_id, str) and set_id.strip() else None
 
     owner = get_admin(db)
     owner_id = owner.id if owner else 0
-    result = await asyncio.to_thread(recognize, db, owner_id, sanitized.data, req_lang, minimum)
+    result = await asyncio.to_thread(recognize, db, owner_id, sanitized.data, req_lang, minimum, set_id=clean_set_id)
     matches = result.get("matches") or []
     if matches and owner:
         annotate_availability(db, matches, owner.id, public=True)
@@ -1944,6 +1986,7 @@ async def recognize_card_public(
 @router.post("/recognize")
 async def recognize_card(
     file: UploadFile = File(...),
+    set_id: str | None = Form(None),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -1954,13 +1997,14 @@ async def recognize_card(
     except ScanUploadError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
+    clean_set_id = set_id.strip() if isinstance(set_id, str) and set_id.strip() else None
     from services.scanner_availability import scanner_engine
     if scanner_engine(db) == 'image_hash':
         from models import Setting
         from services.image_hash_scanner import DEFAULT_MINIMUM_MATCH, clamp_minimum_match, recognize
         language = (db.get(Setting, 'image_hash_language') or Setting(value='auto')).value
         minimum = clamp_minimum_match((db.get(Setting, 'image_hash_minimum_match') or Setting(value=str(DEFAULT_MINIMUM_MATCH))).value)
-        return await asyncio.to_thread(recognize, db, current_user.id, sanitized.data, language, minimum)
+        return await asyncio.to_thread(recognize, db, current_user.id, sanitized.data, language, minimum, set_id=clean_set_id)
 
     provider = get_provider(db, current_user.id)
     trace = create_scan_trace(
@@ -1981,6 +2025,7 @@ async def recognize_card(
             sanitized.data,
             sanitized.content_type,
             trace=trace,
+            set_id=clean_set_id,
         )
         from services.scanner_cards import enrich_scan_matches
         return {**result, "matches": enrich_scan_matches(db, result.get("matches", []))}

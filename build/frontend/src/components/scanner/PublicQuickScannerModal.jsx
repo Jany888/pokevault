@@ -11,6 +11,8 @@ import CardDisplay from '../card-system/CardDisplay'
 import QuickCardScanner from '../QuickCardScanner'
 import PublicCardDetails from '../checklists/PublicCardDetails'
 import ScanMatchActions from './ScanMatchActions'
+import ScannerSetHintSelect from './ScannerSetHintSelect'
+import PhotoCropRotateModal from './PhotoCropRotateModal'
 
 const isWebcamSupported = () => (
   typeof window !== 'undefined'
@@ -22,6 +24,8 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
   const navigate = useNavigate()
   const [webcamSupported] = useState(isWebcamSupported)
   const [mode, setMode] = useState(() => (isWebcamSupported() ? 'camera' : 'upload'))
+  const [setId, setSetId] = useState('')
+  const [pendingCropFile, setPendingCropFile] = useState(null)
   const [obscured, setObscured] = useState(false)
   const [busy, setBusy] = useState(false)
   const [uploadResult, setUploadResult] = useState(null)
@@ -36,18 +40,12 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
     staleTime: 30_000,
   })
 
-  const handleUploadFile = async event => {
-    const file = event.target.files?.[0]
-    event.target.value = ''
+  const scanUploadedFile = async file => {
     if (!file) return
-    if (!isSupportedScannerImage(file)) {
-      toast.error('Please upload a JPG, PNG, or WebP card photo')
-      return
-    }
     setBusy(true)
     setUploadResult(null)
     try {
-      const data = await recognizeCardPublic(file, { language: status?.language || 'auto' })
+      const data = await recognizeCardPublic(file, { language: status?.language || 'auto', setId })
       setSelectedIndex(0)
       setUploadResult(data)
     } catch (error) {
@@ -55,6 +53,17 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
     } finally {
       setBusy(false)
     }
+  }
+
+  const handleUploadFile = event => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    if (!isSupportedScannerImage(file)) {
+      toast.error('Please upload a JPG, PNG, or WebP card photo')
+      return
+    }
+    setPendingCropFile(file)
   }
 
   const matches = uploadResult?.matches || []
@@ -67,7 +76,7 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
         onClose={onClose}
         title="Card Scanner"
         size="lg"
-        isObscured={obscured || Boolean(detailCard)}
+        isObscured={obscured || Boolean(detailCard) || Boolean(pendingCropFile)}
       >
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -113,10 +122,13 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
             </p>
           )}
 
+          <ScannerSetHintSelect value={setId} onChange={setSetId} language={status?.language || 'auto'} compact />
+
           {mode === 'camera' && webcamSupported ? (
             <QuickCardScanner
               publicMode
               language={status?.language || 'auto'}
+              setId={setId}
               onExit={onClose}
               onObscuredChange={setObscured}
             />
@@ -202,6 +214,19 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
         </div>
       </Modal>
       {detailCard && <PublicCardDetails card={detailCard} onClose={() => setDetailCard(null)} />}
+      <PhotoCropRotateModal
+        isOpen={Boolean(pendingCropFile)}
+        file={pendingCropFile}
+        onCancel={() => setPendingCropFile(null)}
+        onConfirm={croppedFile => {
+          setPendingCropFile(null)
+          scanUploadedFile(croppedFile)
+        }}
+        onUseOriginal={originalFile => {
+          setPendingCropFile(null)
+          scanUploadedFile(originalFile)
+        }}
+      />
     </>
   )
 }

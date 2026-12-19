@@ -39,9 +39,34 @@ test.describe('Public Card Scanner (top header icon & /scanner)', () => {
     await expect(page.getByText('Visual match: 95%')).toBeVisible()
     await expect(page.getByText(/Recent scans/i)).toBeVisible()
 
+    // 3. Apply optional Set filter hint (Obsidian Flames) + upload a photo -> Crop & Rotate modal -> Scan cropped card
+    await page.getByRole('button', { name: /Limit visual search to set|All sets \(default\)/i }).click()
+    await page.getByRole('option', { name: /Obsidian Flames/i }).click()
+    await expect(page.getByText(/Limiting visual search to/i)).toBeVisible()
+
+    await page.getByRole('tab', { name: /Upload photo/i }).click()
+    // Upload a tiny 1x1 PNG to trigger the Crop & Rotate dialog
+    const tinyPng = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAADklEQVR4nGNgYPjPAAMAAQAB/Q2VSwAAAABJRU5ErkJggg==',
+      'base64',
+    )
+    await page.locator('input[aria-label="Upload card photo"]').setInputFiles({
+      name: 'booster-pull.png',
+      mimeType: 'image/png',
+      buffer: tinyPng,
+    })
+    const cropDialog = page.getByRole('dialog', { name: /Crop & rotate card photo/i })
+    await expect(cropDialog).toBeVisible()
+    await cropDialog.getByRole('button', { name: /Rotate right 90 degrees/i }).click()
+    await cropDialog.getByRole('button', { name: /Scan cropped card/i }).click()
+    await expect(cropDialog).toBeHidden()
+    // With Obsidian Flames set filter active, only the Obsidian Flames Pikachu match (no Raichu from PAL) returns
+    await expect(page.getByText('Visual match: 95%')).toBeVisible()
+    await expect(page.getByText(/Other possible matches/i)).toHaveCount(0)
+
     // Confirm strictly public endpoint was called (never paid admin /api/recognize)
     const recognizeCalls = harness.requests.filter(r => r.path.startsWith('/api/recognize'))
-    expect(recognizeCalls.length).toBeGreaterThanOrEqual(2)
+    expect(recognizeCalls.length).toBeGreaterThanOrEqual(3)
     expect(recognizeCalls.every(r => r.path === '/api/recognize/public')).toBe(true)
     expect(harness.dbWrites).toEqual([])
     expect(harness.pageErrors).toEqual([])

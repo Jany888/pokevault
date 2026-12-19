@@ -193,6 +193,70 @@ class PublicScannerTests(unittest.TestCase):
                 require_admin_api_access(_make_request('/api/settings/scanner/public', 'PUT'), token=None, db=db)
             self.assertEqual(ctx2.exception.status_code, 401)
 
+    def test_public_recognize_forwards_set_id_hint(self):
+        from api.recognize import recognize_card_public
+
+        with self.Session() as db:
+            upload = UploadFile(filename='card.png', file=io.BytesIO(_make_png_bytes()))
+            fake_result = {
+                'recognized': {'name': 'Pikachu', 'language': 'en', 'set_id': 'sv3_en'},
+                'matches': [{'id': 'sv3-25_en', 'name': 'Pikachu', 'match_score': 96}],
+            }
+            with patch('services.image_hash_scanner.is_available', return_value=True), \
+                 patch('services.image_hash_scanner.recognize', return_value=fake_result) as mock_hash, \
+                 patch('services.card_availability.annotate_availability'):
+                result = asyncio.run(recognize_card_public(
+                    request=_make_request(),
+                    response=Response(),
+                    file=upload,
+                    language='en',
+                    set_id='sv3_en',
+                    db=db,
+                ))
+
+            mock_hash.assert_called_once()
+            _, kwargs = mock_hash.call_args
+            self.assertEqual(kwargs.get('set_id'), 'sv3_en')
+            self.assertEqual(result['recognized']['set_id'], 'sv3_en')
+
+    def test_image_hash_recognize_filters_matrix_by_set_id(self):
+        import numpy as np
+        from models import Card, Set
+        from services import image_hash_scanner
+
+        with self.Session() as db:
+            db.add_all([
+                Set(id='sv3_en', tcg_set_id='sv3', name='Obsidian Flames', abbreviation='OBF', lang='en'),
+                Set(id='sv3pt5_en', tcg_set_id='sv3pt5', name='Scarlet & Violet 151', abbreviation='MEW', lang='en'),
+                Card(id='sv3-25_en', tcg_card_id='sv3-25', name='Pikachu', set_id='sv3', number='025', lang='en', is_custom=False),
+                Card(id='sv3pt5-25_en', tcg_card_id='sv3pt5-25', name='Pikachu', set_id='sv3pt5', number='025', lang='en', is_custom=False),
+            ])
+            db.commit()
+
+            # Construct a synthetic 2-row hash matrix where sv3pt5 is an exact 0-distance match
+            # and sv3 is also a valid match — filtering to sv3_en must return ONLY sv3-25_en!
+            query_vec = np.zeros(image_hash_scanner.NUM_HASH_WORDS, dtype=np.uint64)
+            sv3_row = np.zeros((len(image_hash_scanner.ORIENTATION_LABELS), image_hash_scanner.NUM_HASH_WORDS), dtype=np.uint64)
+            sv3_row[:, 0] = np.uint64(1)  # 1 bit away (>99% match)
+            sv3pt5_row = np.zeros((len(image_hash_scanner.ORIENTATION_LABELS), image_hash_scanner.NUM_HASH_WORDS), dtype=np.uint64)
+            matrix = np.stack([sv3pt5_row, sv3_row], axis=0)
+            card_ids = ['sv3pt5-25_en', 'sv3-25_en']
+            variant_ids = [None, None]
+
+            img = Image.new('RGB', (160, 224), color=(245, 200, 66))
+            with patch.object(image_hash_scanner, 'is_available', return_value=True), \
+                 patch.object(image_hash_scanner, '_load_hash_matrix', return_value=(card_ids, variant_ids, matrix)), \
+                 patch.object(image_hash_scanner, 'extract_card_views', return_value=([img], True)), \
+                 patch.object(image_hash_scanner, 'compute_hashes', return_value=query_vec), \
+                 patch('services.scanner_cards.enrich_scan_matches', side_effect=lambda _db, rows: rows), \
+                 patch('services.card_image_overrides.annotate_image_overrides'):
+                res = image_hash_scanner.recognize(db, 1, _make_png_bytes(), language='en', minimum=75, set_id='sv3_en')
+
+            self.assertEqual([m['id'] for m in res['matches']], ['sv3-25_en'])
+            self.assertEqual(res['recognized']['set_id'], 'sv3_en')
+            self.assertEqual(res['recognized']['set_name'], 'Obsidian Flames')
+            self.assertEqual(res['recognized']['indexed_cards'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()

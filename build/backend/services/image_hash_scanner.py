@@ -1244,6 +1244,44 @@ def _draw_lab_previews(original: Image.Image, quad_corners: np.ndarray | None, p
     }
 
 
+def _resolve_set_card_ids(
+    db: Session,
+    set_id: str,
+    active_languages: list[str],
+) -> tuple[set[str], str | None]:
+    """Resolve catalogue Card.id values belonging to a user-selected Set filter hint."""
+    from models import Set as SetModel
+    from services.tcgdex_languages import strip_lang_suffix
+
+    clean = str(set_id or "").strip()
+    if not clean:
+        return set(), None
+
+    exact_set = db.query(SetModel).filter(SetModel.id == clean).first()
+    if exact_set is not None:
+        query = db.query(Card.id).filter(
+            Card.is_custom.is_not(True),
+            Card.set_id == (exact_set.tcg_set_id or strip_lang_suffix(exact_set.id)),
+            Card.lang == exact_set.lang,
+        )
+        return {row[0] for row in query.all()}, exact_set.name
+
+    base_id = strip_lang_suffix(clean)
+    matched_sets = (
+        db.query(SetModel)
+        .filter(SetModel.tcg_set_id.in_({clean, base_id}))
+        .all()
+    )
+    resolved_name = matched_sets[0].name if matched_sets else None
+    query = db.query(Card.id).filter(
+        Card.is_custom.is_not(True),
+        Card.set_id.in_({clean, base_id}),
+    )
+    if active_languages:
+        query = query.filter(Card.lang.in_(active_languages))
+    return {row[0] for row in query.all()}, resolved_name
+
+
 def recognize(
     db: Session,
     user_id: int,
@@ -1251,6 +1289,7 @@ def recognize(
     language: str = "auto",
     minimum: int = DEFAULT_MINIMUM_MATCH,
     limit: int = MAX_MATCHES,
+    set_id: str | None = None,
 ) -> dict:
     """Match one card photo against the derived v2 512-bit image-hash index."""
     from services.card_visibility import get_configured_sync_languages
@@ -1265,14 +1304,41 @@ def recognize(
     requested_lang = normalize_tcgdex_language(language) if language and language != "auto" else "auto"
     active_languages = [requested_lang] if requested_lang != "auto" and requested_lang in sync_languages else sync_languages
 
+    clean_set_id = str(set_id or "").strip() or None
+    resolved_set_name: str | None = None
+
     engine = db.get_bind()
     card_ids, variant_ids, matrix = _load_hash_matrix(engine, active_languages)
+    if clean_set_id and card_ids:
+        allowed_ids, resolved_set_name = _resolve_set_card_ids(db, clean_set_id, active_languages)
+        if not allowed_ids:
+            card_ids, variant_ids, matrix = (
+                [],
+                [],
+                np.empty((0, len(ORIENTATION_LABELS), NUM_HASH_WORDS), dtype=np.uint64),
+            )
+        else:
+            keep_indices = [idx for idx, cid in enumerate(card_ids) if cid in allowed_ids]
+            if not keep_indices:
+                card_ids, variant_ids, matrix = (
+                    [],
+                    [],
+                    np.empty((0, len(ORIENTATION_LABELS), NUM_HASH_WORDS), dtype=np.uint64),
+                )
+            else:
+                card_ids = [card_ids[idx] for idx in keep_indices]
+                variant_ids = [variant_ids[idx] for idx in keep_indices]
+                matrix = matrix[keep_indices]
+    elif clean_set_id:
+        _, resolved_set_name = _resolve_set_card_ids(db, clean_set_id, active_languages)
+
     if not card_ids:
         return {
             "recognized": {
                 "engine": "image_hash",
                 "minimum_match": minimum_pct,
                 "indexed_cards": 0,
+                **({"set_id": clean_set_id, "set_name": resolved_set_name} if clean_set_id else {}),
             },
             "matches": [],
             "_identity_confident": False,
@@ -1305,6 +1371,7 @@ def recognize(
                 "minimum_match": minimum_pct,
                 "warped": warped,
                 "indexed_cards": len(set(card_ids)),
+                **({"set_id": clean_set_id, "set_name": resolved_set_name} if clean_set_id else {}),
             },
             "matches": [],
             "_identity_confident": False,
@@ -1354,6 +1421,7 @@ def recognize(
             "indexed_cards": len(set(card_ids)),
             "name": enriched[0].get("name") if enriched else None,
             "number": enriched[0].get("number") if enriched else None,
+            **({"set_id": clean_set_id, "set_name": resolved_set_name} if clean_set_id else {}),
         },
         "matches": enriched,
         "_identity_confident": top_confident,

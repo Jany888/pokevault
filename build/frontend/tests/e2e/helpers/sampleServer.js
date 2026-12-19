@@ -734,32 +734,39 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
       if (state.settings.public_scanner_enabled === 'false') {
         return route.fulfill({ status: 403, json: { detail: 'Public card scanner is disabled by the administrator.' } })
       }
+      const rawBody = request.postData() || ''
+      const setMatch = rawBody.match(/name="set_id"\r?\n\r?\n([^\r\n]+)/)
+      const hintSetId = setMatch ? setMatch[1].trim() : ''
+      const allMatches = [
+        {
+          ...state.cards[0],
+          catalogue_card_id: state.cards[0].id,
+          image: state.cards[0].images_small,
+          image_hd: state.cards[0].images_large,
+          set: state.cards[0].set_ref.name,
+          match_score: 95,
+          price_quote: state.cards[0].variants[0].price_quote,
+          shop_availability: shopAvailForCard(state.cards[0].id),
+        },
+        {
+          ...state.cards[3],
+          catalogue_card_id: state.cards[3].id,
+          image: state.cards[3].images_small,
+          image_hd: state.cards[3].images_large,
+          set: state.cards[3].set_ref.name,
+          match_score: 78,
+          price_quote: state.cards[3].variants[0].price_quote,
+          shop_availability: [],
+        },
+      ]
+      const filteredMatches = hintSetId
+        ? allMatches.filter(m => m.set_ref?.id === hintSetId || m.set_id === hintSetId)
+        : allMatches
       return route.fulfill({
         json: {
-          recognized: { name: 'Pikachu', language: 'en' },
+          recognized: { name: 'Pikachu', language: 'en', ...(hintSetId ? { set_id: hintSetId } : {}) },
           engine: 'image_hash',
-          matches: [
-            {
-              ...state.cards[0],
-              catalogue_card_id: state.cards[0].id,
-              image: state.cards[0].images_small,
-              image_hd: state.cards[0].images_large,
-              set: state.cards[0].set_ref.name,
-              match_score: 95,
-              price_quote: state.cards[0].variants[0].price_quote,
-              shop_availability: shopAvailForCard(state.cards[0].id),
-            },
-            {
-              ...state.cards[3],
-              catalogue_card_id: state.cards[3].id,
-              image: state.cards[3].images_small,
-              image_hd: state.cards[3].images_large,
-              set: state.cards[3].set_ref.name,
-              match_score: 78,
-              price_quote: state.cards[3].variants[0].price_quote,
-              shop_availability: [],
-            },
-          ],
+          matches: filteredMatches,
         },
       })
     }
