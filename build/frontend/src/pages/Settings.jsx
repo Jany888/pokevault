@@ -659,6 +659,11 @@ export default function Settings() {
                     label: 'Trade Value Calculator',
                     description: 'Allow guests to compare trades, calculate fairness, and export/share locally in their browser.',
                   },
+                  {
+                    key: 'public_logo_generator_enabled',
+                    label: 'Binder Logo Generator',
+                    description: 'Allow guests to design binder front cover emblems and exact-mm printable spine labels in their browser.',
+                  },
                 ].map(tool => {
                   const enabled = settings[tool.key] !== 'false'
                   return (

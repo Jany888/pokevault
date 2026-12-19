@@ -94,11 +94,13 @@ class PublicScannerTests(unittest.TestCase):
 
             db.add(Setting(key='public_binder_planner_enabled', value='false'))
             db.add(Setting(key='public_trade_calculator_enabled', value='false'))
+            db.add(Setting(key='public_logo_generator_enabled', value='false'))
             db.commit()
 
             updated = public_pricing_settings(db)
             self.assertEqual(updated['public_binder_planner_enabled'], 'false')
             self.assertEqual(updated['public_trade_calculator_enabled'], 'false')
+            self.assertEqual(updated['public_logo_generator_enabled'], 'false')
             self.assertEqual(updated['public_proxies_enabled'], 'true')
 
     def test_public_scanner_mode_toggle_and_status_endpoint(self):

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceHash": "5962629e1c8dd475f92af45aa5b41202e9594fcdba773e691ed924fb7ef0a7c3",
-  "specHash": "941cc4a2bc658a917680146af0014da5ee598d0ffe0af219ef43892d6ca0fa89",
+  "sourceHash": "c5b56ce6404e8e9d0c9c250e86700e3a148417f6400376a8d1856d98ff754d31",
+  "specHash": "3d50cd0f122b9361edf883bf4517c5881311188f1bd4627067096f41518f8dbd",
   "renderer": "158.0.8127.108",
   "role": "admin",
   "style": "default",
@@ -15,7 +15,7 @@
       "width": 1440,
       "height": 1604,
       "fullPage": true,
-      "sha256": "85d662d29c3cc5dd0f86637059ac5246b236dbe343c3f4e5dd24f854222a1bd0"
+      "sha256": "ce016da3a0c0c1ea796026b1eeec9f869b79645cfccc0c5855238863ff42f292"
     },
     {
       "file": "homepage-guest.png",
@@ -25,7 +25,7 @@
       "width": 1440,
       "height": 1636,
       "fullPage": true,
-      "sha256": "e6b361e921f911dbdcb9ed31e06725293ce5af86ac0fbf1aa8d8984391397e79"
+      "sha256": "009107b03c29ae451fd7fd8353fde1d3a3f9e37d5ff6265c7b7a60ffb508b864"
     },
     {
       "file": "binders.png",
@@ -43,9 +43,9 @@
       "route": "/settings",
       "role": "admin",
       "width": 1440,
-      "height": 2383,
+      "height": 2450,
       "fullPage": true,
-      "sha256": "a62d27b8dbdee7049d069bf3f22f52a0b58267683e35a115c72defbe553377c1"
+      "sha256": "fe4e4872ea1b398d51225ca6cd5e05e000c9edb00d2ce1c272bfdccce4474e15"
     },
     {
       "file": "decks.png",
@@ -158,6 +158,16 @@
       "sha256": "df00e82bbf5e992b2aeafae70202b9b363d99f629bde4a1ce586d22862f5ea85"
     },
     {
+      "file": "logo-generator.png",
+      "designId": "DS-VIEW-LOGO-GENERATOR",
+      "route": "/logo-generator",
+      "role": "guest",
+      "width": 1440,
+      "height": 1071,
+      "fullPage": true,
+      "sha256": "dfdcb0d4754395758319c5ab8cdb054801ddcf0aa30698a560dacfe44a8a22ea"
+    },
+    {
       "file": "saved-views.png",
       "designId": "DS-VIEW-SAVED-VIEWS",
       "route": "/views",
@@ -255,7 +265,7 @@
       "width": 390,
       "height": 2425,
       "fullPage": true,
-      "sha256": "ecd2125e1c505dbd62aa818ebd4bed12f56bdeb89be7df15784d321e303bdb39"
+      "sha256": "8da9ade321142628e63f8eb1f0525973cd27f6b9d8821fd6c0720c20af14d774"
     },
     {
       "file": "mobile/homepage-guest.png",
@@ -265,7 +275,7 @@
       "width": 390,
       "height": 2195,
       "fullPage": true,
-      "sha256": "95560afa1e61f869790d4fffa13dcd08c38076f32f036d3d1fd720b2f1afb66f"
+      "sha256": "a7d0955d60b61f5500b81507efb6385d85d68bf980ee3a0edea1dcd2a7b6b78e"
     },
     {
       "file": "mobile/binders.png",
@@ -283,9 +293,9 @@
       "route": "/settings",
       "role": "admin",
       "width": 390,
-      "height": 3770,
+      "height": 3890,
       "fullPage": true,
-      "sha256": "1b4c1a2bebc3f05a87a4485193d7a6e6621857ebbe54a4d4348f5771da015afe"
+      "sha256": "300e83c38b51e721cce270fdb1e459a6d2afe95f29e31f2816e863c4451d34c5"
     },
     {
       "file": "mobile/decks.png",
@@ -396,6 +406,16 @@
       "height": 1111,
       "fullPage": true,
       "sha256": "02edfab1dfe12b74a75d003990eeb52c0122a46fa9343ae35d79c316a20c0c8d"
+    },
+    {
+      "file": "mobile/logo-generator.png",
+      "designId": "DS-VIEW-LOGO-GENERATOR",
+      "route": "/logo-generator",
+      "role": "guest",
+      "width": 390,
+      "height": 2161,
+      "fullPage": true,
+      "sha256": "2f93395633f62451f0aec55557e1aa10203bf969b211973d9e63b3032dcbd53e"
     },
     {
       "file": "mobile/saved-views.png",

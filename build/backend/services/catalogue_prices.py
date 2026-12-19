@@ -33,6 +33,7 @@ def public_pricing_settings(db):
         "public_scanner_enabled",
         "public_binder_planner_enabled",
         "public_trade_calculator_enabled",
+        "public_logo_generator_enabled",
     ]
     values = {row.key: row.value for row in db.query(Setting).filter(Setting.key.in_([DISPLAY_CURRENCY_KEY, "currency", "fx_rate_type", "cross_language_price_fallback", "preferred_price_source", *tool_keys])).all()}
     owner = db.query(User.id).filter(User.role == "admin", User.is_active.is_(True)).order_by(User.id).first()
@@ -55,7 +56,8 @@ def public_pricing_settings(db):
             "public_proxies_enabled": _bool_default_true("public_proxies_enabled"),
             "public_scanner_enabled": "true" if is_public_enabled(db) else "false",
             "public_binder_planner_enabled": _bool_default_true("public_binder_planner_enabled"),
-            "public_trade_calculator_enabled": _bool_default_true("public_trade_calculator_enabled")}
+            "public_trade_calculator_enabled": _bool_default_true("public_trade_calculator_enabled"),
+            "public_logo_generator_enabled": _bool_default_true("public_logo_generator_enabled")}
 
 
 def _number(value, *, zero=False):

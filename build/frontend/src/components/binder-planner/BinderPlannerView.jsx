@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   ArrowLeft,
@@ -91,6 +92,7 @@ function renderArtworkSelectOptions(artworks) {
 }
 
 export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle = 'Binder Planner' }) {
+  const navigate = useNavigate()
   const queryClient = useQueryClient()
   const confirmDialog = useConfirmDialog()
   const [spreadIndex, setSpreadIndex] = useState(0) // Starts closed on front cover; auto-opens after 2s
@@ -656,13 +658,22 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
           <div className="space-y-2 sm:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-text-muted">Front cover image (optional)</span>
-              <button
-                type="button"
-                className="btn-ghost px-2 py-1 text-xs"
-                onClick={() => setArtworkManagerOpen(true)}
-              >
-                <FolderOpen size={13} aria-hidden="true" /> Manage artworks
-              </button>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs text-brand-red"
+                  onClick={() => navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(newName || defaultTitle || '')}`)}
+                >
+                  <Sparkles size={13} aria-hidden="true" /> Create cover logo
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs"
+                  onClick={() => setArtworkManagerOpen(true)}
+                >
+                  <FolderOpen size={13} aria-hidden="true" /> Manage artworks
+                </button>
+              </div>
             </div>
             <datalist id={coverGroupListId}>
               {artworkGroups.map(group => <option key={group} value={group} />)}
@@ -1187,13 +1198,25 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               <div className="space-y-2 sm:col-span-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-text-muted">Front cover image</span>
-                  <button
-                    type="button"
-                    className="btn-ghost px-2 py-1 text-xs"
-                    onClick={() => setArtworkManagerOpen(true)}
-                  >
-                    <FolderOpen size={13} aria-hidden="true" /> Manage artworks
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      className="btn-ghost px-2 py-1 text-xs text-brand-red"
+                      onClick={() => {
+                        setSettingsOpen(false)
+                        navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(editName || planner?.name || '')}`)
+                      }}
+                    >
+                      <Sparkles size={13} aria-hidden="true" /> Create cover logo
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-ghost px-2 py-1 text-xs"
+                      onClick={() => setArtworkManagerOpen(true)}
+                    >
+                      <FolderOpen size={13} aria-hidden="true" /> Manage artworks
+                    </button>
+                  </div>
                 </div>
                 <datalist id={coverGroupListId}>
                   {artworkGroups.map(group => <option key={group} value={group} />)}

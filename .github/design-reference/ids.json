@@ -1,5 +1,5 @@
 {
-  "next": 9679,
+  "next": 9958,
   "entries": [
     {
       "id": "EL-000001",
@@ -154,13 +154,13 @@
     {
       "id": "EL-000026",
       "identity": "App.jsx|ApplicationRoutes|Routes|Routes",
-      "fingerprint": "de976f9476cafaf59f014a5ee6ea5a653b321e352ea53c6644e905f182d77553",
+      "fingerprint": "6bbce8a70577277338629ab18e876d8e40014165ba047ff87e99f7b07a274926",
       "active": true
     },
     {
       "id": "EL-000027",
       "identity": "App.jsx|ApplicationRoutes|Route|Route",
-      "fingerprint": "dc53a002bed1b63355fc154bf036f0ccd674c0392e61d47b6d155074bb68b61f",
+      "fingerprint": "6d135362c514fa4197063b5bc22425ba44d9c50b5216d0a9cf9bac36647e77e6",
       "active": true
     },
     {
@@ -37564,7 +37564,7 @@
     {
       "id": "EL-006261",
       "identity": "pages/Settings.jsx|Settings|div|Fetch Logs",
-      "fingerprint": "2566bbbc33062b51596e5b15dd4772400811afb46aa7032fce29e91bdf77a4e4",
+      "fingerprint": "ef3f6df1ec2247f7daa67b46b8683c4011c17b02fd528b7dbea39ffffe3707b4",
       "active": true
     },
     {
@@ -42484,7 +42484,7 @@
     {
       "id": "EL-007081",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Create binder planner",
-      "fingerprint": "c8f1aa043f41466cb6a438bbe4f40a1091a37ce4cb1e7566593a6b431bb1429b",
+      "fingerprint": "10c3605be57a2182a851a09eb779b64530644b3c871b645030bc109b28543974",
       "active": true
     },
     {
@@ -42616,7 +42616,7 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "8199a024199cd00b227724c91c73ffcf5dcea9aba97ab580ae3b6614720dcc57",
+      "fingerprint": "6c209a857120f4ac8bc8c020b0b50d593c7063161b1e5491673510539b42ee2d",
       "active": true
     },
     {
@@ -43654,7 +43654,7 @@
     {
       "id": "EL-007276",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Binder size Outer cover color Inside page color Front cover image (optional) ",
-      "fingerprint": "4377ff15553597059be6557903bee7fb8b060042338503f308fc4d91e9c2c2da",
+      "fingerprint": "a5f43a484163ab963ffc53920dba081e6a02a5e618161fac11945fe9215f7461",
       "active": true
     },
     {
@@ -45587,13 +45587,13 @@
       "id": "EL-007598",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Manage artworks None (solid color cover)",
       "fingerprint": "2be8299cacf14401605fa4c73a2be9cbb2875f454a5d07aa85cee85d9aca9165",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007599",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Manage artworks",
       "fingerprint": "be4b945251b5c414355cc49852790c681f3b51149d45647147272dda9819d0b8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007600",
@@ -45647,31 +45647,31 @@
       "id": "EL-007608",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
       "fingerprint": "2e4d5d3ff5647df68af3b7409cbf05860f702879db2feeba339b6aa42c61df6e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007609",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
       "fingerprint": "311694bf0085cb29f8304df9e8f11f3d2b5a7cb880dbdd64a188c7ac07516f91",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007610",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Manage artworks None (s",
       "fingerprint": "ed1b4e86be72cb7e579311b5f41564f516d1131b12a159e624b4ce2207cc0069",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007611",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Manage artworks None (solid color cover)",
       "fingerprint": "45e58eed8ef77607bfd9a513ceb312fd15519b5c9e71483b3fce8392a81c9f07",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007612",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Manage artworks",
       "fingerprint": "625e3358e3cd65130ccc8721ed4698599cf323df63475cf2620fa2a75243405d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007613",
@@ -54802,7 +54802,7 @@
     {
       "id": "EL-009134",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Page Add cards Tray ( ) Artwork Art PDF Pages Settings",
-      "fingerprint": "541f5fcc765d9da5440338160eed6b3ca8523544fb6003983d919d57af61d3ba",
+      "fingerprint": "916ecdf798f73391efbf2f1e94ed799c9191c1f97dbb1eb9a8f9bccbd9d97ad6",
       "active": true
     },
     {
@@ -55438,13 +55438,13 @@
     {
       "id": "EL-009240",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|Modal|Binder title Grid size presets Custom page count (even number, 2–200) Outer cover color In",
-      "fingerprint": "1dab41237904aae5e2089b73e72d863f7fe339616fe69ab0a92e62629f5450e5",
+      "fingerprint": "49c23ecb9ea6acd6711528b54351fae2ccb4ac73c9c9e9c3e886be3f070a85e2",
       "active": true
     },
     {
       "id": "EL-009241",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Binder title Grid size presets Custom page count (even number, 2–200) Outer cover color In",
-      "fingerprint": "f0b0a27bf8b48e1516949339f777dd71a4e7545e14f21a7611dacccb2c8009e7",
+      "fingerprint": "7b0d3718f080bc367e3e3d8a0539ec101f22d296b2c3056438cd5c9de51e1776",
       "active": true
     },
     {
@@ -55553,19 +55553,19 @@
       "id": "EL-009259",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Front cover local artwork None (solid color cover) Show binder title on cover",
       "fingerprint": "8ba08a7718750b9b2b063e2e5fb21ceb68d4430f51ef35092f75b995cc8d917a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009260",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|label|Front cover local artwork None (solid color cover)",
       "fingerprint": "2d3527782f905011587c69f50b49119987f6506a33c722efca232ec7ad4244ac",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009261",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|select|None (solid color cover)",
       "fingerprint": "fb71088a0e063bd3f07f0755111e8e2a4cf0ca9bd5ec9b8314ec391667120450",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009262",
@@ -56032,7 +56032,7 @@
     {
       "id": "EL-009339",
       "identity": "pages/Settings.jsx|Settings|section|aria-label:Public tools visibility",
-      "fingerprint": "975f8ce6228772af6d3e60f6a1bb4b35a3d65a65c6a447967332c3aefb32dfa2",
+      "fingerprint": "e78394bbc2600659dd39cec69abbd273b1cf35777f6ccb8ce3175c65e5253696",
       "active": true
     },
     {
@@ -56044,7 +56044,7 @@
     {
       "id": "EL-009341",
       "identity": "pages/Settings.jsx|Settings|SettingsCard|SettingsCard",
-      "fingerprint": "1308873b38e57d64e5f5e10fcb38d9d12da4fea7928a1fd100b43cd4868277af",
+      "fingerprint": "d895e4f6ec2cba113d7fc35a928fc4fe767d30db97ebd264ff97ad3aa2751206",
       "active": true
     },
     {
@@ -58067,6 +58067,1680 @@
       "id": "EL-009678",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|PhotoCropRotateModal|PhotoCropRotateModal",
       "fingerprint": "2b8143fc0d9881dc1f3bc223fbe9432844dea08907e62943a3b20e557192a44d",
+      "active": true
+    },
+    {
+      "id": "EL-009679",
+      "identity": "App.jsx|ApplicationRoutes|Route|Route",
+      "fingerprint": "29c85cc6b88ed560f01f883c841c05c37f14695a9e1b6a73a6529286090a11c6",
+      "active": true
+    },
+    {
+      "id": "EL-009680",
+      "identity": "App.jsx|ApplicationRoutes|BinderLogoGeneratorPage|BinderLogoGeneratorPage",
+      "fingerprint": "d0e03510e96b4a7a1a6d7f053359e4cbaffbdd16d7f4e487f62b79d8fe442d76",
+      "active": true
+    },
+    {
+      "id": "EL-009681",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Create cover logo Manage artworks None (solid color cover)",
+      "fingerprint": "80d477ddee7cb53828a7a5cd7c6194d86a5b3c820f1b690f627cea997762c1ac",
+      "active": true
+    },
+    {
+      "id": "EL-009682",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image (optional) Create cover logo Manage artworks",
+      "fingerprint": "29117fafe58b443eaa935b9a9a50993a206acb4a885670cc8f46dfd3d4edfa39",
+      "active": true
+    },
+    {
+      "id": "EL-009683",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Create cover logo Manage artworks",
+      "fingerprint": "7859b5e20da76e236a8094250b904dbe58a5165817900d6fa5e96539cf8028b0",
+      "active": true
+    },
+    {
+      "id": "EL-009684",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Create cover logo",
+      "fingerprint": "636114a3c3e104b8e78bdc4decb29d840194a1c39545e99bebce9f8ff3380e1b",
+      "active": true
+    },
+    {
+      "id": "EL-009685",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Sparkles|Sparkles",
+      "fingerprint": "0d824ad52e6855d65cf91abcccf5725473a3c04b9c6a134132f405faf135d552",
+      "active": true
+    },
+    {
+      "id": "EL-009686",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image Create cover logo Manag",
+      "fingerprint": "0f27a602d406d8dc142f040a49e80b5e1279be43cedf69591b52f4ceb7b19d50",
+      "active": true
+    },
+    {
+      "id": "EL-009687",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Create cover logo Manag",
+      "fingerprint": "94e0f6af15fefc54c1e6edd75383cd2ac043214c6ad770959618a26354bd4a21",
+      "active": true
+    },
+    {
+      "id": "EL-009688",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Create cover logo Manag",
+      "fingerprint": "ec1468eb5ff8c6b6fa0ad474940c42ad78da5826d20a15661f26614c0bbb3ccd",
+      "active": true
+    },
+    {
+      "id": "EL-009689",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Create cover logo Manage artworks None (solid color cover)",
+      "fingerprint": "ae0fbfd3906a7780680a9aa8dc09919766f454d09fe21c18c7ecf4ce55634da3",
+      "active": true
+    },
+    {
+      "id": "EL-009690",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Front cover image Create cover logo Manage artworks",
+      "fingerprint": "de087e8b97a20557a5abe1dec02816aeb9be4e02010f8504845b331959c5c865",
+      "active": true
+    },
+    {
+      "id": "EL-009691",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Create cover logo Manage artworks",
+      "fingerprint": "ab950ca4978902769f100d0760097b6716c40ff7dd44fd56b130e23489d1124b",
+      "active": true
+    },
+    {
+      "id": "EL-009692",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Create cover logo",
+      "fingerprint": "f1c8c8c4fdbdc6b92e1c5935fcdfbc2f7d398a575b27bbea54d9260d347e7cc5",
+      "active": true
+    },
+    {
+      "id": "EL-009693",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Sparkles|Sparkles",
+      "fingerprint": "0d824ad52e6855d65cf91abcccf5725473a3c04b9c6a134132f405faf135d552",
+      "active": true
+    },
+    {
+      "id": "EL-009694",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|label|label",
+      "fingerprint": "316291d4afa6f72adb180ad96171277726414e36116b492789b91a9b7399a9ba",
+      "active": true
+    },
+    {
+      "id": "EL-009695",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
+      "fingerprint": "fe763336de61e488d0d1a430c8662960b2b78790805e0f423c73083f8820c235",
+      "active": true
+    },
+    {
+      "id": "EL-009696",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
+      "fingerprint": "418f4900659052afdd6c4bedfee6a22fb970e1abbf40f585fa2728a671529903",
+      "active": true
+    },
+    {
+      "id": "EL-009697",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
+      "fingerprint": "7a2eb65521699ce62aa281b96ae67b49b9976fff356fd10c19fca757aa2390ec",
+      "active": true
+    },
+    {
+      "id": "EL-009698",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|input|input",
+      "fingerprint": "8bf47a4f289c83ee98f49355751365f79d6c39cf44792af0dc403ba1e9e3342c",
+      "active": true
+    },
+    {
+      "id": "EL-009699",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|label|label",
+      "fingerprint": "22195395f9306b5c7a77d9c678cb7f7f7bf79810df29da6ad8aa602f339d1245",
+      "active": true
+    },
+    {
+      "id": "EL-009700",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|span|span",
+      "fingerprint": "6b369bd131735f0be48f3bfa3102263e8e9e8aaae2f96c13bcd088a590a14d92",
+      "active": true
+    },
+    {
+      "id": "EL-009701",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|div|div",
+      "fingerprint": "a7bbc63a3c03a35397f302dc03be5062cc14f9019235b9510c9dfbf734b8c35a",
+      "active": true
+    },
+    {
+      "id": "EL-009702",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|input|input",
+      "fingerprint": "277af4d922b485c7e90c4c21e00c7202781aab346056b519ca923c38b6a9d56a",
+      "active": true
+    },
+    {
+      "id": "EL-009703",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|input|input",
+      "fingerprint": "776000c4eb6abf5e3c7c57ebb7f438b1b95835e94dc114822f6b56e5a31fbdee",
+      "active": true
+    },
+    {
+      "id": "EL-009704",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorPage|PublicToolDisabledNotice|PublicToolDisabledNotice",
+      "fingerprint": "ccf5003d78bdeb24b1b18c2d363acd2acc40c1e205372987a8f5f2bdcd2b2dff",
+      "active": true
+    },
+    {
+      "id": "EL-009705",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorPage|BinderLogoGeneratorInner|BinderLogoGeneratorInner",
+      "fingerprint": "521003b925c6012cb06174c1df2bfcc92f3d33ec7459425367094805e5635c06",
+      "active": true
+    },
+    {
+      "id": "EL-009706",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
+      "fingerprint": "f0b7c944c071796e8f714ec2c30c080bdcf8e1207d0bc35b80136cb2b203402d",
+      "active": true
+    },
+    {
+      "id": "EL-009707",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|header|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
+      "fingerprint": "1558cad35cf358454e8941733504d093c419328c932d8330afbfce6ee23933ab",
+      "active": true
+    },
+    {
+      "id": "EL-009708",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
+      "fingerprint": "9cb46a390406d59d97ff8a143bbdad75ec89b38257a1b3c1ddd618698dfac5bd",
+      "active": true
+    },
+    {
+      "id": "EL-009709",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator",
+      "fingerprint": "c2046688293d2533cac04b3b19a9b2c6d0d5eef66bf7647f863f65fdb66a11f6",
+      "active": true
+    },
+    {
+      "id": "EL-009710",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h1|Binder Logo Generator",
+      "fingerprint": "e6038d0fd91f6c74d617ca2e04f0110c1efae3b4ff78176c2fa70b1328f3e173",
+      "active": true
+    },
+    {
+      "id": "EL-009711",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Browser-only · nothing saved on server",
+      "fingerprint": "54c47acf3ec29aa492253f745394af6ed2950167bbf3636aede3d26474f6cd47",
+      "active": true
+    },
+    {
+      "id": "EL-009712",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ShieldCheck|ShieldCheck",
+      "fingerprint": "d1cc4205b603055ef47f2f05666cc5c255bdb0a65f347e8e6c8922f6ebfe3918",
+      "active": true
+    },
+    {
+      "id": "EL-009713",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Create custom Pokémon-themed binder cover emblems and exact-millimeter spine labels with m",
+      "fingerprint": "483b95fc0898f314d7a7f7caacb1bccc6fba81bfbdec3cafeab922b34404a9c8",
+      "active": true
+    },
+    {
+      "id": "EL-009714",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Import .json Export .json Reset",
+      "fingerprint": "b1b81ae4daf481f087cf8da6e549a771010e7ac44ee94fe6cc62ef485cacd2a2",
+      "active": true
+    },
+    {
+      "id": "EL-009715",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "c0501cef8ede57ceca54b5fd36a03dd5be08efd2b42ec5de5a4d1fa8720698ba",
+      "active": true
+    },
+    {
+      "id": "EL-009716",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Import .json",
+      "fingerprint": "a1c4fc5cd465de296d884ee28777012ba60ea3d643d4643dc4329876d856dd6c",
+      "active": true
+    },
+    {
+      "id": "EL-009717",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Upload|Upload",
+      "fingerprint": "0cefb7f7c8d750e37aba65eb1170ea0189f8571314ca732f0c07640bc406b3ff",
+      "active": true
+    },
+    {
+      "id": "EL-009718",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Export .json",
+      "fingerprint": "ae6e89eae48e4df87ff5e38ef3bbb44a970ae345693ba50115e1dd99eb84cf84",
+      "active": true
+    },
+    {
+      "id": "EL-009719",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Download|Download",
+      "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
+      "active": true
+    },
+    {
+      "id": "EL-009720",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Reset",
+      "fingerprint": "256d92fb45f5ccd086cf5b215b032d926ef5f8e3ea36fec1ac4f6a314d836fc8",
+      "active": true
+    },
+    {
+      "id": "EL-009721",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RotateCcw|RotateCcw",
+      "fingerprint": "d2aa06d845d7e2c8baa4a38293535f45e974e29a5e6be2df23465f262aee708b",
+      "active": true
+    },
+    {
+      "id": "EL-009722",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|aria-label:Logo canvas mode",
+      "fingerprint": "ab88cc23cfb0e0b8c6277e221fa3137afa34c5b5bc63e30b81d603e7944161ca",
+      "active": true
+    },
+    {
+      "id": "EL-009723",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "aabb96c12c3c06fff96e3d99aa094e863cd610d6991f8db1a8e3f7677b406093",
+      "active": true
+    },
+    {
+      "id": "EL-009724",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "9269611393d6b9252a9326ce51915f3595084671547926581f56da5fe75fdc94",
+      "active": true
+    },
+    {
+      "id": "EL-009725",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "a9f3f5f3a14ebb6d3f817c5993a29602f535e561bb7b3736508e2c39c6ab3231",
+      "active": true
+    },
+    {
+      "id": "EL-009726",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
+      "fingerprint": "ee6d72a0f116a5470a72958f75ca6c446df58fb9e5b3112d384724ff97e8ddef",
+      "active": true
+    },
+    {
+      "id": "EL-009727",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
+      "fingerprint": "a0ff12cb146b535f445eff1eb30bdfb81a4a5a45bbfe6fd2b2d8fbb6b7a0dbae",
+      "active": true
+    },
+    {
+      "id": "EL-009728",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Live logo preview",
+      "fingerprint": "336c383c33249655521e0a23205f38ab3f728ac5e5c3b9105e7cc3683c9628e6",
+      "active": true
+    },
+    {
+      "id": "EL-009729",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px",
+      "fingerprint": "4554eeee1e18ed009b47ce8454d0b750c7510a19727ee231cb23fce22f2553f0",
+      "active": true
+    },
+    {
+      "id": "EL-009730",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface:",
+      "fingerprint": "1ae379d2b0519c7e795c350dc48019422f149c79d2ba694053bbed607937f771",
+      "active": true
+    },
+    {
+      "id": "EL-009731",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Binder surface:",
+      "fingerprint": "bb09483aaeb15b856c0861c470e1340957d2288ca11cfe3c271bd07dc898ddf4",
+      "active": true
+    },
+    {
+      "id": "EL-009732",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "d036a9f4625388f6666314039964bb22c82d1a256e85575a30793b492fa78378",
+      "active": true
+    },
+    {
+      "id": "EL-009733",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|× mm · × px",
+      "fingerprint": "fdf43cf6b98d95a9ecf54c5e22984508c7c0570d90bc015afdb7631394b18c81",
+      "active": true
+    },
+    {
+      "id": "EL-009734",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "96e12d9f7dca6189abd5abba9f2cb19bd97228ab9983aaec04deb566589ceb35",
+      "active": true
+    },
+    {
+      "id": "EL-009735",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|canvas|data-testid:logo-preview-canvas",
+      "fingerprint": "c2a5a8fb3931bb0ecb28218f48eec9c1b862dc0f922e9ea618fd7b3a043a9e57",
+      "active": true
+    },
+    {
+      "id": "EL-009736",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
+      "fingerprint": "c222b0067b3660dac886a85108241e874264bcc4efc0a4cec886eaed1476ab14",
+      "active": true
+    },
+    {
+      "id": "EL-009737",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
+      "fingerprint": "2d8832e8b6282a2c6654343375940edf1ea8312a8393d3ab4dabfc97f6f75be5",
+      "active": true
+    },
+    {
+      "id": "EL-009738",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|AlertTriangle|AlertTriangle",
+      "fingerprint": "b12e619a465738883fbe33d3ae390a73c3cf388e478aa6f4fed2cd6c7a5c3aa6",
+      "active": true
+    },
+    {
+      "id": "EL-009739",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
+      "fingerprint": "7922ce1fe3c36b425b991a84eadaea0d3fcd09b6556b42c321fa0d57af38b457",
+      "active": true
+    },
+    {
+      "id": "EL-009740",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|× mm",
+      "fingerprint": "6903a3716991830d21e7556010dd21873b23a4acc9467bd09a8b3255cb7aba89",
+      "active": true
+    },
+    {
+      "id": "EL-009741",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Fit to mm",
+      "fingerprint": "1d063ad2fa4b5b62bf10de33f8084f579aa540623f8eec57bbefaae5b323823d",
+      "active": true
+    },
+    {
+      "id": "EL-009742",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Split into 2 aligned strips",
+      "fingerprint": "3476e884042d5a56c7912078427e36bcfe711b99642e8e209b06bc46d1dc89ab",
+      "active": true
+    },
+    {
+      "id": "EL-009743",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Fit to mm Split 2 strips",
+      "fingerprint": "970ed7f00697ed8ed69e49276e2c22b26cc7a91413e8715514bc30fe8ecc0635",
+      "active": true
+    },
+    {
+      "id": "EL-009744",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Fit to mm",
+      "fingerprint": "861135bca0c7309f2a257cc3dba03b1b5dcea577f69b26a7ebdd7ef22ddc5631",
+      "active": true
+    },
+    {
+      "id": "EL-009745",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Split 2 strips",
+      "fingerprint": "c7ea73cd87f1e192c5f933d0caff37c9e562df96f2906f8abd308af17a0910a3",
+      "active": true
+    },
+    {
+      "id": "EL-009746",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Export and print controls",
+      "fingerprint": "cddcf66ce032dbfd49a277555bde64af778a370a58e11cf8fe48a0af6823a571",
+      "active": true
+    },
+    {
+      "id": "EL-009747",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Export & Print (100% Client-Side) Print PDFs at 100% / Actual Size",
+      "fingerprint": "03d48376f3413e4bb6a97651dea7b37d29ee35cc993521ef3315a7987df31df2",
+      "active": true
+    },
+    {
+      "id": "EL-009748",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|Export & Print (100% Client-Side)",
+      "fingerprint": "5805a11b6c2913f563c5b6e34a9a9754819ef871d13bf98c70d3d2177cd49556",
+      "active": true
+    },
+    {
+      "id": "EL-009749",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Print PDFs at 100% / Actual Size",
+      "fingerprint": "f28ddb6bd644c383252a2a430a9c8896f4bd23026d20145ae8f9587a34a41674",
+      "active": true
+    },
+    {
+      "id": "EL-009750",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px PDF Paper Size",
+      "fingerprint": "ff44d1bc10cfbf7090d9a3115cd0d284f498c9680c1570edfae34b97b0ed467d",
+      "active": true
+    },
+    {
+      "id": "EL-009751",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
+      "fingerprint": "24918c9e66765c1a84398964da0cbe32e29f07439fbd0352ccb40a2e3201ef78",
+      "active": true
+    },
+    {
+      "id": "EL-009752",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
+      "fingerprint": "e25ecf013afb38c3da1af10b83158af7e337134ef1f60ba3e96cd7b4c29595bf",
+      "active": true
+    },
+    {
+      "id": "EL-009753",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|Exact 300 DPI ( × px)",
+      "fingerprint": "91c411c6eecfa21215b20f2a36cb826826bc5c44199aeaa7f86b22e390359f9e",
+      "active": true
+    },
+    {
+      "id": "EL-009754",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|High-Res 2048px",
+      "fingerprint": "09bc682f669e5a7e6d34a451a939e19446673708b202fa05acf7c96a0142941f",
+      "active": true
+    },
+    {
+      "id": "EL-009755",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|Standard 1080px",
+      "fingerprint": "74ba46f20c70f5333a3300941bc5f2f8ac2e9df81f01b667a6ca9628ad2f1f74",
+      "active": true
+    },
+    {
+      "id": "EL-009756",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|PDF Paper Size",
+      "fingerprint": "669fa32c613cfab7d24818111b948784949e2437fe6e588b4968093634b7298d",
+      "active": true
+    },
+    {
+      "id": "EL-009757",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
+      "fingerprint": "60209d861c4fa898193cacd6ce33c5c12d60da7c9c7e9ecbfca5078056e1568b",
+      "active": true
+    },
+    {
+      "id": "EL-009758",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
+      "fingerprint": "0e85f25683afaf77025c71821920419eaa5a16cd4a4bdb1e6b505652e5c90295",
+      "active": true
+    },
+    {
+      "id": "EL-009759",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Transparent PNG background Dashed cut lines Corner crop marks",
+      "fingerprint": "58b6dc55a019f3930a81332156b62ca103a76a04a25ec567f064e1185ddd8c21",
+      "active": true
+    },
+    {
+      "id": "EL-009760",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Transparent PNG background",
+      "fingerprint": "c7d9333bddf12938417f0ca14b3c48c2d00729038a2335e434b4c6c60704035d",
+      "active": true
+    },
+    {
+      "id": "EL-009761",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "47469a87eb33ff1a35f7519ecd133351750ffe053e8f8a2f763bc73ba0ed84fd",
+      "active": true
+    },
+    {
+      "id": "EL-009762",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Transparent PNG background",
+      "fingerprint": "dfbe6b311a771bbb6cf94211b9adec227270919ec511946da09c2180e4be1e0d",
+      "active": true
+    },
+    {
+      "id": "EL-009763",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Dashed cut lines",
+      "fingerprint": "ffada042d37e131ad432ad7d8e57e14ad2c786eb0ec809ca0d9f9d533ade7aa1",
+      "active": true
+    },
+    {
+      "id": "EL-009764",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "6df97dcaa666d93ee95e2d12b30fb58596062ec68e826da55419386a3a0e9d74",
+      "active": true
+    },
+    {
+      "id": "EL-009765",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Dashed cut lines",
+      "fingerprint": "67aade2e0cb71077437607d483206db26259eccb7cef773a8cbebe37cc698ea6",
+      "active": true
+    },
+    {
+      "id": "EL-009766",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Corner crop marks",
+      "fingerprint": "2c5225c13e63292ba1fba5a71f767b8cff3810f5bdd1002db3017a8758d71d51",
+      "active": true
+    },
+    {
+      "id": "EL-009767",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "db3df88f0ee59ae0931a04ef6933926c769c87dd8730c37717bd8b34cbc6a94c",
+      "active": true
+    },
+    {
+      "id": "EL-009768",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Corner crop marks",
+      "fingerprint": "54bf48906a2a47cb73d7030171b5b0bdded438f125ccb30a45aa5ebc2287cbbc",
+      "active": true
+    },
+    {
+      "id": "EL-009769",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Download SVG",
+      "fingerprint": "43651f681ba904e7df953b4de45a349f011173bba501f74c25c625e2c1e955fd",
+      "active": true
+    },
+    {
+      "id": "EL-009770",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
+      "fingerprint": "8e0dbb21bd0472e57506723ebb674e6a56397861d547dadcfa5ebec786f1315c",
+      "active": true
+    },
+    {
+      "id": "EL-009771",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Download|Download",
+      "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
+      "active": true
+    },
+    {
+      "id": "EL-009772",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
+      "fingerprint": "ea433bf5c72d077b8e6870af2705c7d8658320b203279ef1de1fe07a3befb5bf",
+      "active": true
+    },
+    {
+      "id": "EL-009773",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Printer|Printer",
+      "fingerprint": "1ab8a5fef0988d87df7fa7f6c68e7e55a1599d025040dc61a854c49ad9beab78",
+      "active": true
+    },
+    {
+      "id": "EL-009774",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Download SVG",
+      "fingerprint": "16d41ddf89e7020debf9b965b0dd054f4a7c2470e379b734da3fe1495bd737aa",
+      "active": true
+    },
+    {
+      "id": "EL-009775",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|FileCode2|FileCode2",
+      "fingerprint": "b286afed3e0def171cca5d3b0aa5927d8a137343ed506333d079bc7ee2d2e5e9",
+      "active": true
+    },
+    {
+      "id": "EL-009776",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "d68f75f11a8fe0a5b0648e8d5622ced9548a6a345226ee801c1031a5f3c13f2a",
+      "active": true
+    },
+    {
+      "id": "EL-009777",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
+      "fingerprint": "f06b1ae444ecfb2fecee3f5af453821ad36f3bed3daf963432df4427b8f28ba3",
+      "active": true
+    },
+    {
+      "id": "EL-009778",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|BookOpen|BookOpen",
+      "fingerprint": "a361a5e6dd43d474590e196717ce23647026cd1710ddabe8234294eab26dcb35",
+      "active": true
+    },
+    {
+      "id": "EL-009779",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
+      "fingerprint": "aa611276c9afdb17d42dff14128d76459ad2307b1b7db9ce55a7017add871c1d",
+      "active": true
+    },
+    {
+      "id": "EL-009780",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Save|Save",
+      "fingerprint": "49ae3ecf960bc875d1c04c32cbe0619b3956445f32287a2dabb04a4ed5047d0a",
+      "active": true
+    },
+    {
+      "id": "EL-009781",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Batch spine print sheet",
+      "fingerprint": "d1c224abb6d1c0d4a12b3e2b5913ee43a373ffdcea2f8f2767a644efd9fa2577",
+      "active": true
+    },
+    {
+      "id": "EL-009782",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
+      "fingerprint": "2a0f96bf2077c83d34dabaaddc7d3922b12e29100b8f89230fe367b1737d79e1",
+      "active": true
+    },
+    {
+      "id": "EL-009783",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
+      "fingerprint": "03e9311d02b0f6a39c4984988735290f4819a3041a8e52505e17997c093092cf",
+      "active": true
+    },
+    {
+      "id": "EL-009784",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|Batch Spine Print Sheet ( )",
+      "fingerprint": "5476c88c886aca0a5ac85f34f7861acaa055ee5215da3571dcc9ab0e4ee4aa0e",
+      "active": true
+    },
+    {
+      "id": "EL-009785",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Pack multiple binder spines onto one sheet to save photo paper.",
+      "fingerprint": "005691b2423e4151b5344f14d697bb578009add33bc44a43fb802f906707ea44",
+      "active": true
+    },
+    {
+      "id": "EL-009786",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Add spine to sheet",
+      "fingerprint": "fade64fd6ffd82d47523665b767dabbb9aaa47ef1bf0d29d604e2ca263684df7",
+      "active": true
+    },
+    {
+      "id": "EL-009787",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Plus|Plus",
+      "fingerprint": "05faf84aaf650cd3c9cdd545cab0ff8bdfa18e53c1d1e2b0df5050ab2875438e",
+      "active": true
+    },
+    {
+      "id": "EL-009788",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Customize each binder spine and click Add spine to sheet to pack 4–6 spines on a single pr",
+      "fingerprint": "23696ec99e7f4195db8e7fabbdd1f3822f6f8aa800c15e9bd55f7c68344a3eb7",
+      "active": true
+    },
+    {
+      "id": "EL-009789",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Add spine to sheet",
+      "fingerprint": "5a72a43e7d64a20c7c70890031fdb68e1cdbff5912169a3de57b6d5b62276bfc",
+      "active": true
+    },
+    {
+      "id": "EL-009790",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ul|ul",
+      "fingerprint": "2e7f2fec6168cb0bf7bc021f436fb150595cdca0cf319a1394a879e7d04f15e5",
+      "active": true
+    },
+    {
+      "id": "EL-009791",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|li|× mm ·",
+      "fingerprint": "e87b4de1c2a695df95cccbb778654882937d39bc45fd27165709337b7a986e73",
+      "active": true
+    },
+    {
+      "id": "EL-009792",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|× mm ·",
+      "fingerprint": "c27185b4244e2727a981261a28bd1c0dea86d8fc85967d4bba248646626108c6",
+      "active": true
+    },
+    {
+      "id": "EL-009793",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "a2fafcb2f50a0d29ce6c125e7120483b18b20ec0ac398506e3d97a058603b947",
+      "active": true
+    },
+    {
+      "id": "EL-009794",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|× mm ·",
+      "fingerprint": "7a5870c743052ac882f0c23c9a5af042d6e6b0a594380b0e899093cb4399615f",
+      "active": true
+    },
+    {
+      "id": "EL-009795",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "cd65c2f0732588a54bf51226afe8ce25bf2b7009a2e35050e00e5107f4a3218c",
+      "active": true
+    },
+    {
+      "id": "EL-009796",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|Trash2|Trash2",
+      "fingerprint": "f9a90ec45a8dc6b416c3aa91ac7bee66b38eae91e494db9aaa10dcecccffadda",
+      "active": true
+    },
+    {
+      "id": "EL-009797",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|strip across page Clear",
+      "fingerprint": "5cbaa4e0e4b2f5439f94405938719fb6faa9fcec29d9e5d8222db48fd60f9fbe",
+      "active": true
+    },
+    {
+      "id": "EL-009798",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|strip across page",
+      "fingerprint": "83a124902c8589b41783f0e7c19fc4c3dbfe9be5866de2ccdacb347e61e9fc96",
+      "active": true
+    },
+    {
+      "id": "EL-009799",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|page",
+      "fingerprint": "a6396e8312289ec17b9b6a34cf7d7ec9658c82305c34bcfc6c83819d89502ce2",
+      "active": true
+    },
+    {
+      "id": "EL-009800",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Clear",
+      "fingerprint": "4e49401899cc95e10878a66a3fb70c7e1ee08cb4747c1cad9ada005431576a80",
+      "active": true
+    },
+    {
+      "id": "EL-009801",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Clear",
+      "fingerprint": "93229375d72e9044b5b1908984062c13d6131a9b92d5e73b16ccec1f60bc8228",
+      "active": true
+    },
+    {
+      "id": "EL-009802",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
+      "fingerprint": "6fa0d704b93f90a76183770807ee74705d35884c26051f28c29c385af784ea49",
+      "active": true
+    },
+    {
+      "id": "EL-009803",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|FileText|FileText",
+      "fingerprint": "30b85637237c6769d546e5e5b3da60cf4a00eb147eb732451f2961e50a3d72af",
+      "active": true
+    },
+    {
+      "id": "EL-009804",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
+      "fingerprint": "664be5f60f545e8f401e577a618a1c05d33b12decc9d97d26018be417c64bbe9",
+      "active": true
+    },
+    {
+      "id": "EL-009805",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:One-click style presets",
+      "fingerprint": "d85ce0dc0c85ef1a29db5029f431f6693c0199770c918ee5405819f2e567513a",
+      "active": true
+    },
+    {
+      "id": "EL-009806",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
+      "fingerprint": "596bdd91107d2ffd1ff221d8a23fff081a9acf547ecf60196dd11cbf0fc365e3",
+      "active": true
+    },
+    {
+      "id": "EL-009807",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|1-Click Style Presets",
+      "fingerprint": "ec6c24f7e2ae73f4578ae9d3a7240a045ba5e3e95d69e70e83a43ef22c6f6daa",
+      "active": true
+    },
+    {
+      "id": "EL-009808",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "082e62fdbfe84d1258942020e0ccb2264a6863ec9181fac5fef2581f88e75247",
+      "active": true
+    },
+    {
+      "id": "EL-009809",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "341a69c7414e9cee7645cece03c6833496cbefe8510afe526b68fcba3f393f7a",
+      "active": true
+    },
+    {
+      "id": "EL-009810",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "d3b1d2229d5400f92bf2d04105aef66cc7644af6a5cc1c2773a9fc75cd19a232",
+      "active": true
+    },
+    {
+      "id": "EL-009811",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "b4e78e63215d09f09e8a4c6f93addb3fe017ec8d608d78018acce5105732fdd2",
+      "active": true
+    },
+    {
+      "id": "EL-009812",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "30acd6c7d54646825bd0af6c670f5d7491673c3d5f1c1830d00989774c06a0f6",
+      "active": true
+    },
+    {
+      "id": "EL-009813",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "033db75c27d2022514d8a999b3024f3992dbc029046fe216ec2459790a4414b0",
+      "active": true
+    },
+    {
+      "id": "EL-009814",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Logo customization controls",
+      "fingerprint": "a62551e11ac41dc41ecf1209b8e93447a6ff210c813d1a8f37de1695f68125ad",
+      "active": true
+    },
+    {
+      "id": "EL-009815",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "1b7d29888b142a9fb3095e91d36bf8343f27074052860aba6d2f600bfd73930b",
+      "active": true
+    },
+    {
+      "id": "EL-009816",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "0cc5352eaf339d422b3ebfe2481cad9cefb33cd8b092adac4fff653e9ef3ac94",
+      "active": true
+    },
+    {
+      "id": "EL-009817",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|Icon|Icon",
+      "fingerprint": "15790b29a9540c3dedb8dccd948d1ceba5f0a2dd69a54444c7755c7beef0d3eb",
+      "active": true
+    },
+    {
+      "id": "EL-009818",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "74cdc699166d301dfbb11c731216fedcebd6f29ab559efbd9f38e0fb5342b31d",
+      "active": true
+    },
+    {
+      "id": "EL-009819",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "20a1372e2021ef4fa3610af752a039b2a560267e2b3c5e8ad27e207226ed56b0",
+      "active": true
+    },
+    {
+      "id": "EL-009820",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Quick-fill from Official Set (optional)",
+      "fingerprint": "65c25bf6a13a1e420b96bdf2aeb760f8100446e62f9f57cdfb52aaf7b656573d",
+      "active": true
+    },
+    {
+      "id": "EL-009821",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Quick-fill from Official Set (optional)",
+      "fingerprint": "da9419faea50e819d80efb9826cf597ac1cffe9fe1d77231953700c405d04024",
+      "active": true
+    },
+    {
+      "id": "EL-009822",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SearchableSelect|SearchableSelect",
+      "fingerprint": "3fb90c5b3109ece12975e3cfa38c05ccfa18178f47613dcb78f25d1bf1fd738e",
+      "active": true
+    },
+    {
+      "id": "EL-009823",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Primary title (multi-line supported)",
+      "fingerprint": "96447d2931551e169fe1db7255a6a8b529bb3ac9e7a4465f6005f58fad76bd3d",
+      "active": true
+    },
+    {
+      "id": "EL-009824",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Primary title (multi-line supported)",
+      "fingerprint": "5bf2b3d90eb50b0b59f7e7b7ef3490d00d6db2eeec706209a3c3dc08d1f62765",
+      "active": true
+    },
+    {
+      "id": "EL-009825",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|textarea|textarea",
+      "fingerprint": "43f1db0f51157bd373feea742da680d5605e7ea3727ec5a38476b74de5318bfd",
+      "active": true
+    },
+    {
+      "id": "EL-009826",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Top eyebrow / series Bottom tag / code pill",
+      "fingerprint": "786eaf5ea500ef957dd91bc0a0d23d1666a74542be372495356ea1f41480b0e2",
+      "active": true
+    },
+    {
+      "id": "EL-009827",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Top eyebrow / series",
+      "fingerprint": "8e06ac88e39a2cd7e6cf5724313305f66665ae39f7f7d76106046a3bc78e1b9e",
+      "active": true
+    },
+    {
+      "id": "EL-009828",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Top eyebrow / series",
+      "fingerprint": "5451496845604f610c63b45b69e12347395f2f87f5c8da5657798278775bbcec",
+      "active": true
+    },
+    {
+      "id": "EL-009829",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "561ffe543bc0f0dfd9e4cdc215d49cdee737fbc0f39399f24f864bb6af65c3f1",
+      "active": true
+    },
+    {
+      "id": "EL-009830",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Bottom tag / code pill",
+      "fingerprint": "33509963ab0e9957c40e65300a55e5b86afe60512358f869834bacd6e83f708a",
+      "active": true
+    },
+    {
+      "id": "EL-009831",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Bottom tag / code pill",
+      "fingerprint": "0df67a8dc86614c7e943985452eb052ab0cd08234d8e4486b60495e324044e32",
+      "active": true
+    },
+    {
+      "id": "EL-009832",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "e24b894b33668420f82d4be00d65bc76478f8b313ca9ad26d323c33fec7f4869",
+      "active": true
+    },
+    {
+      "id": "EL-009833",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|UPPERCASE text",
+      "fingerprint": "6eb371e5ebf7d68bfaad29eee713c55c1f7a9a94d77345fa5c7102c6afcb09b9",
+      "active": true
+    },
+    {
+      "id": "EL-009834",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|UPPERCASE text",
+      "fingerprint": "283e869479223f5d7cfa14efdebc6dfa26cd99e5fda3c4573a419d5f9275335d",
+      "active": true
+    },
+    {
+      "id": "EL-009835",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "6f6a470fa55b3dc0c6c698dd5a2c867a7a1ea55551faa4f2cc5b7a5c395e9bbd",
+      "active": true
+    },
+    {
+      "id": "EL-009836",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|UPPERCASE text",
+      "fingerprint": "0fea63ff08b5c9b645df0eb1ed67697d41a64646fb46701190ec6f73197421a0",
+      "active": true
+    },
+    {
+      "id": "EL-009837",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "4daa228d1d0401e1fff15d09bb013251adabcf5f1349e3305df6ca9205c61f7e",
+      "active": true
+    },
+    {
+      "id": "EL-009838",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "6d86b3fc2b52dbf0e875b9466fea20b5fa763ff88586428b273b0043642eb12b",
+      "active": true
+    },
+    {
+      "id": "EL-009839",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "3976f4c90b15ecf110e8188c6f4be12f068e8cec2734f29a509ac26165fe8b73",
+      "active": true
+    },
+    {
+      "id": "EL-009840",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|p",
+      "fingerprint": "7b7ffe4109382bee8ae6a5320069d826386a9a8fc3dfdf68e5ae77ab91e74cdf",
+      "active": true
+    },
+    {
+      "id": "EL-009841",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Binder Preset",
+      "fingerprint": "575a576bfa10f8ef36620b21f2669b8532bcf27dd39727855ba02e6804d28c16",
+      "active": true
+    },
+    {
+      "id": "EL-009842",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
+      "fingerprint": "ca66bf8d511c3df31bdd05d5a47953e4fa66dd35620d8011a45d535f97e1638a",
+      "active": true
+    },
+    {
+      "id": "EL-009843",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
+      "fingerprint": "9c4c339c1d3801191f6a466296f8190ad7cd3f370563bea550d73d91e722406e",
+      "active": true
+    },
+    {
+      "id": "EL-009844",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Width (mm) Height (mm)",
+      "fingerprint": "3910e5ba1686d53277df4fe9ae2532e34310c52ac3c1b95d8204ea0b02ba1725",
+      "active": true
+    },
+    {
+      "id": "EL-009845",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Width (mm)",
+      "fingerprint": "a6f56d481358e292bfde1fe55950f175946cd9f60f938cfed9fa3a3c48195390",
+      "active": true
+    },
+    {
+      "id": "EL-009846",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "87e2b0f861742664fe00b3a6f66945b20e7db50e017bcea78b319fc86ddf4173",
+      "active": true
+    },
+    {
+      "id": "EL-009847",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Height (mm)",
+      "fingerprint": "c723a8f1b705489533866a3ab108751b29e248a271c81a986085bb86776efd1c",
+      "active": true
+    },
+    {
+      "id": "EL-009848",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "9d87d6dae020a760ba7de44ae95b24eb1682f14fff12e67e351df4fc3472b903",
+      "active": true
+    },
+    {
+      "id": "EL-009849",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Spine text orientation",
+      "fingerprint": "e5201594f31dc0ae8539102bf86e8fe3a54488b8224b213b2a005216ec9a61cf",
+      "active": true
+    },
+    {
+      "id": "EL-009850",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Spine text orientation",
+      "fingerprint": "6e8bd5cf22d682a7fa4f9b60899087a15894230afc1fb51c18ad184381caceba",
+      "active": true
+    },
+    {
+      "id": "EL-009851",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "19571f012efb6fbb525f6634117068ab241572f550affc1b00c9c020deaffdf5",
+      "active": true
+    },
+    {
+      "id": "EL-009852",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "ef02bad55b907a4142df705c916ad94483e17ea567073f627daf94d5af8807ab",
+      "active": true
+    },
+    {
+      "id": "EL-009853",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Cover Plaque Preset",
+      "fingerprint": "ed6c731800680fe0464e1259c4e6f4f8ac8da7c3df9f67b79bf9d8394b552eaf",
+      "active": true
+    },
+    {
+      "id": "EL-009854",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
+      "fingerprint": "d17d70b5f9ca946bcf7c5d87870fb8a783b0e3cb8a451838f2976d12fd5164aa",
+      "active": true
+    },
+    {
+      "id": "EL-009855",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
+      "fingerprint": "0e85f25683afaf77025c71821920419eaa5a16cd4a4bdb1e6b505652e5c90295",
+      "active": true
+    },
+    {
+      "id": "EL-009856",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Width (mm) Height (mm)",
+      "fingerprint": "412621e9c2d952d4f0361a1bd2a44daf9ae43ffdd585438d59bea8fbba8bdba0",
+      "active": true
+    },
+    {
+      "id": "EL-009857",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Width (mm)",
+      "fingerprint": "369b6b56772087b2b9ab61b430ffcb0f875c4ffc6f3086c283920fdc36445bec",
+      "active": true
+    },
+    {
+      "id": "EL-009858",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "64776e64c970c018021595d201294198c174d4e29b5f5b02e0552980c02476f7",
+      "active": true
+    },
+    {
+      "id": "EL-009859",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Height (mm)",
+      "fingerprint": "bb3320b85129ec5d6f059bfee327a9a691e16aad1e85d71ccd3a55a9ceb6f492",
+      "active": true
+    },
+    {
+      "id": "EL-009860",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "881f12dd0411d3e5b96436fc8fa8d76e1a8689fd6e9116ea00312d614698ed8c",
+      "active": true
+    },
+    {
+      "id": "EL-009861",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
+      "fingerprint": "bcc5e9f2c6cb4c06747424c910303810afe07899cd9e2708c76c181b1eea4bdb",
+      "active": true
+    },
+    {
+      "id": "EL-009862",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
+      "fingerprint": "665d07a82c9a53ac8b0d7b09dd07a12ceb0158721c6af437f80518faf88ebfe0",
+      "active": true
+    },
+    {
+      "id": "EL-009863",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Pokémon-Theme Fonts",
+      "fingerprint": "d05b9c0dcc4394becf8b07339af4b80f2fd276092a7e0210f679b761f5e2503a",
+      "active": true
+    },
+    {
+      "id": "EL-009864",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Load local font (.ttf/.otf/.woff2)",
+      "fingerprint": "ccd407622718359484deb6280e48e4c6f6bf598fdc040db6df1f8c95b4f686c8",
+      "active": true
+    },
+    {
+      "id": "EL-009865",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "9e40c92e5134b396dff56bb86feb544eda4ac625110fac6c394bf12b3b37bd34",
+      "active": true
+    },
+    {
+      "id": "EL-009866",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Load local font (.ttf/.otf/.woff2)",
+      "fingerprint": "f36f84e549628ea4aa417d0ee7bac0cc1212990c6e2d65157eb011683590c40b",
+      "active": true
+    },
+    {
+      "id": "EL-009867",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Upload|Upload",
+      "fingerprint": "88c1f1533197abf1d565dcaac0987b108109ea709b5737ea8431198e5255350d",
+      "active": true
+    },
+    {
+      "id": "EL-009868",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "f5d5c0ed554cf57803fc75785cc53a4c81952915e69f99eab148920d9ad5139a",
+      "active": true
+    },
+    {
+      "id": "EL-009869",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "d34e18bb45140e9a889991fe32407d849577e809afdb6c000ba912c8ca3fe3a8",
+      "active": true
+    },
+    {
+      "id": "EL-009870",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "4c1204b5455df00bc1ddcf3d860c414f94e99095bf674648522c6a50e8f70cab",
+      "active": true
+    },
+    {
+      "id": "EL-009871",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
+      "fingerprint": "15bbf207b20e4d76688ad4ec5d1fbb9c06305f8dae1700c74a8d57431dc119e0",
+      "active": true
+    },
+    {
+      "id": "EL-009872",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "c8bc5398d06d1173feb615f92f9f717b9728cbe790f3f84258a540464db7ed52",
+      "active": true
+    },
+    {
+      "id": "EL-009873",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "3b32dbc8868efdd3c6778eae9fa31ad52b065e3376cda1a5db8d739220357f95",
+      "active": true
+    },
+    {
+      "id": "EL-009874",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "70d857ce5c8ead0383ede376e970153b5b46d9155a9984afd60e7a193525894f",
+      "active": true
+    },
+    {
+      "id": "EL-009875",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "bf854ab2eb2f06cc25173c81f7dd3072900dcda7dcccfbff94ba378255f27081",
+      "active": true
+    },
+    {
+      "id": "EL-009876",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "0ae0a5da066343c65c5afdc73bf28f4c958e85af559c0d23666829af9aed0c19",
+      "active": true
+    },
+    {
+      "id": "EL-009877",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "a477f74733ff3eaae8c3e42f29cadda10bab9099f23a280ea96151d6cb4534e0",
+      "active": true
+    },
+    {
+      "id": "EL-009878",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
+      "fingerprint": "e0a2452e70abd7147fe77a2b589f674cecc2a2ee9d7ecf17580cff490a037aab",
+      "active": true
+    },
+    {
+      "id": "EL-009879",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
+      "fingerprint": "38036fadb049594929ace87b1635ad39da32cb3730e203720c5f689255235dfa",
+      "active": true
+    },
+    {
+      "id": "EL-009880",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Text Fill",
+      "fingerprint": "6c415217e7344462c627774c1c8c9837b94e1310df05b5daeaa303608b1f31e5",
+      "active": true
+    },
+    {
+      "id": "EL-009881",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "53a0d348e6b2dd1916c574ae809b652442655a494214255d8556f49f19f4f0be",
+      "active": true
+    },
+    {
+      "id": "EL-009882",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "37d948b5cdcb7266e1f4d1fd4ae077db06cd5827ed7e36b85786798fcef55044",
+      "active": true
+    },
+    {
+      "id": "EL-009883",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "ed56372477b8e00a1c61e242ec066ad8d8b7c1452000d244d93d39fc1ab5926a",
+      "active": true
+    },
+    {
+      "id": "EL-009884",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "9bc09fe8d3a14e40a6d66116213bd358b38d26bdf0ed28f1c57226d716df750b",
+      "active": true
+    },
+    {
+      "id": "EL-009885",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "0104c5f163e6502c00e1649890aeaf773046ca57572b7a0eed95e716f1072ffb",
+      "active": true
+    },
+    {
+      "id": "EL-009886",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|3-stop metallic / holographic gradient",
+      "fingerprint": "6248269b3f6243eed7f99c482c3fa1036df7111f01b845ecf681d5090ddaf33c",
+      "active": true
+    },
+    {
+      "id": "EL-009887",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "b641731ba6c95ae5549c0138a8c50fb24ea18a2f2ea516973c3b8ff8deb4bc55",
+      "active": true
+    },
+    {
+      "id": "EL-009888",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|3-stop metallic / holographic gradient",
+      "fingerprint": "212ef3a357e1fd31b18d191dffdfbe134a3d48b797aeac3f24506e61b7ce27f0",
+      "active": true
+    },
+    {
+      "id": "EL-009889",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "94b93864f8ab6a56846a5b1a2db73cf70730a22cbf5e80cca51d7cabfe3ad83a",
+      "active": true
+    },
+    {
+      "id": "EL-009890",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "9631c6722b5f95ed4a357fc89af5f2361fe9662a60ced82ee2b4bb5eefdeb6df",
+      "active": true
+    },
+    {
+      "id": "EL-009891",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Inner Border (Stroke 1)",
+      "fingerprint": "8a49d08b55d8cf82f5356033ba528c6bffd38f656172df822a8ca5286dde72fc",
+      "active": true
+    },
+    {
+      "id": "EL-009892",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Inner Border (Stroke 1)",
+      "fingerprint": "1c4ba53e69a9f76aa14e47759fcdad3a344e4d87e0601084969a8a8bb621f717",
+      "active": true
+    },
+    {
+      "id": "EL-009893",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "2d01ec220efb18e3167cca91cc894e71ae8aa651aa586f17c1fa7aec2a00a531",
+      "active": true
+    },
+    {
+      "id": "EL-009894",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Inner Border (Stroke 1)",
+      "fingerprint": "027e742aa48962a4dc3f08dadf31adeb2648f344f26cece6fb75623aa1b259b0",
+      "active": true
+    },
+    {
+      "id": "EL-009895",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "0add7b3bc3e6271f819e09d971ccc02e1f561ca1a9eeb68295fe1349b1ce73ce",
+      "active": true
+    },
+    {
+      "id": "EL-009896",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "fc0d74fb9ee8e7404ddb54d0fb7e69269d044af15c4621537531fc552db2cc96",
+      "active": true
+    },
+    {
+      "id": "EL-009897",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "98821eaba6c083d292e1f4ebeb88e0642b2bc9dbc0d81fadcf8d52283b8a2baa",
+      "active": true
+    },
+    {
+      "id": "EL-009898",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Outer Border (Stroke 2)",
+      "fingerprint": "30e08b3c5035a8ecf30f2f2d3302899ac1d215d0ebed15b7e3ea09b5479a4d56",
+      "active": true
+    },
+    {
+      "id": "EL-009899",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Outer Border (Stroke 2)",
+      "fingerprint": "3ec59a92819be6ba8d5c0bad26b42faaf3febd330c10ec62bdba47ea792224a1",
+      "active": true
+    },
+    {
+      "id": "EL-009900",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
+      "fingerprint": "9421c853a9aa58fbb24ca7f0c20fb7b209a4b5d13383e50e2dda4340ee71861c",
+      "active": true
+    },
+    {
+      "id": "EL-009901",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Outer Border (Stroke 2)",
+      "fingerprint": "fdc9bdd972fa0ac1a6e467242a40aeddcdd17f5aec13768fbcc059d78be4e6aa",
+      "active": true
+    },
+    {
+      "id": "EL-009902",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "feb40fe2225d108d6c9bf7642242563216aff2620bb4b233bfb78f148610323d",
+      "active": true
+    },
+    {
+      "id": "EL-009903",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "a26839cfca675c48cfd16b391fa58962d4803814a3da59b8c9f3a2431f6bafb3",
+      "active": true
+    },
+    {
+      "id": "EL-009904",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "d05b5b01415f99cae786683fe49da81ee1d7f8b5d5fa191cc36b516cae22bc80",
+      "active": true
+    },
+    {
+      "id": "EL-009905",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
+      "fingerprint": "41345da3989cade0b2a90692eb10cf3491f8630a0642b37199ace8eabc4a422c",
+      "active": true
+    },
+    {
+      "id": "EL-009906",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
+      "fingerprint": "2eb34270d8c8a6871b0e03d331844ddd5026f342c3042e24c6dc1dd8487a4bb0",
+      "active": true
+    },
+    {
+      "id": "EL-009907",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Depth & Shadow",
+      "fingerprint": "6292b004ffc10599cd40bf578836f99a0590118bece6b4fc97b85b0b4da98dc7",
+      "active": true
+    },
+    {
+      "id": "EL-009908",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "9ff00663b21f50ad7cc5f02dc80ef4f8d52144f3d344ff77988b264fa72227da",
+      "active": true
+    },
+    {
+      "id": "EL-009909",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "cf569905b078f19ba7efaab7a91f6475ac74cbe470370d6454a17c67f97c8b4d",
+      "active": true
+    },
+    {
+      "id": "EL-009910",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "64846356204e8b525ff9e2bab3d4fbbf014bcaad6f0029f6bb03783db5bdacc3",
+      "active": true
+    },
+    {
+      "id": "EL-009911",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "4484d6f47fa188c77cb6a9af7f65b447227a696a4f5a6b98622eab0cfcbf6e62",
+      "active": true
+    },
+    {
+      "id": "EL-009912",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "4d59b89223dfda979dc89732cae4de9cde96380932bd8ed13c20a6c43db3b496",
+      "active": true
+    },
+    {
+      "id": "EL-009913",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "83624408bce6362d085bcb82b0ea98b3b5adbc4bce119d881a001b836c998cca",
+      "active": true
+    },
+    {
+      "id": "EL-009914",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "55cb2149b89c356e29d4c8163bde701474ec4cf3c86fec3d556f04b8d0826fc6",
+      "active": true
+    },
+    {
+      "id": "EL-009915",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "96eef4212ffc3b36e548d6f849db80df6146f3eee1b619f2175e6b1d41fd67e4",
+      "active": true
+    },
+    {
+      "id": "EL-009916",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "042d1174fc721f36158448e8dbbaca657d77af4a12e5db2baab84cc43b7ed9ee",
+      "active": true
+    },
+    {
+      "id": "EL-009917",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "95fe7c0085ffc5ce9d4ab28b3ebda9043a6a0c1156bd0e5f710ca600e14924e5",
+      "active": true
+    },
+    {
+      "id": "EL-009918",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "3a8610a4633f51a1cdf0c508da64f983ad284e4d91cf33bb1aeb81b575dea33f",
+      "active": true
+    },
+    {
+      "id": "EL-009919",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Emblem / Set Symbol",
+      "fingerprint": "a3c264eeb17b2bb4f4c4bb7edfd3af0258d44a75bfc82616111db29d9ab23cc1",
+      "active": true
+    },
+    {
+      "id": "EL-009920",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Emblem / Set Symbol",
+      "fingerprint": "e8f01740b99756380a2b20b559afdde38fbeb88089548f66e8ec67679f59d95e",
+      "active": true
+    },
+    {
+      "id": "EL-009921",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "3745fa8a467c74058b167ee05962970b506ff27d38da95197c3b57d78d79d597",
+      "active": true
+    },
+    {
+      "id": "EL-009922",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "ca46fa955e4b52033779f2fcdb80100021180326e802c88e5aae5dcab3f3aeef",
+      "active": true
+    },
+    {
+      "id": "EL-009923",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "813df2dd14d11a809f440e081228bf06686b3bdfa0d8e86b7e4ed82203f89ed2",
+      "active": true
+    },
+    {
+      "id": "EL-009924",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "f6e3e3a893c9dd768e5cf57282be944cec37b910a1761afff316e2e3b03b4780",
+      "active": true
+    },
+    {
+      "id": "EL-009925",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "231b9c71a6efc53804db17854baffb68a4fda8263d59c0fb3b97a99f4bcbcd62",
+      "active": true
+    },
+    {
+      "id": "EL-009926",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Emblem position",
+      "fingerprint": "4a3927d96ba851df9cc2b1c7ad36d14f72cd3a7475ea325acb56448ff5e2bdfe",
+      "active": true
+    },
+    {
+      "id": "EL-009927",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Emblem position",
+      "fingerprint": "a9c7696b4a08568f37eef887e5507fca5ef3c0341ffbc6a9ceccbce589376d15",
+      "active": true
+    },
+    {
+      "id": "EL-009928",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "4cc7925fc5b5033008911f1724dda6b9d0e2a13ea70cc64c2c7166e7cac64311",
+      "active": true
+    },
+    {
+      "id": "EL-009929",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "6d8006b076a230ec86aeb882ed9707330e91e17fd2d5500626ad855a24367c74",
+      "active": true
+    },
+    {
+      "id": "EL-009930",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Background Frame / Strip",
+      "fingerprint": "628422d0b1d7f5a7986fa17084ad9a11622eb1bc4e2293a8023b8c44697ab0b9",
+      "active": true
+    },
+    {
+      "id": "EL-009931",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Background Frame / Strip",
+      "fingerprint": "ae405434eb852f84bd60be29bd17821d6ca27d47f2cc399cd78edb5ad260fe77",
+      "active": true
+    },
+    {
+      "id": "EL-009932",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "c28f74166b19cf278c2a0d9bf09985b81293d617539dd074ce511f20a5cccf9f",
+      "active": true
+    },
+    {
+      "id": "EL-009933",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "fa80dd0245bfdc139974ddac801da7d4a17996c9d20d7b894d9e6ee9638632cd",
+      "active": true
+    },
+    {
+      "id": "EL-009934",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "51a00e8a1a20270d7ce240950963bbf9008e1698c5ab49b9d5b71e50e4b087da",
+      "active": true
+    },
+    {
+      "id": "EL-009935",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "709023196df20784b2f218e5ded6ccddf5ba625ecafb5f18f9adb2b80db7f103",
+      "active": true
+    },
+    {
+      "id": "EL-009936",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "a99280410d49c1f8cb8f0843b1c5ca84b06dd1a770642750cbfc1501cf1011be",
+      "active": true
+    },
+    {
+      "id": "EL-009937",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
+      "fingerprint": "75380341352dfc04f331b006776cdd3b9a2137c13780aba9a6a544c721e0b5fa",
+      "active": true
+    },
+    {
+      "id": "EL-009938",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "2e88a7c97490bfbbe02ae0c93fcff4f009f02f7318ed3afac2d918661d3a6c60",
+      "active": true
+    },
+    {
+      "id": "EL-009939",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "04eaf0fe0d1349348e3799d54a2529a11a2a6606ffaa522406845be1480beb2a",
+      "active": true
+    },
+    {
+      "id": "EL-009940",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
+      "fingerprint": "22c5880259b221ee79b8aee4c4ba5afb32072900c332e8cfd7c11c4f9dd7f694",
+      "active": true
+    },
+    {
+      "id": "EL-009941",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|My Saved Browser Templates Save style",
+      "fingerprint": "a29b4e8251da8cbb61595a574e912053f3797496a51418cf9255b19dd3871990",
+      "active": true
+    },
+    {
+      "id": "EL-009942",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|My Saved Browser Templates",
+      "fingerprint": "0bee5895fa648d2b2267991eb7e40091a238fd8f931c5108d0d79f457a1e2326",
+      "active": true
+    },
+    {
+      "id": "EL-009943",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Bookmark|Bookmark",
+      "fingerprint": "42916ce27379661a1f4e55a7fd547ecbe9899cae7a54e4fe0e2bbbc15762fc25",
+      "active": true
+    },
+    {
+      "id": "EL-009944",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Save style",
+      "fingerprint": "87498d8e3bf1b71ec69c02f210982c04619106c0a21072013582e598e18b4017",
+      "active": true
+    },
+    {
+      "id": "EL-009945",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
+      "fingerprint": "555ec656e11aadb88cbacb30ca2d90136df45985fe2e39797a31e10b171d6886",
+      "active": true
+    },
+    {
+      "id": "EL-009946",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Save style",
+      "fingerprint": "e4dfc9153926700418b23f2c1fa0744f7b129696be3f1d7ca255b5418b78d8a4",
+      "active": true
+    },
+    {
+      "id": "EL-009947",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
+      "fingerprint": "3c6eb9c9eefb4f4f78f75f74bae2fa8a309b68136e3452f3420fbc5b8983940f",
+      "active": true
+    },
+    {
+      "id": "EL-009948",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|div|div",
+      "fingerprint": "837c7c74dd388d9e88315fd7ad319494871a74c098282293b642fa337377ff68",
+      "active": true
+    },
+    {
+      "id": "EL-009949",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "7944ecca159e0695ae5387b7c730ec2935f2ba47d9cdce8242573a233408fcde",
+      "active": true
+    },
+    {
+      "id": "EL-009950",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
+      "fingerprint": "e26f3bbe2c8c85f33180c35dd4709ff43cf7b0b0b4e21af9a68016dd000dd158",
+      "active": true
+    },
+    {
+      "id": "EL-009951",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|module|Trash2|Trash2",
+      "fingerprint": "b440de8b763f642ee5db7a574ead243d51a68d687067efa437dc07c5757af3c3",
+      "active": true
+    },
+    {
+      "id": "EL-009952",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Front cover local artwork Create cover logo None (solid color cover) Show binder title on ",
+      "fingerprint": "b878d22f5be5f1a4e33b22b82271195d8c17e51ef4a37ce10ef8691180da5837",
+      "active": true
+    },
+    {
+      "id": "EL-009953",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Front cover local artwork Create cover logo",
+      "fingerprint": "14ec1ae04187675b3aa70157cfa828a7282264440c406b400294b56877650b07",
+      "active": true
+    },
+    {
+      "id": "EL-009954",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|span|Front cover local artwork",
+      "fingerprint": "80812faa2333328f1f56a5c26bf944f672220de557a84e0cfe801e6cd112149e",
+      "active": true
+    },
+    {
+      "id": "EL-009955",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Create cover logo",
+      "fingerprint": "347ce846a86e96ddc8a190f68d399c7adbd6380500952e5c09dc335b02f227b4",
+      "active": true
+    },
+    {
+      "id": "EL-009956",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|Sparkles|Sparkles",
+      "fingerprint": "0d824ad52e6855d65cf91abcccf5725473a3c04b9c6a134132f405faf135d552",
+      "active": true
+    },
+    {
+      "id": "EL-009957",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|select|aria-label:Front cover local artwork",
+      "fingerprint": "940c4652ff12393797c7830eb61f5c70886bab07c05c28acfcce28b018968115",
       "active": true
     }
   ]

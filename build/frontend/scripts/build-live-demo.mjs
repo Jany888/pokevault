@@ -3,7 +3,7 @@
  * Output directory: build/frontend/dist-demo/ (index.html, demo.js, 404.html, .nojekyll).
  */
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { rolldown } from 'rolldown'
@@ -99,10 +99,14 @@ const scanner = new Scanner({
   ],
 })
 const css = compiler.build(scanner.scan())
-const fonts = read(resolve(frontend, 'public/fonts/inter.css')).replace(
+const inlineFontCss = filename => read(resolve(frontend, 'public/fonts', filename)).replace(
   /url\(\/fonts\/([^)]+)\)/g,
   (_, name) => `url(data:font/woff2;base64,${readFileSync(resolve(frontend, 'public/fonts', name)).toString('base64')})`,
 )
+const fonts = [
+  inlineFontCss('inter.css'),
+  existsSync(resolve(frontend, 'public/fonts/logo-fonts.css')) ? inlineFontCss('logo-fonts.css') : '',
+].filter(Boolean).join('\n')
 
 const version = read(resolve(root, 'build/VERSION')).trim()
 const html = `<!DOCTYPE html>

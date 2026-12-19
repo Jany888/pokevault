@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Printer, ScanLine, Search, ShoppingCart, Star, Store, Tags } from 'lucide-react'
+import { Award, Bookmark, ArrowRight, ArrowRightLeft, BookOpen, Eye, FileText, Layers3, Library, ListOrdered, Printer, ScanLine, Search, ShoppingCart, Sparkles, Star, Store, Tags } from 'lucide-react'
 import { getChecklistSummary, getShops } from '../../api/client'
 import { useAuth } from '../../contexts/AuthContext'
 import { useSettings } from '../../contexts/SettingsContext'
@@ -29,6 +29,7 @@ const TOOLS_NAVIGATION = [
   { path: '/scanner', label: 'Card Scanner', description: 'Scan a card with camera or photo for prices, shops & proxies', icon: ScanLine, tone: '#f87171', settingKey: 'public_scanner_enabled' },
   { path: '/binder-planner', label: 'Binder / Page Planner', description: 'Plan 3D & 2D binder pages locally with export & import', icon: BookOpen, tone: '#a78bfa', settingKey: 'public_binder_planner_enabled' },
   { path: '/trade-calculator', label: 'Trade Value Calculator', description: 'Compare trades, conditions, vendor % & share via QR', icon: ArrowRightLeft, tone: '#f59e0b', settingKey: 'public_trade_calculator_enabled' },
+  { path: '/logo-generator', label: 'Binder Logo Generator', description: 'Design cover emblems & exact-mm printable spine labels', icon: Sparkles, tone: '#f472b6', settingKey: 'public_logo_generator_enabled' },
 ]
 
 export default function ChecklistHome() {

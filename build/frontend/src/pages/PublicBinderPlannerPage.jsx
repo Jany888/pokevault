@@ -1010,17 +1010,28 @@ function PublicBinderPlannerInner() {
             </div>
 
             <div className="space-y-2 rounded-xl border border-border bg-bg-elevated/40 p-3">
-              <label className="block text-xs text-text-secondary">
-                Front cover local artwork
-                <select
-                  className="select mt-1 w-full text-xs"
-                  value={planner.cover_artwork_id || ''}
-                  onChange={e => updatePlanner({ cover_artwork_id: e.target.value || null })}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-text-secondary">Front cover local artwork</span>
+                <button
+                  type="button"
+                  className="btn-ghost px-2 py-1 text-xs text-brand-red"
+                  onClick={() => {
+                    setSettingsOpen(false)
+                    navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(planner.name || '')}`)
+                  }}
                 >
-                  <option value="">None (solid color cover)</option>
-                  {artworks.map(art => <option key={art.id} value={art.id}>{art.name}</option>)}
-                </select>
-              </label>
+                  <Sparkles size={13} aria-hidden="true" /> Create cover logo
+                </button>
+              </div>
+              <select
+                aria-label="Front cover local artwork"
+                className="select w-full text-xs"
+                value={planner.cover_artwork_id || ''}
+                onChange={e => updatePlanner({ cover_artwork_id: e.target.value || null })}
+              >
+                <option value="">None (solid color cover)</option>
+                {artworks.map(art => <option key={art.id} value={art.id}>{art.name}</option>)}
+              </select>
               <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
                 <Checkbox
                   checked={planner.show_cover_title !== false}

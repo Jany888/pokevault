@@ -45,6 +45,7 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
   - **Public Card Scanner (`/scanner` & top bar icon):** Scan physical cards via live camera or photo upload using the free local Image Hash engine (never exposing paid AI keys) to check prices, public shop availability, Shopping Cart, and Proxy Generator.
   - **Public Binder / Page Planner (`/binder-planner`):** Plan 2×2 to 4×4 binder spreads in 3D or 2D Flat mode with browser-local artwork framing, PDF/PNG/Proxy/Cart exports, and `.pokevault-binder.json` backup/import — zero server storage for guests.
   - **Public Trade Value Calculator (`/trade-calculator`):** Compare two-sided trades with Cardmarket condition multipliers, Vendor Trade-In %, Search/Scan/Paste/Cart/Custom/Cash inputs, PNG receipts, and stateless QR share links — zero server storage for guests.
+  - **Public Binder Logo & Spine Generator (`/logo-generator`):** Design Pokémon-themed front cover emblems and exact-millimeter binder spine labels with curated offline display fonts (plus browser-local `.ttf`/`.otf`/`.woff2` font loading), dual borders, 3D extrusion/shadows, Official Set quick-fill, 300-DPI PNG/SVG/A4-or-Letter PDF with cut guides, Batch Spine Print Sheets, and 1-click Binder Planner cover handoff — zero server storage for guests.
 - **Multi-filter Saved Views & Shopping Cart:** Combine OR/AND/Exclude filters across sets, binders, rarities, conditions, and shop prices, with by-shop shipping breakdown and QR-shareable shopping carts.
 - **Self-hosted & lightweight:** Runs in a single Docker container (React + FastAPI + SQLite) with 9 selectable themes. A **pre-built card database will be provided in [GitHub Releases](https://github.com/Jany888/pokevault/releases)** so you can get started quickly without waiting for an initial full sync.
 
@@ -52,7 +53,7 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
 
 ## Highlights & Screenshots
 
-> Screenshots below are captured automatically from the real UI components using **offline demo data** (default theme). See the full 24-screen tour in **[✨ Features & Screenshots](docs/FEATURES.md)**.
+> Screenshots below are captured automatically from the real UI components using **offline demo data** (default theme). See the full 25-screen tour in **[✨ Features & Screenshots](docs/FEATURES.md)**.
 
 ### Home — Admin vs. Guest View
 
@@ -78,7 +79,11 @@ In the demo top bar you can switch between **Admin** and **Guest** views, test a
 | --- | --- |
 | ![Public Binder / Page Planner with 2D flat spread and local browser storage](build/docs/images/public-binder-planner.png) | ![Trade Value Calculator with fairness meter and vendor trade-in mode](build/docs/images/trade-calculator.png) |
 
-👉 **[Browse all 24 feature screenshots →](docs/FEATURES.md)**
+| Binder Logo & Spine Generator |
+| --- |
+| ![Binder Logo & Spine Generator with Pokémon-theme display fonts, dual borders, and exact-mm print export](build/docs/images/logo-generator.png) |
+
+👉 **[Browse all 25 feature screenshots →](docs/FEATURES.md)**
 
 ---
 

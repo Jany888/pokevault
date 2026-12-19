@@ -317,6 +317,7 @@ export function createSampleState(overrides = {}) {
     public_scanner_enabled: 'true',
     public_binder_planner_enabled: 'true',
     public_trade_calculator_enabled: 'true',
+    public_logo_generator_enabled: 'true',
     debug_mode: 'false',
     public_profiles_enabled: 'false',
     prefer_own_card_photos: 'false',
@@ -500,6 +501,7 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
           public_scanner_enabled: state.settings.public_scanner_enabled,
           public_binder_planner_enabled: state.settings.public_binder_planner_enabled,
           public_trade_calculator_enabled: state.settings.public_trade_calculator_enabled,
+          public_logo_generator_enabled: state.settings.public_logo_generator_enabled,
         },
       })
     }

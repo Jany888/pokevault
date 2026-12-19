@@ -56,6 +56,7 @@ const APP_ROUTES = [
   { path: '/scanner', role: 'guest', label: 'Card Scanner', ready: 'Card Scanner' },
   { path: '/binder-planner', role: 'guest', label: 'Public Binder Planner', ready: 'My Binder Plan' },
   { path: '/trade-calculator', role: 'guest', label: 'Trade Calculator', ready: 'Trade Value Calculator' },
+  { path: '/logo-generator', role: 'guest', label: 'Binder Logo Generator', ready: 'Binder Logo Generator' },
   { path: '/views', role: 'admin', label: 'Saved Views', ready: 'Missing at SpaceCardsKE' },
   { path: '/cart', role: 'admin', label: 'Shopping Cart', ready: 'Shopping cart' },
   { path: '/search', role: 'guest', label: 'Card Search', ready: 'Pikachu' },
@@ -72,6 +73,7 @@ const NARROW_SPOT_CHECK = new Set([
   '/settings',
   '/trades',
   '/scanner',
+  '/logo-generator',
 ])
 
 function startStaticServer() {

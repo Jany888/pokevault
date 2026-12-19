@@ -78,6 +78,14 @@ Both tools run **100% locally in the visitor's browser** (`IndexedDB` / `localSt
 | --- | --- |
 | ![Public Binder / Page Planner in 2D Flat mode](../build/docs/images/public-binder-planner.png) | ![Trade Value Calculator with fairness meter and vendor trade-in mode](../build/docs/images/trade-calculator.png) |
 
+### Binder Logo & Spine Label Generator (`/logo-generator`)
+
+Design Pokémon-themed **Front Cover Emblems** and exact-millimeter **Binder Spine Labels** (Vault X / Ultra PRO 4/9/12-pocket, 3-Ring 1.5"/2"/3", or custom `W × H mm`) strictly in your browser with zero server writes. Features 7 bundled offline display fonts plus local `.ttf`/`.otf`/`.woff2` loading, 14 signature & Energy-type presets, Official Set quick-fill & set symbols, dual rounded borders, 3D extrusion/drop shadows, Batch Spine Print Sheets (A4 / US Letter PDF with cut lines & long-spine Fit/Split handling), 300-DPI Transparent PNG, SVG export, `.pokevault-logo.json` save/load, and 1-click **"Use as Binder Cover"** handoff into Binder Planner!
+
+| Binder Logo & Spine Generator (`/logo-generator`) |
+| --- |
+| ![Binder Logo & Spine Generator studio](../build/docs/images/logo-generator.png) |
+
 ---
 
 ## Browsing, Saved Views, Pokédex, Cart & Trades
@@ -120,13 +128,17 @@ Every page adapts cleanly to phone screens (`390px`) with zero horizontal overfl
 | --- | --- | --- | --- |
 | ![Phone Shops Overview](../build/docs/images/mobile/shops.png) | ![Phone Shop Inventory](../build/docs/images/mobile/shop-detail.png) | ![Phone Proxy Generator](../build/docs/images/mobile/proxies.png) | ![Phone Card Scanner](../build/docs/images/mobile/card-scanner.png) |
 
-| Public Binder Planner | Trade Value Calculator | Saved Views | Shopping Cart |
+| Public Binder Planner | Trade Value Calculator | Binder Logo Generator | Saved Views |
 | --- | --- | --- | --- |
-| ![Phone Public Binder Planner](../build/docs/images/mobile/public-binder-planner.png) | ![Phone Trade Value Calculator](../build/docs/images/mobile/trade-calculator.png) | ![Phone Saved Views](../build/docs/images/mobile/saved-views.png) | ![Phone Shopping Cart](../build/docs/images/mobile/cart.png) |
+| ![Phone Public Binder Planner](../build/docs/images/mobile/public-binder-planner.png) | ![Phone Trade Value Calculator](../build/docs/images/mobile/trade-calculator.png) | ![Phone Binder Logo Generator](../build/docs/images/mobile/logo-generator.png) | ![Phone Saved Views](../build/docs/images/mobile/saved-views.png) |
 
-| Card Search | Pokédex | Admin Trades | Settings |
+| Shopping Cart | Card Search | Pokédex | Admin Trades |
 | --- | --- | --- | --- |
-| ![Phone Card Search](../build/docs/images/mobile/card-search.png) | ![Phone Pokédex](../build/docs/images/mobile/pokedex.png) | ![Phone Admin Trades](../build/docs/images/mobile/trades.png) | ![Phone Settings](../build/docs/images/mobile/settings.png) |
+| ![Phone Shopping Cart](../build/docs/images/mobile/cart.png) | ![Phone Card Search](../build/docs/images/mobile/card-search.png) | ![Phone Pokédex](../build/docs/images/mobile/pokedex.png) | ![Phone Admin Trades](../build/docs/images/mobile/trades.png) |
+
+| Settings |
+| --- |
+| ![Phone Settings](../build/docs/images/mobile/settings.png) |
 
 ---
 

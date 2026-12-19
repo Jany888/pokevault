@@ -79,13 +79,14 @@ const desktopPageCaptures = [
   { file: 'collections.png', id: 'DS-VIEW-COLLECTIONS', kind: 'page', role: 'admin', route: '/collection', width: 1440, height: 900, fullPage: true, ready: 'text=Demo collection' },
   { file: 'graded.png', id: 'DS-VIEW-GRADED', kind: 'page', role: 'admin', route: '/graded', width: 1440, height: 900, fullPage: true, ready: '.saved-list-tile' },
 
-  // Tools (Shops, Single Shop, Proxy Generator, Card Scanner, Binder Planner, Trade Calculator)
+  // Tools (Shops, Single Shop, Proxy Generator, Card Scanner, Binder Planner, Trade Calculator, Logo Generator)
   { file: 'shops.png', id: 'DS-VIEW-SHOPS', kind: 'page', role: 'admin', route: '/shops', width: 1440, height: 920, fullPage: true, ready: 'text=SpaceCardsKE' },
   { file: 'shop-detail.png', id: 'DS-VIEW-SHOP-DETAIL', kind: 'page', role: 'admin', route: '/shops/1', width: 1440, height: 960, fullPage: true, ready: 'text=Pikachu' },
   { file: 'proxies.png', id: 'DS-VIEW-PROXIES', kind: 'page', role: 'admin', route: '/proxies', width: 1440, height: 1120, fullPage: true, ready: 'text=Proxy Generator', afterOpen: proxiesAfterOpen },
   { file: 'card-scanner.png', id: 'DS-VIEW-SCANNER', kind: 'page', role: 'guest', route: '/scanner', width: 1440, height: 980, fullPage: true, ready: 'text=Card Scanner', afterOpen: scannerAfterOpen },
   { file: 'public-binder-planner.png', id: 'DS-VIEW-PUBLIC-BINDER-PLANNER', kind: 'page', role: 'guest', route: '/binder-planner', width: 1440, height: 980, fullPage: true, ready: 'text=My Binder Plan', afterOpen: publicBinderPlannerAfterOpen },
   { file: 'trade-calculator.png', id: 'DS-VIEW-TRADE-CALCULATOR', kind: 'page', role: 'guest', route: '/trade-calculator', width: 1440, height: 980, fullPage: true, ready: 'text=Trade Value Calculator' },
+  { file: 'logo-generator.png', id: 'DS-VIEW-LOGO-GENERATOR', kind: 'page', role: 'guest', route: '/logo-generator', width: 1440, height: 1020, fullPage: true, ready: '[data-testid="logo-preview-canvas"]' },
 
   // Browsing & Collection Tools (Saved Views, Cart, Card Search, Pokédex, Trades)
   { file: 'saved-views.png', id: 'DS-VIEW-SAVED-VIEWS', kind: 'page', role: 'admin', route: '/views', width: 1440, height: 900, fullPage: true, ready: 'text=Missing at SpaceCardsKE' },

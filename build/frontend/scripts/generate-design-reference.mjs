@@ -106,9 +106,10 @@ for (const file of styleFiles) {
 const compiler = await compile(styles, { base: sourceRoot, from: resolve(sourceRoot, 'index.css'), onDependency() {} })
 const scanner = new Scanner({ sources: [{ base: sourceRoot, pattern: '**/*.{js,jsx,css}', negated: false }, { base: helperRoot, pattern: '*.{jsx,html}', negated: false }] })
 const css = compiler.build(scanner.scan())
-const fonts = read(resolve(frontend, 'public/fonts/inter.css')).replace(/url\(\/fonts\/([^)]+)\)/g, (_, name) => `url(data:font/woff2;base64,${readFileSync(resolve(frontend, 'public/fonts', name)).toString('base64')})`)
+const inlineFontCss = filename => read(resolve(frontend, 'public/fonts', filename)).replace(/url\(\/fonts\/([^)]+)\)/g, (_, name) => `url(data:font/woff2;base64,${readFileSync(resolve(frontend, 'public/fonts', name)).toString('base64')})`)
+const fonts = [inlineFontCss('inter.css'), existsSync(resolve(frontend, 'public/fonts/logo-fonts.css')) ? inlineFontCss('logo-fonts.css') : ''].filter(Boolean).join('\n')
 
-const inputs = [...filesIn(sourceRoot).filter(file => /\.(jsx?|css)$/.test(file) && !/\.test\./.test(file)), ...filesIn(helperRoot), resolve(frontend, 'scripts/generate-design-reference.mjs'), resolve(frontend, 'tailwind.config.js'), resolve(frontend, 'package.json'), resolve(frontend, 'package-lock.json'), resolve(frontend, 'public/fonts/inter.css'), resolve(frontend, 'public/pokeball.svg'), resolve(sourceRoot, 'i18n/locales/en.json'), resolve(root, 'build/VERSION')]
+const inputs = [...filesIn(sourceRoot).filter(file => /\.(jsx?|css)$/.test(file) && !/\.test\./.test(file)), ...filesIn(helperRoot), resolve(frontend, 'scripts/generate-design-reference.mjs'), resolve(frontend, 'tailwind.config.js'), resolve(frontend, 'package.json'), resolve(frontend, 'package-lock.json'), resolve(frontend, 'public/fonts/inter.css'), ...(existsSync(resolve(frontend, 'public/fonts/logo-fonts.css')) ? [resolve(frontend, 'public/fonts/logo-fonts.css')] : []), resolve(frontend, 'public/pokeball.svg'), resolve(sourceRoot, 'i18n/locales/en.json'), resolve(root, 'build/VERSION')]
 const sourceHashes = Object.fromEntries([...new Set(inputs)].sort().map(file => [slash(relative(root, file)), hash(readFileSync(file))]))
 const data = { schema: 1, version: read(resolve(root, 'build/VERSION')).trim(), sourceHash: hash(JSON.stringify(sourceHashes)), sourceHashes, themes, tokens, routes, fixtures, modules }
 const json = JSON.stringify(data).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')

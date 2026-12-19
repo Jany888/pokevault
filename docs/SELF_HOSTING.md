@@ -32,6 +32,7 @@ PokeVault is designed to be safe when exposed publicly so friends, trading partn
 | **Tools → Card Scanner (`/scanner` & top bar icon)** | Available to guests when enabled in **Settings → General → Public Tools** or **Settings → Scanner** (uses strictly the free local Image Hash engine — never paid AI keys — rate-limited at 20 scans/min) |
 | **Tools → Binder / Page Planner (`/binder-planner`)** | Available to guests when enabled in **Settings → General → Public Tools** (100% browser-local `IndexedDB` + temporary local artwork + `.pokevault-binder.json` export/import; zero server writes or uploads) |
 | **Tools → Trade Value Calculator (`/trade-calculator`)** | Available to guests when enabled in **Settings → General → Public Tools** (100% browser-local `localStorage` + `.pokevault-trade.json` & stateless URL/QR sharing; zero server writes) |
+| **Tools → Binder Logo Generator (`/logo-generator`)** | Available to guests when enabled in **Settings → General → Public Tools** (100% browser-local Canvas 2D/SVG/PDF rendering, local font loading, `.pokevault-logo.json`, and local `IndexedDB` cover handoff; zero server writes or uploads) |
 | **Pokédex** | Controlled by your Pokédex visibility toggle (`Public` / `Private`) |
 
 ---

@@ -114,6 +114,7 @@ PUBLIC_TOOL_SETTING_KEYS = (
     "public_scanner_enabled",
     "public_binder_planner_enabled",
     "public_trade_calculator_enabled",
+    "public_logo_generator_enabled",
 )
 
 ADMIN_ONLY_KEYS = {
@@ -137,6 +138,7 @@ DEFAULT_SETTINGS = {
     "public_scanner_enabled": "true",
     "public_binder_planner_enabled": "true",
     "public_trade_calculator_enabled": "true",
+    "public_logo_generator_enabled": "true",
     "trainer_name": "TRAINER",
     "full_sync_interval_days": "5",
     "price_sync_interval_minutes": "30",
