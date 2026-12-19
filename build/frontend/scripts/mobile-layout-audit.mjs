@@ -125,11 +125,23 @@ async function inspectViewportMetrics(page) {
 
     const clippedControls = []
     const squishedButtons = []
+    const unevenCheckboxes = []
     for (const el of document.querySelectorAll('button, a, input, select')) {
       const style = getComputedStyle(el)
       if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue
       const rect = el.getBoundingClientRect()
       if (rect.width <= 0 || rect.height <= 0) continue
+      if (el.tagName === 'INPUT' && el.type === 'checkbox') {
+        const w = Math.round(rect.width)
+        const h = Math.round(rect.height)
+        if (Math.abs(w - 20) > 1 || Math.abs(h - 20) > 1) {
+          unevenCheckboxes.push({
+            label: (el.getAttribute('aria-label') || el.closest('label')?.textContent || '').trim().slice(0, 40),
+            width: w,
+            height: h,
+          })
+        }
+      }
       if (rect.right > vw + 2 && !isInsideHorizontalScroller(el)) {
         clippedControls.push({
           tag: el.tagName.toLowerCase(),
@@ -149,7 +161,7 @@ async function inspectViewportMetrics(page) {
         }
       }
     }
-    return { vw, docOverflowX, mainOverflowX, clippedControls, squishedButtons }
+    return { vw, docOverflowX, mainOverflowX, clippedControls, squishedButtons, unevenCheckboxes }
   })
 }
 
@@ -199,6 +211,7 @@ async function main() {
           if (metrics.mainOverflowX > 0) issues.push(`mainOverflowX=${metrics.mainOverflowX}px`)
           if (metrics.clippedControls.length) issues.push(`clippedControls=${JSON.stringify(metrics.clippedControls.slice(0, 3))}`)
           if (metrics.squishedButtons.length) issues.push(`squishedButtons=${JSON.stringify(metrics.squishedButtons.slice(0, 3))}`)
+          if (metrics.unevenCheckboxes.length) issues.push(`unevenCheckboxes=${JSON.stringify(metrics.unevenCheckboxes.slice(0, 3))}`)
           if (routePageErrors.length) issues.push(`pageErrors=${routePageErrors.join('; ')}`)
           if (routeConsoleErrors.length) issues.push(`consoleErrors=${routeConsoleErrors.join('; ')}`)
 
@@ -208,6 +221,48 @@ async function main() {
         }
         await ctx.close()
       }
+    }
+
+    // Live 9-theme selector & persistence check via real Settings UI
+    {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+      const page = await ctx.newPage()
+      const harness = await installSampleApp(page, { role: 'admin' })
+      const themeErrors = []
+      page.on('console', msg => { if (msg.type() === 'error') themeErrors.push(msg.text()) })
+      await page.goto(`${baseUrl}/settings`, { waitUntil: 'domcontentloaded' })
+      await page.getByText('Settings', { exact: false }).first().waitFor({ timeout: 10000 })
+      const themeNames = [
+        ['default', 'Pokémon Red'],
+        ['fire', 'Fire'],
+        ['water', 'Water'],
+        ['grass', 'Grass'],
+        ['electric', 'Electric'],
+        ['psychic', 'Psychic'],
+        ['dragon', 'Dragon'],
+        ['dark', 'Dark'],
+        ['fairy', 'Fairy'],
+      ]
+      for (const [id, label] of themeNames) {
+        checkedCount++
+        await page.getByRole('button', { name: new RegExp(label, 'i') }).click()
+        const state = await page.evaluate(() => {
+          const rootStyle = getComputedStyle(document.documentElement)
+          return {
+            attr: document.documentElement.getAttribute('data-theme') || 'default',
+            stored: localStorage.getItem('theme') || 'default',
+            brand: rootStyle.getPropertyValue('--color-brand-red').trim(),
+            contrast: rootStyle.getPropertyValue('--color-brand-contrast').trim(),
+          }
+        })
+        if (state.attr !== id || state.stored !== id || !state.brand || !state.contrast) {
+          failures.push(`[9-theme] ${id}: unexpected theme state ${JSON.stringify(state)}`)
+        }
+      }
+      if (harness.pageErrors.length || themeErrors.length) {
+        failures.push(`[9-theme] errors: ${[...harness.pageErrors, ...themeErrors].join('; ')}`)
+      }
+      await ctx.close()
     }
 
     // Audit standalone design-reference.html at 320px and 390px

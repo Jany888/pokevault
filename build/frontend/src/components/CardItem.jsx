@@ -29,6 +29,7 @@ import CardPrice from './CardPrice'
 import CartAddButton from './cart/CartAddButton'
 import ImageZoomOverlay from './ImageZoomOverlay'
 import { useImagePreview } from '../hooks/useImagePreview'
+import Checkbox from './ui/Checkbox'
 
 const RARITY_COLORS = {
   'Common': 'text-text-secondary',
@@ -234,11 +235,10 @@ export function CustomCardModal({ onClose, onCreated, sets: setsProp = [], autoA
                   onChange={(e) => setName(e.target.value)} className="input" />
               </div>
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-bg-card p-3">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={isSharedTemplate}
                   onChange={(event) => setIsSharedTemplate(event.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-brand-red"
+                  className="mt-0.5"
                 />
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-text-primary">{t('cardSearch.shareAsTemplate')}</span>

@@ -76,6 +76,9 @@ import Checkbox from '../components/ui/Checkbox'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
 import Modal from '../components/ui/Modal'
 import SearchableSelect from '../components/ui/SearchableSelect'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
 
 const COLOR_SWATCHES = ['#1e293b', '#0f172a', '#7f1d1d', '#14532d', '#1e3a8a', '#4c1d95', '#78350f', '#18181b', '#f8fafc']
 
@@ -550,57 +553,57 @@ function PublicBinderPlannerInner() {
     resolveArtworkUrl,
   }
 
-  return (
-    <div className={fullscreen ? 'fixed inset-0 z-50 flex flex-col gap-3 bg-bg p-3 sm:p-5' : 'mx-auto w-full max-w-7xl space-y-4 px-4 pb-16 pt-4 sm:px-6'}>
-      {!fullscreen && (
-        <header className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="flex items-center gap-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">
-                <BookOpen size={22} className="text-brand-red" aria-hidden="true" />
-                {planner.name}
-              </h1>
-              <span className="rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
-                Browser-only · zero server storage
-              </span>
-            </div>
-            <p className="text-xs text-text-secondary">
-              Plan {planner.cols}×{planner.rows} binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame local artwork, and export .pokevault-binder.json, spread PNGs, printable PDFs, Proxies, or Cart.
-            </p>
-          </div>
+  const Wrapper = fullscreen ? 'div' : PageContainer
+  const wrapperProps = fullscreen
+    ? { className: 'fixed inset-0 z-50 flex flex-col gap-3 bg-bg p-3 sm:p-5' }
+    : { size: 'wide', className: 'space-y-4' }
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <input ref={importPlanRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImportJson} />
-            <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={() => importPlanRef.current?.click()}>
-              <Upload size={13} aria-hidden="true" /> Import .json
-            </button>
-            <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={handleExportJson}>
-              <Download size={13} aria-hidden="true" /> Export .json
-            </button>
-            <button
-              type="button"
-              className="btn-ghost border border-border px-2.5 py-1.5 text-xs sm:hidden"
-              aria-expanded={moreExportsOpen}
-              onClick={() => setMoreExportsOpen(prev => !prev)}
-            >
-              More <ChevronDown size={13} className={`transition-transform ${moreExportsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-            </button>
-            <div className={`${moreExportsOpen ? 'flex w-full flex-wrap items-center gap-1.5 pt-1' : 'hidden'} sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5 sm:pt-0`}>
-              <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" disabled={exportingPng} onClick={handleExportSpreadPng}>
-                <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'Spread PNG'}
+  return (
+    <Wrapper {...wrapperProps}>
+      {!fullscreen && (
+        <PageHeader
+          icon={BookOpen}
+          title={planner.name}
+          badge={(
+            <span className="rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
+              Browser-only · zero server storage
+            </span>
+          )}
+          subtitle={`Plan ${planner.cols}×${planner.rows} binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame local artwork, and export .pokevault-binder.json, spread PNGs, printable PDFs, Proxies, or Cart.`}
+          actions={(
+            <>
+              <input ref={importPlanRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImportJson} />
+              <button type="button" className="btn-secondary-sm" onClick={() => importPlanRef.current?.click()}>
+                <Upload size={13} aria-hidden="true" /> Import .json
               </button>
-              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleExportDecklistTxt}>
-                <FileText size={13} aria-hidden="true" /> .txt
+              <button type="button" className="btn-secondary-sm" onClick={handleExportJson}>
+                <Download size={13} aria-hidden="true" /> Export .json
               </button>
-              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToProxies}>
-                <Printer size={13} aria-hidden="true" /> Proxies
+              <button
+                type="button"
+                className="btn-ghost-sm sm:hidden"
+                aria-expanded={moreExportsOpen}
+                onClick={() => setMoreExportsOpen(prev => !prev)}
+              >
+                More <ChevronDown size={13} className={`transition-transform ${moreExportsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              <button type="button" className="btn-ghost border border-border px-2.5 py-1.5 text-xs" onClick={handleSendToCart}>
-                <ShoppingCart size={13} aria-hidden="true" /> Cart
-              </button>
-            </div>
-          </div>
-        </header>
+              <div className={`${moreExportsOpen ? 'flex w-full flex-wrap items-center gap-1.5 pt-1' : 'hidden'} sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-1.5 sm:pt-0`}>
+                <button type="button" className="btn-secondary-sm" disabled={exportingPng} onClick={handleExportSpreadPng}>
+                  <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'Spread PNG'}
+                </button>
+                <button type="button" className="btn-ghost-sm" onClick={handleExportDecklistTxt}>
+                  <FileText size={13} aria-hidden="true" /> .txt
+                </button>
+                <button type="button" className="btn-ghost-sm" onClick={handleSendToProxies}>
+                  <Printer size={13} aria-hidden="true" /> Proxies
+                </button>
+                <button type="button" className="btn-ghost-sm" onClick={handleSendToCart}>
+                  <ShoppingCart size={13} aria-hidden="true" /> Cart
+                </button>
+              </div>
+            </>
+          )}
+        />
       )}
 
       {/* Main Toolbar */}
@@ -642,23 +645,18 @@ function PublicBinderPlannerInner() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="inline-flex rounded-lg border border-border bg-bg-elevated p-0.5" role="group" aria-label="Binder view mode">
-            {[['3d', '3D Book'], ['2d', '2D Flat']].map(([modeKey, label]) => (
-              <button
-                key={modeKey}
-                type="button"
-                aria-pressed={viewMode === modeKey}
-                onClick={() => handleChangeViewMode(modeKey)}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                  viewMode === modeKey ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            ariaLabel="Binder view mode"
+            value={viewMode}
+            onChange={handleChangeViewMode}
+            options={[
+              { value: '3d', label: '3D Book' },
+              { value: '2d', label: '2D Flat' },
+            ]}
+          />
 
-          <button type="button" className="btn-primary px-2.5 py-1.5 text-xs" onClick={() => setAddCardsOpen(true)}>
+          <button type="button" className="btn-primary-sm" onClick={() => setAddCardsOpen(true)}>
             <Plus size={13} aria-hidden="true" /> Add cards
           </button>
           <button
@@ -799,7 +797,7 @@ function PublicBinderPlannerInner() {
                           event.stopPropagation()
                           setState(prev => ({ ...prev, cards: prev.cards.filter(c => c.item_key !== card.item_key) }))
                         }}
-                        className="absolute right-1 top-1 grid size-5 place-items-center rounded bg-black/75 text-white opacity-0 group-hover:opacity-100 hover:bg-brand-red"
+                        className="absolute right-1 top-1 grid size-5 place-items-center rounded bg-black/75 text-white opacity-0 group-hover:opacity-100 hover:bg-brand-red hover:text-brand-contrast"
                       >
                         <Trash2 size={10} />
                       </button>
@@ -1085,15 +1083,15 @@ function PublicBinderPlannerInner() {
               <span>Include corner cut guides</span>
             </label>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" className="btn-ghost text-xs" onClick={() => setExportPdfOpen(false)}>Cancel</button>
-              <button type="button" className="btn-primary text-xs" disabled={exportingPdf} onClick={handleExportArtPdf}>
+              <button type="button" className="btn-ghost-sm" onClick={() => setExportPdfOpen(false)}>Cancel</button>
+              <button type="button" className="btn-primary-sm" disabled={exportingPdf} onClick={handleExportArtPdf}>
                 <Download size={13} /> {exportingPdf ? 'Generating PDF…' : 'Download PDF'}
               </button>
             </div>
           </div>
         </Modal>
       )}
-    </div>
+    </Wrapper>
   )
 }
 
@@ -1242,7 +1240,7 @@ function BinderAddCardsModal({ onAddCards, onClose }) {
                 type="button"
                 onClick={() => setTab(key)}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  tab === key ? 'bg-brand-red text-white' : 'border border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
+                  tab === key ? 'bg-brand-red text-brand-contrast' : 'border border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <Icon size={13} aria-hidden="true" /> {label}

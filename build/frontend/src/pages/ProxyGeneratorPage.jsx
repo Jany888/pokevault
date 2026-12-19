@@ -54,6 +54,9 @@ import Checkbox from '../components/ui/Checkbox'
 import Modal from '../components/ui/Modal'
 import LoadingImage from '../components/ui/LoadingImage'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
 
 const SOURCE_TABS = [
   ['set', 'Official Set', Library],
@@ -577,58 +580,42 @@ function ProxyGeneratorPageInner() {
   const hasQueueFilters = Boolean(queueQ.trim() || queueSet || queueRarity || queueVariant || queueStatus !== 'all')
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-16 pt-4">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="flex items-center gap-2 text-2xl font-black tracking-tight text-text-primary">
-            <Printer size={22} className="text-blue" aria-hidden="true" /> Proxy Generator
-          </h1>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-text-secondary">
-            Build printable proxy PDFs from official sets, card search, saved views, your cart, or a pasted decklist. Filter and exclude any cards you do not want before exporting. Your list stays saved in this browser.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-xl border border-border bg-bg-card px-3 py-1.5 text-xs font-semibold tabular-nums text-text-primary">
-            {selection.count} {selection.count === 1 ? 'proxy' : 'proxies'} · {totalPages} {totalPages === 1 ? 'page' : 'pages'}
-          </span>
-          <button
-            type="button"
-            className="btn-primary text-xs"
-            disabled={busy || !selection.count || tooMany}
-            onClick={handleGenerate}
-          >
-            {busy ? <PokeBallLoader size={18} /> : <Download size={15} aria-hidden="true" />}
-            {busy ? 'Generating…' : 'Download PDF'}
-          </button>
-        </div>
-      </header>
+    <PageContainer size="default">
+      <PageHeader
+        icon={Printer}
+        iconClassName="text-blue"
+        title="Proxy Generator"
+        subtitle="Build printable proxy PDFs from official sets, card search, saved views, your cart, or a pasted decklist. Filter and exclude any cards you do not want before exporting. Your list stays saved in this browser."
+        actions={(
+          <>
+            <span className="rounded-lg border border-border bg-bg-card px-3 py-2 text-xs font-semibold tabular-nums text-text-primary">
+              {selection.count} {selection.count === 1 ? 'proxy' : 'proxies'} · {totalPages} {totalPages === 1 ? 'page' : 'pages'}
+            </span>
+            <button
+              type="button"
+              className="btn-primary-sm"
+              disabled={busy || !selection.count || tooMany}
+              onClick={handleGenerate}
+            >
+              {busy ? <PokeBallLoader size={18} /> : <Download size={15} aria-hidden="true" />}
+              {busy ? 'Generating…' : 'Download PDF'}
+            </button>
+          </>
+        )}
+      />
 
       {/* Step 1: Add cards */}
       <section aria-label="Add cards to proxy sheet" className="space-y-4 rounded-2xl border border-border bg-bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-extrabold text-text-primary">1. Add cards</h2>
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Card source">
-            {SOURCE_TABS.map(([id, label, Icon]) => {
-              const active = sourceTab === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSourceTab(id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    active
-                      ? 'border-brand-red bg-brand-red/15 text-text-primary'
-                      : 'border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
-                  }`}
-                >
-                  <Icon size={13} aria-hidden="true" />
-                  {label}
-                </button>
-              )
-            })}
-          </div>
+          <SegmentedControl
+            mode="tablist"
+            size="sm"
+            ariaLabel="Card source"
+            value={sourceTab}
+            onChange={setSourceTab}
+            options={SOURCE_TABS.map(([id, label, Icon]) => ({ value: id, label, icon: Icon }))}
+          />
         </div>
 
         {/* Tab 1: Official Set */}
@@ -1684,6 +1671,6 @@ function ProxyGeneratorPageInner() {
           )
         })()}
       </Modal>
-    </div>
+    </PageContainer>
   )
 }

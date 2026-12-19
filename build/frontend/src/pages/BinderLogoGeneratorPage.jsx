@@ -31,6 +31,10 @@ import { useSettings } from '../contexts/SettingsContext'
 import PublicToolDisabledNotice from '../components/tools/PublicToolDisabledNotice'
 import SearchableSelect from '../components/ui/SearchableSelect'
 import Checkbox from '../components/ui/Checkbox'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
+import SectionTabs from '../components/ui/SectionTabs'
 import { resolveSetImageUrl } from '../utils/imageUrl'
 import { triggerFileDownload } from '../utils/binderLocalStore'
 import {
@@ -475,93 +479,67 @@ function BinderLogoGeneratorInner() {
     : CHECKERBOARD_STYLE
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-3 pb-16 pt-4 sm:px-6 sm:pt-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-black tracking-tight text-text-primary sm:text-2xl">
-              Binder Logo Generator
-            </h1>
-            {!user && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-bg-card px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
-                <ShieldCheck size={12} className="text-green" aria-hidden="true" />
-                Browser-only · nothing saved on server
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-text-secondary sm:text-sm">
-            Create custom Pokémon-themed binder cover emblems and exact-millimeter spine labels with multi-layer borders, offline fonts, and print-ready cut guides.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <input
-            ref={importJsonRef}
-            type="file"
-            accept=".json,application/json"
-            className="hidden"
-            onChange={handleImportJson}
-          />
-          <button
-            type="button"
-            className="btn-secondary whitespace-nowrap px-3 py-1.5 text-xs"
-            onClick={() => importJsonRef.current?.click()}
-          >
-            <Upload size={14} aria-hidden="true" /> Import .json
-          </button>
-          <button
-            type="button"
-            className="btn-secondary whitespace-nowrap px-3 py-1.5 text-xs"
-            onClick={handleExportJson}
-          >
-            <Download size={14} aria-hidden="true" /> Export .json
-          </button>
-          <button
-            type="button"
-            className="btn-ghost whitespace-nowrap px-2.5 py-1.5 text-xs"
-            onClick={() => {
-              setConfig(createDefaultLogoConfig())
-              toast.success('Reset to default logo')
-            }}
-          >
-            <RotateCcw size={14} aria-hidden="true" /> Reset
-          </button>
-        </div>
-      </header>
+    <PageContainer size="wide">
+      <PageHeader
+        icon={Sparkles}
+        title="Binder Logo Generator"
+        subtitle="Create custom Pokémon-themed binder cover emblems and exact-millimeter spine labels with multi-layer borders, offline fonts, and print-ready cut guides."
+        badge={!user && (
+          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-bg-card px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
+            <ShieldCheck size={12} className="text-green" aria-hidden="true" />
+            Browser-only · nothing saved on server
+          </span>
+        )}
+        actions={(
+          <>
+            <input
+              ref={importJsonRef}
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={handleImportJson}
+            />
+            <button
+              type="button"
+              className="btn-secondary-sm whitespace-nowrap"
+              onClick={() => importJsonRef.current?.click()}
+            >
+              <Upload size={14} aria-hidden="true" /> Import .json
+            </button>
+            <button
+              type="button"
+              className="btn-secondary-sm whitespace-nowrap"
+              onClick={handleExportJson}
+            >
+              <Download size={14} aria-hidden="true" /> Export .json
+            </button>
+            <button
+              type="button"
+              className="btn-ghost-sm whitespace-nowrap"
+              onClick={() => {
+                setConfig(createDefaultLogoConfig())
+                toast.success('Reset to default logo')
+              }}
+            >
+              <RotateCcw size={14} aria-hidden="true" /> Reset
+            </button>
+          </>
+        )}
+      />
 
       {/* Mode Switcher */}
-      <div
-        role="tablist"
-        aria-label="Logo canvas mode"
-        className="inline-flex w-full rounded-2xl border border-border bg-bg-card p-1 sm:w-auto"
-      >
-        {[
-          { id: 'cover', label: 'Front Cover Logo', desc: 'Emblem / cover plaque' },
-          { id: 'spine', label: 'Binder Spine Label', desc: 'Exact mm shelf strip' },
-        ].map(mode => {
-          const active = config.mode === mode.id
-          return (
-            <button
-              key={mode.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => handleModeChange(mode.id)}
-              className={`flex-1 rounded-xl px-4 py-2 text-center text-xs font-bold transition-colors sm:flex-initial sm:text-left ${
-                active
-                  ? 'bg-brand-red text-white shadow-sm'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              <span className="block">{mode.label}</span>
-              <span className={`hidden text-[10px] font-medium sm:block ${active ? 'text-white/80' : 'text-text-muted'}`}>
-                {mode.desc}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+      <SegmentedControl
+        mode="tablist"
+        ariaLabel="Logo canvas mode"
+        value={config.mode}
+        onChange={handleModeChange}
+        fullWidth
+        className="sm:w-auto"
+        options={[
+          { value: 'cover', label: 'Front Cover Logo', description: 'Emblem / cover plaque' },
+          { value: 'spine', label: 'Binder Spine Label', description: 'Exact mm shelf strip' },
+        ]}
+      />
 
       {/* Main 2-Column Studio */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-start">
@@ -631,7 +609,7 @@ function BinderLogoGeneratorInner() {
                     onClick={() => setSpineOverflowMode('fit')}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                       spineOverflowMode === 'fit'
-                        ? 'border-brand-red bg-brand-red text-white'
+                        ? 'border-brand-red bg-brand-red text-brand-contrast'
                         : 'border-border bg-bg-card text-text-secondary hover:text-text-primary'
                     }`}
                   >
@@ -642,7 +620,7 @@ function BinderLogoGeneratorInner() {
                     onClick={() => setSpineOverflowMode('split')}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors ${
                       spineOverflowMode === 'split'
-                        ? 'border-brand-red bg-brand-red text-white'
+                        ? 'border-brand-red bg-brand-red text-brand-contrast'
                         : 'border-border bg-bg-card text-text-secondary hover:text-text-primary'
                     }`}
                   >
@@ -855,22 +833,16 @@ function BinderLogoGeneratorInner() {
               <h2 className="text-xs font-black uppercase tracking-wider text-text-secondary">
                 1-Click Style Presets
               </h2>
-              <div className="inline-flex rounded-lg border border-border bg-bg p-0.5 text-[11px]">
-                {['Signature', 'Energy'].map(group => (
-                  <button
-                    key={group}
-                    type="button"
-                    onClick={() => setPresetGroup(group)}
-                    className={`rounded-md px-2.5 py-1 font-semibold transition-colors ${
-                      presetGroup === group
-                        ? 'bg-brand-red text-white'
-                        : 'text-text-secondary hover:text-text-primary'
-                    }`}
-                  >
-                    {group === 'Signature' ? 'Signature (6)' : 'Energy Types (8)'}
-                  </button>
-                ))}
-              </div>
+              <SegmentedControl
+                size="sm"
+                ariaLabel="Style preset category"
+                value={presetGroup}
+                onChange={setPresetGroup}
+                options={[
+                  { value: 'Signature', label: 'Signature (6)' },
+                  { value: 'Energy', label: 'Energy Types (8)' },
+                ]}
+              />
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -897,27 +869,14 @@ function BinderLogoGeneratorInner() {
 
           {/* Control Section Tabs */}
           <section className="overflow-hidden rounded-2xl border border-border bg-bg-card" aria-label="Logo customization controls">
-            <div className="grid grid-cols-2 border-b border-border bg-bg-elevated/30 sm:grid-cols-4">
-              {CONTROL_TABS.map(tab => {
-                const Icon = tab.icon
-                const active = activeTab === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center justify-center gap-1 border-b-2 px-1.5 py-2.5 text-[11px] font-bold whitespace-nowrap transition-colors sm:px-2 ${
-                      active
-                        ? 'border-brand-red bg-bg-card text-brand-red'
-                        : 'border-transparent text-text-secondary hover:text-text-primary'
-                    }`}
-                  >
-                    <Icon size={14} aria-hidden="true" />
-                    <span className="truncate">{tab.label}</span>
-                  </button>
-                )
-              })}
-            </div>
+            <SectionTabs
+              variant="grid"
+              mode="group"
+              ariaLabel="Logo editor sections"
+              value={activeTab}
+              onChange={setActiveTab}
+              tabs={CONTROL_TABS.map(tab => ({ value: tab.id, label: tab.label, icon: tab.icon }))}
+            />
 
             <div className="space-y-4 p-4">
               {/* TAB 1: Text & Size */}
@@ -991,7 +950,7 @@ function BinderLogoGeneratorInner() {
                             onClick={() => updateConfig({ textAlign: align })}
                             className={`rounded-md px-2.5 py-1 font-semibold capitalize ${
                               config.textAlign === align
-                                ? 'bg-brand-red text-white'
+                                ? 'bg-brand-red text-brand-contrast'
                                 : 'text-text-secondary hover:text-text-primary'
                             }`}
                           >
@@ -1250,7 +1209,7 @@ function BinderLogoGeneratorInner() {
                             onClick={() => updateConfig({ fillType: ft })}
                             className={`rounded-md px-2.5 py-1 font-semibold capitalize ${
                               config.fillType === ft
-                                ? 'bg-brand-red text-white'
+                                ? 'bg-brand-red text-brand-contrast'
                                 : 'text-text-secondary hover:text-text-primary'
                             }`}
                           >
@@ -1380,7 +1339,7 @@ function BinderLogoGeneratorInner() {
                             onClick={() => updateConfig({ depthMode: opt.id })}
                             className={`rounded-md px-2.5 py-1 font-semibold ${
                               config.depthMode === opt.id
-                                ? 'bg-brand-red text-white'
+                                ? 'bg-brand-red text-brand-contrast'
                                 : 'text-text-secondary hover:text-text-primary'
                             }`}
                           >
@@ -1645,6 +1604,6 @@ function BinderLogoGeneratorInner() {
           </section>
         </div>
       </div>
-    </div>
+    </PageContainer>
   )
 }

@@ -129,7 +129,7 @@ function DemoBanner({ role, onRoleChange, theme, themes, onThemeChange, onOpenSc
                 onClick={() => onRoleChange(mode)}
                 className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                   role === mode
-                    ? 'bg-brand-red text-white'
+                    ? 'bg-brand-red text-brand-contrast'
                     : 'text-text-secondary hover:text-text-primary'
                 }`}
               >

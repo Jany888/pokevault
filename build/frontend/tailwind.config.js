@@ -16,20 +16,21 @@ export default {
           elevated: 'var(--color-elevated)',
         },
         border: {
-          DEFAULT: 'rgba(255,255,255,0.07)',
-          subtle: 'rgba(255,255,255,0.03)',
+          DEFAULT: 'var(--color-border)',
+          subtle: 'var(--color-border-subtle)',
         },
         text: {
-          primary: '#ffffff',
-          secondary: '#a0a0b8',
-          muted: '#606078',
+          primary: 'var(--color-text-primary)',
+          secondary: 'var(--color-text-secondary)',
+          muted: 'var(--color-text-muted)',
         },
         // Pokemon brand — richer, more saturated
         brand: {
           red: 'rgb(var(--color-brand-red-rgb) / <alpha-value>)',
           'red-light': 'var(--color-brand-red-light)',
           'red-dark': 'var(--color-brand-red-dark)',
-          'red-glow': 'rgba(227,0,11,0.35)',
+          'red-glow': 'rgb(var(--color-brand-red-rgb) / 0.35)',
+          contrast: 'var(--color-brand-contrast)',
         },
         // Status — keeping legacy names for backward compat
         pokemon: {

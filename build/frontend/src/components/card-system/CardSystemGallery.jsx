@@ -168,7 +168,7 @@ export default function CardSystemGallery() {
   const [lazyStressMounted, setLazyStressMounted] = useState(false)
 
   return (
-    <main className="min-h-screen bg-bg-primary p-4 text-text-primary sm:p-8" data-testid="card-system-gallery">
+    <main className="min-h-screen bg-bg p-4 text-text-primary sm:p-8" data-testid="card-system-gallery">
       <div className="mx-auto max-w-6xl space-y-8">
         <header className="space-y-2">
           <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-red">Contributor preview</p>

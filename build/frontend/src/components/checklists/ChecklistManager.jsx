@@ -23,6 +23,8 @@ import CollectionProgress from './CollectionProgress'
 import { ListCoverAction, ListCoverImage } from './ListCover'
 import { LIST_SORT_OPTIONS, normalizeListSort, sortChecklistLists } from '../../utils/checklistSorting'
 import Checkbox from '../ui/Checkbox'
+import PageContainer from '../ui/PageContainer'
+import PageHeader from '../ui/PageHeader'
 import TradeBinderBadge from './TradeBinderBadge'
 
 function Lists({ kind }) {
@@ -86,15 +88,18 @@ function Lists({ kind }) {
     <button type="button" className="btn-ghost p-2 text-brand-red" title="Delete list" aria-label={`Delete ${item.name}`} disabled={removeMutation.isPending}
       onClick={async () => { if (await confirmDialog({ title: 'Delete list', message: item.name, confirmLabel: 'Delete', destructive: true })) removeMutation.mutate(item.id) }}><Trash2 size={16} /></button>
   </>
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-      <h1 className="text-2xl font-bold">{title}</h1>
-      {editable && <button type="button" className="btn-primary" onClick={() => setForm({ name: '', description: '', target_size: 60, format: 'Casual', color: '#e3000b' })}>
-        <Plus size={16} /> New {singular}
-      </button>}
-    </header>
-    {isGraded ? <p className="text-xs text-text-muted">{editable ? 'Your slabs, grading details, and PriceCharting values. Graded collections are private by default; use the eye button to publish one for guests. Card notes stay private.' : 'Browse graded collections published by the administrator. Viewing only.'}</p> : !isDeck && <p className="text-xs text-text-muted">{editable ? 'Binders are hidden from guests by default. Use the eye button to let visitors view a Binder without logging in.' : 'Browse Binders shared by the administrator. Viewing only.'}</p>}
+    <PageHeader
+      divider
+      title={title}
+      subtitle={isGraded ? (editable ? 'Your slabs, grading details, and PriceCharting values. Graded collections are private by default; use the eye button to publish one for guests. Card notes stay private.' : 'Browse graded collections published by the administrator. Viewing only.') : (!isDeck ? (editable ? 'Binders are hidden from guests by default. Use the eye button to let visitors view a Binder without logging in.' : 'Browse Binders shared by the administrator. Viewing only.') : null)}
+      actions={editable && (
+        <button type="button" className="btn-primary" onClick={() => setForm({ name: '', description: '', target_size: 60, format: 'Casual', color: '#e3000b' })}>
+          <Plus size={16} /> New {singular}
+        </button>
+      )}
+    />
     <div className="flex flex-wrap items-end gap-3">
       <div className="min-w-0 flex-1 sm:min-w-64">
         <label htmlFor="list-search" className="mb-1 block text-xs text-text-secondary">Search {title.toLowerCase()}</label>
@@ -160,7 +165,7 @@ function Lists({ kind }) {
         <button className="btn-primary w-full" type="submit" disabled={!form.name.trim() || saveMutation.isPending}><Save size={16} /> Save</button>
       </form>}
     </Modal>
-  </div>
+  </PageContainer>
 }
 
 function CustomVariants() {
@@ -185,12 +190,13 @@ function CustomVariants() {
     onSuccess: async () => { await invalidateChecklistState(queryClient) },
     onError: error => toast.error(getApiErrorMessage(error)),
   })
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-      <h1 className="text-2xl font-bold">Custom Entries</h1>
-      <button type="button" className="btn-primary" onClick={() => setShowPicker(true)}><Plus size={16} /> New Custom Variant</button>
-    </header>
+    <PageHeader
+      divider
+      title="Custom Entries"
+      actions={<button type="button" className="btn-primary" onClick={() => setShowPicker(true)}><Plus size={16} /> New Custom Variant</button>}
+    />
     {isLoading && <LoadingIndicator />}
     {isError && <p role="alert" className="text-brand-red">Could not load custom entries.</p>}
     <SelectionToolbar selection={selection} visible={data.map(item => [item.id, item])}>
@@ -223,7 +229,7 @@ function CustomVariants() {
         <button type="submit" className="btn-primary w-full" disabled={!form.name.trim() || saveMutation.isPending}><Tags size={16} /> Save Custom Variant</button>
       </form>}
     </Modal>
-  </div>
+  </PageContainer>
 }
 
 export default function ChecklistManager({ kind = 'binder' }) {

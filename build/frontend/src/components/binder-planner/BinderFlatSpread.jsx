@@ -95,7 +95,7 @@ export default function BinderFlatSpread({
                 aria-pressed={mobilePageSide === 'left'}
                 onClick={() => setMobilePageSide('left')}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                  mobilePageSide === 'left' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                  mobilePageSide === 'left' ? 'bg-brand-red text-brand-contrast' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 Page {spread.left}
@@ -105,7 +105,7 @@ export default function BinderFlatSpread({
                 aria-pressed={mobilePageSide === 'right'}
                 onClick={() => setMobilePageSide('right')}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                  mobilePageSide === 'right' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                  mobilePageSide === 'right' ? 'bg-brand-red text-brand-contrast' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 Page {spread.right}
@@ -115,7 +115,7 @@ export default function BinderFlatSpread({
                 aria-pressed={mobilePageSide === 'both'}
                 onClick={() => setMobilePageSide('both')}
                 className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
-                  mobilePageSide === 'both' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                  mobilePageSide === 'both' ? 'bg-brand-red text-brand-contrast' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 Both

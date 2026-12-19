@@ -14,6 +14,8 @@ import {
 import { CONDITION_SCALE } from '../shops/ConditionBadge'
 import SearchableCheckboxList from '../ui/SearchableCheckboxList'
 import CardRangeFilter from '../ui/CardRangeFilter'
+import Checkbox from '../ui/Checkbox'
+import SegmentedControl from '../ui/SegmentedControl'
 
 function formatListType(type) {
   if (type === 'graded') return 'Graded'
@@ -302,9 +304,8 @@ function SourceFilterCard({
                   listClassName="grid max-h-40 gap-1.5 overflow-y-auto pr-0.5 sm:grid-cols-2"
                 >
                   {visibleLists => visibleLists.map(item => (
-                    <label key={item.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-1.5 text-xs text-text-primary">
-                      <input
-                        type="checkbox"
+                    <label key={item.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-2 text-xs text-text-primary">
+                      <Checkbox
                         checked={selectedListIds.includes(item.id)}
                         onChange={() => toggleListId(item.id)}
                       />
@@ -361,9 +362,8 @@ function SourceFilterCard({
                     listClassName="grid max-h-44 gap-1.5 overflow-y-auto pr-0.5 sm:grid-cols-2"
                   >
                     {visibleSets => visibleSets.map(item => (
-                      <label key={item.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-1.5 text-xs text-text-primary">
-                        <input
-                          type="checkbox"
+                      <label key={item.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-2 text-xs text-text-primary">
+                        <Checkbox
                           checked={selectedSetIds.includes(item.id)}
                           onChange={() => toggleSetId(item.id)}
                         />
@@ -531,9 +531,8 @@ function SourceFilterCard({
                     listClassName="grid max-h-36 gap-1.5 overflow-y-auto pr-0.5 sm:grid-cols-2"
                   >
                     {visibleRarities => visibleRarities.map(item => (
-                      <label key={item} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-1.5 text-xs text-text-primary">
-                        <input
-                          type="checkbox"
+                      <label key={item} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-2 text-xs text-text-primary">
+                        <Checkbox
                           checked={selectedRarities.includes(item)}
                           onChange={() => toggleRarity(item)}
                         />
@@ -583,9 +582,8 @@ function SourceFilterCard({
                   listClassName="grid gap-1.5 sm:grid-cols-2"
                 >
                   {visibleShops => visibleShops.map(shop => (
-                    <label key={shop.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-1.5 text-xs text-text-primary">
-                      <input
-                        type="checkbox"
+                    <label key={shop.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-bg-card px-2.5 py-2 text-xs text-text-primary">
+                      <Checkbox
                         checked={selectedShopIds.includes(shop.id)}
                         onChange={() => toggleShopId(shop.id)}
                       />
@@ -633,8 +631,7 @@ function SourceFilterCard({
 
             {shopMode !== 'all' && (
               <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-xs text-text-secondary">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={Boolean(source.shop_below_market)}
                   onChange={event => update({ shop_below_market: event.target.checked })}
                 />
@@ -805,39 +802,22 @@ export default function SavedViewFilterEditor({
           {includeCount >= 2 && (
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-text-secondary">How include filters combine</span>
-              <div className="inline-flex rounded-lg border border-border bg-bg-card p-0.5" role="group" aria-label="Combine filters mode">
-                <button
-                  type="button"
-                  aria-pressed={definition.operation === 'any'}
-                  onClick={() => onChange({ ...definition, operation: 'any' })}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
-                    definition.operation === 'any'
-                      ? 'bg-brand-red/20 text-text-primary'
-                      : 'text-text-secondary hover:text-text-primary'
-                  }`}
-                >
-                  Combine (OR)
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={definition.operation === 'all'}
-                  onClick={() => onChange({ ...definition, operation: 'all' })}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
-                    definition.operation === 'all'
-                      ? 'bg-brand-red/20 text-text-primary'
-                      : 'text-text-secondary hover:text-text-primary'
-                  }`}
-                >
-                  Narrow (AND)
-                </button>
-              </div>
+              <SegmentedControl
+                size="sm"
+                ariaLabel="Combine filters mode"
+                value={definition.operation}
+                onChange={nextOp => onChange({ ...definition, operation: nextOp })}
+                options={[
+                  { value: 'any', label: 'Combine (OR)' },
+                  { value: 'all', label: 'Narrow (AND)' },
+                ]}
+              />
             </div>
           )}
 
           {definition.operation === 'any' && includeCount >= 2 && (
-            <label className="flex cursor-pointer items-start gap-2 text-xs text-text-secondary">
-              <input
-                type="checkbox"
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs text-text-secondary">
+              <Checkbox
                 className="mt-0.5"
                 checked={definition.deduplicate === true}
                 onChange={event => onChange({ ...definition, deduplicate: event.target.checked })}

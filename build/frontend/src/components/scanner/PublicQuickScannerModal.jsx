@@ -88,7 +88,7 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
                   aria-selected={mode === 'camera'}
                   onClick={() => setMode('camera')}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    mode === 'camera' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                    mode === 'camera' ? 'bg-brand-red text-brand-contrast' : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   <Camera size={13} aria-hidden="true" /> Live camera
@@ -100,7 +100,7 @@ export default function PublicQuickScannerModal({ isOpen, onClose }) {
                 aria-selected={mode === 'upload'}
                 onClick={() => setMode('upload')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  mode === 'upload' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
+                  mode === 'upload' ? 'bg-brand-red text-brand-contrast' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 <Upload size={13} aria-hidden="true" /> Upload photo

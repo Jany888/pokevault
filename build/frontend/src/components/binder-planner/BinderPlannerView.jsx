@@ -51,6 +51,7 @@ import Checkbox from '../ui/Checkbox'
 import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
 import SearchableCheckboxList from '../ui/SearchableCheckboxList'
+import SegmentedControl from '../ui/SegmentedControl'
 import BinderFlipBook from './BinderFlipBook'
 import BinderFlatSpread from './BinderFlatSpread'
 import ArtworkToolModal from './ArtworkToolModal'
@@ -819,26 +820,16 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-border bg-bg-elevated p-0.5" role="group" aria-label="Binder view mode">
-            {[
-              ['3d', '3D Book'],
-              ['2d', '2D Flat'],
-            ].map(([modeKey, label]) => (
-              <button
-                key={modeKey}
-                type="button"
-                aria-pressed={viewMode === modeKey}
-                onClick={() => handleChangeViewMode(modeKey)}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                  viewMode === modeKey
-                    ? 'bg-brand-red text-white'
-                    : 'text-text-secondary hover:text-text-primary'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            size="sm"
+            ariaLabel="Binder view mode"
+            value={viewMode}
+            onChange={handleChangeViewMode}
+            options={[
+              { value: '3d', label: '3D Book' },
+              { value: '2d', label: '2D Flat' },
+            ]}
+          />
           <label className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-bg-elevated px-2.5 py-1.5 text-xs font-medium text-text-secondary">
             <Checkbox
               checked={showOwnership}
@@ -1445,7 +1436,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             <div className="space-y-2 rounded-xl border border-border bg-bg-elevated/40 p-3">
               <p className="text-xs font-bold text-text-primary">Portable Binder Plan File (.pokevault-binder.json)</p>
               <p className="text-[11px] text-text-secondary">
-                Export this binder (including referenced artwork) to share or edit in the public Binder Planner, or import a `.pokevault-binder.json` file here.
+                Export this binder (including referenced artwork) to share or edit in the public Binder Planner, or import a <code className="font-mono text-[11px] text-text-primary">.pokevault-binder.json</code> file here.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button

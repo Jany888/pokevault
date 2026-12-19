@@ -42,8 +42,8 @@ function SetupForm({ initialUsername }) {
     }
   }
 
-  return <main className="flex min-h-dvh items-center justify-center bg-bg-primary px-4 py-8 sm:px-6">
-    <section className="w-full max-w-md rounded-3xl border border-border bg-bg-card p-6 shadow-xl sm:p-8">
+  return <main className="flex min-h-dvh items-center justify-center bg-bg px-4 py-8 sm:px-6">
+    <section className="w-full max-w-md rounded-2xl border border-border bg-bg-card p-6 shadow-xl sm:p-8">
       <div className="mb-6 text-center">
         <ShieldCheck size={40} className="mx-auto text-brand-red" aria-hidden="true" />
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-text-muted">PokeVault</p>

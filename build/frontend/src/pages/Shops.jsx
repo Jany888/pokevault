@@ -23,10 +23,14 @@ import PublicCardDetails from '../components/checklists/PublicCardDetails'
 import ShopIcon, { SHOP_ICON_OPTIONS } from '../components/shops/ShopIcon'
 import ConditionBadge, { CONDITION_SCALE } from '../components/shops/ConditionBadge'
 import SearchableSelect from '../components/ui/SearchableSelect'
+import Checkbox from '../components/ui/Checkbox'
 import Modal from '../components/ui/Modal'
 import Pagination from '../components/ui/Pagination'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
 import LoadingImage from '../components/ui/LoadingImage'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
 
 const OFFER_SORT_OPTIONS = [
   ['singles_first', 'Singles first (A–Z)'],
@@ -429,10 +433,9 @@ function ShopFormModal({ shop, onClose, onSaved }) {
           />
         </label>
 
-        <div className="space-y-2 rounded-xl border border-border bg-bg-elevated/50 p-3">
+        <div className="space-y-2.5 rounded-xl border border-border bg-bg-elevated/50 p-3">
           <label className="flex cursor-pointer items-start gap-2.5 text-xs">
-            <input
-              type="checkbox"
+            <Checkbox
               className="mt-0.5"
               checked={isFavorite}
               onChange={event => setIsFavorite(event.target.checked)}
@@ -446,8 +449,7 @@ function ShopFormModal({ shop, onClose, onSaved }) {
           </label>
 
           <label className="flex cursor-pointer items-start gap-2.5 text-xs">
-            <input
-              type="checkbox"
+            <Checkbox
               className="mt-0.5"
               checked={isHidden}
               onChange={event => setIsHidden(event.target.checked)}
@@ -461,8 +463,7 @@ function ShopFormModal({ shop, onClose, onSaved }) {
           </label>
 
           <label className="flex cursor-pointer items-start gap-2.5 text-xs">
-            <input
-              type="checkbox"
+            <Checkbox
               className="mt-0.5"
               checked={isPublic}
               onChange={event => setIsPublic(event.target.checked)}
@@ -697,7 +698,7 @@ function ShopDetailView({ shopId, isAdmin }) {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 py-4">
+    <PageContainer size="default" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link to="/shops" className="btn-ghost inline-flex items-center gap-1.5 text-xs">
           <ArrowLeft size={14} aria-hidden="true" /> All Shops
@@ -848,27 +849,17 @@ function ShopDetailView({ shopId, isAdmin }) {
       <section className="space-y-4">
         <div className="space-y-3 rounded-2xl border border-border bg-bg-card p-3 sm:p-4" aria-label="Filter and sort shop offers">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Offer category">
-              {[
-                ['all', `All (${shop.offer_counts.total})`],
-                ['singles', `Singles (${shop.offer_counts.singles})`],
-                ['other', `Other (${shop.offer_counts.other})`],
-              ].map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={category === value}
-                  onClick={() => updateParams({ category: value })}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    category === value
-                      ? 'border-brand-red bg-brand-red/15 text-text-primary'
-                      : 'border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              size="sm"
+              ariaLabel="Offer category"
+              value={category}
+              onChange={value => updateParams({ category: value })}
+              options={[
+                { value: 'all', label: `All (${shop.offer_counts.total})` },
+                { value: 'singles', label: `Singles (${shop.offer_counts.singles})` },
+                { value: 'other', label: `Other (${shop.offer_counts.other})` },
+              ]}
+            />
 
             <div className="relative min-w-[12rem] flex-1">
               <Search size={14} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
@@ -1000,22 +991,20 @@ function ShopDetailView({ shopId, isAdmin }) {
                 </label>
               )}
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-text-secondary">
-                <input
-                  type="checkbox"
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                <Checkbox
                   checked={newOnly}
                   onChange={event => updateParams({ new_only: event.target.checked ? '1' : null })}
                 />
                 <span>New only{shop.offer_counts.new > 0 ? ` (${shop.offer_counts.new})` : ''}</span>
               </label>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-text-secondary">
-                <input
-                  type="checkbox"
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                <Checkbox
                   checked={matchedOnly}
                   onChange={event => updateParams({ matched: event.target.checked ? '1' : null })}
                 />
-                Matched cards only
+                <span>Matched cards only</span>
               </label>
 
               {hasActiveFilters && (
@@ -1072,7 +1061,7 @@ function ShopDetailView({ shopId, isAdmin }) {
           }}
         />
       )}
-    </div>
+    </PageContainer>
   )
 }
 
@@ -1268,31 +1257,29 @@ function ShopsInner() {
   const schedule = data?.schedule
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 py-4">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-black tracking-tight text-text-primary">Shops</h1>
-          <p className="mt-1 text-xs text-text-secondary">
-            Track Cardmarket seller offers, browse all listed items, and highlight available singles across your collections and Saved Views.
-          </p>
-        </div>
-        {isAdmin && (
-          <div className="flex flex-wrap items-center gap-2">
+    <PageContainer size="default" className="space-y-6">
+      <PageHeader
+        icon={Store}
+        iconClassName="text-green"
+        title="Shops"
+        subtitle="Track Cardmarket seller offers, browse all listed items, and highlight available singles across your collections and Saved Views."
+        actions={isAdmin && (
+          <>
             <button
               type="button"
-              className="btn-ghost text-xs"
+              className="btn-ghost-sm"
               disabled={refreshAllMutation.isPending}
               onClick={() => refreshAllMutation.mutate()}
             >
               <RefreshCw size={14} className={refreshAllMutation.isPending ? 'animate-spin' : ''} aria-hidden="true" />
               Refresh active shops
             </button>
-            <button type="button" className="btn-primary text-xs" onClick={() => setModalShop({})}>
+            <button type="button" className="btn-primary-sm" onClick={() => setModalShop({})}>
               <Plus size={15} aria-hidden="true" /> Add shop
             </button>
-          </div>
+          </>
         )}
-      </header>
+      />
 
       {isAdmin && schedule && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-card px-4 py-2.5 text-xs text-text-secondary">
@@ -1448,6 +1435,6 @@ function ShopsInner() {
           }}
         />
       )}
-    </div>
+    </PageContainer>
   )
 }

@@ -11,6 +11,7 @@ import {
   DEFAULT_SCANNER_REQUEST_TIMEOUT_SECONDS,
   SCANNER_REQUEST_TIMEOUT_OPTIONS,
 } from '../utils/scannerTimeout'
+import Checkbox from './ui/Checkbox'
 
 
 export default function ScannerSettingsCard({ t }) {
@@ -260,9 +261,8 @@ export default function ScannerSettingsCard({ t }) {
             </summary>
             <div className="pt-3 space-y-3">
               <p className="text-[11px] text-text-muted">{t('settings.scannerAdvancedModelDesc')}</p>
-              <label className="flex items-center gap-2 text-xs text-text-primary">
-                <input
-                  type="checkbox"
+              <label className="flex cursor-pointer items-center gap-2 text-xs text-text-primary">
+                <Checkbox
                   checked={usingCustomModel}
                   onChange={event => changeDraft(() => {
                     const enabled = event.target.checked
@@ -270,7 +270,7 @@ export default function ScannerSettingsCard({ t }) {
                     setModel(enabled ? (selected.custom_model || '') : selected.default_model)
                   })}
                 />
-                {t('settings.scannerUseCustomModel')}
+                <span>{t('settings.scannerUseCustomModel')}</span>
               </label>
               {usingCustomModel && (
                 <label className="block">
@@ -341,9 +341,8 @@ export default function ScannerSettingsCard({ t }) {
         <p className="text-[11px] text-text-muted">{t('settings.scannerSameFlow')}</p>
         <p className="text-[11px] text-text-muted">{t('settings.scannerTestDesc')}</p>
         {degradedAvailable && (
-          <label className="flex items-start gap-2 rounded-xl border border-brand-yellow/35 bg-brand-yellow/10 px-3 py-2.5 text-xs text-text-primary">
-            <input
-              type="checkbox"
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-brand-yellow/35 bg-brand-yellow/10 px-3 py-2.5 text-xs text-text-primary">
+            <Checkbox
               checked={acceptDegraded}
               onChange={event => setAcceptDegraded(event.target.checked)}
               className="mt-0.5"

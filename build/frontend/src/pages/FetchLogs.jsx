@@ -5,6 +5,8 @@ import toast from 'react-hot-toast'
 import { clearFetchLogs, downloadFetchLogs, downloadDebugLog, getApiErrorMessage, getFetchLogs } from '../api/client'
 import { useConfirmDialog } from '../contexts/ConfirmDialogContext'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
 
 const failureReasons = {
   cloudflare_challenge: 'Cloudflare browser verification blocked this request. If configured, the browser helper attempts verification; failed jobs wait for the provider cooldown.',
@@ -38,16 +40,19 @@ export default function FetchLogs() {
     finally { setDownloading(false) }
   }
 
-  return <div className="space-y-5 pb-20">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-      <h1 className="text-2xl font-bold">Fetch Logs</h1>
-      <div className="flex items-center gap-2">
-        <button type="button" className="btn-ghost p-2" title="Refresh fetch logs" aria-label="Refresh fetch logs" disabled={isFetching} onClick={() => refetch()}>{isFetching ? <LoadingIndicator compact label="Refreshing fetch logs" /> : <RefreshCw size={18} />}</button>
-        <button type="button" className="btn-ghost p-2" title="Download fetch logs" aria-label="Download fetch logs" disabled={downloading} onClick={download}><Download size={18} /></button>
-        <button type="button" className="btn-ghost p-2 text-brand-red" title="Clear fetch logs" aria-label="Clear fetch logs" disabled={clearMutation.isPending}
-          onClick={async () => { if (await confirmDialog({ title: 'Clear fetch logs', message: 'Delete retained fetch-failure records?', confirmLabel: 'Clear', destructive: true })) clearMutation.mutate() }}><Trash2 size={18} /></button>
-      </div>
-    </header>
+  return <PageContainer size="default" className="pb-16">
+    <PageHeader
+      divider
+      title="Fetch Logs"
+      actions={(
+        <>
+          <button type="button" className="btn-icon" title="Refresh fetch logs" aria-label="Refresh fetch logs" disabled={isFetching} onClick={() => refetch()}>{isFetching ? <LoadingIndicator compact label="Refreshing fetch logs" /> : <RefreshCw size={18} />}</button>
+          <button type="button" className="btn-icon" title="Download fetch logs" aria-label="Download fetch logs" disabled={downloading} onClick={download}><Download size={18} /></button>
+          <button type="button" className="btn-icon text-brand-red" title="Clear fetch logs" aria-label="Clear fetch logs" disabled={clearMutation.isPending}
+            onClick={async () => { if (await confirmDialog({ title: 'Clear fetch logs', message: 'Delete retained fetch-failure records?', confirmLabel: 'Clear', destructive: true })) clearMutation.mutate() }}><Trash2 size={18} /></button>
+        </>
+      )}
+    />
     <div className="space-y-2 rounded-xl border border-border bg-bg-card p-3 text-xs text-text-secondary">
       <p>Fetch failures are the JSON request log. The full application debug log includes API timings, sync stages and feature diagnostics when Debug mode is on.</p>
       <p>Persistent files: data/fetch-logs/failures.jsonl and data/logs/pokevault-debug.log. Container output, including the browser helper, is also available through Docker Compose logs.</p>
@@ -77,7 +82,7 @@ export default function FetchLogs() {
         {failureReasons[event.failure_reason] && <p className="text-xs text-yellow">{failureReasons[event.failure_reason]}</p>}
         {event.retry_after_seconds != null && <p className="text-xs text-text-muted">Server requested a retry delay of {event.retry_after_seconds} seconds.</p>}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-text-muted">
-          <span className="flex items-center gap-2">ID: <code>{event.id}</code><button type="button" className="btn-ghost p-1" title="Copy diagnostic ID" aria-label={`Copy diagnostic ID ${event.id}`}
+          <span className="flex items-center gap-2">ID: <code>{event.id}</code><button type="button" className="btn-icon" title="Copy diagnostic ID" aria-label={`Copy diagnostic ID ${event.id}`}
             onClick={async () => { try { await navigator.clipboard.writeText(event.id); toast.success('Diagnostic ID copied') } catch { toast.error('Could not copy diagnostic ID') } }}><Copy size={13} /></button></span>
           {event.elapsed_ms != null && <span>{event.elapsed_ms} ms</span>}
           {event.request_id && <span className="break-all">Upstream request: <code>{event.request_id}</code></span>}
@@ -85,5 +90,5 @@ export default function FetchLogs() {
       </article>)}
     </div>
     {!isLoading && !isError && !events.length && <p className="py-10 text-center text-text-muted">No matching fetch failures.</p>}
-  </div>
+  </PageContainer>
 }

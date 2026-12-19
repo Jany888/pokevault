@@ -12,6 +12,7 @@ import SelectionToolbar from '../components/card-system/SelectionToolbar'
 import SelectionButton from '../components/ui/SelectionButton'
 import LoadingImage from '../components/ui/LoadingImage'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
+import PageContainer from '../components/ui/PageContainer'
 import { useSettings } from '../contexts/SettingsContext'
 import PokeBallLoader from '../components/PokeBallLoader'
 import PokedexLoadError from '../components/PokedexLoadError'
@@ -218,7 +219,7 @@ export default function Pokedex() {
   const selectFormFamily = (value) => setSearchParams(setPokedexFormFamily(searchParams, value))
 
   return (
-    <div data-scroll-list="pokedex" className="pokedex-page mx-auto w-full space-y-5 pb-28 pt-2">
+    <PageContainer size="wide" data-scroll-list="pokedex" className="pokedex-page pb-24">
       <ChecklistNav />
       <section className="rounded-3xl border border-border bg-gradient-to-br from-bg-card to-bg-surface p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -475,6 +476,6 @@ export default function Pokedex() {
       {generatingProxies && <ProxyGenerator key={`${cardLanguage}:${mode}:${formFamily}`} name={`Pokédex ${cardLanguage.toUpperCase()}`}
         selectedPokedexEntries={Array.isArray(generatingProxies) ? generatingProxies : undefined} initialScope="all" pokedexContext={{ language: cardLanguage, generation, mode, formFamily }} onClose={() => setGeneratingProxies(false)} />}
       {preview && <ImageZoomOverlay src={preview.src} alt={preview.alt} onClose={closePreview} caption={preview.card ? <CardPrice card={preview.card} /> : null} />}
-    </div>
+    </PageContainer>
   )
 }

@@ -279,7 +279,7 @@ function AdminCardScanner({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={requestClear}
-                className="btn-ghost border-brand-red/30 px-3 py-1.5 text-xs text-brand-red hover:bg-brand-red/10"
+                className="btn-ghost border-brand-red/30 px-3 py-1.5 text-xs text-brand-red hover:bg-brand-red hover:text-brand-contrast/10"
               >
                 <Trash2 size={14} />
                 <span>{t('scanner.clearBatch')}</span>
@@ -317,7 +317,7 @@ function AdminCardScanner({ isOpen, onClose }) {
                       type="button"
                       onClick={() => removeFile(item.id)}
                       aria-label={t('common.remove')}
-                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/75 text-white hover:bg-brand-red"
+                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/75 text-white hover:bg-brand-red hover:text-brand-contrast"
                     >
                       <X size={13} />
                     </button>

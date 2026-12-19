@@ -28,6 +28,8 @@ import SelectionToolbar from '../components/card-system/SelectionToolbar'
 import SelectionButton from '../components/ui/SelectionButton'
 import LoadingImage from '../components/ui/LoadingImage'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
 const CartPurchaseModal = lazy(() => import('../components/cart/CartPurchaseModal'))
 const CartPurchaseHistory = lazy(() => import('../components/cart/CartPurchaseHistory'))
 const CartHistory = lazy(() => import('../components/cart/CartHistory'))
@@ -133,7 +135,7 @@ function CartContents({ items: savedItems, change, buyPercent = 100, onBuyPercen
         {row.error && <p className="mt-2 text-xs text-brand-red">{row.error}</p>}
         <div className="cart-line-controls mt-auto flex min-w-0 items-center gap-1.5 border-t border-border pt-3">
           {readOnly ? <p className="shrink-0 text-xs text-text-secondary">Qty: {row.quantity}</p> : <QuantityInput size="sm" label={`${row.card?.name || row.card_id} cart quantity`} value={row.quantity} min={1} max={99} disabled={busy} onChange={quantity => update(key, { quantity }).catch(() => undefined)} />}
-          <button type="button" aria-pressed={row.available} aria-label={`${row.card?.name || row.card_id} available here`} onClick={() => toggle(key)} className={`cart-availability-button flex min-h-8 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1.5 py-1 text-[10px] font-bold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green ${row.available ? 'border-green/50 bg-green/15 text-green' : 'border-border bg-bg-elevated/40 text-text-secondary hover:border-green/50 hover:text-green'}`}>
+          <button type="button" aria-pressed={row.available} aria-label={`${row.card?.name || row.card_id} available here`} onClick={() => toggle(key)} className={`cart-availability-button flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border px-1.5 py-1 text-[10px] font-bold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green ${row.available ? 'border-green/50 bg-green/15 text-green' : 'border-border bg-bg-elevated/40 text-text-secondary hover:border-green/50 hover:text-green'}`}>
             <Check size={12} aria-hidden="true" className={`shrink-0 ${row.available ? 'opacity-100' : 'opacity-35'}`} /><span>Available here{row.quantity > 1 ? ` ${row.available_quantity}/${row.quantity}` : ''}</span>
           </button>
         </div>
@@ -220,14 +222,21 @@ export default function ShoppingCartPage() {
     rememberCart(token, shared)
     try { cart.replaceGuest(shared.items, token, cartBuyPercent(shared.buy_percent)); navigate('/cart', { replace: true }) } catch { setImportError(true) }
   }, [token, cart.admin, shared, sharedFetching, sharedError])
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"><div><h1 className="text-2xl font-bold">Shopping cart</h1><p className="mt-2 text-xs text-text-muted">{cart.admin ? 'Your admin cart is saved permanently, including across devices and restarts.' : 'One cart for this browser session. Opening another cart link replaces it.'}</p></div>
-      <div className="flex flex-wrap gap-2"><button type="button" className="btn-primary" onClick={() => setPicker(true)} disabled={cart.loading || cart.busy}><Plus size={16} /> Add cards</button>
-        <button type="button" className="btn-secondary" onClick={() => setCartHistory(true)}><History size={16} />Cart history</button>
-        {cart.admin && scannerEnabled && <button type="button" className="btn-secondary" onClick={() => setScannerOpen(true)}><Camera size={16} /> Scan cards</button>}
-        <button type="button" className="btn-ghost text-brand-red" disabled={!cart.items.length || cart.busy} onClick={async () => { if (await confirm({ title: 'Empty shopping cart', message: 'Remove every card from this cart?', confirmLabel: 'Empty cart', destructive: true })) cart.change(() => [], { buyPercent: 100 }).catch(() => undefined) }}><Trash2 size={16} /> Empty cart</button></div>
-    </header>
+    <PageHeader
+      divider
+      title="Shopping cart"
+      subtitle={cart.admin ? 'Your admin cart is saved permanently, including across devices and restarts.' : 'One cart for this browser session. Opening another cart link replaces it.'}
+      actions={(
+        <>
+          <button type="button" className="btn-primary" onClick={() => setPicker(true)} disabled={cart.loading || cart.busy}><Plus size={16} /> Add cards</button>
+          <button type="button" className="btn-secondary" onClick={() => setCartHistory(true)}><History size={16} />Cart history</button>
+          {cart.admin && scannerEnabled && <button type="button" className="btn-secondary" onClick={() => setScannerOpen(true)}><Camera size={16} /> Scan cards</button>}
+          <button type="button" className="btn-ghost text-brand-red" disabled={!cart.items.length || cart.busy} onClick={async () => { if (await confirm({ title: 'Empty shopping cart', message: 'Remove every card from this cart?', confirmLabel: 'Empty cart', destructive: true })) cart.change(() => [], { buyPercent: 100 }).catch(() => undefined) }}><Trash2 size={16} /> Empty cart</button>
+        </>
+      )}
+    />
     {token && !cart.admin && !sharedError && !shared?.editable ? importError ? <p role="alert" className="text-brand-red">Browser session storage is unavailable. Your existing cart was not replaced.</p> : <LoadingIndicator label="Opening shared cart" />
       : cart.loading ? <p role="status">Loading saved cart…</p> : cart.error ? <div><p role="alert" className="text-brand-red">Your saved cart could not be loaded.</p><button className="btn-ghost" onClick={() => cart.retry()}>Try again</button></div> : <CartContents items={cart.items} buyPercent={cart.buyPercent} onBuyPercent={cart.setBuyPercent} availabilityScope={cart.availabilityScope} change={cart.change} busy={cart.busy} />}
     {token && !cart.admin && sharedError && <Modal isOpen title={cartLinkTitle(shareError)} onClose={() => navigate('/cart', { replace: true })}><div className="p-5"><CartLinkError error={shareError} retry={retryShare} /></div></Modal>}
@@ -235,5 +244,5 @@ export default function ShoppingCartPage() {
     {scannerOpen && cart.admin && scannerEnabled && <Suspense fallback={<LoadingIndicator label="Loading window" />}><UnifiedCardScanner isOpen onClose={() => setScannerOpen(false)} /></Suspense>}
     {cartHistory && <Suspense fallback={<LoadingIndicator label="Loading cart history" />}><CartHistory onClose={() => setCartHistory(false)} /></Suspense>}
     {token && (cart.admin || shared?.editable) && <SharedCartWindow key={token} token={token} onClose={() => navigate('/cart', { replace: true })} />}
-  </div>
+  </PageContainer>
 }

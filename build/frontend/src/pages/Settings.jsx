@@ -29,6 +29,10 @@ import CatalogueTransfer from '../components/CatalogueTransfer'
 import ContactSettings from '../components/ContactSettings'
 import BinderPlannerSizesSettings from '../components/BinderPlannerSizesSettings'
 import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
+import Checkbox from '../components/ui/Checkbox'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SectionTabs from '../components/ui/SectionTabs'
 import { formatDistanceToNow } from 'date-fns'
 import toast from 'react-hot-toast'
 import { CARD_DOWNLOAD_LANGUAGE_CODES, TCGDEX_LANGUAGES, normalizeTcgdexLanguageCsv } from '../utils/tcgdexLanguages'
@@ -90,7 +94,7 @@ function Toggle({ value, onChange, label, disabled = false }) {
       aria-label={label}
     >
       <span
-        className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200 ${
+        className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white border border-black/15 shadow-sm transition-transform duration-200 ${
           value ? 'translate-x-5' : 'translate-x-0'
         }`}
       />
@@ -148,14 +152,14 @@ function TcgdexLanguageControl({ value, onChange, onDownload, disabled, running,
         {filteredLanguages => filteredLanguages.map((language) => (
           <label
             key={language.code}
-            className={`flex min-w-0 items-center gap-2 px-2 py-2 rounded-lg text-xs font-semibold text-left transition-colors border ${
+            className={`flex min-w-0 cursor-pointer items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold text-left transition-colors border ${
               selected.has(language.code)
-                ? 'bg-brand-red text-white border-brand-red'
+                ? 'bg-brand-red/15 text-text-primary border-brand-red/60'
                 : 'bg-bg-card text-text-muted border-border hover:text-text-primary'
             }`}
             title={language.name}
           >
-            <input type="checkbox" checked={selected.has(language.code)} disabled={disabled || (selected.has(language.code) && selected.size === 1)}
+            <Checkbox checked={selected.has(language.code)} disabled={disabled || (selected.has(language.code) && selected.size === 1)}
               onChange={() => toggle(language.code)} aria-label={`${checkboxAction} ${language.name} cards`} />
             <span className="min-w-0 break-words">{language.name}</span>
           </label>
@@ -587,43 +591,36 @@ export default function Settings() {
     : lastFullSyncText
 
   return (
-    <div className="space-y-6 py-6">
-      <div className="px-1">
-        <h1 className="text-2xl font-black text-text-primary tracking-tight">{t('settings.title')}</h1>
-        <p className="text-sm text-text-muted mt-1">{t('settings.appConfig')}</p>
-        <button type="button" className="btn-ghost mt-3" onClick={() => navigate('/fetch-logs')}><FileText size={16} /> Fetch Logs</button>
-      </div>
-      <div className="relative border-b border-border">
-        <div className="flex overflow-x-auto scrollbar-none pr-6" style={{ WebkitOverflowScrolling: 'touch' }}>
-          {[
-            { key: 'general', label: t('settings.tabs.general') },
-            ...(user?.role === 'admin' ? [
-              { key: 'scanner', label: 'Scanner' },
-              { key: 'sync', label: t('settings.tabs.dataSync') },
-              { key: 'schedules', label: 'Schedules' },
-              { key: 'pricing', label: 'Pricing' },
-              { key: 'artwork', label: 'Card images' },
-              { key: 'cart-history', label: 'Cart history' },
-            ] : []),
-            { key: 'notifications', label: t('settings.tabs.notifications') },
-            { key: 'account', label: 'Account' },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              onClick={() => setActiveTab(tab.key)}
-              className={`px-3 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border-b-2 flex-shrink-0 ${
-                activeTab === tab.key ? 'border-brand-red text-brand-red' : 'border-transparent text-text-muted hover:text-text-primary'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bg to-transparent sm:hidden"
-        />
-      </div>
+    <PageContainer size="default" className="space-y-6">
+      <PageHeader
+        title={t('settings.title')}
+        subtitle={t('settings.appConfig')}
+        actions={(
+          <button type="button" className="btn-ghost-sm" onClick={() => navigate('/fetch-logs')}>
+            <FileText size={15} aria-hidden="true" /> Fetch Logs
+          </button>
+        )}
+      />
+      <SectionTabs
+        variant="underline"
+        mode="group"
+        ariaLabel="Settings sections"
+        value={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { value: 'general', label: t('settings.tabs.general') },
+          ...(user?.role === 'admin' ? [
+            { value: 'scanner', label: 'Scanner' },
+            { value: 'sync', label: t('settings.tabs.dataSync') },
+            { value: 'schedules', label: 'Schedules' },
+            { value: 'pricing', label: 'Pricing' },
+            { value: 'artwork', label: 'Card images' },
+            { value: 'cart-history', label: 'Cart history' },
+          ] : []),
+          { value: 'notifications', label: t('settings.tabs.notifications') },
+          { value: 'account', label: 'Account' },
+        ]}
+      />
 
       {activeTab === 'general' && (
         <>
@@ -1129,7 +1126,7 @@ export default function Settings() {
                   type="button"
                   onClick={() => setShowAvatarPicker(true)}
                   aria-label={t('auth.chooseAvatar')}
-                  className="flex items-center gap-3 rounded-2xl border border-border bg-bg-primary px-3 py-2 transition-colors hover:border-brand-red/50"
+                  className="flex items-center gap-3 rounded-2xl border border-border bg-bg px-3 py-2 transition-colors hover:border-brand-red/50"
                 >
                   <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-bg-card">
                     {user?.avatar_id ? (
@@ -1156,17 +1153,17 @@ export default function Settings() {
                       autoComplete="username"
                       value={usernameInput}
                       onChange={(e) => setUsernameInput(e.target.value)}
-                      className="w-32 rounded-lg border border-border bg-bg-primary px-2 py-1.5 text-xs text-text-primary outline-hidden focus:border-brand-red"
+                      className="input-sm w-36"
                       style={{ WebkitTextFillColor: "var(--color-text-primary)", WebkitBoxShadow: "0 0 0px 1000px var(--color-bg) inset" }}
                       autoFocus
                       required
                       minLength={2}
                       maxLength={32}
                     />
-                    <button type="submit" aria-label="Save username" disabled={usernameMutation.isPending} className="rounded-lg bg-brand-red px-2 py-1.5 text-xs font-semibold text-white">
+                    <button type="submit" aria-label="Save username" disabled={usernameMutation.isPending} className="btn-primary-sm min-w-9 px-2.5">
                       {usernameMutation.isPending ? '...' : '✓'}
                     </button>
-                    <button type="button" aria-label="Cancel username change" onClick={() => setEditingUsername(false)} className="rounded-lg border border-border px-2 py-1.5 text-xs text-text-muted">
+                    <button type="button" aria-label="Cancel username change" onClick={() => setEditingUsername(false)} className="btn-ghost-sm min-w-9 px-2.5">
                       ✕
                     </button>
                   </form>
@@ -1195,7 +1192,7 @@ export default function Settings() {
         onSelect={handleAvatarSelect}
         currentAvatarId={user?.avatar_id ?? null}
       />
-    </div>
+    </PageContainer>
   )
 }
 

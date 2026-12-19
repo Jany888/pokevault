@@ -15,6 +15,9 @@ import ScanMatchActions from '../components/scanner/ScanMatchActions'
 import ScannerSetHintSelect from '../components/scanner/ScannerSetHintSelect'
 import PhotoCropRotateModal from '../components/scanner/PhotoCropRotateModal'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
 
 const SESSION_HISTORY_KEY = 'pokevault-scanner-history-v1'
 const MAX_HISTORY_ITEMS = 20
@@ -146,29 +149,24 @@ export default function CardScannerPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 pb-16 pt-4 sm:px-6">
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="flex items-center gap-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">
-            <ScanLine size={22} className="text-brand-red" aria-hidden="true" />
-            Card Scanner
-          </h1>
-          <p className="mt-1 text-xs text-text-secondary">
-            Scan or upload a Pokémon card photo to identify it, check prices and public shop availability, or add it straight to your Shopping Cart or Proxy Generator.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link to="/proxies" className="btn-ghost border border-border px-3 py-1.5 text-xs">
-            <Printer size={13} aria-hidden="true" /> Proxy Generator
-          </Link>
-          {user?.role === 'admin' && (
-            <Link to="/settings" className="btn-ghost border border-border px-3 py-1.5 text-xs">
-              Scanner settings
+    <PageContainer size="default">
+      <PageHeader
+        icon={ScanLine}
+        title="Card Scanner"
+        subtitle="Scan or upload a Pokémon card photo to identify it, check prices and public shop availability, or add it straight to your Shopping Cart or Proxy Generator."
+        actions={(
+          <>
+            <Link to="/proxies" className="btn-ghost-sm">
+              <Printer size={13} aria-hidden="true" /> Proxy Generator
             </Link>
-          )}
-        </div>
-      </header>
+            {user?.role === 'admin' && (
+              <Link to="/settings" className="btn-ghost-sm">
+                Scanner settings
+              </Link>
+            )}
+          </>
+        )}
+      />
 
       {!statusLoading && !publicEnabled ? (
         <section className="rounded-2xl border border-border bg-bg-card p-6 text-center space-y-2">
@@ -183,32 +181,17 @@ export default function CardScannerPage() {
             {/* Left column: Camera / Upload controls */}
             <section className="space-y-4 rounded-2xl border border-border bg-bg-card p-4 sm:p-5 lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-xl border border-border bg-bg p-0.5" role="tablist" aria-label="Scanner input mode">
-                  {webcamSupported && (
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={mode === 'camera'}
-                      onClick={() => setMode('camera')}
-                      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                        mode === 'camera' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
-                      }`}
-                    >
-                      <Camera size={13} aria-hidden="true" /> Live camera
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'upload'}
-                    onClick={() => setMode('upload')}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                      mode === 'upload' ? 'bg-brand-red text-white' : 'text-text-secondary hover:text-text-primary'
-                    }`}
-                  >
-                    <Upload size={13} aria-hidden="true" /> Upload photo
-                  </button>
-                </div>
+                <SegmentedControl
+                  mode="tablist"
+                  size="sm"
+                  ariaLabel="Scanner input mode"
+                  value={mode}
+                  onChange={setMode}
+                  options={[
+                    ...(webcamSupported ? [{ value: 'camera', label: 'Live camera', icon: Camera }] : []),
+                    { value: 'upload', label: 'Upload photo', icon: Upload },
+                  ]}
+                />
 
                 {availableLanguages.length > 1 && (
                   <label className="inline-flex items-center gap-2 text-xs text-text-secondary">
@@ -428,6 +411,6 @@ export default function CardScannerPage() {
           runScan(originalFile)
         }}
       />
-    </div>
+    </PageContainer>
   )
 }

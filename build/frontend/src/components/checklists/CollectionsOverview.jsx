@@ -1,5 +1,7 @@
 import LoadingImage from '../ui/LoadingImage'
 import LoadingIndicator from '../ui/LoadingIndicator'
+import PageContainer from '../ui/PageContainer'
+import PageHeader from '../ui/PageHeader'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { Search } from 'lucide-react'
@@ -57,9 +59,9 @@ export default function CollectionsOverview() {
       && item.lang === language
       && (status === 'all' || (status === 'started' ? checklist?.owned_quantity > 0 : checklist?.required_quantity > 0 && (checklist.collected_quantity ?? checklist.owned_quantity) === checklist.required_quantity))
   })
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
-    <h1 className="border-b border-border pb-4 text-2xl font-bold">Collections</h1>
+    <PageHeader divider title="Collections" />
     <div className="flex flex-wrap gap-3">
       <label className="relative min-w-0 flex-1"><Search size={16} className="absolute left-3 top-3 text-text-muted" /><input className="input w-full pl-10" value={search} onChange={event => setFilter('q', event.target.value)} placeholder="Search official sets" aria-label="Search official sets" /></label>
       <select className="select w-full sm:w-44" aria-label="Collection card language" value={language} disabled={languagesPending} onChange={event => setFilter('lang', event.target.value)}>
@@ -71,7 +73,7 @@ export default function CollectionsOverview() {
     {isFetching && !isLoading && <LoadingIndicator compact label="Updating collection totals" />}
     {isError && <p role="alert" className="text-brand-red">Could not load official Collections.</p>}
     {languagesPending || isLoading ? <LoadingIndicator label="Loading Collections" /> : <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {filtered.map(item => <article key={item.id} className="min-w-0 rounded-lg border border-border p-4 hover:border-yellow/50">
+      {filtered.map(item => <article key={item.id} className="min-w-0 rounded-2xl border border-border bg-bg-card p-4 transition-colors hover:border-yellow/50">
       <button type="button" className="block w-full text-left" onClick={() => {
         const next = new URLSearchParams(searchParams)
         next.set('lang', language)
@@ -90,5 +92,5 @@ export default function CollectionsOverview() {
       </article>)}
     </div>}
     {!languagesPending && !isLoading && !isError && !filtered.length && <p className="py-10 text-center text-text-muted">No matching official sets.</p>}
-  </div>
+  </PageContainer>
 }

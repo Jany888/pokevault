@@ -17,6 +17,8 @@ import CataloguePicker from './CataloguePicker'
 import OwnershipButton from '../ui/OwnershipButton'
 import QuantityInput from '../ui/QuantityInput'
 import HelpTooltip from '../ui/HelpTooltip'
+import PageContainer from '../ui/PageContainer'
+import SegmentedControl from '../ui/SegmentedControl'
 import ImageOverrideEditor from './ImageOverrideEditor'
 import ReplaceImageButton from '../card-system/ReplaceImageButton'
 import { ListCoverAction, ListCoverImage } from './ListCover'
@@ -192,7 +194,7 @@ export default function ChecklistPage() {
   const missingValue = entries.reduce((total, entry) => total + entry.missing_value, 0)
   const shareable = list && (setId || list.type === 'binder')
 
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
     <header aria-label="Checklist summary" className="flex min-w-0 flex-col items-stretch gap-4 border-b border-border pb-4 lg:flex-row lg:items-start lg:justify-between">
       <div className="min-w-0 w-full lg:w-auto lg:flex-1">
@@ -227,25 +229,18 @@ export default function ChecklistPage() {
       </div>
     </header>
     {!deckId && (
-      <div className="flex flex-wrap gap-2 border-b border-border pb-3" role="tablist" aria-label="View mode">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={viewTab === 'list'}
-          onClick={() => setViewTab('list')}
-          className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${viewTab === 'list' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'}`}
-        >
-          {setId ? 'Collection' : 'Card List'}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={viewTab === 'planner'}
-          onClick={() => setViewTab('planner')}
-          className={`rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${viewTab === 'planner' ? 'border-brand-red bg-brand-red/20 text-brand-red' : 'border-border text-text-secondary hover:bg-bg-elevated'}`}
-        >
-          Binder Planner
-        </button>
+      <div className="border-b border-border pb-3">
+        <SegmentedControl
+          mode="tablist"
+          size="sm"
+          ariaLabel="View mode"
+          value={viewTab}
+          onChange={setViewTab}
+          options={[
+            { value: 'list', label: setId ? 'Collection' : 'Card List' },
+            { value: 'planner', label: 'Binder Planner' },
+          ]}
+        />
       </div>
     )}
     {!deckId && viewTab === 'planner' ? (
@@ -325,5 +320,5 @@ export default function ChecklistPage() {
     {previewEntry && <ImageZoomOverlay navigation={previewSequence.navigation} src={resolveChecklistImageUrl(previewEntry, 'large')}
       alt={`${previewEntry.card.name} ${previewEntry.variant}`} onClose={previewSequence.close}
       caption={<PriceValue amount={previewEntry.price} quote={previewEntry.price_quote} currency={previewEntry.currency} />} />}
-  </div>
+  </PageContainer>
 }

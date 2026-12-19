@@ -27,6 +27,9 @@ import { invalidateCardState, invalidateTcgdexFilterLanguages } from '../utils/q
 import { buildTradeUpdatePayload, findNewTradeDraftItem, isCashTradeItem, snapshotTradeCard, tradeToDraft } from '../utils/tradeDraft'
 import PrintingDetailBadges from '../components/PrintingDetailBadges'
 import PrintingDetailSelector from '../components/PrintingDetailSelector'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
+import SegmentedControl from '../components/ui/SegmentedControl'
 
 const CONDITIONS = ['Mint', 'NM', 'LP', 'MP', 'HP']
 
@@ -236,7 +239,7 @@ function CashHistoryRow({ item, t, formatPrice }) {
 
 function SelectedPanel({ title, total, children, formatPrice }) {
   return (
-    <div className="rounded-lg border-2 border-brand-red/30 bg-bg-card p-3 space-y-3 shadow-[0_0_0_1px_rgba(227,0,11,0.08)]">
+    <div className="rounded-2xl border-2 border-brand-red/30 bg-bg-card p-4 space-y-3 shadow-[0_0_0_1px_rgb(var(--color-brand-red-rgb)/0.08)]">
       <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
         <h3 className="text-xs font-black uppercase tracking-[0.14em] text-brand-red">{title}</h3>
         <span className="text-sm font-bold text-text-primary">{formatPrice(total)}</span>
@@ -512,31 +515,23 @@ export default function Trades() {
   ) && tradeDate && !createMutation.isPending && !updateMutation.isPending
 
   return (
-    <div className="space-y-4 pb-2">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold text-text-primary">{t('trades.title')}</h1>
-          <p className="text-sm text-text-secondary mt-1">{t('trades.subtitle')}</p>
-        </div>
-        <div className="inline-flex rounded-lg border border-border bg-bg-card p-1">
-          {[
-            ['live', ArrowRightLeft, t('trades.liveTrade')],
-            ['history', History, t('trades.history')],
-          ].map(([id, Icon, label]) => (
-            <button
-              key={id}
-              onClick={() => setTab(id)}
-              className={clsx(
-                'flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold transition-colors',
-                tab === id ? 'bg-brand-red text-white' : 'text-text-muted hover:text-text-primary'
-              )}
-            >
-              <Icon size={15} />
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
+    <PageContainer size="wide" className="space-y-4">
+      <PageHeader
+        icon={ArrowRightLeft}
+        title={t('trades.title')}
+        subtitle={t('trades.subtitle')}
+        actions={(
+          <SegmentedControl
+            ariaLabel="Trade view mode"
+            value={tab}
+            onChange={setTab}
+            options={[
+              { value: 'live', label: t('trades.liveTrade'), icon: ArrowRightLeft },
+              { value: 'history', label: t('trades.history'), icon: History },
+            ]}
+          />
+        )}
+      />
 
       {tab === 'live' ? (
         <>
@@ -549,7 +544,7 @@ export default function Trades() {
           />
 
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <section className="order-1 flex flex-col rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs xl:order-1">
+            <section className="order-1 flex flex-col rounded-2xl border border-border bg-bg-card p-4 space-y-3 shadow-xs xl:order-1">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.give')}</h2>
                 <span className="text-sm font-bold text-text-primary">{formatPrice(totals.outgoingValue)}</span>
@@ -605,7 +600,7 @@ export default function Trades() {
               </SelectedPanel>
             </div>
 
-            <section className="order-3 flex flex-col rounded-lg border border-border bg-bg-elevated/30 p-3 space-y-3 shadow-xs xl:order-2">
+            <section className="order-3 flex flex-col rounded-2xl border border-border bg-bg-card p-4 space-y-3 shadow-xs xl:order-2">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-text-muted">{t('trades.receive')}</h2>
                 <span className="text-sm font-bold text-text-primary">{formatPrice(totals.incomingValue)}</span>
@@ -640,6 +635,9 @@ export default function Trades() {
                     }
                   />
                 ))}
+                {incomingSearch.trim().length < 2 && incomingResults.length === 0 && (
+                  <p className="py-4 text-center text-xs text-text-muted">Type 2+ characters to search catalogue</p>
+                )}
                 {incomingSearch.trim().length >= 2 && incomingResults.length === 0 && (
                   <p className="py-4 text-center text-sm text-text-muted">{t('common.noResults')}</p>
                 )}
@@ -663,13 +661,13 @@ export default function Trades() {
                   />
                 ))}
                 {incoming.length === 0 && moneyToEur(incomingCash, exchangeRate) <= 0 && (
-                  <p className="rounded-lg border border-dashed border-border py-5 text-center text-sm text-text-muted">{t('trades.noSelectedCards')}</p>
+                  <p className="rounded-xl border border-dashed border-border py-5 text-center text-sm text-text-muted">{t('trades.noSelectedCards')}</p>
                 )}
               </SelectedPanel>
             </div>
           </div>
 
-          <div ref={finalizeRef} id="trade-finalize" className="scroll-mt-24 rounded-lg border border-border bg-bg-card p-4 space-y-3">
+          <div ref={finalizeRef} id="trade-finalize" className="scroll-mt-24 rounded-2xl border border-border bg-bg-card p-4 space-y-3">
             {editingTradeId !== null && (
               <div className="flex items-center justify-between gap-3 rounded-lg border border-brand-red/30 bg-brand-red/10 px-3 py-2">
                 <span className="text-sm font-bold text-text-primary">{t('common.edit')}: #{editingTradeId}</span>
@@ -779,6 +777,6 @@ export default function Trades() {
           }}
         />
       )}
-    </div>
+    </PageContainer>
   )
 }

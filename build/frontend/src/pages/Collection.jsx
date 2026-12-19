@@ -25,6 +25,7 @@ import { normalizeSearchText, textIncludes } from '../utils/textSearch'
 import { getEffectiveCardPrice } from '../utils/prices'
 import TcgdexLanguageSelect from '../components/TcgdexLanguageSelect'
 import SearchableCheckboxList from '../components/ui/SearchableCheckboxList'
+import Checkbox from '../components/ui/Checkbox'
 import { tcgdexLanguageLabel } from '../utils/tcgdexLanguages'
 import { invalidateCardState, invalidateCollectionPhotoState, invalidateTcgdexFilterLanguages } from '../utils/queryInvalidation'
 import { useVisibleTcgdexLanguages } from '../hooks/useVisibleTcgdexLanguages'
@@ -1290,7 +1291,7 @@ export default function Collection() {
     blocked: csvImportMutation.isPending,
   })
   const selectionCheckbox = item => (
-    <input type="checkbox" className="h-4 w-4 accent-brand-red" checked={bulkRemoval.selectedIds.has(item.id)}
+    <Checkbox checked={bulkRemoval.selectedIds.has(item.id)}
       disabled={bulkRemoval.locked} aria-label={`${t('bulkRemoval.select')} ${item.card?.name || item.id}`}
       onClick={event => event.stopPropagation()} onChange={() => bulkRemoval.toggle(item)} />
   )
@@ -1349,14 +1350,14 @@ export default function Collection() {
             <button
               onClick={() => setViewMode('grid')}
               title={t('collection.binderView')}
-              className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-brand-red text-white' : 'text-text-muted hover:text-text-primary'}`}
+              className={`p-1.5 rounded-md transition-colors ${viewMode === 'grid' ? 'bg-brand-red text-brand-contrast' : 'text-text-muted hover:text-text-primary'}`}
             >
               <Grid2X2 size={15} />
             </button>
             <button
               onClick={() => setViewMode('list')}
               title={t('collection.listView')}
-              className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-brand-red text-white' : 'text-text-muted hover:text-text-primary'}`}
+              className={`p-1.5 rounded-md transition-colors ${viewMode === 'list' ? 'bg-brand-red text-brand-contrast' : 'text-text-muted hover:text-text-primary'}`}
             >
               <List size={15} />
             </button>
@@ -1435,7 +1436,7 @@ export default function Collection() {
           <button onClick={toggleFilters} aria-label={t('common.filter')}
             className={`btn-ghost text-sm py-1.5 ${showFilters || hasActiveFilters ? 'border-brand-red/30 text-brand-red' : ''}`}>
             <Filter size={14} /> {t('common.filter')}
-            {hasActiveFilters && <span className="ml-1 bg-brand-red text-white text-xs rounded-full w-4 h-4 flex items-center justify-center leading-none">!</span>}
+            {hasActiveFilters && <span className="ml-1 bg-brand-red text-brand-contrast text-xs rounded-full w-4 h-4 flex items-center justify-center leading-none">!</span>}
           </button>
 
         </div>
@@ -1516,12 +1517,10 @@ export default function Collection() {
                 listClassName="min-h-[34px] rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5"
               >
                 {visibleCategories => visibleCategories.map(category => (
-                  <label key={category} className="inline-flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
-                    <input
-                      type="checkbox"
+                  <label key={category} className="inline-flex items-center gap-2 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
+                    <Checkbox
                       checked={filterCategories.includes(category)}
                       onChange={() => setDynamicFilter('filterCategories', toggleFilterValue(filterCategories, category))}
-                      className="w-3.5 h-3.5 accent-brand-red"
                     />
                     <span>{category}</span>
                   </label>
@@ -1539,12 +1538,10 @@ export default function Collection() {
                 listClassName="min-h-[34px] max-h-36 overflow-y-auto rounded-lg border border-border bg-bg px-2 py-1.5 flex flex-wrap gap-x-3 gap-y-1.5"
               >
                 {visibleSubtypes => visibleSubtypes.map(subtype => (
-                  <label key={subtype} className="inline-flex items-center gap-1.5 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
-                    <input
-                      type="checkbox"
+                  <label key={subtype} className="inline-flex items-center gap-2 text-xs text-text-secondary cursor-pointer whitespace-nowrap">
+                    <Checkbox
                       checked={filterSubtypes.includes(subtype)}
                       onChange={() => setDynamicFilter('filterSubtypes', toggleFilterValue(filterSubtypes, subtype))}
-                      className="w-3.5 h-3.5 accent-brand-red"
                     />
                     <span>{subtype}</span>
                   </label>
@@ -1583,8 +1580,7 @@ export default function Collection() {
             </div>
             <div className="flex items-center gap-2 col-span-2 sm:col-span-1">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={filterDuplicates} onChange={(e) => setDynamicFilter('filterDuplicates', e.target.checked)}
-                  className="w-4 h-4 accent-brand-red" />
+                <Checkbox checked={filterDuplicates} onChange={(e) => setDynamicFilter('filterDuplicates', e.target.checked)} />
                 <span className="text-xs text-text-secondary">{t('collection.filterDuplicates')}</span>
               </label>
             </div>

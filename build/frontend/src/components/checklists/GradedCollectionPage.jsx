@@ -32,6 +32,7 @@ import SelectionToolbar from '../card-system/SelectionToolbar'
 import SelectionButton from '../ui/SelectionButton'
 import LoadingImage from '../ui/LoadingImage'
 import LoadingIndicator from '../ui/LoadingIndicator'
+import PageContainer from '../ui/PageContainer'
 import SlabPhotos from './SlabPhotos'
 import { parseCartBuyPrice } from '../../utils/shoppingCart'
 
@@ -178,7 +179,7 @@ export default function GradedCollectionPage() {
   }
   if (isLoading) return <LoadingIndicator label="Loading Graded Collection" />
   if (isError || list?.type !== 'graded') return <p role="alert" className="p-6 text-brand-red">Graded Collection not found.</p>
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
     <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
       <div className="min-w-0"><button className="btn-ghost mb-2 px-0 text-xs" onClick={() => navigate('/graded')}><ArrowLeft size={14} /> Graded Collection</button><div className="flex items-center gap-4">{list.image_url && <ListCoverImage list={list} className="h-16 w-16 sm:h-20 sm:w-20" />}<h1 className="min-w-0 break-words text-2xl font-bold">{list.name}</h1></div>{list.description && <p className="mt-1 text-xs text-text-muted">{list.description}</p>}</div>
@@ -233,5 +234,5 @@ export default function GradedCollectionPage() {
       url.searchParams.set('card_sort', sort)
       return url.toString()
     })()} />}
-  </div>
+  </PageContainer>
 }

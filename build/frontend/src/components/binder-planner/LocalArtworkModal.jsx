@@ -159,7 +159,7 @@ export default function LocalArtworkModal({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-elevated/40 px-3 py-2 text-xs">
           <span className="text-text-secondary">
-            Stored temporarily in your browser only — <strong>never uploaded to the server</strong>. Export `.pokevault-binder.json` to keep your artwork permanently.
+            Stored temporarily in your browser only — <strong>never uploaded to the server</strong>. Export <code className="font-mono text-[11px] text-text-primary">.pokevault-binder.json</code> to keep your artwork permanently.
           </span>
           <span className="shrink-0 font-bold tabular-nums text-text-primary">
             {artworks.length} image{artworks.length === 1 ? '' : 's'} · {formatBytes(totalBytes)}
@@ -228,7 +228,7 @@ export default function LocalArtworkModal({
                         type="button"
                         aria-label={`Delete ${art.name}`}
                         onClick={() => onDeleteArtwork(art.id)}
-                        className="absolute right-2 top-2 grid size-6 place-items-center rounded-md bg-black/75 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-brand-red"
+                        className="absolute right-2 top-2 grid size-6 place-items-center rounded-md bg-black/75 text-white opacity-0 transition-opacity group-hover:opacity-100 hover:bg-brand-red hover:text-brand-contrast"
                       >
                         <Trash2 size={11} aria-hidden="true" />
                       </button>

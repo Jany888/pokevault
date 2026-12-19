@@ -325,7 +325,7 @@ export default function ArtworkToolModal({
                       type="button"
                       aria-label={`Delete artwork ${art.name}`}
                       onClick={() => deleteMutation.mutate(art.id)}
-                      className="absolute right-1 top-1 grid size-6 place-items-center rounded-md bg-black/75 text-white opacity-0 transition-opacity hover:bg-brand-red group-hover:opacity-100"
+                      className="absolute right-1 top-1 grid size-6 place-items-center rounded-md bg-black/75 text-white opacity-0 transition-opacity hover:bg-brand-red hover:text-brand-contrast group-hover:opacity-100"
                     >
                       <Trash2 size={11} aria-hidden="true" />
                     </button>

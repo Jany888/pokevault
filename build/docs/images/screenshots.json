@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceHash": "c5b56ce6404e8e9d0c9c250e86700e3a148417f6400376a8d1856d98ff754d31",
+  "sourceHash": "19b78709d53a0ed7748d3a7da8ebcdb201d01d80950fa9d741b002e2eaab345d",
   "specHash": "3d50cd0f122b9361edf883bf4517c5881311188f1bd4627067096f41518f8dbd",
   "renderer": "158.0.8127.108",
   "role": "admin",
@@ -43,9 +43,9 @@
       "route": "/settings",
       "role": "admin",
       "width": 1440,
-      "height": 2450,
+      "height": 2465,
       "fullPage": true,
-      "sha256": "fe4e4872ea1b398d51225ca6cd5e05e000c9edb00d2ce1c272bfdccce4474e15"
+      "sha256": "550bd9fb960fe7bd6a330dcc8833b2b18f810c01c01f49f68a1b35e7b82d7be0"
     },
     {
       "file": "decks.png",
@@ -115,7 +115,7 @@
       "width": 1440,
       "height": 960,
       "fullPage": true,
-      "sha256": "85b72c80d89741e2ba6c08b640500183ade9b16b5bdba1416d60ce99790a44f1"
+      "sha256": "5a24e4ff14c8d0d35c05abcf52910eec44f72661964c9a740bfa08367662b020"
     },
     {
       "file": "proxies.png",
@@ -123,9 +123,9 @@
       "route": "/proxies",
       "role": "admin",
       "width": 1440,
-      "height": 1549,
+      "height": 1528,
       "fullPage": true,
-      "sha256": "b18862c5a4d397b36271ce38a70c41325bea507c3061d99c324cde6b142abb35"
+      "sha256": "48310e561562da92480e9d5e5558c6767493ee0e2d3c32dbb0fcdc0ce11b7fa2"
     },
     {
       "file": "card-scanner.png",
@@ -155,7 +155,7 @@
       "width": 1440,
       "height": 980,
       "fullPage": true,
-      "sha256": "df00e82bbf5e992b2aeafae70202b9b363d99f629bde4a1ce586d22862f5ea85"
+      "sha256": "16b99af4e86f5365aa33646e6f79650218806915efee2391faada992d7ee72d9"
     },
     {
       "file": "logo-generator.png",
@@ -163,9 +163,9 @@
       "route": "/logo-generator",
       "role": "guest",
       "width": 1440,
-      "height": 1071,
+      "height": 1023,
       "fullPage": true,
-      "sha256": "dfdcb0d4754395758319c5ab8cdb054801ddcf0aa30698a560dacfe44a8a22ea"
+      "sha256": "db1df27807d0bfe8926cdb96ea50e98e6c3eb2d2856576723a056931163d0abb"
     },
     {
       "file": "saved-views.png",
@@ -213,9 +213,9 @@
       "route": "/trades",
       "role": "admin",
       "width": 1440,
-      "height": 1086,
+      "height": 1149,
       "fullPage": true,
-      "sha256": "407945d8eb7af7eae5aead855c26509ee7e898531da5d62b9731f0c58146871e"
+      "sha256": "47c3e9f545f3d92375e07396756c1b7f31654cecd6e6ad5641e2f0e79d412d8e"
     },
     {
       "file": "binder-planner.png",
@@ -293,9 +293,9 @@
       "route": "/settings",
       "role": "admin",
       "width": 390,
-      "height": 3890,
+      "height": 3875,
       "fullPage": true,
-      "sha256": "300e83c38b51e721cce270fdb1e459a6d2afe95f29e31f2816e863c4451d34c5"
+      "sha256": "168452fccadcb19dfc2c71ec59b898a74a89b425f6f4036ac764a90b6cb7bb46"
     },
     {
       "file": "mobile/decks.png",
@@ -363,9 +363,9 @@
       "route": "/shops/1",
       "role": "admin",
       "width": 390,
-      "height": 1591,
+      "height": 1602,
       "fullPage": true,
-      "sha256": "505d2b98adf7d9da4a63ac379190cc210e830602e68095b5992a91ee96251858"
+      "sha256": "180e5b94d52798d35a07a0fe0cdae39d694fa8f8acc516ed4411b2207adcc610"
     },
     {
       "file": "mobile/proxies.png",
@@ -375,7 +375,7 @@
       "width": 390,
       "height": 2796,
       "fullPage": true,
-      "sha256": "ab021d64c1b25d502d9f7c3dd06ddc57fd33012408ffd53b9978d0207154d472"
+      "sha256": "faa76efe40ec1b763ba7cf7a54ff0377a7029d4b0d078db27529d0c59ca5192b"
     },
     {
       "file": "mobile/card-scanner.png",
@@ -403,9 +403,9 @@
       "route": "/trade-calculator",
       "role": "guest",
       "width": 390,
-      "height": 1111,
+      "height": 1092,
       "fullPage": true,
-      "sha256": "02edfab1dfe12b74a75d003990eeb52c0122a46fa9343ae35d79c316a20c0c8d"
+      "sha256": "b0c2db28e76312140f326366a9a29f9453f2d2727209fed46b8fdb0ab17fc3d9"
     },
     {
       "file": "mobile/logo-generator.png",
@@ -413,9 +413,9 @@
       "route": "/logo-generator",
       "role": "guest",
       "width": 390,
-      "height": 2161,
+      "height": 2095,
       "fullPage": true,
-      "sha256": "2f93395633f62451f0aec55557e1aa10203bf969b211973d9e63b3032dcbd53e"
+      "sha256": "a805a10768b42ceee6c5ea2d561999d19f592890150e427692f5afa6943dce3d"
     },
     {
       "file": "mobile/saved-views.png",
@@ -463,9 +463,9 @@
       "route": "/trades",
       "role": "admin",
       "width": 390,
-      "height": 1610,
+      "height": 1703,
       "fullPage": true,
-      "sha256": "4feec02039f5edde02768cfcd6b72380c6f28ce0b680e1d46d7b97c286fe0ab1"
+      "sha256": "028d36dc1dd237d2bb3024845eb39bd4a25bc139e56d60bfe57bc9dc9507dfea"
     }
   ]
 }

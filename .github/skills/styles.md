@@ -42,8 +42,7 @@ to the theme ID. There is no separate light theme in this list.
 
 ## Implementation and verification
 
-Use existing semantic theme tokens rather than hardcoding one theme's colors.
-Check text/controls, focus/hover/selected/disabled/error states, contrast,
+Use existing semantic theme tokens (`--color-bg`, `--color-surface`, `--color-card`, `--color-elevated`, `--color-border`, `--color-brand-red`, `--color-brand-contrast`) rather than hardcoding one theme's colors. Never pair `bg-brand-red` with `text-white`; always use `text-brand-contrast` so bright themes (`electric`, `water`, `grass`, `fairy`, `psychic`) maintain WCAG AA (`>= 4.5:1`) contrast. Every checkbox must use the shared `Checkbox` component (`20×20px` rigid size). Check text/controls, focus/hover/selected/disabled/error states, contrast,
 loading/empty states, and mobile/desktop layouts across all nine themes.
 For visual work, exercise the real settings selector and persistence path;
 setting `data-theme` alone is not a persistence test. Parameterize browser tests

@@ -202,7 +202,7 @@ export function PocketPage({
                             event.stopPropagation()
                             onEditArtwork?.(placement)
                           }}
-                          className="grid size-6 place-items-center rounded-md bg-black/80 text-white hover:bg-brand-red"
+                          className="grid size-6 place-items-center rounded-md bg-black/80 text-white hover:bg-brand-red hover:text-brand-contrast"
                         >
                           <Pencil size={11} aria-hidden="true" />
                         </button>
@@ -214,7 +214,7 @@ export function PocketPage({
                           event.stopPropagation()
                           onRemovePlacement?.(placement.id)
                         }}
-                        className="grid size-6 place-items-center rounded-md bg-black/80 text-white hover:bg-brand-red"
+                        className="grid size-6 place-items-center rounded-md bg-black/80 text-white hover:bg-brand-red hover:text-brand-contrast"
                       >
                         <Trash2 size={11} aria-hidden="true" />
                       </button>

@@ -91,7 +91,7 @@ export default function QuickCardScanner({ onExit, onObscuredChange, requestTime
                       type="button"
                       onClick={() => setSelectedIndex(index)}
                       aria-pressed={isSelected}
-                      className={`w-full rounded-lg px-2 py-1 text-[11px] font-semibold transition-colors ${isSelected ? 'bg-brand-red text-white' : 'bg-bg-elevated text-text-secondary hover:text-text-primary'}`}
+                      className={`w-full rounded-lg px-2 py-1 text-[11px] font-semibold transition-colors ${isSelected ? 'bg-brand-red text-brand-contrast' : 'bg-bg-elevated text-text-secondary hover:text-text-primary'}`}
                     >
                       {isSelected ? 'Selected' : 'Choose'}
                     </button>

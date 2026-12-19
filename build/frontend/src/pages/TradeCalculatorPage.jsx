@@ -63,6 +63,8 @@ import ConditionBadge from '../components/shops/ConditionBadge'
 import PublicToolDisabledNotice from '../components/tools/PublicToolDisabledNotice'
 import WebcamCapture from '../components/WebcamCapture'
 import Checkbox from '../components/ui/Checkbox'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
 import LoadingIndicator from '../components/ui/LoadingIndicator'
 import Modal from '../components/ui/Modal'
 
@@ -386,54 +388,48 @@ function TradeCalculatorPageInner() {
   const myBarPct = totalCombined > 0 ? Math.round((totals.my.effectiveTotal / totalCombined) * 100) : 50
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-5 px-4 pb-16 pt-4 sm:px-6">
-      {/* Header */}
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="flex items-center gap-2 text-xl font-black tracking-tight text-text-primary sm:text-2xl">
-              <ArrowRightLeft size={22} className="text-brand-red" aria-hidden="true" />
-              Trade Value Calculator
-            </h1>
-            <span className="rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
-              Saved locally in browser · zero server storage
-            </span>
-          </div>
-          <p className="text-xs text-text-secondary">
-            Compare cards, conditions, cash, and vendor trade-in percentages live. Export .pokevault-trade.json, copy a text summary, download a PNG receipt, or share a stateless QR link.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <input ref={importFileRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImportJson} />
-          <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={() => importFileRef.current?.click()}>
-            <Upload size={13} aria-hidden="true" /> Import
-          </button>
-          <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={handleExportJson} disabled={!totals.hasItems}>
-            <Download size={13} aria-hidden="true" /> Export .json
-          </button>
-          <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={handleCopySummary} disabled={!totals.hasItems}>
-            <Copy size={13} aria-hidden="true" /> Copy text
-          </button>
-          <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={() => setShareModalOpen(true)} disabled={!totals.hasItems}>
-            <QrCode size={13} aria-hidden="true" /> Share QR
-          </button>
-          <button type="button" className="btn-secondary px-2.5 py-1.5 text-xs" onClick={handleDownloadPng} disabled={!totals.hasItems || exportingPng}>
-            <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'PNG receipt'}
-          </button>
-          {isAdmin && (
-            <button
-              type="button"
-              className="btn-primary px-2.5 py-1.5 text-xs"
-              disabled={!totals.hasItems || saveAdminTradeMutation.isPending}
-              onClick={() => saveAdminTradeMutation.mutate()}
-              title="Commit this calculation to your admin Trades history"
-            >
-              <Save size={13} aria-hidden="true" /> {saveAdminTradeMutation.isPending ? 'Saving…' : 'Save to Trades log'}
+    <PageContainer size="wide">
+      <PageHeader
+        icon={ArrowRightLeft}
+        title="Trade Value Calculator"
+        badge={(
+          <span className="rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-[11px] font-semibold text-text-secondary">
+            Saved locally in browser · zero server storage
+          </span>
+        )}
+        subtitle="Compare cards, conditions, cash, and vendor trade-in percentages live. Export .pokevault-trade.json, copy a text summary, download a PNG receipt, or share a stateless QR link."
+        actions={(
+          <>
+            <input ref={importFileRef} type="file" accept=".json,application/json" className="hidden" onChange={handleImportJson} />
+            <button type="button" className="btn-secondary-sm" onClick={() => importFileRef.current?.click()}>
+              <Upload size={13} aria-hidden="true" /> Import
             </button>
-          )}
-        </div>
-      </header>
+            <button type="button" className="btn-secondary-sm" onClick={handleExportJson} disabled={!totals.hasItems}>
+              <Download size={13} aria-hidden="true" /> Export .json
+            </button>
+            <button type="button" className="btn-secondary-sm" onClick={handleCopySummary} disabled={!totals.hasItems}>
+              <Copy size={13} aria-hidden="true" /> Copy text
+            </button>
+            <button type="button" className="btn-secondary-sm" onClick={() => setShareModalOpen(true)} disabled={!totals.hasItems}>
+              <QrCode size={13} aria-hidden="true" /> Share QR
+            </button>
+            <button type="button" className="btn-secondary-sm" onClick={handleDownloadPng} disabled={!totals.hasItems || exportingPng}>
+              <ImageIcon size={13} aria-hidden="true" /> {exportingPng ? 'Rendering…' : 'PNG receipt'}
+            </button>
+            {isAdmin && (
+              <button
+                type="button"
+                className="btn-primary-sm"
+                disabled={!totals.hasItems || saveAdminTradeMutation.isPending}
+                onClick={() => saveAdminTradeMutation.mutate()}
+                title="Commit this calculation to your admin Trades history"
+              >
+                <Save size={13} aria-hidden="true" /> {saveAdminTradeMutation.isPending ? 'Saving…' : 'Save to Trades log'}
+              </button>
+            )}
+          </>
+        )}
+      />
 
       {/* Trade Controls + Fairness Bar */}
       <section aria-label="Trade fairness and settings" className="rounded-2xl border border-border bg-bg-card p-4 space-y-4">
@@ -479,7 +475,7 @@ function TradeCalculatorPageInner() {
                     onClick={() => setState(prev => ({ ...prev, vendorPercent: preset.pct }))}
                     className={`rounded-md px-2 py-0.5 text-[11px] font-semibold transition-colors ${
                       state.vendorPercent === preset.pct
-                        ? 'bg-brand-red text-white'
+                        ? 'bg-brand-red text-brand-contrast'
                         : 'bg-bg-card text-text-secondary hover:text-text-primary'
                     }`}
                   >
@@ -900,7 +896,7 @@ function TradeCalculatorPageInner() {
               />
               <button
                 type="button"
-                className="btn-primary shrink-0 text-xs"
+                className="btn-primary-sm shrink-0"
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(shareUrl)
@@ -916,7 +912,7 @@ function TradeCalculatorPageInner() {
           </div>
         </Modal>
       )}
-    </div>
+    </PageContainer>
   )
 }
 
@@ -1113,7 +1109,7 @@ function TradeItemPickerModal({
               onClick={() => onChangeTab(key)}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 activeTab === key
-                  ? 'bg-brand-red text-white'
+                  ? 'bg-brand-red text-brand-contrast'
                   : 'border border-border bg-bg-elevated text-text-secondary hover:text-text-primary'
               }`}
             >
@@ -1194,14 +1190,14 @@ function TradeItemPickerModal({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${scanMode === 'camera' ? 'bg-brand-red text-white' : 'btn-secondary'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${scanMode === 'camera' ? 'bg-brand-red text-brand-contrast' : 'btn-secondary'}`}
                 onClick={() => setScanMode('camera')}
               >
                 <Camera size={13} className="inline mr-1" /> Live camera
               </button>
               <button
                 type="button"
-                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${scanMode === 'upload' ? 'bg-brand-red text-white' : 'btn-secondary'}`}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${scanMode === 'upload' ? 'bg-brand-red text-brand-contrast' : 'btn-secondary'}`}
                 onClick={() => setScanMode('upload')}
               >
                 <Upload size={13} className="inline mr-1" /> Upload photo

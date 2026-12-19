@@ -41,14 +41,13 @@ export default function Login() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-bg-primary">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(227,0,11,0.18),_transparent_28%)]" />
+    <div className="relative min-h-screen overflow-hidden bg-bg">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.08),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgb(var(--color-brand-red-rgb)/0.18),_transparent_28%)]" />
       <div className="absolute inset-0 backdrop-blur-[2px]" />
 
       <div className="relative flex min-h-screen items-center justify-center p-4 sm:p-6">
         <div
-          className="w-full max-w-md rounded-[2rem] border border-border bg-bg-card p-6 shadow-2xl backdrop-blur-xl sm:p-8"
-          style={{ backgroundColor: 'rgba(26, 26, 46, 0.78)' }}
+          className="w-full max-w-md rounded-2xl border border-border bg-bg-card/95 p-6 shadow-2xl backdrop-blur-xl sm:p-8"
         >
           <div className="mb-8 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-text-muted">PokeVault</p>

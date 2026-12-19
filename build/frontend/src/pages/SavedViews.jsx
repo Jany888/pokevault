@@ -26,6 +26,8 @@ import Pagination from '../components/ui/Pagination'
 import SavedViewMetadata from '../components/checklists/SavedViewMetadata'
 import SavedViewFilterEditor from '../components/saved-views/SavedViewFilterEditor'
 import ShopIcon from '../components/shops/ShopIcon'
+import PageContainer from '../components/ui/PageContainer'
+import PageHeader from '../components/ui/PageHeader'
 import { useShoppingCart } from '../contexts/ShoppingCartContext'
 
 const initialDefinition = () => ({ operation: 'source', sort: 'release_desc', source: defaultSavedSource() })
@@ -385,9 +387,15 @@ export default function SavedViews() {
     return { ...result, cart, admin: store.admin, name: current.name, url: new URL(cart ? `/cart/share/${result.token}` : `/views/share/${result.token}`, window.location.origin).toString() }
   }, onSuccess: setLink, onError: error => toast.error(errorMessage(error)) })
   useEffect(() => { setEditor(null); setMerging(false); setLink(null); addToCart.reset() }, [viewId, token])
-  return <div className="space-y-5 pb-20">
+  return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"><div className="min-w-0"><h1 className="break-words text-2xl font-bold">{current?.name || 'Saved views'}</h1><p className="mt-2 text-xs text-text-muted">{store.admin ? 'Your saved views stay with your account.' : 'Your views stay for this browser session.'} Live filters update with catalogue data, prices and ownership.</p>{current && <SavedViewMetadata view={current} admin={store.admin} />}</div><button type="button" className="btn-primary" onClick={() => setEditor({})}><Plus size={16} /> New view</button></header>
+    <PageHeader
+      divider
+      title={current?.name || 'Saved views'}
+      subtitle={`${store.admin ? 'Your saved views stay with your account.' : 'Your views stay for this browser session.'} Live filters update with catalogue data, prices and ownership.`}
+      badge={current ? <SavedViewMetadata view={current} admin={store.admin} /> : null}
+      actions={<button type="button" className="btn-primary" onClick={() => setEditor({})}><Plus size={16} /> New view</button>}
+    />
     {store.loading && <LoadingIndicator label="Loading saved views" />}
     {store.error && <div><p role="alert" className="text-brand-red">Saved views could not be loaded.</p><button type="button" className="btn-ghost" onClick={() => store.retry()}>Try again</button></div>}
     {token && shared.isPending && <LoadingIndicator label="Opening shared view" />}
@@ -416,5 +424,5 @@ export default function SavedViews() {
     {editor && <ViewEditor view={editor} store={store} onClose={() => setEditor(null)} onSaved={saved} />}
     {merging && current && <MergeView current={current} store={store} onClose={() => setMerging(false)} onSaved={saved} />}
     {link && <ShareLink share={link} onClose={() => setLink(null)} />}
-  </div>
+  </PageContainer>
 }

@@ -452,7 +452,7 @@ export default function CardScanner({ isOpen, onClose, onCardSelected }) {
                     </span>
                     <button type="button" onClick={() => removeStagedFile(item.id)}
                       aria-label={t('common.remove')}
-                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/75 text-white hover:bg-brand-red">
+                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full bg-black/75 text-white hover:bg-brand-red hover:text-brand-contrast">
                       <X size={13} />
                     </button>
                   </div>
@@ -511,10 +511,10 @@ export default function CardScanner({ isOpen, onClose, onCardSelected }) {
                   <img
                     src={scanPreviewUrl}
                     alt={t('scanner.yourScan')}
-                    className="aspect-[2.5/3.5] w-full rounded-xl border border-white/10 bg-bg-primary/50 object-contain"
+                    className="aspect-[2.5/3.5] w-full rounded-xl border border-border bg-bg/50 object-contain"
                   />
                 ) : (
-                  <div className="grid aspect-[2.5/3.5] place-items-center rounded-xl border border-dashed border-white/10 bg-bg-primary/50 text-center">
+                  <div className="grid aspect-[2.5/3.5] place-items-center rounded-xl border border-dashed border-border bg-bg/50 text-center">
                     <div className="space-y-2 text-text-muted">
                       <Camera size={36} className="mx-auto opacity-50" aria-hidden />
                       <p className="text-xs">{t('scanner.yourScan')}</p>

@@ -1,5 +1,5 @@
 {
-  "next": 9958,
+  "next": 10061,
   "entries": [
     {
       "id": "EL-000001",
@@ -16,7 +16,7 @@
     {
       "id": "EL-000003",
       "identity": "App.jsx|RouteLoader|div|div",
-      "fingerprint": "e409f3e9ce9d4e4b2a98517b62854803f03b07e22b0ee900190f61335fc334d7",
+      "fingerprint": "2ecb47138826df55684a6d5d162da45a625cf24bddc8b8519d07a1e61c755654",
       "active": true
     },
     {
@@ -28,13 +28,13 @@
     {
       "id": "EL-000005",
       "identity": "App.jsx|ForcePasswordChangeScreen|div|div",
-      "fingerprint": "ba28e5b55d988a78b62481d2b046dd0e2d205beb4071043960914b5b8ce03793",
+      "fingerprint": "7c4428b13884e8247dde76b9a1171451cc5ea3c67db1f3ab5bebd283b83e6042",
       "active": true
     },
     {
       "id": "EL-000006",
       "identity": "App.jsx|ForcePasswordChangeScreen|form|form",
-      "fingerprint": "4fbf9e57bb64ebcdcd2b8d29188de100164c1b86dbfa9adc636a3a779491dbc6",
+      "fingerprint": "6bea97b13009af930161d6d93880322d0f1613b2666d7552d44b30addc551009",
       "active": true
     },
     {
@@ -826,13 +826,13 @@
     {
       "id": "EL-000138",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|div|div",
-      "fingerprint": "5f72ff74c0e7bd2ba89e6b1c732679c64f81ed3df99f40c6474226c0d131b06a",
+      "fingerprint": "512161a56a2a95d4b5568603cffe8d9723df79725e5fb8114cfc58b76c2f9656",
       "active": true
     },
     {
       "id": "EL-000139",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|div|div",
-      "fingerprint": "b75aebd299c1b1d8e755ef53ea4d5b256f65c2e562aa7f883d400653404e0ad7",
+      "fingerprint": "14804ad907c22b18ce6ea1fe2fe10f6ae677b040a2ed526912a7ed3fb86b48f6",
       "active": true
     },
     {
@@ -1018,7 +1018,7 @@
     {
       "id": "EL-000170",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|details|details",
-      "fingerprint": "77b7bb4ed834473278cb9ab095332f2d50b80b560a4258a1d823666d737cf2b3",
+      "fingerprint": "2306d31e4f0cb67ac5706a7a8b6645f3ca6eaffee2a6d6c43a5144861e53c4b6",
       "active": true
     },
     {
@@ -1030,7 +1030,7 @@
     {
       "id": "EL-000172",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|div|div",
-      "fingerprint": "8efb42496d936d92a942a4395e8e67d5e141d1c8eb22bdcf1788e270fec5c08e",
+      "fingerprint": "7863d2028ee9aa6ceaea970e8d4b012e650b46bce45e356cf859982386b2ff9e",
       "active": true
     },
     {
@@ -1042,14 +1042,14 @@
     {
       "id": "EL-000174",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|label|label",
-      "fingerprint": "a962eee65b5c062af75c5de50f95f0a2d8f08aa3b050494878b4e9c15804e3bc",
+      "fingerprint": "2f6b3df235b4be131166bb23d7fdb4c89d2032cd9f00768b1b24b727248ca098",
       "active": true
     },
     {
       "id": "EL-000175",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|input|input",
       "fingerprint": "5005d538040daec9356e5cda8d7be477ddb8bc66109ece53873fbb1cd52e9f89",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000176",
@@ -1162,14 +1162,14 @@
     {
       "id": "EL-000194",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|label|label",
-      "fingerprint": "b29470bc61e893b767a69eeab53f62778f03d956ce16cf8ae71643135d08ff61",
+      "fingerprint": "99f414d3cf0b6727689271b9aaeec249b69e26751ba4781e45b7115592c0b334",
       "active": true
     },
     {
       "id": "EL-000195",
       "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|input|input",
       "fingerprint": "972e5b632fd00424c8a6b84113f88f104375d54d93299ef658d77c4ac01b1e73",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000196",
@@ -1462,7 +1462,7 @@
     {
       "id": "EL-000244",
       "identity": "components/AuthStartupScreen.jsx|AuthStartupScreen|main|main",
-      "fingerprint": "475085a5ef99f4011df42e978579124545e5fcbda87f66b165b565f5c83e080a",
+      "fingerprint": "092d8eff1a29a8b480df4db992662f9afcfdf4be186f55002b1c364415931cbe",
       "active": true
     },
     {
@@ -1522,19 +1522,19 @@
     {
       "id": "EL-000254",
       "identity": "components/AvatarPicker.jsx|AvatarPicker|Modal|Modal",
-      "fingerprint": "4724f7fa9e1e70f336dcd37c93f7a034b55476d0522bd2e95b610d6e60e164c7",
+      "fingerprint": "30de61757c1fb455a5b362fa3049d26b9ad696e2618d83602a72d190d0110a7c",
       "active": true
     },
     {
       "id": "EL-000255",
       "identity": "components/AvatarPicker.jsx|AvatarPicker|div|div",
-      "fingerprint": "a940877e7b2bdfcc0bac57017e2760cee4e10ca2f9b27d94aa62825c6e1aa141",
+      "fingerprint": "da9d34a9461f9ca4561ce94cc450853dc09207a124b0d2fc759d5a4e237a07d5",
       "active": true
     },
     {
       "id": "EL-000256",
       "identity": "components/AvatarPicker.jsx|AvatarPicker|div|div",
-      "fingerprint": "3f6eced34ed09251aed8d04875f8a79d38b201fdc760ece09527a73799a194c1",
+      "fingerprint": "8631f73a26eb89a3deb73285ef31351050f6cb7d2182e0ecab5a547cab3e359d",
       "active": true
     },
     {
@@ -3292,7 +3292,7 @@
     {
       "id": "EL-000549",
       "identity": "components/card-system/CardSystemGallery.jsx|CardSystemGallery|main|data-testid:card-system-gallery",
-      "fingerprint": "63d6d539cbcc81d8de9bf4c05166fe9f3730fe4344c3974501f935c4e10eca10",
+      "fingerprint": "a262a6a835ed676a0ad4c420054d3044b0794c3760498c62d45ab0840f03248d",
       "active": true
     },
     {
@@ -4204,13 +4204,13 @@
     {
       "id": "EL-000701",
       "identity": "components/CardItem.jsx|CustomCardModal|div|✏️",
-      "fingerprint": "d34abf021cb18e4a9508edd7341ebed27f68b23767c9bfeb7db8ff84e3ff285c",
+      "fingerprint": "220857c3d2884632007dcf853785e6202bb9b7708641a0bf0bbba26d7e318aa6",
       "active": true
     },
     {
       "id": "EL-000702",
       "identity": "components/CardItem.jsx|CustomCardModal|div|✏️",
-      "fingerprint": "71fc0f9282d74d38eb0035e40388f4f68f457629e9bc0037d74eba172b1234a2",
+      "fingerprint": "1748684d4adbe80316a384e386cd7548525ccce806c0048671afc6bc8d4dfc15",
       "active": true
     },
     {
@@ -4228,7 +4228,7 @@
     {
       "id": "EL-000705",
       "identity": "components/CardItem.jsx|CustomCardModal|div|✏️",
-      "fingerprint": "8eda0006204d19702efdae191e6d45f639de5b5758c0e79efe660c202c356947",
+      "fingerprint": "1461dc65df9752be345566a6d08ea59b00ad5cf092049d6c94ab537393b67b41",
       "active": true
     },
     {
@@ -4276,7 +4276,7 @@
     {
       "id": "EL-000713",
       "identity": "components/CardItem.jsx|CustomCardModal|form|*",
-      "fingerprint": "73b98cdc2ad4b3c69e4774c0175c6eef2bcf951da442b5cc66096111c9b8926d",
+      "fingerprint": "9e00803f7dcef05d5b36035406ef8d3317bfc470c1a02dc59640c9401a44a136",
       "active": true
     },
     {
@@ -4306,14 +4306,14 @@
     {
       "id": "EL-000718",
       "identity": "components/CardItem.jsx|CustomCardModal|label|label",
-      "fingerprint": "df6fc3785d4d90d4888bcc74a702c974fff2c456bd94b329d1250c5b14f1a7fe",
+      "fingerprint": "b362b7a964b9db0aebf09be3faa6f312eb05dd8c3561021d8b73e84222fd3613",
       "active": true
     },
     {
       "id": "EL-000719",
       "identity": "components/CardItem.jsx|CustomCardModal|input|input",
       "fingerprint": "f5cff2a0d15e75e87c8918145eb0f1cf3db05750fc5eb9b1d21526f81d498795",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000720",
@@ -5662,7 +5662,7 @@
     {
       "id": "EL-000944",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "72f0307f3f1f2dfd765125cbed6cc3c40932d9a9477dc8abd136a45cef928344",
+      "fingerprint": "c13bb1f4eeecc4f7f3906d034d6accd4dc247b90a70d96bf3d7e323f180905bb",
       "active": true
     },
     {
@@ -5704,7 +5704,7 @@
     {
       "id": "EL-000951",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "41fe77e1a66c0b2edd46950acf0ffde5b9d55d8d517643b36a86c6c9535b1d37",
+      "fingerprint": "1807f5c595d212fabc628dc07318e5c1c2bab211acee1bd7971008db8f2852d8",
       "active": true
     },
     {
@@ -5812,7 +5812,7 @@
     {
       "id": "EL-000969",
       "identity": "components/CardScanner.jsx|CardScanner|div|/50",
-      "fingerprint": "a29ada69158efa578cd9647c7e24998600e484eb8956500ab3a7143b6d297cca",
+      "fingerprint": "d7e69f2a24e2424c57fc04919325340ec1aae4c5f3fab2843d6e0d3934e92a77",
       "active": true
     },
     {
@@ -5866,13 +5866,13 @@
     {
       "id": "EL-000978",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "5c996b78ad2cb52c8fcdb4abb762b9702643f66ed6c72bfe13e65e242fcd2b7d",
+      "fingerprint": "b327d29768a49255f6c85f3f93866915064095955981a1b569b1bf71c40d9886",
       "active": true
     },
     {
       "id": "EL-000979",
       "identity": "components/CardScanner.jsx|module|div|div",
-      "fingerprint": "2fa18152a8bcc669c1cfebfc240d87128495fa773014d32346f20fefefa33c43",
+      "fingerprint": "f26eee6e7a50f61cad1a3ce3a797e10f7b15288b82f6794c25873ca7cea70a3f",
       "active": true
     },
     {
@@ -5890,7 +5890,7 @@
     {
       "id": "EL-000982",
       "identity": "components/CardScanner.jsx|module|button|button",
-      "fingerprint": "5ad673af377274e4d4ddc59f84cadf22552dbdeea8f37a670ca92d5ff66dabf5",
+      "fingerprint": "affe3a3a390b10a19e5d1ab033823229bff03cf050fbb67085a32d397ddb379e",
       "active": true
     },
     {
@@ -5992,19 +5992,19 @@
     {
       "id": "EL-000999",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "82552641de1baec21b2c18b502645583c23d49a9cd2337a2ffe912174c014982",
+      "fingerprint": "cdf847260ffbc606b142068ef074d07805b20bee74bf0a720839c2a339e4ad76",
       "active": true
     },
     {
       "id": "EL-001000",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "5235ed79ce711d679b1bbfbc570283bb7029228de17239835033c460ab9194ec",
+      "fingerprint": "dd81ddfedcba2fd68228ee4ad74700ce756cf3c058586a535ec1ec78f773d47e",
       "active": true
     },
     {
       "id": "EL-001001",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "58a6d0c3837f603ba64938905bf9ecd88cf80ff1a7bb50ed967627dc1c37818e",
+      "fingerprint": "4dc2e441f3890f3afc99b610f941492a174d03a6a60a45ed580f7e3043ce1076",
       "active": true
     },
     {
@@ -6016,13 +6016,13 @@
     {
       "id": "EL-001003",
       "identity": "components/CardScanner.jsx|CardScanner|img|img",
-      "fingerprint": "4159020bac26e988912360df067b8bdd0023eee2a11f89cddd057c67520247ba",
+      "fingerprint": "f3c9e12b02febdd24f4fa1df05dec05c7b2d902a6ca2299d35829976620880b0",
       "active": true
     },
     {
       "id": "EL-001004",
       "identity": "components/CardScanner.jsx|CardScanner|div|div",
-      "fingerprint": "7a7e66850a309f9488bd893b71837c90984d8811059a4134853e2a3fd578be51",
+      "fingerprint": "9b6fad7a8b3f540d4436fc670bc256cba1c5a76cf31b5701bcb0cf9d27a32a36",
       "active": true
     },
     {
@@ -6232,7 +6232,7 @@
     {
       "id": "EL-001039",
       "identity": "components/CardStateIndicators.jsx|CardStateLegend|div|div",
-      "fingerprint": "aee80d3a7e36d00abc040e5fd37a6035e30e2501743d4c74cd1ca5e3c9b9d6e5",
+      "fingerprint": "c47f62eda31457cee6d4f83f695071d9dc7ee988b66c2f841fe96491690b5e38",
       "active": true
     },
     {
@@ -6346,13 +6346,13 @@
     {
       "id": "EL-001058",
       "identity": "components/CardStateIndicators.jsx|CardStateLegend|div|div",
-      "fingerprint": "f34ed9a976fb6daa545e9a0c2567fa10452884a6083bce601ac4da0905b83389",
+      "fingerprint": "0e592a21eee2c3a8c15dbbf82b209f68148a70c5fab8655ab0d328184fbb1cec",
       "active": true
     },
     {
       "id": "EL-001059",
       "identity": "components/CardStateIndicators.jsx|CardStateLegend|span|span",
-      "fingerprint": "ec3dffd4f72ba980b8a07dec175d93aaad7c1160ced6e6711459b091f0d67efa",
+      "fingerprint": "a2e735607891b2033ba61ff9e100412c52e6dde0c1954bbde25ae055881e53a6",
       "active": true
     },
     {
@@ -8927,7 +8927,7 @@
       "id": "EL-001488",
       "identity": "components/checklists/ChecklistManager.jsx|Lists|div|Search Sort by Search list names and descriptions, or find lists containing a card, set, n",
       "fingerprint": "44eb3e1f9cbaa13c99563950b1ccea678c9e2da31f681cf48e9b88bcfef735da",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001489",
@@ -8939,13 +8939,13 @@
       "id": "EL-001490",
       "identity": "components/checklists/ChecklistManager.jsx|Lists|header|header",
       "fingerprint": "21f82a65b8ed5e7cc15a9368fff76b4b284e5f9ccc77f77e473badb55d74bcc4",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001491",
       "identity": "components/checklists/ChecklistManager.jsx|Lists|h1|h1",
       "fingerprint": "2933818be71f35441e2f462b1a819c5ad616b4b51e516f4145aead9acfa7b95c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001492",
@@ -8963,13 +8963,13 @@
       "id": "EL-001494",
       "identity": "components/checklists/ChecklistManager.jsx|Lists|p|p",
       "fingerprint": "17af82174f6665d3b5a9729a9fb6a8596177f24fff0bb11a6c30f9da652951e6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001495",
       "identity": "components/checklists/ChecklistManager.jsx|Lists|p|p",
       "fingerprint": "332919570fde950a8094ba7878f7adbdac0c6854021dfd1e6d7eb2b927a91fba",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001496",
@@ -9335,7 +9335,7 @@
       "id": "EL-001556",
       "identity": "components/checklists/ChecklistManager.jsx|CustomVariants|div|Custom Entries New Custom Variant Selected proxies",
       "fingerprint": "e7a3e9300476ff1beed1e1790d4e8b61253cc6b8d83fb930947bca8b158b03f3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001557",
@@ -9347,13 +9347,13 @@
       "id": "EL-001558",
       "identity": "components/checklists/ChecklistManager.jsx|CustomVariants|header|Custom Entries New Custom Variant",
       "fingerprint": "289aaf0822355285c7382cebd44acb850102bf8616b94756aeb58852acb9ce61",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001559",
       "identity": "components/checklists/ChecklistManager.jsx|CustomVariants|h1|Custom Entries",
       "fingerprint": "9c386ab527cb88b0822cd81baeb2862a2bffff7a0700f5c8d3471164ea1d27dd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001560",
@@ -9838,7 +9838,7 @@
     {
       "id": "EL-001640",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|div|div",
-      "fingerprint": "b0f9683fc9d256ca4723b1145ae0be82d60120fbbdc5588401677e5578dc0601",
+      "fingerprint": "e322a647c84b51a2ff20427b156838dccc9fb512b4fd2f4546b6c0f5600420e0",
       "active": true
     },
     {
@@ -10499,7 +10499,7 @@
       "id": "EL-001750",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|Collections All sets Started Complete Newest first Oldest first",
       "fingerprint": "3f2aecc0ac645b2f590d48fc8088e94b414b875ef4bbd57ce4c6e22054b04541",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001751",
@@ -10511,7 +10511,7 @@
       "id": "EL-001752",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|h1|Collections",
       "fingerprint": "ad3371753c24fd10e30e6875c7735efd0f48fd29aa93c9d5d55be746f57c8e4d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001753",
@@ -10612,13 +10612,13 @@
     {
       "id": "EL-001769",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|div",
-      "fingerprint": "a60cfeb72d9c809fd22eca1dff4a8479ea4e6fb403515f3f4415dace26cc74a4",
+      "fingerprint": "121b446b71fdf0a2dab75c5d603bb0ab28e49fed921c37380a0f4d2c68fb74b4",
       "active": true
     },
     {
       "id": "EL-001770",
       "identity": "components/checklists/CollectionsOverview.jsx|module|article|·",
-      "fingerprint": "ee9004bfc9643ef5672793da23ae738d1df3412ce6dc9968e0317f03c0a3020a",
+      "fingerprint": "d00f58b4a31db4e0fec9ebcd434529a2d2b5a18780087a4b8a4e33cf07803b74",
       "active": true
     },
     {
@@ -11273,7 +11273,7 @@
       "id": "EL-001879",
       "identity": "components/checklists/GradedCollectionPage.jsx|GradedCollectionPage|div|Graded Collection Share link Owned graded cards Graded collection value Newest release fir",
       "fingerprint": "2c8953388e158d5cb365e4bdeb77a5d32355b5c70fb6f9a3ad8e1b288a31b203",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001880",
@@ -14068,25 +14068,25 @@
     {
       "id": "EL-002345",
       "identity": "components/decks/DeckAnalyticsPanel.jsx|DeckAnalyticsPanel|div|div",
-      "fingerprint": "bf03d1aaa7a3a29b1111fd0ab315bb243d35c7eb54d99574db9b97df4f375576",
+      "fingerprint": "6393493d6e143b25b9496cd363096bb69719388091a89f4e7db3f73b223e686e",
       "active": true
     },
     {
       "id": "EL-002346",
       "identity": "components/decks/DeckAnalyticsPanel.jsx|DeckAnalyticsPanel|div|div",
-      "fingerprint": "4cb6e12428b4a2be0d6f44056da0f9d8d3dd99d57db148a71ee4a970d6f61d4c",
+      "fingerprint": "8679388dc97985cd2debc8eb572a34be98f73a643e5c8f009a105fd4d1c222e5",
       "active": true
     },
     {
       "id": "EL-002347",
       "identity": "components/decks/DeckAnalyticsPanel.jsx|DeckAnalyticsPanel|div|div",
-      "fingerprint": "cd033a1895cc23317d816e40bbddc9c2e86efea3105c82eb74bd24ebd000a343",
+      "fingerprint": "2ed32aec038226fe331b3a7923f07c3151582875d2debcf1129326382eee96a1",
       "active": true
     },
     {
       "id": "EL-002348",
       "identity": "components/decks/DeckAnalyticsPanel.jsx|module|button|button",
-      "fingerprint": "4289a8ef14ed86cdb7e2ece9fba56e9d05c9afa97e3c4e3ed6365693b1befaab",
+      "fingerprint": "c2b2d8899c6064ee0afe0fbae6d8578c937c4f845fe0412d4099ae5e0d036b4b",
       "active": true
     },
     {
@@ -15712,13 +15712,13 @@
     {
       "id": "EL-002619",
       "identity": "components/Layout.jsx|Layout|ShoppingCartProvider|ShoppingCartProvider",
-      "fingerprint": "3a7a4b2d43b46f724ef134c8492d126a5060452fe839c35ab460c6373af2fa2d",
+      "fingerprint": "09dfbaeb0b08f413c1775ca3e3365d3e9bd4a9844bba4c57ec5260d5c7ba2c86",
       "active": true
     },
     {
       "id": "EL-002620",
       "identity": "components/Layout.jsx|Layout|div|div",
-      "fingerprint": "49455c9d8898fb9879b4eb063de60d375e038f382556271d798e12da8d64dfac",
+      "fingerprint": "43a6bca715aa893cdfad3e9451701ea4099f71867d0a8f23d34287bce47e8d90",
       "active": true
     },
     {
@@ -15730,7 +15730,7 @@
     {
       "id": "EL-002622",
       "identity": "components/Layout.jsx|Layout|main|main",
-      "fingerprint": "fe57136c6dab12ffa99c41fc344631a93a7c0954aa1e5e92cfac426f62e4948d",
+      "fingerprint": "67031a89d6a3b47332296ce1b32821aac72987282633f8aa523c67e350cc9ce0",
       "active": true
     },
     {
@@ -15778,19 +15778,19 @@
     {
       "id": "EL-002630",
       "identity": "components/PeriodSelector.jsx|PeriodSelector|div|div",
-      "fingerprint": "c2d675f05e059d903f7ca85a88a7399d18b96999a6a0dd68c68a94b5ab7356a2",
+      "fingerprint": "86ba086b704c456d653c69ec79ddf27a3faa80aad46e2f1ce59a217edd6a1532",
       "active": true
     },
     {
       "id": "EL-002631",
       "identity": "components/PeriodSelector.jsx|PeriodSelector|div|div",
-      "fingerprint": "48ea668475b966583fde1632f52d0aaae6dc7f1b1721c67671512678b191cd1a",
+      "fingerprint": "56c83ee71ec2ab940d68e1d0237d81d3420372794c57320529d0923a75e663f3",
       "active": true
     },
     {
       "id": "EL-002632",
       "identity": "components/PeriodSelector.jsx|module|button|button",
-      "fingerprint": "ceaf41974f058d348816c6e454d3f15d5292529e953ca7ff616d2b47c2022c14",
+      "fingerprint": "1c7de921ba18590d86fc7ba859cd0e0055711f46c16fc8ff31fd04557d66ae40",
       "active": true
     },
     {
@@ -17332,19 +17332,19 @@
     {
       "id": "EL-002889",
       "identity": "components/public/PublicProfileShell.jsx|PublicProfileShell|main|@",
-      "fingerprint": "a98a9085f5b2583b0b3e008ca5758141eb1f94956bd7f1c007ac9359baaf5280",
+      "fingerprint": "753852df4a52db691bc617721f4658b96bc1092d9c7603724e2cb21a3872831f",
       "active": true
     },
     {
       "id": "EL-002890",
       "identity": "components/public/PublicProfileShell.jsx|PublicProfileShell|div|@",
-      "fingerprint": "d27bd2e122ad98a3f9a8a2579cb05c9758835593d3219e6a916365b47ce0290c",
+      "fingerprint": "83227dc91b5bbb0a47bf4fbe8f3fcbeaff152c146c01141eea34a2b0a2f16ee2",
       "active": true
     },
     {
       "id": "EL-002891",
       "identity": "components/public/PublicProfileShell.jsx|PublicProfileShell|div|@",
-      "fingerprint": "6a300a39edcfd0afbde03dbf92e3424c77fb3e11ef9a914b7666e49a778e7951",
+      "fingerprint": "309713be9769954c349d43a6c3c3cf5189bc3150efc34671fedfd4a0e60dab9c",
       "active": true
     },
     {
@@ -18010,13 +18010,13 @@
     {
       "id": "EL-003002",
       "identity": "components/ScanReview.jsx|PhotoThumb|div|div",
-      "fingerprint": "bbbf8e99998f0379a9393cc766e89c1ea2854974917047d3f676dbc96ac59e40",
+      "fingerprint": "a4989b861e0edb90c2eb96921b0a12354ba2be9597e74bb0a679d31ab58471ef",
       "active": true
     },
     {
       "id": "EL-003003",
       "identity": "components/ScanReview.jsx|PhotoThumb|button|button",
-      "fingerprint": "bc00900c5d5e53cd63a64230d35062d85a2eb893b3e244bf6803bec2b210dfa0",
+      "fingerprint": "927b38587c1adc731cc9f3cf34cc53680fec4b92c7bace1ea6d191c3fbb0ab71",
       "active": true
     },
     {
@@ -18268,19 +18268,19 @@
     {
       "id": "EL-003045",
       "identity": "components/Sidebar.jsx|Sidebar|aside|aside",
-      "fingerprint": "e08a193e6a0abb1d8a5feed214fc5d7e7ef1b9c5751f4eafb7ea735eaac6205a",
+      "fingerprint": "7487c82a45b6eb6a54ef719ee8d6d0448c49c6cb61659ce360b98436e9c5c741",
       "active": true
     },
     {
       "id": "EL-003046",
       "identity": "components/Sidebar.jsx|Sidebar|nav|nav",
-      "fingerprint": "dba40cb3fbb7194e23a27e4aa6dc4de5731cb3567d3fddbaca4d148c2bc05aa5",
+      "fingerprint": "425c5dc105a3d7c4d9a8cf3aacf3869ad4aaedb8230bbe3cd8c8f994e0c26b98",
       "active": true
     },
     {
       "id": "EL-003047",
       "identity": "components/Sidebar.jsx|module|NavLink|NavLink",
-      "fingerprint": "5eab82fcbcd142a6cd49e8ef280568428b419b5861e3637c883eb624b6c4f669",
+      "fingerprint": "74f389592124bfc397c7a27c86428f6ae7e4b94b8343017e84192227261eeee1",
       "active": true
     },
     {
@@ -18298,7 +18298,7 @@
     {
       "id": "EL-003050",
       "identity": "components/Sidebar.jsx|module|span|span",
-      "fingerprint": "96af889797657e6e60473f523ec99dca14489c4375c15acda828a24e6b3fce26",
+      "fingerprint": "1c7b32c16b8cab352e9fcf92fabb8d0df86685d2e1313c28aad9014bbe259976",
       "active": true
     },
     {
@@ -18856,13 +18856,13 @@
     {
       "id": "EL-003143",
       "identity": "components/TabNav.jsx|TabNav|div|div",
-      "fingerprint": "12f682c1c220323df0805c7859365ff856154f8fd274dfc8dbe9a5e33b7da6cb",
+      "fingerprint": "44dee87ca83496469dd4e107ce33f3bbe38458c314af8bd48fea1970197c4ab4",
       "active": true
     },
     {
       "id": "EL-003144",
       "identity": "components/TabNav.jsx|module|button|button",
-      "fingerprint": "c035254a5c831488f3ec90b85ab0fe4067ab1e521e4f598ba2ceb71220374c2e",
+      "fingerprint": "60f3842bf81f4ac729315321a585941694a2c020e1ef3cf9268f637906750b9e",
       "active": true
     },
     {
@@ -18874,7 +18874,7 @@
     {
       "id": "EL-003146",
       "identity": "components/TabNav.jsx|module|span|span",
-      "fingerprint": "a93067f3f3466f6365a5b1058e235e90a7545332e4d2e4476339b5f50745b82e",
+      "fingerprint": "f137aaaf5eb8b17dc6aaccd2ee68c16a55e4895b716be888f085288d3a05c601",
       "active": true
     },
     {
@@ -19180,19 +19180,19 @@
     {
       "id": "EL-003197",
       "identity": "components/ui/Checkbox.jsx|Checkbox|span|span",
-      "fingerprint": "37ea4b5117431837bdad5119ed5cea9eadf23e5fce57cc0028ec929f61fe6a17",
+      "fingerprint": "6a43e9c74e9ba7af3781eca653a8648e6f8884a52e746cb4a966a0460cdc6f88",
       "active": true
     },
     {
       "id": "EL-003198",
       "identity": "components/ui/Checkbox.jsx|Checkbox|input|input",
-      "fingerprint": "7fe4afa96b73f8706590953baa585744c6fee20226c29d4bae39a7fbefc6c12d",
+      "fingerprint": "dd454c3c38fcfd9c13ce701f8fe636b5546128a26319beab5f92c842082539b4",
       "active": true
     },
     {
       "id": "EL-003199",
       "identity": "components/ui/Checkbox.jsx|Checkbox|Icon|Icon",
-      "fingerprint": "fbf01b81ee31e74158a40bb509ef1a1fa3c5176587b901921bc4610306a74b03",
+      "fingerprint": "9fea02bd6e022607b2be3e18a306b5c5d864b0f950a2d50469b6d005af27c19c",
       "active": true
     },
     {
@@ -19768,13 +19768,13 @@
     {
       "id": "EL-003295",
       "identity": "components/UnifiedCard.jsx|UnifiedCardDialog|div|div",
-      "fingerprint": "595cf57be3191599ca661d8ab22852c4cc0d82e29e46bda8f09667c072e77683",
+      "fingerprint": "82db66a9645559cc280171267b9bd8efcbe42102af394888960e9df0b0333c25",
       "active": true
     },
     {
       "id": "EL-003296",
       "identity": "components/UnifiedCard.jsx|UnifiedCardDialog|div|div",
-      "fingerprint": "d7fd69257f21ff852342a30bc16a83399c51e900399207e810eebb741b7af417",
+      "fingerprint": "cd3b54c742162d29ea9e4d79999aeb62b89a34a98b2e8a208a75d4b4521d03b6",
       "active": true
     },
     {
@@ -19804,7 +19804,7 @@
     {
       "id": "EL-003301",
       "identity": "components/UnifiedCard.jsx|UnifiedCardDialog|div|div",
-      "fingerprint": "c5a4b047302c63d68be4333d2def29ba9f5c3dc928f64a0b257da9d8469b0e49",
+      "fingerprint": "abf3b8900a5b470b9a84be394195dc03ddea8d72499e8c08f663939a58da114a",
       "active": true
     },
     {
@@ -19888,19 +19888,19 @@
     {
       "id": "EL-003315",
       "identity": "components/UnifiedCard.jsx|UnifiedCardDialog|section|section",
-      "fingerprint": "19c79eba9e7633050a90638af99c601e414d639b156c222bf43cfca977201e20",
+      "fingerprint": "bd820011be9068011a7496daf6108656454a460985b7d067e7961b59cda9ef3f",
       "active": true
     },
     {
       "id": "EL-003316",
       "identity": "components/UnifiedCard.jsx|UnifiedCardDialog|div|div",
-      "fingerprint": "e0223f183d7d6f216676814c0bbf0dd9193309180721517ecf4a34e58b0f5853",
+      "fingerprint": "b34daac457587ecccc7d172b105211a1f25974d9e91d0a5e1a83a017f1eed98e",
       "active": true
     },
     {
       "id": "EL-003317",
       "identity": "components/UnifiedCard.jsx|module|button|button",
-      "fingerprint": "4ba3eea86d4111427e7365d6c26ca8ce9c2a585f2c9b1dd81089ab290f857684",
+      "fingerprint": "8bb568b06c84be51de72aac17f0c90b38fa264c3fbf16b37bdcf0318a6b2b1bb",
       "active": true
     },
     {
@@ -20080,8 +20080,8 @@
     {
       "id": "EL-003347",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
-      "fingerprint": "5b49f56f607d81a261391e721efca6e5986a7c8d43539d517a04ee629c2acaf2",
-      "active": false
+      "fingerprint": "f6f140ce19a7be34b086f196564212883ad3767e2af377718224a33f31eb0296",
+      "active": true
     },
     {
       "id": "EL-003348",
@@ -20147,7 +20147,7 @@
       "id": "EL-003358",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|/50",
       "fingerprint": "4a80caabedfa4baa52f637959cde18e10cb2e1380e00bc7f034246b2bb1e7c02",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-003359",
@@ -20170,7 +20170,7 @@
     {
       "id": "EL-003362",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|button|button",
-      "fingerprint": "e80fdda87b1949883a0d9af0824524afbbf4d05f4b7b2d17911a05f104516171",
+      "fingerprint": "fb055498ac7ec4ade5d8836e93186e1a32f9d01cd73ce560ef5c9c010dc606be",
       "active": true
     },
     {
@@ -20194,19 +20194,19 @@
     {
       "id": "EL-003366",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
-      "fingerprint": "81727b78846d4cc22042dda5b05f1d7fbdef86a9ca4d53e013760044bea9920d",
+      "fingerprint": "0d9c89c0553777e4f3cff9e4e18d6ed8fdbeded484d8272796eb97c5bed36143",
       "active": true
     },
     {
       "id": "EL-003367",
       "identity": "components/UnifiedCardScanner.jsx|module|div|div",
-      "fingerprint": "725ce3c2a403b6e949719a10e327238aa41db344ddd53b9023339bdaf011ff24",
+      "fingerprint": "6185067bc3fe1d0f552e554e213a243a44b4cfb1b2f84d276da5f36a8ea861c8",
       "active": true
     },
     {
       "id": "EL-003368",
       "identity": "components/UnifiedCardScanner.jsx|module|div|div",
-      "fingerprint": "600e272d2f3e30809936d18237f4ddd9f4ac02265c9ac209b245b842da5bc4df",
+      "fingerprint": "794d45d56a3128fc63fc5637c19b4bd3aa002b5c9d98e717ce1c55651f748550",
       "active": true
     },
     {
@@ -20224,7 +20224,7 @@
     {
       "id": "EL-003371",
       "identity": "components/UnifiedCardScanner.jsx|module|button|button",
-      "fingerprint": "9a1e015147a042f46683a3164ef1aace48d5f849db0dbf3aaf16936fe3877b20",
+      "fingerprint": "6fa0751169135e57c8617a662690b7fd98b0d9ad1219774a0c70e94aab497855",
       "active": true
     },
     {
@@ -21478,13 +21478,13 @@
     {
       "id": "EL-003580",
       "identity": "pages/AdminSetup.jsx|SetupForm|main|PokeVault Set up your administrator Welcome! Choose your administrator login to get starte",
-      "fingerprint": "481b3712967ed7cf2dee49966056f02b394b21bdda0c634dccea27c092a3a66d",
+      "fingerprint": "3848db80d93b4507ad0d810e86b24be1d37f2d6b0cbb5bf6283c0c71b3466d04",
       "active": true
     },
     {
       "id": "EL-003581",
       "identity": "pages/AdminSetup.jsx|SetupForm|section|PokeVault Set up your administrator Welcome! Choose your administrator login to get starte",
-      "fingerprint": "7e77b5e7f848aa46d7632a1029a2600f1f4941e8de4459e2fbdeae9e7c88d189",
+      "fingerprint": "e5d6dc42f1fdc809b419bd649e9877f623434ee62c1b6e573df16b7860bf6290",
       "active": true
     },
     {
@@ -25534,7 +25534,7 @@
     {
       "id": "EL-004256",
       "identity": "pages/CardSearch.jsx|CardSearch|div|: —",
-      "fingerprint": "909d1d6a3561b27b5e4a792704c0818e1643577eea7f1ca3e84681f59df81e26",
+      "fingerprint": "54790aaa866bd413e18e5129ba3efd5b78ddd6b7be6dd54a0440b68dda8939c1",
       "active": true
     },
     {
@@ -25720,13 +25720,13 @@
     {
       "id": "EL-004287",
       "identity": "pages/CardSearch.jsx|CardSearch|div|div",
-      "fingerprint": "7b3d04849a9d000196d0adc96573cc2d94fe541d44e90f8179cf16b9141a3fb1",
+      "fingerprint": "744abd1d4bac7a28b59faed61b6aeacecc43cd305a9a0906f1717aa4b97008d7",
       "active": true
     },
     {
       "id": "EL-004288",
       "identity": "pages/CardSearch.jsx|CardSearch|form|form",
-      "fingerprint": "a4e9f8a616f73829f2cb2b333feca336b3f791e4cc6092b2dc7b0a08aad34e05",
+      "fingerprint": "291ec0cdb110305219fd8fa29083b85a5abfec91058e9d35d7e35f57b9575f3c",
       "active": true
     },
     {
@@ -25774,7 +25774,7 @@
     {
       "id": "EL-004296",
       "identity": "pages/CardSearch.jsx|CardSearch|button|button",
-      "fingerprint": "f7e6ac67197d9f3d8c786673a877447d7342e90f207ab3d553fdf96a59c45536",
+      "fingerprint": "870e0828d460cc0551e26aa83e60181b047c106190004fc5759b827f70b328fe",
       "active": true
     },
     {
@@ -25792,7 +25792,7 @@
     {
       "id": "EL-004299",
       "identity": "pages/CardSearch.jsx|CardSearch|span|span",
-      "fingerprint": "df6de64950cd1ef5ab5666d382e9b520be4c4b0d5e7bad2e28097403c4dc851a",
+      "fingerprint": "1bfa4ce336a11f3ede8dea2723b19e2162607e24f59ed4208793aa8d54d2e819",
       "active": true
     },
     {
@@ -27263,7 +27263,7 @@
       "id": "EL-004544",
       "identity": "pages/Collection.jsx|selectionCheckbox|input|input",
       "fingerprint": "ded06eb4174da610f7a37e73c0418f38ffe7d5948a05c08b931ffdb2120457a2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004545",
@@ -27292,7 +27292,7 @@
     {
       "id": "EL-004549",
       "identity": "pages/Collection.jsx|Collection|div|· CSV CSV PDF",
-      "fingerprint": "5791034116ad65d3b5fc9a8749b916d594f8bf462c478b70d10ccf2215d5ab4d",
+      "fingerprint": "b1d84110565e1a9a23e698b70fd9376ad54704c383fda77b4352ec55d67f3078",
       "active": true
     },
     {
@@ -27304,7 +27304,7 @@
     {
       "id": "EL-004551",
       "identity": "pages/Collection.jsx|Collection|header|· CSV CSV PDF",
-      "fingerprint": "b8d62272b0d3c8116848ad1046979dc9055cec3a44419da2ad65578ca5c36234",
+      "fingerprint": "f847751393a40258dc7880ca74df2341be83c31fdf840789dcf7497df2165012",
       "active": true
     },
     {
@@ -27328,13 +27328,13 @@
     {
       "id": "EL-004555",
       "identity": "pages/Collection.jsx|Collection|BulkRemovalActions|CSV CSV PDF",
-      "fingerprint": "8bbba996d2ec0e969f5bd52875419aed5185dcf874f72b347a848fdc58d0f465",
+      "fingerprint": "508f52ca2bd45d39a40d511f06a0cc85e99ef3979dc255fd98c51a822a168219",
       "active": true
     },
     {
       "id": "EL-004556",
       "identity": "pages/Collection.jsx|Collection|div|CSV CSV PDF",
-      "fingerprint": "d6869b107f152b5ff05dd238a10216ddba6368a31641715ae820a5f0884df2db",
+      "fingerprint": "9a07fce0ce682ab91b6c8e97cd2965fdc4ebfa81988403bc7deb52a4adadd110",
       "active": true
     },
     {
@@ -27346,13 +27346,13 @@
     {
       "id": "EL-004558",
       "identity": "pages/Collection.jsx|Collection|div|div",
-      "fingerprint": "9a90f357e6377aa3d37558dc7db45dcaee48b3c8865e21482e3e83e4c497f115",
+      "fingerprint": "340fab6c9dcc174e2310b59dde4bb993c33a8c88d40ab0157e2efef7ccf6588c",
       "active": true
     },
     {
       "id": "EL-004559",
       "identity": "pages/Collection.jsx|Collection|button|button",
-      "fingerprint": "9041d935c51672fa486bdc4a3ac1b1c1c7caa95994c6648dc02e8fe568e56637",
+      "fingerprint": "55bd06e23b2e2bf4bb1fe434a21404d0b757b809e765c85a2659487d98229c6f",
       "active": true
     },
     {
@@ -27364,7 +27364,7 @@
     {
       "id": "EL-004561",
       "identity": "pages/Collection.jsx|Collection|button|button",
-      "fingerprint": "876610ea7fd61368e13aacca55b6f39a0699dd88b02c8fe4382c083b4e81fc67",
+      "fingerprint": "92869c4fd9e1c5981abe97bf777fbe30847200dadc6d9a1787baae8c4ab9ebae",
       "active": true
     },
     {
@@ -27448,13 +27448,13 @@
     {
       "id": "EL-004575",
       "identity": "pages/Collection.jsx|Collection|div|div",
-      "fingerprint": "bf149e05eb34cb39c97da07e9055049b9fb77c10b54dd157020cf90b64959e07",
+      "fingerprint": "c0923e8882b20d416f59f0f825a2a29435ab6d0694a3e400f60586b5b732adf0",
       "active": true
     },
     {
       "id": "EL-004576",
       "identity": "pages/Collection.jsx|Collection|div|div",
-      "fingerprint": "88a09219a7233d3b87f33080cc214e2ddc7cf43046cfd1ff0e82f93a6d6d8faf",
+      "fingerprint": "2cb59cf4ffacd1fa74784fa382512210abb501938350c8ebc2f837c939358f54",
       "active": true
     },
     {
@@ -27562,7 +27562,7 @@
     {
       "id": "EL-004594",
       "identity": "pages/Collection.jsx|Collection|button|button",
-      "fingerprint": "63b5a1c0321676c88b5108f61e6a6132fbcecc243f8831f512fbdea280788ba9",
+      "fingerprint": "6330fbc0dfe0746a137dc38530338ce62b8ed07d19096226b5b6077b3db164dc",
       "active": true
     },
     {
@@ -27574,13 +27574,13 @@
     {
       "id": "EL-004596",
       "identity": "pages/Collection.jsx|Collection|span|!",
-      "fingerprint": "9ae2bbf9726f64e7bb7f2c25bc65cb374bca06d038067b8233e1691b5f88c140",
+      "fingerprint": "22a6e5a384cf4606b5e516b470a5597817890eeb1a0d74e28b1806070da2bdd2",
       "active": true
     },
     {
       "id": "EL-004597",
       "identity": "pages/Collection.jsx|Collection|div|✨",
-      "fingerprint": "fc90ef514cad691314c754fbd05e53e4909d9a7b1588adaac5248c36181b8b98",
+      "fingerprint": "b42f51022e30bbbb72c9681692c79685330e868777cc07a30dd5274f9d41e310",
       "active": true
     },
     {
@@ -27796,7 +27796,7 @@
     {
       "id": "EL-004633",
       "identity": "pages/Collection.jsx|Collection|div|id:collection-advanced-filters",
-      "fingerprint": "aa8141a60985be0922b5325c2a8871c711e472743dcfbd158714e10bbf4d5e6f",
+      "fingerprint": "3cd9a92c022e7fd022153aa20374c933ec0d9bad0e2e58c57b95c103a01df9fc",
       "active": true
     },
     {
@@ -27820,7 +27820,7 @@
     {
       "id": "EL-004637",
       "identity": "pages/Collection.jsx|Collection|fieldset|fieldset",
-      "fingerprint": "16ef62b184e35ef5b582b5ceaeb358c83304fe095d8f1dbb93b849172c8db093",
+      "fingerprint": "158444bbf6a3a8eaaf8d429780bf78527f70e0e8116b73647f40f6cef51ffb26",
       "active": true
     },
     {
@@ -27832,20 +27832,20 @@
     {
       "id": "EL-004639",
       "identity": "pages/Collection.jsx|Collection|div|div",
-      "fingerprint": "5c8de0a806365e5eaab13579925b69189b25a1178c8f2e0f626aa1d719a4538b",
-      "active": false
+      "fingerprint": "3a68ec0fcad4fd9862f67a310ad7168b20e6a55f1578086ca2b7b382d598f402",
+      "active": true
     },
     {
       "id": "EL-004640",
       "identity": "pages/Collection.jsx|module|label|label",
-      "fingerprint": "6294fdd290d2c93714f8382d05d20068c3a7fbd0b53da6d19182c0589b2a0eae",
+      "fingerprint": "346ecc6a570774163efdb51a91eb563de0dbecbe36ae06890b626c3103b02169",
       "active": true
     },
     {
       "id": "EL-004641",
       "identity": "pages/Collection.jsx|module|input|input",
       "fingerprint": "b5de9e7487342b57ff53f0786fd8cecf71553f477e2b71570c7d344e727d68ac",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004642",
@@ -27856,7 +27856,7 @@
     {
       "id": "EL-004643",
       "identity": "pages/Collection.jsx|Collection|fieldset|fieldset",
-      "fingerprint": "d8d884ca4209d776c43c3910a84f6d896d02134630a40b32b822978c5f482df2",
+      "fingerprint": "ce480cad3012ef65084ee513d77a4e611df4733a84752e4ded2bc9f7fecfce3a",
       "active": true
     },
     {
@@ -27874,14 +27874,14 @@
     {
       "id": "EL-004646",
       "identity": "pages/Collection.jsx|module|label|label",
-      "fingerprint": "e4e9a65612a7a66e6a2b79780d9cebbcde418f0503698e747420ac3e449b8178",
+      "fingerprint": "a05fb5fb2a394ea51da10512e01bd6a6d3a764991f7e904fb95668605d00a9f9",
       "active": true
     },
     {
       "id": "EL-004647",
       "identity": "pages/Collection.jsx|module|input|input",
       "fingerprint": "3769e9d0f7a288b0cdf8e95f655f07cb9791fc55bb6bdbaaa8c72464c1f4fda7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004648",
@@ -27977,19 +27977,19 @@
       "id": "EL-004663",
       "identity": "pages/Collection.jsx|Collection|div|div",
       "fingerprint": "a3feea0bc81994d448ae15449f62d1ee4d64f644712b0429bd0a00ffa2394ecf",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004664",
       "identity": "pages/Collection.jsx|Collection|label|label",
-      "fingerprint": "7f615a5a3d466534feb0e33fc59ca3da98b66faa9c0d1d9441d4838fec90df58",
+      "fingerprint": "e0dd5865704140359231320f26548205e143979cef0d46e1429880371e78f001",
       "active": true
     },
     {
       "id": "EL-004665",
       "identity": "pages/Collection.jsx|Collection|input|input",
       "fingerprint": "bd8f24b6aefcc56339915f67334ca7c01450441e4b648ea848c234e56f6bfe27",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-004666",
@@ -30029,30 +30029,30 @@
       "id": "EL-005005",
       "identity": "pages/FetchLogs.jsx|FetchLogs|div|Fetch Logs Fetch failures are the JSON request log. The full application debug log include",
       "fingerprint": "66a97954f9e34b0d221c9e351f4a1c7a1db24e3730908a4de6eb353190e6f344",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005006",
       "identity": "pages/FetchLogs.jsx|FetchLogs|header|Fetch Logs",
       "fingerprint": "fa9a726e8326f972d60f153a5f748287cfa07bce94863142fe8575cbd54beb49",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005007",
       "identity": "pages/FetchLogs.jsx|FetchLogs|h1|Fetch Logs",
       "fingerprint": "02192454e351232978f5541084f8b8a5d723701c271f8de9363028d6980d0bcf",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005008",
       "identity": "pages/FetchLogs.jsx|FetchLogs|div|div",
-      "fingerprint": "08b4846ecc3a1765d838f574a8fb71fd2515ebbd6205e6e5e61f361c05a0472c",
+      "fingerprint": "3fbaea9087ae111edaad6cee5d45cabe944449084cd6eb61ca32f9d683bbf902",
       "active": true
     },
     {
       "id": "EL-005009",
       "identity": "pages/FetchLogs.jsx|FetchLogs|button|aria-label:Refresh fetch logs",
-      "fingerprint": "9d0cc16d2d4e0d2369d7f101368e5403f3a3d04a593620fd39ca38fe25bc6a74",
+      "fingerprint": "26eaea3bfe6cbeaa978f2d8e8ad1c7b6def3f7159b91c184a3c8f9ae9c920e79",
       "active": true
     },
     {
@@ -30070,7 +30070,7 @@
     {
       "id": "EL-005012",
       "identity": "pages/FetchLogs.jsx|FetchLogs|button|aria-label:Download fetch logs",
-      "fingerprint": "aa4dab88d8fa2acc7bf4c440567f1876823a3ee3acc38605c214866fc6da65fe",
+      "fingerprint": "6623ba42401bdffe8b2b96cbce108cf32e390bcbfe3746d6be9849fb6e2a2bc6",
       "active": true
     },
     {
@@ -30082,7 +30082,7 @@
     {
       "id": "EL-005014",
       "identity": "pages/FetchLogs.jsx|FetchLogs|button|aria-label:Clear fetch logs",
-      "fingerprint": "92768d82e7d7b0f98a23fc10649459c12568f56b0551db8a2a6deb8098d6b9f5",
+      "fingerprint": "01f061a25e21a072f31405e27f0a7b0c3890c7b94a40f0a29705087e5cbd9d2e",
       "active": true
     },
     {
@@ -30191,12 +30191,12 @@
       "id": "EL-005032",
       "identity": "pages/FetchLogs.jsx|FetchLogs|div|div",
       "fingerprint": "a68370aad34e9bdd12c34c4f54c9c0e28a961a320a4fcd84d22f9a0613ad6ca2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005033",
       "identity": "pages/FetchLogs.jsx|module|article|ID:",
-      "fingerprint": "e95704f0632f4e9701dd0ffde92a58b01902b96c8d7ccba7c272e59f410a0969",
+      "fingerprint": "c730dffc7bfbdd2610cd510c45ea4ad52561677574db9baf70a4fdf258e39d96",
       "active": true
     },
     {
@@ -30256,13 +30256,13 @@
     {
       "id": "EL-005043",
       "identity": "pages/FetchLogs.jsx|module|div|ID:",
-      "fingerprint": "5e16a847e38f269a0a4d650aebc6301e75c2caa676a43bafba3243972f081fe3",
+      "fingerprint": "3c1789e5ebb8dee27bd70a8baff09f28a32a3f458d903c7f5ca39dcbbea4983d",
       "active": true
     },
     {
       "id": "EL-005044",
       "identity": "pages/FetchLogs.jsx|module|span|ID:",
-      "fingerprint": "743a7a810890f966500758b146099934fd35283bdf0b5bf08ab1ba70e740411a",
+      "fingerprint": "02e99b2552bcceff32f525ab1e69c4ef8f99193ecf2dc421994dca096fd8cdd3",
       "active": true
     },
     {
@@ -30274,7 +30274,7 @@
     {
       "id": "EL-005046",
       "identity": "pages/FetchLogs.jsx|module|button|button",
-      "fingerprint": "0d9cd86515e1ed80aeb77b8ecc4bdb6c46b7bf4754125092aa34bda0b71305db",
+      "fingerprint": "cf288521ead962df9f22955fe4c91f1e5292809e03e038fea38c453471b56707",
       "active": true
     },
     {
@@ -31030,13 +31030,13 @@
     {
       "id": "EL-005172",
       "identity": "pages/Login.jsx|Login|div|PokeVault Home",
-      "fingerprint": "9fcc11edb3aee6edf32d8dcd8ef5aaecf4cf15cf14afb79401a597caa45b0a9e",
+      "fingerprint": "878745fbbd60b1d970e93e9dca3d033c99919201ee0f293e83e86a5f5edbdd2f",
       "active": true
     },
     {
       "id": "EL-005173",
       "identity": "pages/Login.jsx|Login|div|div",
-      "fingerprint": "c6632fe829c284a31f72b18b6fa3ba950e2e043ed77fdac44b352c964321c396",
+      "fingerprint": "916655466d4c5507dabeb3f6c4e1313cb9fd704d4d336c5eba3db1ab495b383e",
       "active": true
     },
     {
@@ -31048,13 +31048,13 @@
     {
       "id": "EL-005175",
       "identity": "pages/Login.jsx|Login|div|PokeVault Home",
-      "fingerprint": "844a6d80ceac4dc37e049fb0e75e9155ace3f7737e3416a5f12545ec5a3dfc48",
+      "fingerprint": "a1d3d1d6c148f6298f6aadf3d9cd50ef7c7c53a862173aefc28945e95ba5c9b6",
       "active": true
     },
     {
       "id": "EL-005176",
       "identity": "pages/Login.jsx|Login|div|PokeVault Home",
-      "fingerprint": "e52dbb05516912de23342e35da55cbd5e55658409acec4c2e8f1b537de9be983",
+      "fingerprint": "dc305119895141e2dce3d27688fe71bda3df342cd9fbc96428be604031220be5",
       "active": true
     },
     {
@@ -31265,7 +31265,7 @@
       "id": "EL-005211",
       "identity": "pages/Pokedex.jsx|Pokedex|div|PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
       "fingerprint": "27b7f244be5d929eb03dc16ab930bb10988f2a0b15c906005aab28c7f4c8ee6b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005212",
@@ -33046,7 +33046,7 @@
     {
       "id": "EL-005508",
       "identity": "pages/Products.jsx|Products|div|div",
-      "fingerprint": "7d6976c693d73aa18e6bcc692dfbaf6cd63145eacd2725de18d2ecc6c07ef5de",
+      "fingerprint": "8a4b484c7bacead33238111da14686639149419946cd645d62ff72a2fab07962",
       "active": true
     },
     {
@@ -33316,13 +33316,13 @@
     {
       "id": "EL-005553",
       "identity": "pages/Products.jsx|Products|div|div",
-      "fingerprint": "eabda6e20c0fc77d7c22bce6d3afeabe6e537ce296c063cb4e5b38cca63ca793",
+      "fingerprint": "45b3ac7a3eced89d188ec2dadc82413de8e20a9e73b78c7c915fbccbda845f66",
       "active": true
     },
     {
       "id": "EL-005554",
       "identity": "pages/Products.jsx|Products|div|div",
-      "fingerprint": "9b47610e21ed584c728b640ace47a4f0a49e1551477b0d49d75314fcadba90ef",
+      "fingerprint": "a8512930c690d2f7c695607341310a811bd5b6d1754478c67340f3057e3cb519",
       "active": true
     },
     {
@@ -33388,7 +33388,7 @@
     {
       "id": "EL-005565",
       "identity": "pages/Products.jsx|Products|button|button",
-      "fingerprint": "2720ce96c6f2572dfa1fbaa684a6e0d10f69371949ccd41b9ea8b4dedcdafbf4",
+      "fingerprint": "abc63de4a9c76b9ac1be9117ac1f3832eb833637e978641324c303cfcb00e1de",
       "active": true
     },
     {
@@ -33400,19 +33400,19 @@
     {
       "id": "EL-005567",
       "identity": "pages/Products.jsx|Products|span|!",
-      "fingerprint": "9ae2bbf9726f64e7bb7f2c25bc65cb374bca06d038067b8233e1691b5f88c140",
+      "fingerprint": "22a6e5a384cf4606b5e516b470a5597817890eeb1a0d74e28b1806070da2bdd2",
       "active": true
     },
     {
       "id": "EL-005568",
       "identity": "pages/Products.jsx|Products|div|div",
-      "fingerprint": "56b40830fbb856df0bc0d6705bad6e549437e938d4c219f769600bd2febeea9c",
+      "fingerprint": "162f0aa55ad074aedbb0abed60f62e4ed03ad494616f521512a9b6c56dddaadb",
       "active": true
     },
     {
       "id": "EL-005569",
       "identity": "pages/Products.jsx|module|button|button",
-      "fingerprint": "80f7e900b0bf3a88803966b95f1c8cfb1ac4b6d5f046040a4e7406b30b7fb437",
+      "fingerprint": "5e900426e9062587e9c1bd047713285e463cfcc237d20353e16a5da1650d2933",
       "active": true
     },
     {
@@ -35699,7 +35699,7 @@
       "id": "EL-005950",
       "identity": "pages/SavedViews.jsx|SavedViews|div|Live filters update with catalogue data, prices and ownership. New view Your saved views",
       "fingerprint": "072a46ef9e28c77eae995c583be774ce354be9304c4381b74ad018144d3228c5",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005951",
@@ -35711,25 +35711,25 @@
       "id": "EL-005952",
       "identity": "pages/SavedViews.jsx|SavedViews|header|Live filters update with catalogue data, prices and ownership. New view",
       "fingerprint": "c6ff3afcefae4288b58715008577335d6ddbbd51d8726325d7ee5caa2c6799de",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005953",
       "identity": "pages/SavedViews.jsx|SavedViews|div|Live filters update with catalogue data, prices and ownership.",
       "fingerprint": "1f6904ab767a8fc4f5ac04e7fb3643d15f7b760be4d9911153894d4050634f72",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005954",
       "identity": "pages/SavedViews.jsx|SavedViews|h1|h1",
       "fingerprint": "041e2c82b66c6562c2bd4e02501253838b64aa28a5fcda131c3f8354f189c2a1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005955",
       "identity": "pages/SavedViews.jsx|SavedViews|p|Live filters update with catalogue data, prices and ownership.",
       "fingerprint": "4faded92b8b73d5fd2482033d0f57c848cb1009854cc45e45222b2a0ed2d8076",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-005956",
@@ -37492,13 +37492,13 @@
     {
       "id": "EL-006249",
       "identity": "pages/Settings.jsx|Toggle|button|button",
-      "fingerprint": "444755fe2ee03df1e5a0aaead5484854deadb871131c8c3fd76518f8e84aa27a",
+      "fingerprint": "c75f8a972ff897b2e19ad70ea03c6ffc12397d5173471a072aa5b36f3afcd54a",
       "active": true
     },
     {
       "id": "EL-006250",
       "identity": "pages/Settings.jsx|Toggle|span|span",
-      "fingerprint": "79a062b5917bc9c6c83983b2f81bcdd404d1499be37cbdf8b50b4ea7ad1cb253",
+      "fingerprint": "a81e87050de53aa784d4c692dc917d2040c16ace5a539260138a0023415e90c5",
       "active": true
     },
     {
@@ -37516,7 +37516,7 @@
     {
       "id": "EL-006253",
       "identity": "pages/Settings.jsx|TcgdexLanguageControl|div|.",
-      "fingerprint": "e348ef1360698c558d1245154fe884f0b9d23033233c6ee738c9d56acc028644",
+      "fingerprint": "398ce95b906470d773988ed7947b9ff0db4d1be899b37318c8fde74ad6c9ba04",
       "active": true
     },
     {
@@ -37528,14 +37528,14 @@
     {
       "id": "EL-006255",
       "identity": "pages/Settings.jsx|module|label|label",
-      "fingerprint": "f2397eda102649e5d5b11378f0e11156f5152b95a5717f6ef9ea2a4e9ee61493",
+      "fingerprint": "af8d5e29ddefc237822be3eb8a0477e0d21cbda25cfc17d0c44cc65f58a07630",
       "active": true
     },
     {
       "id": "EL-006256",
       "identity": "pages/Settings.jsx|module|input|input",
       "fingerprint": "16b9c3ef0b174b602d19b8c7442f71c3399f2a250d54fb798f35530c29bfd53f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006257",
@@ -37565,49 +37565,49 @@
       "id": "EL-006261",
       "identity": "pages/Settings.jsx|Settings|div|Fetch Logs",
       "fingerprint": "ef3f6df1ec2247f7daa67b46b8683c4011c17b02fd528b7dbea39ffffe3707b4",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006262",
       "identity": "pages/Settings.jsx|Settings|div|Fetch Logs",
       "fingerprint": "6e03fa6e1bd9426420fff77754300b910ab856380607271d9348029706817c2a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006263",
       "identity": "pages/Settings.jsx|Settings|h1|h1",
       "fingerprint": "b045ed46c34b75258298abbf3c5de103f10fb9c4b65744975a8723c3e077c8ad",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006264",
       "identity": "pages/Settings.jsx|Settings|p|p",
       "fingerprint": "9e6ea06e86e6a7c7f3bb87120f6236835f430a7cbe5a807a1486cf326b3e4c66",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006265",
       "identity": "pages/Settings.jsx|Settings|button|Fetch Logs",
-      "fingerprint": "351e11ccb963ac54f999d9f7ee870affbeb1db13f9ca2f0f7a023650b149a791",
+      "fingerprint": "9ea8093a20619ecb30a45f3719e569e3f569103d85fd90d2879761acbd2ec4f6",
       "active": true
     },
     {
       "id": "EL-006266",
       "identity": "pages/Settings.jsx|Settings|FileText|FileText",
-      "fingerprint": "4b9892df31570b7acfc88e0d08986080d504cb7d163145e274ec65ef449d3f2a",
+      "fingerprint": "4ae0f47eb762e8e8072bfc891b1a365573d3176c7c41ae6aa28f8ab4729565ce",
       "active": true
     },
     {
       "id": "EL-006267",
       "identity": "pages/Settings.jsx|Settings|div|div",
       "fingerprint": "d462ea70889b345e6d988dc2689b1953e523ce0bba62fe6f38b129e3060c8826",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006268",
       "identity": "pages/Settings.jsx|module|button|button",
       "fingerprint": "5c16aca4deaae231f87d35a76c802ee356fd0c752a1f13802f48ed24623d8583",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006269",
@@ -38272,7 +38272,7 @@
     {
       "id": "EL-006379",
       "identity": "pages/Settings.jsx|Settings|section|section",
-      "fingerprint": "faac7fc7786d3240d265a82f92ba32b77836d35876841ab79c65c38f022f796d",
+      "fingerprint": "8cb6931e7ff62c83e00462bbfd09d699cc579b7682fbb49a83a02483444afdf1",
       "active": true
     },
     {
@@ -38284,19 +38284,19 @@
     {
       "id": "EL-006381",
       "identity": "pages/Settings.jsx|Settings|SettingsCard|SettingsCard",
-      "fingerprint": "06f66de628abe02c997493d556a8632d159f9a2b98e9e3a60a1c6429ee532018",
+      "fingerprint": "263eb83cd9f886c72d5ddc7739bbf099b68f20fdc4db06314e4d833ecb94172f",
       "active": true
     },
     {
       "id": "EL-006382",
       "identity": "pages/Settings.jsx|Settings|SettingsRow|SettingsRow",
-      "fingerprint": "45e04d2fa298bc468c108335e4d968ac1e3a57fd072d3e3f557fde1bafa8b7ff",
+      "fingerprint": "a97885dfff85ca22ba40a4219fdb31053145aba53067aeb5a5997754511f0651",
       "active": true
     },
     {
       "id": "EL-006383",
       "identity": "pages/Settings.jsx|Settings|button|button",
-      "fingerprint": "d26c6478d01bc202be650e6d01f7cdbc36851d2f4f96a9411b27273a9e7d9b62",
+      "fingerprint": "4f9897dd97ec19499cc735f4d57e3e9311083eb93b62ed7a15106ea8e144a74c",
       "active": true
     },
     {
@@ -38326,31 +38326,31 @@
     {
       "id": "EL-006388",
       "identity": "pages/Settings.jsx|Settings|SettingsRow|SettingsRow",
-      "fingerprint": "c0daa4d002c481a034002bf054f814bab7fe3c48cfc82fba6aa865c2c1c23030",
+      "fingerprint": "b659876bfcc1b114b666957a09aa95bd18f4db08b7f21fcfeb808f5f86d63459",
       "active": true
     },
     {
       "id": "EL-006389",
       "identity": "pages/Settings.jsx|Settings|form|✕",
-      "fingerprint": "d5905dcbe2069774f385c698ef10aef192f3e8980809e2a8acbd22ed7dc1cc6f",
+      "fingerprint": "afba16121e3165ea81255055eb08a0007328bf0ec97cca4b54e9e2dfb77ee068",
       "active": true
     },
     {
       "id": "EL-006390",
       "identity": "pages/Settings.jsx|Settings|input|input",
-      "fingerprint": "01b0d4beeaae6b650d84a867e58bd93c399128c5fba0f69f87edf60117fcb686",
+      "fingerprint": "b992a1567f7e4c929517f9a07f5d66c2f1ecc85c11afc926f6db03ddcc3d5861",
       "active": true
     },
     {
       "id": "EL-006391",
       "identity": "pages/Settings.jsx|Settings|button|aria-label:Save username",
-      "fingerprint": "2f125ab6a50daee57dd75a73f03165ff2c2388118fbeba174d517d99e7090f9c",
+      "fingerprint": "3d02ee687463253e3682f030e74672aa129c977425aef21b9d723e9f0c7f9950",
       "active": true
     },
     {
       "id": "EL-006392",
       "identity": "pages/Settings.jsx|Settings|button|aria-label:Cancel username change",
-      "fingerprint": "9d7f90ba88259f71f74e946ad6c44401b7397cfeb85299cffd6a74aee3c4f042",
+      "fingerprint": "ef99707bc844a23f4ef963f9c79275c7e187b779d333e982ec6002636ac1010f",
       "active": true
     },
     {
@@ -38440,7 +38440,7 @@
     {
       "id": "EL-006407",
       "identity": "pages/ShoppingCart.jsx|CartContents|div|Market estimate · cards Available here · cards Your buy total Buy total · available here B",
-      "fingerprint": "9fa9a557b13ec50b3ab2ab2cd1e17434d5226a11a724fac91e3a1522ea969ccd",
+      "fingerprint": "675dc68bbc44f6415671242cf97d82b6c7152140b3a382886422e16d435abec8",
       "active": true
     },
     {
@@ -38734,13 +38734,13 @@
     {
       "id": "EL-006456",
       "identity": "pages/ShoppingCart.jsx|CartContents|div|div",
-      "fingerprint": "2bfdd15a35c38616fae6531217c9839a33cb457801de080fb5c743aa3f7f437a",
+      "fingerprint": "45014fbb00c2221a2c7e6866dfe52b629bf352ea00a348fce019b9d3c992a6c5",
       "active": true
     },
     {
       "id": "EL-006457",
       "identity": "pages/ShoppingCart.jsx|module|article|Market / card Buy / card Available here",
-      "fingerprint": "7823b136104532deb0dad52e9c78ecd00c0282bebd2677532e8d148f3380956d",
+      "fingerprint": "c1c81d0b83f1b4e44ba73224574d630df70c07e497ddbf1f81e3f275d5e66786",
       "active": true
     },
     {
@@ -38866,7 +38866,7 @@
     {
       "id": "EL-006478",
       "identity": "pages/ShoppingCart.jsx|module|div|Available here",
-      "fingerprint": "c7564dd398be539169e38fafbe9e46d80ede9d452569a9bbee48757a5fa8ccc1",
+      "fingerprint": "78cc6370ce8a08e9f0ae4fc602eb2d8d677dc415222630af7674f34ca2558c16",
       "active": true
     },
     {
@@ -38884,7 +38884,7 @@
     {
       "id": "EL-006481",
       "identity": "pages/ShoppingCart.jsx|module|button|Available here",
-      "fingerprint": "015a0f33dc6136edc230cbe9f0a8d6a4bf6cbd9f22e2b10ef284b9ddacb276fa",
+      "fingerprint": "88c261470d2f3d7f33fd3f40b01daaed5c6833c0de6deacee4684f90d9f922c0",
       "active": true
     },
     {
@@ -39167,7 +39167,7 @@
       "id": "EL-006528",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Shopping cart Add cards Cart history Empty cart",
       "fingerprint": "b2133e44beffb9579d2ec5e83fe534d838443fda5745608123ce5a7e43d4f73b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006529",
@@ -39179,31 +39179,31 @@
       "id": "EL-006530",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|header|Shopping cart Add cards Cart history Empty cart",
       "fingerprint": "377d193af083d9dfbfdc64b75a2b1a4ffdac46f1d3f115c5065d0e463993bd03",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006531",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Shopping cart",
       "fingerprint": "378d1f1f413d27e70edc9360cf386a9b67820d6b3371af8fda7999d1416d2d71",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006532",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|h1|Shopping cart",
       "fingerprint": "061a505b91f965a5b07eae6c4ebcb7c40f38bc6da27ecb4dfa50095fcace517b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006533",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|p|p",
       "fingerprint": "8f209b3c0cf652560582e1aed8db3addb1fa7fddaad8f07a3400503562d5e650",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006534",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Add cards Cart history Empty cart",
       "fingerprint": "3811380f71d172b8e5162e671c2cff6f1404a0197f140209a8d2af0ac15f7fe0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006535",
@@ -39682,7 +39682,7 @@
     {
       "id": "EL-006614",
       "identity": "pages/Trades.jsx|SelectedPanel|div|div",
-      "fingerprint": "294be996c8270193a044a902521d2f65566e63c4696363ae162e200f55e59302",
+      "fingerprint": "40f928b0b09f9e450898ccfb912f0dd6c6dac4d19c0f241f82facaaed9ac0365",
       "active": true
     },
     {
@@ -39706,50 +39706,50 @@
     {
       "id": "EL-006618",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "789edd76b43f34dcf7d97e58d800ba0ae72c18fafff12ed4045e0fba51af1614",
+      "fingerprint": "0769ff00c048c8c8535c225c490b4384843765be194bd1cd31259498f3a87b76",
       "active": true
     },
     {
       "id": "EL-006619",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "ad3c09a08187dcf70b658835a73f6e55bb3bea8c4e48936abb16a6cd1eb1892a",
+      "fingerprint": "84c3e8670929f3cef98bc75f3579adbeea057e99718c4e14b3f9907e7fc5c4af",
       "active": true
     },
     {
       "id": "EL-006620",
       "identity": "pages/Trades.jsx|Trades|div|div",
-      "fingerprint": "3adfcca0deeb83098c619e1d0505fbea95c8e73eaeb4f31b55823014b7ef1204",
+      "fingerprint": "7b6db81c78cb71faeccc39b02e9a3a69ebda15eb0f4695d0b93f76f471f95e5e",
       "active": true
     },
     {
       "id": "EL-006621",
       "identity": "pages/Trades.jsx|Trades|h1|h1",
       "fingerprint": "3ac33cf981f853a716571312324984bfed1f7fb7dcec541216caefa67ff48c10",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006622",
       "identity": "pages/Trades.jsx|Trades|p|p",
-      "fingerprint": "b1bc0ed290811c97974833acc9850079247d64db062eed7f320ba1c5fbe74b49",
+      "fingerprint": "04afff49cc7fc1f0cdb8b8624eecbbeb70bb93114e1ace629e5a98a24b399fa3",
       "active": true
     },
     {
       "id": "EL-006623",
       "identity": "pages/Trades.jsx|Trades|div|div",
       "fingerprint": "3b1f77ce52c9522f96463d4e3b0d0f21142e37fcfda01bbb5a3d0c970b07c7b6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006624",
       "identity": "pages/Trades.jsx|module|button|button",
       "fingerprint": "386653a562d5869e39c767ba75ec9ceed54b38483f50fdbb9da75b51b86d9dcc",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006625",
       "identity": "pages/Trades.jsx|module|Icon|Icon",
       "fingerprint": "642f093fb8e944ae9090da58373366dd3647e4b40d3f1baed94653d0da578239",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006626",
@@ -39761,12 +39761,12 @@
       "id": "EL-006627",
       "identity": "pages/Trades.jsx|Trades|div|div",
       "fingerprint": "2802130af35d9361e48f60cc36bf2eeba269f488c284583896e1a7f8cb798e33",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006628",
       "identity": "pages/Trades.jsx|Trades|section|section",
-      "fingerprint": "12c31ba58641de084594b1eca4275f8ae2e771afe91719413497c2025de410f1",
+      "fingerprint": "19e31df85b6f9107cbf54ad29a52a49e7d06c7c3dab117a15e2adb7bc1ab7342",
       "active": true
     },
     {
@@ -39868,7 +39868,7 @@
     {
       "id": "EL-006645",
       "identity": "pages/Trades.jsx|Trades|section|section",
-      "fingerprint": "587596dbbc505a5495a718374c229bfd450fe8e78c4206f4eccef028eddb0aa7",
+      "fingerprint": "53decbcc893e7b134dc4fdc81d07de976384cf9f5c2a0ab9a1c7f1f2d04940f0",
       "active": true
     },
     {
@@ -39964,7 +39964,7 @@
     {
       "id": "EL-006661",
       "identity": "pages/Trades.jsx|Trades|SelectedPanel|SelectedPanel",
-      "fingerprint": "f994233a17812b2c5f760def845585130688f9ddf5eab0aac66350bdaaea72ce",
+      "fingerprint": "c170aab57f7386d4c46a78228ab34386216d243169f4b5fbb2ae0c3deee82ef4",
       "active": true
     },
     {
@@ -39983,12 +39983,12 @@
       "id": "EL-006664",
       "identity": "pages/Trades.jsx|Trades|p|p",
       "fingerprint": "3feeb105739cc10cec88cedab73eeca35a114b5008423e48766b94a553403dfa",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006665",
       "identity": "pages/Trades.jsx|Trades|div|id:trade-finalize",
-      "fingerprint": "49d9d35fd354b24a8ba69c71fe6f60959b1f2dae5950dc58b50cdaff9bb900b1",
+      "fingerprint": "ab96e53a6f223df850dded6649084f23c8cbffd6c865224d30c70b380c34288f",
       "active": true
     },
     {
@@ -40738,7 +40738,7 @@
     {
       "id": "EL-006790",
       "identity": "pages/Wishlist.jsx|Wishlist|div|div",
-      "fingerprint": "5fa83d81adaacf981ca52617fcd00cb156e79124530b8540f082d2e8e2ef0b5c",
+      "fingerprint": "aee1469b14c5cb3533045ce1b489723a0b479245b44a59a87c8044e0be762b27",
       "active": true
     },
     {
@@ -40840,13 +40840,13 @@
     {
       "id": "EL-006807",
       "identity": "pages/Wishlist.jsx|Wishlist|div|/ ·",
-      "fingerprint": "3c0b8463a4ea11dd7a77dfb7376b909bf798468256d0c7424a87a27bba1e871a",
+      "fingerprint": "26db2e17541b132915665c08cc96cbdc073629f67f058f752be11babf5e444bb",
       "active": true
     },
     {
       "id": "EL-006808",
       "identity": "pages/Wishlist.jsx|Wishlist|div|/ ·",
-      "fingerprint": "b2fad43fbbbbad7a72061ea20965e20f0b59ab1325a929968c2f010ab5c7ad97",
+      "fingerprint": "4b1fc17fac7ebb840df859c589e20522344040a737a5683b7b5ea04c5ff1b878",
       "active": true
     },
     {
@@ -40906,7 +40906,7 @@
     {
       "id": "EL-006818",
       "identity": "pages/Wishlist.jsx|Wishlist|button|button",
-      "fingerprint": "2720ce96c6f2572dfa1fbaa684a6e0d10f69371949ccd41b9ea8b4dedcdafbf4",
+      "fingerprint": "abc63de4a9c76b9ac1be9117ac1f3832eb833637e978641324c303cfcb00e1de",
       "active": true
     },
     {
@@ -40918,7 +40918,7 @@
     {
       "id": "EL-006820",
       "identity": "pages/Wishlist.jsx|Wishlist|span|!",
-      "fingerprint": "9ae2bbf9726f64e7bb7f2c25bc65cb374bca06d038067b8233e1691b5f88c140",
+      "fingerprint": "22a6e5a384cf4606b5e516b470a5597817890eeb1a0d74e28b1806070da2bdd2",
       "active": true
     },
     {
@@ -41446,7 +41446,7 @@
     {
       "id": "EL-006908",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|data-testid:quick-card-scanner",
-      "fingerprint": "e48d7e29fce777e3b23a119442a3b167c3f92c1c31c6df8b4048d7e9447cc265",
+      "fingerprint": "ddd995d186ed07e196cd53bf9ed6af6781bc67f4c1e2cba5d3bdb6c773384a65",
       "active": true
     },
     {
@@ -41470,13 +41470,13 @@
     {
       "id": "EL-006912",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|Modal|Modal",
-      "fingerprint": "0767ca8c8113058061a1d24530b2c61be9e7d4ff0561750fe6aefe0a9b36cab1",
+      "fingerprint": "fd9cd98d7955f84d89b9b59ea02985be3f183507097f52ec14fe4a75bd183961",
       "active": true
     },
     {
       "id": "EL-006913",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
-      "fingerprint": "9de5b8596c891cfab3750fa0fdc279967d09de23051a561c18220ce4bed25673",
+      "fingerprint": "b3f7cedb8f935c9336d40020275ac5c45700e37c1dd3e380f7f34705de6dd2c1",
       "active": true
     },
     {
@@ -41512,7 +41512,7 @@
     {
       "id": "EL-006919",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|div|div",
-      "fingerprint": "6b5847d35691be22bbf92200173dc251e1a2e637d0f53fa63cfd3b92c99aa51d",
+      "fingerprint": "5c4625507934f56cf2d38960f378a8d83d0a65dba43a8b487a3b42166ae7ca29",
       "active": true
     },
     {
@@ -41554,7 +41554,7 @@
     {
       "id": "EL-006926",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|Modal|Modal",
-      "fingerprint": "efe4d7c9905d6bff19c3d4b3960cedf540d13c5fca0144f4e4cfcdc8b9806129",
+      "fingerprint": "719e1a297f660218c869fa70b263c97692c4bd8bea51aa9456090a4ba812ef64",
       "active": true
     },
     {
@@ -41614,7 +41614,7 @@
     {
       "id": "EL-006936",
       "identity": "components/QuickCardScanner.jsx|QuickCardScanner|section|( ) — choose a card to review",
-      "fingerprint": "18625deb85ef5158ac9431ccf3ea720b19d16a86b3fb37ba5461f62f2ea110a3",
+      "fingerprint": "10ffe5949a1482ae94334285ab53ea272e7fee170a3b95c526b268f76417e81d",
       "active": true
     },
     {
@@ -41626,7 +41626,7 @@
     {
       "id": "EL-006938",
       "identity": "components/QuickCardScanner.jsx|module|div|div",
-      "fingerprint": "57f5a51f4108a2d29cb734ff0bbf4f6b5949a9d669aea24950c158f84682c95b",
+      "fingerprint": "35083c1390edba888c8984fffd6e54fac7b4c5bebd2d3fc17c1e58ebacef7ef3",
       "active": true
     },
     {
@@ -41638,7 +41638,7 @@
     {
       "id": "EL-006940",
       "identity": "components/QuickCardScanner.jsx|module|button|button",
-      "fingerprint": "9e50894d403fbcfeb70968059afa7e4ed692ac2ffa16c11b825b19b6ecc7efe4",
+      "fingerprint": "5cfe704cba03d8e3fa1c3be3928d523964570b62385e67f2c73e5983afdd2daf",
       "active": true
     },
     {
@@ -41914,7 +41914,7 @@
     {
       "id": "EL-006986",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|module|div|div",
-      "fingerprint": "b27f20be178a5cd545ed1e91d241d90546448446005ce67836c058245044e8f9",
+      "fingerprint": "02bf5bfa1a829c054cfc56a1b2d62944abb28c6e47c160f57d2dd74a2353eeec",
       "active": true
     },
     {
@@ -41938,7 +41938,7 @@
     {
       "id": "EL-006990",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|module|button|button",
-      "fingerprint": "1f8425d9993a8018955e1888e67609b2ec93a57e630910bbf3971a6a4bd76105",
+      "fingerprint": "67e6fed0a8eaabc3677cfc5187697cc203e6d782e8b1aeac1c2f1db7469767b0",
       "active": true
     },
     {
@@ -42196,19 +42196,19 @@
     {
       "id": "EL-007033",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|Page ×",
-      "fingerprint": "10f073906967d8c87fc3110d6deda61384ac919ee31d051623bf14db82481417",
+      "fingerprint": "5240f8f0a70eff0ac4cd4f43fceb71a90881419c17ca7cdc89316a07e32328a6",
       "active": true
     },
     {
       "id": "EL-007034",
       "identity": "components/binder-planner/BinderFlipBook.jsx|PocketPage|div|div",
-      "fingerprint": "d474ebecfc19fc770914aa4d30c7e52e816b79133ccac21660b28109be484af7",
+      "fingerprint": "27ee9b7250f997708ce3770eca9ce61ccf02d092853adc3677769a50015271d1",
       "active": true
     },
     {
       "id": "EL-007035",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "1f1159f2f412c0d89b608d685420fb464084e0d628b79c44bbfebcf8cf9d8ad5",
+      "fingerprint": "751ff3e1ee11ba427dda22e3061ff6c08845503a060bcb1bd78a3cf493ffdd0c",
       "active": true
     },
     {
@@ -42244,7 +42244,7 @@
     {
       "id": "EL-007041",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "244c1eef10d01c83f26669411e5c47979de8bb139d341c787e31ea70f811612d",
+      "fingerprint": "5b65cfec64cce4867279f0128d7a867c6bd021519fda6cc87c5dbb966a42aa9e",
       "active": true
     },
     {
@@ -42262,13 +42262,13 @@
     {
       "id": "EL-007044",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-      "fingerprint": "96f06b950d9a9f7c84308455a9879b518e2cb46c1c5b810b7a67ff7d523ee785",
+      "fingerprint": "8fc6e40b3df7f8b62971ccbde0c8a4c534fafb8100fd93bad7d28525a1242a02",
       "active": true
     },
     {
       "id": "EL-007045",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|aria-label:Edit artwork framing",
-      "fingerprint": "185ac8633c54d8f5739d85388b7d1451b2da9f3026318e060a58a334c80590c0",
+      "fingerprint": "bfd29ca5fa84788c827ba7198f47fd19b558596e811bd00592c06429b5674882",
       "active": true
     },
     {
@@ -42280,7 +42280,7 @@
     {
       "id": "EL-007047",
       "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|button",
-      "fingerprint": "10a5999eb4697bf733174f46ba890f43731873618f01cad11a3e413a7cd9c68f",
+      "fingerprint": "58711cd763eadab902e0b8d86e8b41d0eec2f9314c309da1ab8c7e5653f5d141",
       "active": true
     },
     {
@@ -42616,13 +42616,13 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "6c209a857120f4ac8bc8c020b0b50d593c7063161b1e5491673510539b42ee2d",
+      "fingerprint": "d55734026dd5ae4f80eb8b2b08dc7f54ffb17a60dd04c6f31d74f704cfde436c",
       "active": true
     },
     {
       "id": "EL-007104",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Go to page Show owned / missing",
-      "fingerprint": "7d6dabe98616325fa127871cffec7055c757f74e3acecb3c33a2636a2587f3df",
+      "fingerprint": "6a9899a00a32942e944cc571fe69b6e693e732ca2ee4da0986b924313f1e2f4a",
       "active": true
     },
     {
@@ -42682,7 +42682,7 @@
     {
       "id": "EL-007114",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Show owned / missing",
-      "fingerprint": "d2ec8106e9fd4e674426c0cf9e341431a7155db6cb9cf5464e816ab7c6b6a0f6",
+      "fingerprint": "cb7f2b3f1d9c39795697988d628dd850d0cf3dfeff61809695580be14501fe11",
       "active": true
     },
     {
@@ -43571,19 +43571,19 @@
       "id": "EL-007262",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|div|aria-label:View mode",
       "fingerprint": "7292d00ba94df9f5431cc6151d265a3e34e14571c03dac8d52080863bdd1cb3e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007263",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|button|button",
       "fingerprint": "db4e50a56f28a3fbe2bd160b6e5bc124b48966592d09e7b7969c86621b24cbe7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007264",
       "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|button|Binder Planner",
       "fingerprint": "95c4f7b9f8e26a5568be0e53349fd79d8ee5c1bea243e33a95617436b40b34c7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007265",
@@ -45460,19 +45460,19 @@
     {
       "id": "EL-007577",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|Modal|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
-      "fingerprint": "9c73820d1ce8ed19846dd1494d7abbf2c6c4019b1ca5985645536eb6d80796ae",
+      "fingerprint": "b2b9244ebcb200b4c41646ad275fbf60d81c25e820ec7eb86874838d701ef562",
       "active": true
     },
     {
       "id": "EL-007578",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
-      "fingerprint": "872ab9aef051ea4523c41dad4e7f55840f7d40f07567600275b3f3a45db7ad6a",
+      "fingerprint": "94ac9f3d259a9bd1f08c8b7267a16d3c20ebd2a959179864e883bda5b9263901",
       "active": true
     },
     {
       "id": "EL-007579",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|Artwork Library Manage Uploaded artworks are saved in the database and can be reused with ",
-      "fingerprint": "eb3b5410e1f0b8d0b4e80f3bb3376d248b99823f253a1b4f727f2dcccdf46b04",
+      "fingerprint": "a4512367ece5ed31077d233e001f0eb3882583d182cf65920f76e89b1cff8f62",
       "active": true
     },
     {
@@ -45556,7 +45556,7 @@
     {
       "id": "EL-007593",
       "identity": "components/binder-planner/ArtworkToolModal.jsx|ArtworkToolModal|div|div",
-      "fingerprint": "aa06b4d331dc114ddb7383003d4591f8773a881cd6197fd4a20bc141f081bec8",
+      "fingerprint": "02922360099ae244e5841a517199a53e736701a9b0fd32ffdec86293259fb308",
       "active": true
     },
     {
@@ -45940,19 +45940,19 @@
     {
       "id": "EL-007657",
       "identity": "pages/Collection.jsx|Collection|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "5378290c7e05475dda5d5b26c019552398c04dde049ac42ee404210415346439",
+      "fingerprint": "d48ffedad0d7326ec2e7eea224eceab786ef34b1cd3c851e57bef790a11efae2",
       "active": true
     },
     {
       "id": "EL-007658",
       "identity": "pages/Collection.jsx|Collection|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "00bbad10b1352ce4b4f10b98ff5388675617ea71b28e98e16fb9adbf88b7fab5",
+      "fingerprint": "7ee52c4a9a1310d726e96a63d6cbfb25289e8159fe1da7c621da2efebd4cebee",
       "active": true
     },
     {
       "id": "EL-007659",
       "identity": "pages/Settings.jsx|TcgdexLanguageControl|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "3a63010354dedd03252e1687d6ffe46c0db69aef815cda449491f06c32b9ad7b",
+      "fingerprint": "68aceed9af2483c9c06e028ede95528cbca3ab13f77c3d7d4caa008e71f34eb0",
       "active": true
     },
     {
@@ -46546,13 +46546,13 @@
     {
       "id": "EL-007758",
       "identity": "pages/Shops.jsx|ShopFormModal|Modal|Cardmarket offers URL Display name (optional — defaults to seller username) Shop icon Or u",
-      "fingerprint": "db9bfc46b6b630ff7a319a28fc90bb04c3f47e14a78ec80eadf2804a347a05b9",
+      "fingerprint": "0125f37c28cd50946dbdffe06f34ccb405984588c3821998bf5a94969885e41c",
       "active": true
     },
     {
       "id": "EL-007759",
       "identity": "pages/Shops.jsx|ShopFormModal|form|Cardmarket offers URL Display name (optional — defaults to seller username) Shop icon Or u",
-      "fingerprint": "c3eb028382ea215381a13f9decd7c1aa9e2ee88eeb12fc9df9f7436584b803ac",
+      "fingerprint": "ac3c7dd70a5009bfc90d37cc1ac587a77e5daa29f0247b56c7ae905769c988f0",
       "active": true
     },
     {
@@ -46654,14 +46654,14 @@
     {
       "id": "EL-007776",
       "identity": "pages/Shops.jsx|ShopFormModal|label|Hide from card availability &amp; auto-refresh Excludes this shop from availability hints,",
-      "fingerprint": "f62a2c66ba2623ac400d87c38169818e0358cbfe61a8b65fc034557dab226a67",
+      "fingerprint": "b024819bb2d24028d9e59a36ebadd7d07b2b86dc36e84a2fac16cf3878fcbefb",
       "active": true
     },
     {
       "id": "EL-007777",
       "identity": "pages/Shops.jsx|ShopFormModal|input|input",
       "fingerprint": "07da984b35a16c8c4f09df1f27dcf6139b4d7c5752335709eb7c1de6e90dbc65",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007778",
@@ -46684,14 +46684,14 @@
     {
       "id": "EL-007781",
       "identity": "pages/Shops.jsx|ShopFormModal|label|Visible to public guests Allow visitors to browse this shop and see its stock indicators o",
-      "fingerprint": "47fcbc32c46c061c91951f3b2cdee9ce1fb1bd46ff9d4ff73775ac3a42eaf9d3",
+      "fingerprint": "a8c5337ddfa7d40e76b4f822fe0414620377d97befcda82c5b93de637ae3fefb",
       "active": true
     },
     {
       "id": "EL-007782",
       "identity": "pages/Shops.jsx|ShopFormModal|input|input",
       "fingerprint": "9ccf34ac5e190c785159ceb247a6911695e0f3fe48a05518ca8c4f105be9a3a3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007783",
@@ -46781,7 +46781,7 @@
       "id": "EL-007797",
       "identity": "pages/Shops.jsx|ShopDetailView|div|All Shops Open on Cardmarket Seller: Last full sync: Total active offers Singles (prioriti",
       "fingerprint": "d51e0e5c512b43be5d6d4243a1413cc6834415c107c5e6becdd5b3adbb4e1d96",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007798",
@@ -47111,13 +47111,13 @@
       "id": "EL-007852",
       "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Offer category",
       "fingerprint": "9b1fd9f88fde9d8ee2690048263990bc38e6a8c2b8e88eed10e1f895429b4a57",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007853",
       "identity": "pages/Shops.jsx|module|button|button",
       "fingerprint": "26ee84f2578b3ebd8d5f2c37317ab3d4d7b6d6bce08df773f1821aa0f6d6604f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007854",
@@ -47140,14 +47140,14 @@
     {
       "id": "EL-007857",
       "identity": "pages/Shops.jsx|ShopDetailView|label|Matched cards only",
-      "fingerprint": "f702026990f120a79c0416ae5cb1bb968f2d3b6828120dc360e859d00f1bfa79",
+      "fingerprint": "9d416ad3e09d90063b00fa26a1096227701f8f2d12651f31e387684d90651d70",
       "active": true
     },
     {
       "id": "EL-007858",
       "identity": "pages/Shops.jsx|ShopDetailView|input|input",
       "fingerprint": "c770fe8af617730f84874efa144fc5791963470f394b026f288aaa43ce900b88",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007859",
@@ -47764,13 +47764,13 @@
     {
       "id": "EL-007961",
       "identity": "pages/Shops.jsx|ShopDetailView|div|aria-label:Filter and sort shop offers",
-      "fingerprint": "8344fa0956660e24aeebe8c56a861d78b9c70ed1edfdea8acd8cace985ba0bb3",
+      "fingerprint": "ba806cda2c5ab28ea6350dae257a332205b18c002182811a4cc7302b919e1404",
       "active": true
     },
     {
       "id": "EL-007962",
       "identity": "pages/Shops.jsx|ShopDetailView|div|Sort by",
-      "fingerprint": "97c088cd884852fa6aa41b3111678d45084ec603405797724a72a87586480c4b",
+      "fingerprint": "9ba07a5c62ccbd36a30d20913e577cc9fe32977d3e8df95d32671ad4b610ab0c",
       "active": true
     },
     {
@@ -47896,32 +47896,32 @@
     {
       "id": "EL-007983",
       "identity": "pages/Shops.jsx|ShopDetailView|section|Sort by Min price (€) Max price (€) Condition: New only Matched cards only",
-      "fingerprint": "ec0e9f8f9e74aeb78ff00424f844b8b74e5307305eadf0cbea4dc50dd459b509",
+      "fingerprint": "1305478f66bd24813eceaa0aefa30c26bb850c13a05fb0bc0f1a45759b5a89fa",
       "active": true
     },
     {
       "id": "EL-007984",
       "identity": "pages/Shops.jsx|ShopDetailView|div|Condition: New only Matched cards only",
-      "fingerprint": "7afdc317c102a20420f6536beff31b61d859b041946250f167610d64d5dc8d56",
+      "fingerprint": "38fc32cdbe822fd8b87c746a2a990b18f9805e4a8364c96d6722fbc246b967ce",
       "active": true
     },
     {
       "id": "EL-007985",
       "identity": "pages/Shops.jsx|ShopDetailView|div|New only Matched cards only",
-      "fingerprint": "1143dadf2bbda66e3058756dee2e85c444746330ac56b81df9efb2a30719ae28",
+      "fingerprint": "25df6f9150e8d2fe5724ae5390417333005bc6d22737846a5f03e1b98e423ef4",
       "active": true
     },
     {
       "id": "EL-007986",
       "identity": "pages/Shops.jsx|ShopDetailView|label|New only",
-      "fingerprint": "fb43ceff8aef0d5d89aca15bea12beaac8998fe9cb7302b74313c20f7a6dcd52",
+      "fingerprint": "ab2713425e18944e7e7aed6a98ed9beb67d8733cabc6eec0cd5cf25885f1a483",
       "active": true
     },
     {
       "id": "EL-007987",
       "identity": "pages/Shops.jsx|ShopDetailView|input|input",
       "fingerprint": "5d5b7f7e550bdf0b46bd6199feedb111be9ba950257aec55554a88bd52982f3c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007988",
@@ -48376,20 +48376,20 @@
     {
       "id": "EL-008063",
       "identity": "pages/Shops.jsx|ShopFormModal|div|Favourite shop (pin to top) Always displays this shop at the top of the Shops list and ava",
-      "fingerprint": "9ee208d049a7f41beab20eaf25fa4e2dcb97e9bc896b560fdd249e4bab1a3b70",
+      "fingerprint": "18e7b6db144f87f1482413977a1b19ae93b6df90e560606bfa437d5256fcc2a6",
       "active": true
     },
     {
       "id": "EL-008064",
       "identity": "pages/Shops.jsx|ShopFormModal|label|Favourite shop (pin to top) Always displays this shop at the top of the Shops list and ava",
-      "fingerprint": "2a2a54f26ca8654433079894d8369a5cc83020dcbf6069aac745f4995a44d7b8",
+      "fingerprint": "c1edbddff10dda13a9a13917ace0676d954e7542f57482a21a689bc997e36345",
       "active": true
     },
     {
       "id": "EL-008065",
       "identity": "pages/Shops.jsx|ShopFormModal|input|input",
       "fingerprint": "5b0e381308fbeb20b85a0e1073bb556315f067297b80111509e5d0dc52d727a2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008066",
@@ -48472,7 +48472,7 @@
     {
       "id": "EL-008079",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|section|section",
-      "fingerprint": "2c9e38b7118def9c3613a668bc56815c33cc9a9c0856e13291b649307a987c64",
+      "fingerprint": "a5fa9a36df62543feb1e3f945436d53853e3b733a67a0f18da87c3c00b6ead85",
       "active": true
     },
     {
@@ -48562,7 +48562,7 @@
     {
       "id": "EL-008094",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|Filter label (optional) Source Card Search / catalogue Official collections Binders, decks",
-      "fingerprint": "21abe3420b3c04f17e5eb3373a8a6f176ae755a836d275d7aa98c299bc92a0f4",
+      "fingerprint": "e972b1ef93826c44da03dbee8747bcedc95ca7e1e3f34c13ab87f5127ef78440",
       "active": true
     },
     {
@@ -48628,7 +48628,7 @@
     {
       "id": "EL-008105",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|Source lists ( selected)",
-      "fingerprint": "3e3b021421acbe0ab082cf23c24b84c0a055ad9411c19ce0dbf76abde98af3f2",
+      "fingerprint": "90371c486d5872ca922736bbafc9c7b71e987889b95a1990d460fdf77450ec5d",
       "active": true
     },
     {
@@ -48658,20 +48658,20 @@
     {
       "id": "EL-008110",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "533397f534d29ec04a153ab26bd71882b6d17e7db444f7a80aad90596f655cc5",
+      "fingerprint": "61eae7dc0b6821d950b5754738e0b4eabbcff7635f826f5d16fa5e5d25a05b31",
       "active": true
     },
     {
       "id": "EL-008111",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|label|label",
-      "fingerprint": "7c664a06f464405a32470eca158b9ababc2a23b589b4ef48541a95ed8d278d59",
+      "fingerprint": "4a6c7d1e2323e2d33ac216f1b67c6678bc7628585a6b724a4e75e4b5594e3dc6",
       "active": true
     },
     {
       "id": "EL-008112",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|input|input",
       "fingerprint": "ce874c77de3f2a7668cf32f22d283bee9187126aafb014b8c5d13f5f8f618561",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008113",
@@ -48688,7 +48688,7 @@
     {
       "id": "EL-008115",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|Official sets:",
-      "fingerprint": "dfdd8edcec43355fccdf71cb7404e49e2bd3e7ac0df5e761edfe9e112e7f07de",
+      "fingerprint": "258b0854de608311ff728f5481909ce0b1f32d6afd9a9f3e9c18e8ebf7109add",
       "active": true
     },
     {
@@ -48736,26 +48736,26 @@
     {
       "id": "EL-008123",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|div",
-      "fingerprint": "6bc90a581b780cf5876297dfefa9ea78f03624eaef128cb9ca3db3d6aaafcf60",
+      "fingerprint": "0c7f3e39d0719805f7e8c1b30c980a2e46318a2b01924dec7187a0f383300294",
       "active": true
     },
     {
       "id": "EL-008124",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "c9c61c5245b21856eff49ff23d0cf7bcef89792fc949d0922f14f46be258cf8d",
+      "fingerprint": "b1c4ac560430a478d0cd7ed15a2c79a80ba04db139685436b74c6e9352b27bff",
       "active": true
     },
     {
       "id": "EL-008125",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|label|label",
-      "fingerprint": "b902469de8a4a67d013ad174e7c7281fae6178a9d4124b580b5630241c157099",
+      "fingerprint": "8abf1e4151019691120a068d8d4e599808e3146af4af1139c069ecffa918dc85",
       "active": true
     },
     {
       "id": "EL-008126",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|input|input",
       "fingerprint": "379f09ce033628cf1efb43eda3af8a3a2fd63721fbf25b99571e6249b822f159",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008127",
@@ -48970,7 +48970,7 @@
     {
       "id": "EL-008162",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|Rarity:",
-      "fingerprint": "8f4c5d1b3dbb28aa3d4bc7f90275de0fdc7c9bf7e841e3cc9a8dce53d92eb816",
+      "fingerprint": "995114551ab6e572015dd10b72724ce0dfd466b2f50306ef9898287af4e5c36b",
       "active": true
     },
     {
@@ -49018,26 +49018,26 @@
     {
       "id": "EL-008170",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|div",
-      "fingerprint": "fe6cd75d1a8b0b7fe7fa5fd9afe99a5deea5456e0defae652c253aedc6d784c2",
+      "fingerprint": "9889526e92f649a6041aa8ab4b4f33883317880bd72ce3438028cce50d755776",
       "active": true
     },
     {
       "id": "EL-008171",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "d0859e68e51b491019336a1bf4dee032d33013ba42a15a6c2d465048e7744d50",
+      "fingerprint": "fd0fd17421c8282fe288ed79c2d8ff9c17c46fffeddc908e3ab37e8d59d36cb2",
       "active": true
     },
     {
       "id": "EL-008172",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|label|label",
-      "fingerprint": "769b5fcb283016de863eac36a9fb4a48d17a0a30410c425ea9f43db354e2d4b4",
+      "fingerprint": "ddae09048dea375f7236dcac6d35a3f83c0779c7bbff09f424c0b3b613f20867",
       "active": true
     },
     {
       "id": "EL-008173",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|input|input",
       "fingerprint": "63addd8e1210b549ae5d3d95a1c1a9257e7f5b959352ab72e041ef2208513541",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008174",
@@ -49048,7 +49048,7 @@
     {
       "id": "EL-008175",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|div|Shop availability All cards (ignore shops) Available in any active shop Available in selec",
-      "fingerprint": "4e9401ba5a771eb22d9b7ade2ae6c0939040b47e048856aca8f1358005a2a6c1",
+      "fingerprint": "0fc2fc9739c1e3dab500ca6797c0d9fdd886113796329a11e8ae5f2608becd3c",
       "active": true
     },
     {
@@ -49090,20 +49090,20 @@
     {
       "id": "EL-008182",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|SearchableCheckboxList|SearchableCheckboxList",
-      "fingerprint": "27d78443b265accd15f13787d3fa2964cd41befba66cba6748b39bb8ea816b99",
+      "fingerprint": "80852152a01e334769dfde34b2e27d675c021a970924df502581acdbc0a4468d",
       "active": true
     },
     {
       "id": "EL-008183",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|label|singles",
-      "fingerprint": "15bf75c4ed11481690dd88bc026692bdf5804c9dd421fa7dd569a9164c5dfb8b",
+      "fingerprint": "63a1c31bd185aa974b7e2b0520cda3d40a6478f5bb52e6045dfc92892158e70e",
       "active": true
     },
     {
       "id": "EL-008184",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|input|input",
       "fingerprint": "bb90c1206b04f789bf51d6eb5196aeb91226766aa9081c450f4b9c0949f0ea6e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008185",
@@ -49234,20 +49234,20 @@
     {
       "id": "EL-008206",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|div|Add filter Add exclude filter",
-      "fingerprint": "46ea7d403d15248aac8acd172789f2167cb9df4954914ba8a1318f2838d4b188",
+      "fingerprint": "f512bda870485245fd76bb8bc42e0847efd5bcf88ed334d1f75d89d2586ee88a",
       "active": true
     },
     {
       "id": "EL-008207",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|div|div",
-      "fingerprint": "a7fb53fa2b5a1243c44de81f6787c185797f048091f66427ca760f0f69d31ed5",
+      "fingerprint": "70cc4128a0477c9e1b5e3135d32a84d4af1022e9bc40950082cbbee28930b7a1",
       "active": true
     },
     {
       "id": "EL-008208",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|div|How include filters combine Combine (OR) Narrow (AND)",
       "fingerprint": "9d7f7d0ca59162ef303868c636c1f94b13d9b24fb337f511db2f260835dcb68a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008209",
@@ -49259,31 +49259,31 @@
       "id": "EL-008210",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|div|aria-label:Combine filters mode",
       "fingerprint": "7555891e35055b4e3bdf56432beb7a818cbd1c92b911124c06253e954786632a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008211",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|button|Combine (OR)",
       "fingerprint": "a49b709e8dac40ae2718517d26cab8cba537ca3257ec96ffeaa94d56a8a699c9",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008212",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|button|Narrow (AND)",
       "fingerprint": "0ee10e801ad630edd89a5abec32256387c87feba8b398ed97523075946cabcb0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008213",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|label|Deduplicate identical cards Leave off to keep a separate card for each matching filter (an",
-      "fingerprint": "a7fd4129561da7c3f2e30c17e0abd08e5a7e1f3fb19ab02441fbaa0ceace707b",
+      "fingerprint": "35733d137d43b6362342d90158c9179e6ebe6e693fd952937ad429f447e261eb",
       "active": true
     },
     {
       "id": "EL-008214",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|input|input",
       "fingerprint": "fb599c00249af24e2577c893312ffd135547205d38683dbbe43c537199c7944c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008215",
@@ -49480,14 +49480,14 @@
     {
       "id": "EL-008247",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|label|Below market price only (shop offer cheaper than catalogue price)",
-      "fingerprint": "24683e0633d94adc005c694db09d57c82e338edc23fa9af30ccf47909bf46856",
+      "fingerprint": "2e05b5f9d604e5a94ff1c94704479b67939811b57f4f7249f89021c29ae014af",
       "active": true
     },
     {
       "id": "EL-008248",
       "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|input|input",
       "fingerprint": "8cda39158f0f150ad831b42a2b2e715998329f634ab3b3ac6c2373d331cd2936",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008249",
@@ -49829,13 +49829,13 @@
       "id": "EL-008305",
       "identity": "pages/ProxyGeneratorPage.jsx|module|button|button",
       "fingerprint": "d76030fe74bbbfde1af5ba788c4690dea9122cdb31b70d7de4b08984552c224a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008306",
       "identity": "pages/ProxyGeneratorPage.jsx|module|Icon|Icon",
       "fingerprint": "a4bbe3f635e432db6120d23670911257b5c407d526651c8aa1e27b04fcf68ec6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008307",
@@ -51868,31 +51868,31 @@
     {
       "id": "EL-008645",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|Modal|Upload photo Full scanner page",
-      "fingerprint": "72cb76e3438952a26753f8028014007285634906d7eb5e8651f9dd51536d22b3",
+      "fingerprint": "0d82b365c13f30537a92414bab244e77384e9e46452dfaa667265f10f070faa9",
       "active": true
     },
     {
       "id": "EL-008646",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|div|Upload photo Full scanner page",
-      "fingerprint": "303440feabf69b971c8a596a8ac2924147829987b40267a5c843cf79fbf7a437",
+      "fingerprint": "101869955c2d9bd80a5e9072c718e93180759aff20040800e9f93ece8fe80b0a",
       "active": true
     },
     {
       "id": "EL-008647",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|div|Upload photo Full scanner page",
-      "fingerprint": "bc7f95900a2f616ae4de644f60174a9603c05656d535631518f620dac2ce5674",
+      "fingerprint": "4e45586c6a223aeaf5d1e4fd5ae7b0b7e27eb28db2f3f15b289e22dcd7a4f669",
       "active": true
     },
     {
       "id": "EL-008648",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|div|aria-label:Scanner mode",
-      "fingerprint": "2882107806fb4fec6b4505146349cb0016e9c99969cb71ff45d3414b9bf37340",
+      "fingerprint": "c6851bf589c422d4cde9b895813135221227253a7239ea21ddc8136c00584e7d",
       "active": true
     },
     {
       "id": "EL-008649",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|button|Live camera",
-      "fingerprint": "1b6ebed46054a44cc3f4db328fdf683ab2c6d432e7aa81cd676a9828b0fe2c21",
+      "fingerprint": "bcf599724121bcc3af0c197ef6a8e9df63efe1bf1f4731f62d3ed8e700de444e",
       "active": true
     },
     {
@@ -51904,7 +51904,7 @@
     {
       "id": "EL-008651",
       "identity": "components/scanner/PublicQuickScannerModal.jsx|PublicQuickScannerModal|button|Upload photo",
-      "fingerprint": "78a83ddee33860fe1dd78c21ccde42f233a9cf9a0d9c7484ce9d0c07aea659d7",
+      "fingerprint": "183c6581cd8f6876c3adc43a4667518832e1c639f422fd35bbba043a3c6b20fc",
       "active": true
     },
     {
@@ -52235,48 +52235,48 @@
       "id": "EL-008706",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Card Scanner Scan or upload a Pokémon card photo to identify it, check prices and public s",
       "fingerprint": "a34a15e7e2f29a3c6659cd8d5d835119b3be560e51e39826670d0bdb682e2e42",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008707",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|header|Card Scanner Scan or upload a Pokémon card photo to identify it, check prices and public s",
       "fingerprint": "73385953f0343cdc93d23b7f7f5bf10f7787a36c1e6ad96a0180600d2736bff7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008708",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Card Scanner Scan or upload a Pokémon card photo to identify it, check prices and public s",
       "fingerprint": "8473f428b8e3596804fc5184c91f18e8f700c094573644f481d28ec16081296e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008709",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|h1|Card Scanner",
       "fingerprint": "5a77032f137de9736e71e2576563f180ebf6e352d39023e86606e7fdc10abbd3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008710",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|ScanLine|ScanLine",
       "fingerprint": "8904ed52d3152acd9b97c2c5b10a5dc35fee8295b22635c12a2d888e7f06ff08",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008711",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|p|Scan or upload a Pokémon card photo to identify it, check prices and public shop availabil",
       "fingerprint": "d87d91bcb5d5aaf4d463e7b02c387a01dfc21b4dd6ce8eafd58f6ff1b1163688",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008712",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Proxy Generator",
       "fingerprint": "702c21bf555a4e4a2ed3f89215d48f6e9875fb07a475a6324fbc3ae716222e3d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008713",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|Link|Proxy Generator",
-      "fingerprint": "d83a9f0a33874f3382bd919441913a2594d10997473c9ad94c224fabdfe29c92",
+      "fingerprint": "e8ef00a1fea7da9b9d660e621ff2fc7784e01a36d1305e86b8745045df7277fb",
       "active": true
     },
     {
@@ -52288,7 +52288,7 @@
     {
       "id": "EL-008715",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|Link|Scanner settings",
-      "fingerprint": "2b8530f5faaf3fd3695d512e453917ca6d3131306386a810cd7aa06108c71c5e",
+      "fingerprint": "251e9ac8395dfe384f699cc636d6a6f9a7404edfe561cca077e33d5beaac0ac1",
       "active": true
     },
     {
@@ -52313,49 +52313,49 @@
       "id": "EL-008719",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Upload photo Powered by local perceptual image matching . Scanning never changes collectio",
       "fingerprint": "4e5f3f778d5dadff76d54c514f597f09821a727f2ebf46068dc1a810b1fe8768",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008720",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|section|Upload photo Powered by local perceptual image matching . Scanning never changes collectio",
       "fingerprint": "55bcab693d21889f079803fd74ba60e4ad88107a6a89a4ecb226b7c4806ea655",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008721",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Upload photo",
       "fingerprint": "5c40a625fe68c65712485ed4c7733661005bd8926b443c8443d6b922ce5dc869",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008722",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|aria-label:Scanner input mode",
       "fingerprint": "d2fc08900d2de92606be03bbb1848be211121b78641fb769576f81e6e107dcf0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008723",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|button|Live camera",
       "fingerprint": "1b6ebed46054a44cc3f4db328fdf683ab2c6d432e7aa81cd676a9828b0fe2c21",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008724",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|Camera|Camera",
       "fingerprint": "7100212a5fedfc398f49b1da0ed1fd1bfe584bb2e36fbee45da566826db0eb57",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008725",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|button|Upload photo",
       "fingerprint": "78a83ddee33860fe1dd78c21ccde42f233a9cf9a0d9c7484ce9d0c07aea659d7",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008726",
       "identity": "pages/CardScannerPage.jsx|CardScannerPage|Upload|Upload",
       "fingerprint": "f6ff7b256c05fee4b02f1f8819e69009ec6b009d3cfe12bd78de90e87ddc8a97",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008727",
@@ -52714,7 +52714,7 @@
     {
       "id": "EL-008786",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|data-testid:binder-flat-spread",
-      "fingerprint": "493c6f5421c5a479a763eefedeb3a499359d6818c7107b5f222548e3ba167a21",
+      "fingerprint": "110ed84069e94c6122c61ca54d37ffed1f4b5f186887141a4a503128ee99a781",
       "active": true
     },
     {
@@ -52774,7 +52774,7 @@
     {
       "id": "EL-008796",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|div",
-      "fingerprint": "2be6b3c25afe1483b90dcd4a3362ad4f60044eff84c7d48bcfe9f0e1f9b8344c",
+      "fingerprint": "77de3692717774351683a873d8ca1c2d03623cf617fe7d606c51a0db785f8e7c",
       "active": true
     },
     {
@@ -52853,13 +52853,13 @@
       "id": "EL-008809",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|aria-label:Binder view mode",
       "fingerprint": "86a674dca6caa0f539ba15d861c97edbc96fbeed7e735305bee783ee6fff9666",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008810",
       "identity": "components/binder-planner/BinderPlannerView.jsx|module|button|button",
       "fingerprint": "3787178f4af6e752996401e2cb4695d358629fc59c907f98009c887227d682f8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008811",
@@ -52870,7 +52870,7 @@
     {
       "id": "EL-008812",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Portable Binder Plan File (.pokevault-binder.json) Export this binder (including reference",
-      "fingerprint": "5006299099996182c2a6195595159fc9f9927fb9a4aa774aea455e8cf1a007a3",
+      "fingerprint": "fe99dae17fcbcbcbdef198fd13bec0a6da302143392b86e259605636816118a3",
       "active": true
     },
     {
@@ -52882,7 +52882,7 @@
     {
       "id": "EL-008814",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|p|Export this binder (including referenced artwork) to share or edit in the public Binder Pl",
-      "fingerprint": "6864e87c1b8e9cc22dc6089ece3e162620f0aaab76e5e4f84150df4d5e04e846",
+      "fingerprint": "fa75f0b6378e1e16170b5045fc58afea91a74b87cffa971c49e0fd07d0e23e16",
       "active": true
     },
     {
@@ -52931,25 +52931,25 @@
       "id": "EL-008822",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|Modal|Stored temporarily in your browser only — never uploaded to the server . Export `.pokevaul",
       "fingerprint": "3f7bfb399330e04873b208b559bc9ad26a66b1ba554445a22c5eb9c51665b70f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008823",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Stored temporarily in your browser only — never uploaded to the server . Export `.pokevaul",
       "fingerprint": "f971fc680d804ec1f560c4204bb70eb007a762a205d26b63ecb64aa79147edf1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008824",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Stored temporarily in your browser only — never uploaded to the server . Export `.pokevaul",
       "fingerprint": "10aefaa5968193ac733869c8d17fe9524deb1d5752021f96ef6c8f93732d049e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008825",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|span|Stored temporarily in your browser only — never uploaded to the server . Export `.pokevaul",
       "fingerprint": "cf4f79658a2bf312ce8342fd1b94aa0554af884624d17788e0e4f75d7c319729",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008826",
@@ -53050,13 +53050,13 @@
     {
       "id": "EL-008842",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Browser Artwork Library Columns Rows 2-page spread",
-      "fingerprint": "9db12ea08ab6a2d12aab0d447f5eb0a0981269424377d99d71b2e52c4c980446",
+      "fingerprint": "7b7bbf7b06e575d6893fb370921fc3e5e389b2a0e7efd66fee20bc6f8203edb7",
       "active": true
     },
     {
       "id": "EL-008843",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Browser Artwork Library",
-      "fingerprint": "831b2fcc7d66690c00c3df44159a889a3f09bd535d8384e8ac819da3bddd1e97",
+      "fingerprint": "3460a5be7a319feba3cee9ad5f7b92c43b022b7ab31d8301bc542066f42549b7",
       "active": true
     },
     {
@@ -53068,13 +53068,13 @@
     {
       "id": "EL-008845",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|div",
-      "fingerprint": "b2aea524c7ebd2b4720c94b1b71ea05cef0b2837883a9b4cd350822672ded57a",
+      "fingerprint": "a36a27338c01fa132970cf965af7e0ac19d685262af9ba105d6d315c24a53021",
       "active": true
     },
     {
       "id": "EL-008846",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|module|div|× ·",
-      "fingerprint": "86985d101fa3b89b9ee272875def3995bb6557e6c55ee84380610ad28d6831bf",
+      "fingerprint": "2f1b73ec76e206600d15bcf7af31fc08dfde638a348ea39bf48d38f071ee716f",
       "active": true
     },
     {
@@ -53104,7 +53104,7 @@
     {
       "id": "EL-008851",
       "identity": "components/binder-planner/LocalArtworkModal.jsx|module|button|button",
-      "fingerprint": "b8712f6c687b10edee552abd3f72261ec7c22bdf24b922662ea8b8de20bcb1b1",
+      "fingerprint": "2466e01756b810f4e7ec973962104fad52af100df2391ac584a8d14f177b36ec",
       "active": true
     },
     {
@@ -53345,48 +53345,48 @@
       "id": "EL-008891",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|div|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
       "fingerprint": "7cf0a5a9da271d9de53590b13668aabba20ec2232c0cfc0d0b1c8c46e40d2d4e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008892",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|header|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
       "fingerprint": "64fed5ee1beb71ffe2a77052b8e8dd3de13f8b1e468bf3fcae2f48cba0ac68f3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008893",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|div|Proxy Generator Build printable proxy PDFs from official sets, card search, saved views, y",
       "fingerprint": "b7f083368f17f87fd3b8e647c46038f46c8b17467ccce399d33f2b5fb85d84e1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008894",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|h1|Proxy Generator",
       "fingerprint": "016928d502d2602bcc722b16b0858ecb0e9849c9c236c78bb1b72cec3c763f18",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008895",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|Printer|Printer",
       "fingerprint": "364f376d2076c095f5c9ec37d555bca9fb694d4b9b47172869ed33f863d82915",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008896",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|p|Build printable proxy PDFs from official sets, card search, saved views, your cart, or a p",
       "fingerprint": "c9052956a1412e043780b0a1ebca28cf3e69182ca5bdad79837ab4b4994f5903",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008897",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|div|·",
       "fingerprint": "407633c3596a9d14c7649dcc8576a2e99be548640e6c50be05437133fd7a7c8a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008898",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|span|·",
-      "fingerprint": "56a9151911d1aeaf8733bc94ffaa923bcb0102d36240b306e4559d2f1dc76639",
+      "fingerprint": "721f374e9ddb472728b740ddacc3b15a5624d255a1c0a8483ea20357a1c9739a",
       "active": true
     },
     {
@@ -53410,13 +53410,13 @@
     {
       "id": "EL-008902",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|section|aria-label:Add cards to proxy sheet",
-      "fingerprint": "9ece93d00c5f449b88b103d7af9c2c9a53101569e59282a4a3834026c171a955",
+      "fingerprint": "7203f2781d7a904153ac903cfc7f3738d5b8c26789800f9beacaad1a7b8b3609",
       "active": true
     },
     {
       "id": "EL-008903",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|div|1. Add cards",
-      "fingerprint": "187efe4ae6a0ba615f30d1f69df90d7df57a4688b42dc1cc265f2fd02259c732",
+      "fingerprint": "71a7da1260f62d9d0ee7ce729497e13a1f5a781503696814e78584d4bbe0a950",
       "active": true
     },
     {
@@ -53429,7 +53429,7 @@
       "id": "EL-008905",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|div|aria-label:Card source",
       "fingerprint": "c7af967dae0a1ebea4bc2425a5d16f529f9ad3164673f334297d6a09138f1e53",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-008906",
@@ -54760,7 +54760,7 @@
     {
       "id": "EL-009127",
       "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|button|button",
-      "fingerprint": "aa71a7a7ad55c3b7b01ec68911c484247f8f3f961e76ea59208565b8690d812e",
+      "fingerprint": "1436bf24d1cb644cf8125e6e0fc02ff6d4cba3a735528c8f195aeb2bc5aa8639",
       "active": true
     },
     {
@@ -54802,38 +54802,38 @@
     {
       "id": "EL-009134",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Page Add cards Tray ( ) Artwork Art PDF Pages Settings",
-      "fingerprint": "916ecdf798f73391efbf2f1e94ed799c9191c1f97dbb1eb9a8f9bccbd9d97ad6",
+      "fingerprint": "a59ad8b5f053e44e084a0db472fb55c75aeacc1374db02559b99b19f242df957",
       "active": true
     },
     {
       "id": "EL-009135",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|header|Browser-only · zero server storage Plan × binder pages in 3D or 2D, add cards from Search,",
       "fingerprint": "1a4fa7a5da4d2e0b0968c580a6f0c6ac0fa606e6a0429efb16588540e35b96b2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009136",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Browser-only · zero server storage Plan × binder pages in 3D or 2D, add cards from Search,",
       "fingerprint": "41abe5131bb4f4c82c00ad6b0e819fee69b3f385472d69b28b1b5eebdd6abc48",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009137",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Browser-only · zero server storage",
       "fingerprint": "970a57fe724cd8773fd3dedf792c620e46b645c8be1e71cd24cb706b8dda111a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009138",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|h1|h1",
       "fingerprint": "7abf4caf082e671e6b833de68d64589c3469bb6f4c4632fdf637be77b61cc329",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009139",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|BookOpen|BookOpen",
       "fingerprint": "c6fcd749debd82690be40de045f5b9717ffc676041e0dd0e31ef5751d42c1957",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009140",
@@ -54845,7 +54845,7 @@
       "id": "EL-009141",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|p|Plan × binder pages in 3D or 2D, add cards from Search, Official Sets, or Decklists, frame",
       "fingerprint": "da06c49b6d14cd6b7b7dec9210866859c7e94e06f3e545990e18b3355527610a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009142",
@@ -54862,7 +54862,7 @@
     {
       "id": "EL-009144",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Import .json",
-      "fingerprint": "55b4fbfdafe49f38fab9d261814bcec14768831330d4553b4a4ee1c2202d4db6",
+      "fingerprint": "8a6333a3c25ad6d9e043f83de0cc3906742cfc05a2b9f6c38eb4b6461fcb71e0",
       "active": true
     },
     {
@@ -54874,7 +54874,7 @@
     {
       "id": "EL-009146",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Export .json",
-      "fingerprint": "3047c8d850211a49396453998262074f5f45a50debd87c37dde357ff615a3e02",
+      "fingerprint": "f9feb8d6214a7e70eea4092df740bf5f30d784152c549fdb89f2cb75fb50d457",
       "active": true
     },
     {
@@ -54886,7 +54886,7 @@
     {
       "id": "EL-009148",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|button",
-      "fingerprint": "e005997c31cfda935483909a38e3f55e87f95f09706ebf386bed53467689499a",
+      "fingerprint": "61419508e1af7e58d79489e10fff3cd54b0861b026b32c8303021426103aa2c4",
       "active": true
     },
     {
@@ -54898,7 +54898,7 @@
     {
       "id": "EL-009150",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|.txt",
-      "fingerprint": "47fd4c66efcb7c27b46f43da5b30275b7cdaa0155ec1f3868cb01a93624a9c7f",
+      "fingerprint": "8da2e2c02f76dc6d2f69542ed8f4c2c12c3b376039c7fba43cbb598f3c69cb3c",
       "active": true
     },
     {
@@ -54910,7 +54910,7 @@
     {
       "id": "EL-009152",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Proxies",
-      "fingerprint": "00ba4ca0c6aed4ad49c6b74bd33e0496d8753771c62bfaf55784022c4e7a31f9",
+      "fingerprint": "9164d4a9fc493c42fb75752f7e29bd01880476f6724076e2c51c1ec503c529c6",
       "active": true
     },
     {
@@ -54922,7 +54922,7 @@
     {
       "id": "EL-009154",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Cart",
-      "fingerprint": "82e452d09a374f00f4585430bf7b66d670283896e55028d8f7a85b1d25737c9e",
+      "fingerprint": "84879bd563a8f1669e5137caaa2ad897f3e8f3b7fd29b5a53f8148521a8e1d8f",
       "active": true
     },
     {
@@ -54935,7 +54935,7 @@
       "id": "EL-009156",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Page Add cards Tray ( ) Artwork Art PDF Pages Settings",
       "fingerprint": "89e48d815621c0810c25680d22eb0cc4e40852a3eb5c655a9e3c353e075d575f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009157",
@@ -54994,25 +54994,25 @@
     {
       "id": "EL-009166",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Add cards Tray ( ) Artwork Art PDF Pages Settings",
-      "fingerprint": "4c0442bf1063870710c72c7e287366045234f795c962e05eca0c4a73bcfb46a2",
+      "fingerprint": "82bec8f3011bfc3eabc6b66a3dff47e4b0138a2dd080b8abdcb8874f19a253f6",
       "active": true
     },
     {
       "id": "EL-009167",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|aria-label:Binder view mode",
       "fingerprint": "2ea6eb52a38d7ace29885c6e09f2287ecce6c6b5fc71895578db7c4908e68835",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009168",
       "identity": "pages/PublicBinderPlannerPage.jsx|module|button|button",
-      "fingerprint": "3787178f4af6e752996401e2cb4695d358629fc59c907f98009c887227d682f8",
+      "fingerprint": "ea3cb935fe2e77ca88731fa5fcb9ebef3ae0adb9cf7152586433205e9f9640bc",
       "active": true
     },
     {
       "id": "EL-009169",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Add cards",
-      "fingerprint": "cbb1b8d0877976c4b57fc281912de29397685f3a191c71c52b1e934853835b73",
+      "fingerprint": "b7427e152198597d708b5569b15948931f1af7497611a6fd9eb58f17de63afce",
       "active": true
     },
     {
@@ -55210,7 +55210,7 @@
     {
       "id": "EL-009202",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|div",
-      "fingerprint": "945eb4d89344320beeb36d3f757de0cc0d73a86649843b94142c2bb5b689ab05",
+      "fingerprint": "41ef6524a00e56f45cdcdfc5e0fcee1b98dfcbb72cac44ca0743c11b88f35e09",
       "active": true
     },
     {
@@ -55234,7 +55234,7 @@
     {
       "id": "EL-009206",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|aside|aria-label:Unplaced card tray",
-      "fingerprint": "bf41f3b047d2cdc84a993172ee3760d4e810a0975c5d95a15f5e8f8b7a447a14",
+      "fingerprint": "5312031c42a4e32287463e98280fc6d4bd12ca925f6e9658095690d59f0c5825",
       "active": true
     },
     {
@@ -55294,13 +55294,13 @@
     {
       "id": "EL-009216",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|div",
-      "fingerprint": "f440252586fe781d6c28c725f2dd63790fd4c89a8e50d04810b107d57c15fbc4",
+      "fingerprint": "9526e9d15272fcf870984f89849ad1f96657d522ac44f5381830634418f25560",
       "active": true
     },
     {
       "id": "EL-009217",
       "identity": "pages/PublicBinderPlannerPage.jsx|module|div|div",
-      "fingerprint": "217ca701d16cdac1d6d44231eb7b83c9e4f22b1754d5ea1aad5b13acad0b9412",
+      "fingerprint": "6dd3ab80ad34a1089392ae8b6e0950d78807c8c061d072a6b4d29b5bbf596748",
       "active": true
     },
     {
@@ -55318,7 +55318,7 @@
     {
       "id": "EL-009220",
       "identity": "pages/PublicBinderPlannerPage.jsx|module|button|button",
-      "fingerprint": "15d01df61d87f213ff8f3267be05c8cfc435dc45de32676ef12916dda553cb80",
+      "fingerprint": "ba25124f72ead0c062f8f2e094f82c5e12642c75404b1fc3c2c702259cfe1e17",
       "active": true
     },
     {
@@ -55624,13 +55624,13 @@
     {
       "id": "EL-009271",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|Modal|Generates exact 63×88mm Pokémon card tiles at 300 DPI directly in your browser (nothing up",
-      "fingerprint": "6cbdd9dc03c58740c359e789b97ccfe9354cdd0b55b7b2080ea8bab1ba8a12b4",
+      "fingerprint": "b226813afb8d519a7796af199fcf670a4d19edab3456e41d61d91efabfbb0e05",
       "active": true
     },
     {
       "id": "EL-009272",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Generates exact 63×88mm Pokémon card tiles at 300 DPI directly in your browser (nothing up",
-      "fingerprint": "0d72d269cff523adf6e5467f9fd05368f4fff34d506c8133b50e2a290fb16804",
+      "fingerprint": "6190578f28a11bc71f72b5e6b29b13253f362370281ecbc282ea35a6a78b7db7",
       "active": true
     },
     {
@@ -55684,19 +55684,19 @@
     {
       "id": "EL-009281",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Cancel",
-      "fingerprint": "ef37a97aa7754d6c48450998ba5dd506aa39c9aeb6a1a5b490501b291574ac23",
+      "fingerprint": "cd2cc42f68cca1f36ddeaa933715882a4f9a7457b672e1ae54fcd6aae5fffada",
       "active": true
     },
     {
       "id": "EL-009282",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|Cancel",
-      "fingerprint": "a1f08d6738f39028aae7ed2a0758f46309f627114f374f4f0ec66a938db4572b",
+      "fingerprint": "308bf6f87b9bb40de37732742c874f1b1da311a7d40b4366d80893862b220981",
       "active": true
     },
     {
       "id": "EL-009283",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|button",
-      "fingerprint": "1ed00575888cb385bcaac5891c345923a4641db935b6b3898ba7cb0d810f3db0",
+      "fingerprint": "f4ef29692e1a10a56a21d77640a69753fc349b0d4a4f06353f0dc29ae6ad317a",
       "active": true
     },
     {
@@ -55708,32 +55708,32 @@
     {
       "id": "EL-009285",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|Modal|Auto-place into open pockets",
-      "fingerprint": "a129a58415bb53317428989055737528a6d4f2ffb9b8342b9047fc8a6c6360dd",
+      "fingerprint": "0537021b75d0f1313b3c2349321c60e3dfe9de79c0ef639552e4b5f92d6c50cd",
       "active": true
     },
     {
       "id": "EL-009286",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|Auto-place into open pockets",
-      "fingerprint": "b08ff44d9be52dfbd1d9467c31ada109b145d8b66796fbaf65ce99fb9f7265f7",
+      "fingerprint": "abea17c57bbfc31d9b3dc3ea5bdbe45ebed27b1f18465d760ac5768a13c58ecd",
       "active": true
     },
     {
       "id": "EL-009287",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|Auto-place into open pockets",
-      "fingerprint": "45df4f673a90a52f17f623d5bf4f405acb7cd30f6bb7b053a808eb093240de82",
+      "fingerprint": "707dfdc3759d8927cf6c38dd63f701f48cb6981ddc39e239cddd33e573f5aaa8",
       "active": true
     },
     {
       "id": "EL-009288",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|div",
-      "fingerprint": "d90dbd0d425e4383f61090793b838ecea02887cba33a89c8645c6011f4f767e4",
+      "fingerprint": "2561c0449a5239771b470e30106029f170500ad8eb265ac121d2d4211f27e4c5",
       "active": true
     },
     {
       "id": "EL-009289",
       "identity": "pages/PublicBinderPlannerPage.jsx|module|button|button",
       "fingerprint": "eee9aa86278d38ea69eba7d09e0d46207b22918b9111b72afa52e672f599bb39",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009290",
@@ -56081,42 +56081,42 @@
       "id": "EL-009347",
       "identity": "pages/Shops.jsx|ShopsInner|div|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
       "fingerprint": "210b63b46e094b75f14705a164fb7615e29eca71fb7ffaf77fa5c17afebc28bb",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009348",
       "identity": "pages/Shops.jsx|ShopsInner|header|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
       "fingerprint": "273301af8eaa68d92e69c91d85f40009029f3a90750741e40007e7ea707ffc62",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009349",
       "identity": "pages/Shops.jsx|ShopsInner|div|Shops Track Cardmarket seller offers, browse all listed items, and highlight available sin",
       "fingerprint": "ccff39b1fff3ee3e2f03fdafc2597e34b5e964645d8cd563c2e5600b738107e3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009350",
       "identity": "pages/Shops.jsx|ShopsInner|h1|Shops",
       "fingerprint": "e97760327265283c549659f10cafcdb0ae8d9a57544d805d9ebd2de904b4a437",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009351",
       "identity": "pages/Shops.jsx|ShopsInner|p|Track Cardmarket seller offers, browse all listed items, and highlight available singles a",
       "fingerprint": "07640dbee092e6cd18f2f0e0d03f9f9053ed86d0ee1015b5c6b655dbe2014fbe",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009352",
       "identity": "pages/Shops.jsx|ShopsInner|div|Refresh active shops Add shop",
       "fingerprint": "788ec9754a1d7e6d2f91a70865d0331a451ccecd68c1c02ca37603f0dd719f89",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009353",
       "identity": "pages/Shops.jsx|ShopsInner|button|Refresh active shops",
-      "fingerprint": "a944e146a777ec28836e01e25699968ce489f95630c9d604196bf18defac6b44",
+      "fingerprint": "329ac87e0e21d9b1c5427be687ff74a9891b163d7091016d2f3c94905262679a",
       "active": true
     },
     {
@@ -56128,7 +56128,7 @@
     {
       "id": "EL-009355",
       "identity": "pages/Shops.jsx|ShopsInner|button|Add shop",
-      "fingerprint": "5db8adc83b09df7554d5a9bd2bfa6922a5efdb10bfa1401a5cbe9f2c92a5e5ad",
+      "fingerprint": "fd1447ad995a6185f1fe9a9ec40440a2c3726eb23d31ccf03592ba55429253c5",
       "active": true
     },
     {
@@ -56261,37 +56261,37 @@
       "id": "EL-009377",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
       "fingerprint": "b095bd6de851fe357e359f30890eb69b58f6c139cc4a634f20a0997b93b9209a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009378",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|header|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
       "fingerprint": "4582383ae1347d62decaf93d9c4b6bb735551903839201f6f7a7269ce5227ebc",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009379",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Trade Value Calculator Saved locally in browser · zero server storage Compare cards, condi",
       "fingerprint": "4bf6e7c840db49bdedc8525306ea08dcecaec11e7d65c0eb70e3dbbea0d7ea33",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009380",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Trade Value Calculator Saved locally in browser · zero server storage",
       "fingerprint": "6bcac9ecdaa8e80b2bcb6168ea23668047177d58a9f9557c56dbdf56016a22a3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009381",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|h1|Trade Value Calculator",
       "fingerprint": "069424a3ea87dbb90b1f7d4026a7b7bfadf4fce92f5df7f086d7510b9f3af200",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009382",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|ArrowRightLeft|ArrowRightLeft",
       "fingerprint": "d280ab9b961139a06f0585e3f537168dd8c900304290a51b0ebf1972387648e9",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009383",
@@ -56309,7 +56309,7 @@
       "id": "EL-009385",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Import Export .json Copy text Share QR",
       "fingerprint": "022bf230c931aa5b86edc384bb7542d81293e03bc1cd43c850ebf26f52a98b47",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009386",
@@ -56320,7 +56320,7 @@
     {
       "id": "EL-009387",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Import",
-      "fingerprint": "e3f64b6a2fd9665a05a4ba3a97d6eb870883ff8d546fb2c4c8ee8c808d52c4c4",
+      "fingerprint": "dfd71a9035deabcb1aa5a54d719bae43b75696e0657adf298d1e9ed89c172424",
       "active": true
     },
     {
@@ -56332,7 +56332,7 @@
     {
       "id": "EL-009389",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Export .json",
-      "fingerprint": "82272e2e918a1cf91fb374ab84489f3f1708f738a882f8e7491012520834f3cb",
+      "fingerprint": "8a0d9af64d1691ac95aa9f6599166264440c985d66145f318a7aa532f895e90e",
       "active": true
     },
     {
@@ -56344,7 +56344,7 @@
     {
       "id": "EL-009391",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Copy text",
-      "fingerprint": "5fd7a1abd38ef7ff44b828f45b973872bb127526930926afe3ece85627693083",
+      "fingerprint": "c2d613084ec1520e466f8fe2863ae6d81286e85a8e0d61b78e0e30e427673d25",
       "active": true
     },
     {
@@ -56356,7 +56356,7 @@
     {
       "id": "EL-009393",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Share QR",
-      "fingerprint": "b36bc187265736c1653a729ef60f341c29a6f00d4143b694e81d0ea46cbdc635",
+      "fingerprint": "c5f5b2784476e3a65940f26be67adee26874317d71399a5c9ed63e83ff025302",
       "active": true
     },
     {
@@ -56368,7 +56368,7 @@
     {
       "id": "EL-009395",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|button",
-      "fingerprint": "3045ec2c07c832785915c5c0a34b9c58d6b89de248fa6828d2b328020770e82f",
+      "fingerprint": "69911811a331fce1046181779b87662d6f89ecc4e1c5d5d3fbd36649b7b8e6fb",
       "active": true
     },
     {
@@ -56380,7 +56380,7 @@
     {
       "id": "EL-009397",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|button",
-      "fingerprint": "6c7866e51e1f64366faa5d6c5934cfb5819ae5b82afc2e6008a634bb11b64cca",
+      "fingerprint": "477ed109964312f62bd3893deb25245ab98e9485248ba8dc5ce4c062374145ed",
       "active": true
     },
     {
@@ -56392,13 +56392,13 @@
     {
       "id": "EL-009399",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|section|aria-label:Trade fairness and settings",
-      "fingerprint": "4aef6567fd65549dcb08ceedef883f478c2733bec0b023d7fc754e864328e034",
+      "fingerprint": "2801663fc7d52331ef61b8a22b54fa3082461a9d0dd08ec32cf88c84b8183288",
       "active": true
     },
     {
       "id": "EL-009400",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Swap sides Condition % Reset Vendor / Trade-In Mode",
-      "fingerprint": "2b49e0781fcda18795f637d756341f9fc365a91acad3a9dfe602e2e12c612265",
+      "fingerprint": "d0569a1a6a2afe0286dd7dc07a589b96794d85e7485b79dea1d739f87c3d2cde",
       "active": true
     },
     {
@@ -56452,7 +56452,7 @@
     {
       "id": "EL-009409",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Vendor / Trade-In Mode",
-      "fingerprint": "45596536d9a8cc28f0202ecc4ea398f734b80ce236cfcc00173e95432e881aba",
+      "fingerprint": "0370e255775758f00f75082aa2b273c7f5b05c509898adf15293c111d15b5aaa",
       "active": true
     },
     {
@@ -56482,13 +56482,13 @@
     {
       "id": "EL-009414",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|%",
-      "fingerprint": "7f2f2b9149e0d99156ff9f2169af4713d75536ab1bb30f71287447375bacf3ed",
+      "fingerprint": "245335d9d9ce4e248e74f9eddd4a00c1f3d1c2dee28ab68ec541e8ec5bec9419",
       "active": true
     },
     {
       "id": "EL-009415",
       "identity": "pages/TradeCalculatorPage.jsx|module|button|button",
-      "fingerprint": "cb9326ea6695834fc8e67850e4fc6c3297de4f43f7bc02e512bbda4c5d8736ef",
+      "fingerprint": "0af50d730ffdf844fb5af08e139fdf67d79f5173ce2eeff08497ddb708315ca8",
       "active": true
     },
     {
@@ -57112,13 +57112,13 @@
     {
       "id": "EL-009519",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|Modal|This link encodes your trade directly in the URL — nothing is stored on the server . Have ",
-      "fingerprint": "ce4b59a84e793d23c5cbea1ee62e81494b8a9f76c65c97d324fbb29bc6f72f4c",
+      "fingerprint": "6137432f0d4981a7f94833c4bd1900ae83b4e0973b011df0895c81c9c9068903",
       "active": true
     },
     {
       "id": "EL-009520",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|This link encodes your trade directly in the URL — nothing is stored on the server . Have ",
-      "fingerprint": "1ec366f56a6c8a5af3e87c42664aa9fe2398d0241fd42799b2df6633846b7783",
+      "fingerprint": "e40bd4dff788c723606115a8a4bfa0ff0fce23459e2066eaf8b9d1ec751fab2f",
       "active": true
     },
     {
@@ -57148,7 +57148,7 @@
     {
       "id": "EL-009525",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|div|Copy",
-      "fingerprint": "15ce092972374bff66f5f2d6d4caefe7417aea4b526c22156b9d0d8dbcf781bb",
+      "fingerprint": "7af87ed6d5b75737c22c5b1ff40f1f423c5329e1a84ee4587995a8e7eb5f9413",
       "active": true
     },
     {
@@ -57160,7 +57160,7 @@
     {
       "id": "EL-009527",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|button|Copy",
-      "fingerprint": "7c619ac8e1d70407c27b99fae8289ff7146d44868420157ee0c8ffcc2fa202b3",
+      "fingerprint": "15dab5f1dcbefd888a85deb7e0918f53441c3d66b70ae51b4c2a61efc1159b2a",
       "active": true
     },
     {
@@ -57172,25 +57172,25 @@
     {
       "id": "EL-009529",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|Modal|Modal",
-      "fingerprint": "53b3201b538fab5ebf451a9239cec63498844696d95b237b269a3cc6f203847b",
+      "fingerprint": "072bdd5888482b5ea6f84692dc0e180bd1b8798f2201ccbc6ff0c3fda921b9c8",
       "active": true
     },
     {
       "id": "EL-009530",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|div|div",
-      "fingerprint": "cd814b334774490c8dfa1422d7a9086de713c708156926815290cf1159f8383d",
+      "fingerprint": "f0dc242d63754f62c0a20c89224e494e682fd54ad8fbbee597189ac475a18c26",
       "active": true
     },
     {
       "id": "EL-009531",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|div|div",
-      "fingerprint": "4c31e18554fc5bac121372b86045d6a48e5d7d3a8babb525e0ef68c6b8f58d0d",
+      "fingerprint": "06ef91fd40468243117c1db3b69f4909ceddba0f645a0bed8fda191e75ac7ecd",
       "active": true
     },
     {
       "id": "EL-009532",
       "identity": "pages/TradeCalculatorPage.jsx|module|button|button",
-      "fingerprint": "427e7dac6feea36d41fae4112526e00bb932b5baa3694174a1a7790de19e1ea8",
+      "fingerprint": "cd45dc6aba3b71927a210dc9a5e7f06ac9596e09341d9e9f570999782948f3eb",
       "active": true
     },
     {
@@ -57316,19 +57316,19 @@
     {
       "id": "EL-009553",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|div|Live camera Upload photo",
-      "fingerprint": "623549f53ab82ef37c42aab30815cab825a0e72f139f73d2aea09067dea04ecc",
+      "fingerprint": "ec111070832194c291094c82b2fb646e36d7aec06c8ae69da86a42c313e23a62",
       "active": true
     },
     {
       "id": "EL-009554",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|div|Live camera Upload photo",
-      "fingerprint": "a331f967a6a810779b79fb40dd1071ee0e3573ca6101333881b053689215408a",
+      "fingerprint": "0221ef721fc2ebc2099705ca3a3d895fe78a2eb93f30b1334115458cea8bf37e",
       "active": true
     },
     {
       "id": "EL-009555",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|button|Live camera",
-      "fingerprint": "c18825734202bd43e5702eab6419956dd9c51e8560399e99dd910828b0a89d87",
+      "fingerprint": "f3ebaa239b129cb52c76d146b0265662d7c403a7cc6d6b75d8d19a49760e080a",
       "active": true
     },
     {
@@ -57340,7 +57340,7 @@
     {
       "id": "EL-009557",
       "identity": "pages/TradeCalculatorPage.jsx|TradeItemPickerModal|button|Upload photo",
-      "fingerprint": "76415152761fdec3fa4c7f4be438e5f0cd1dc0572bb5f9614224841cb97caa22",
+      "fingerprint": "9086ad04057c97c80cac4cdad654e2998e7aa4f5f989988b5cebf7e308bfaf0c",
       "active": true
     },
     {
@@ -57616,25 +57616,25 @@
     {
       "id": "EL-009603",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|aria-label:Mobile spread page view",
-      "fingerprint": "d323fd792f5ce43435c038cbc085c2c7b5a173ea9ab4982087a3855b88973ad2",
+      "fingerprint": "f52e7814c997c7fc5f4acee203269d8096a293488a4c0277db16aeb6a58d133e",
       "active": true
     },
     {
       "id": "EL-009604",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Page",
-      "fingerprint": "51dbc40f2c01d492f03a77c105c014fc47655314664d0805fb1eab06db525ae0",
+      "fingerprint": "1edfc7e50d249b305bf7ac9164888758c32ccb0951ff4a8ea26e612ea4dd45d6",
       "active": true
     },
     {
       "id": "EL-009605",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Page",
-      "fingerprint": "47f9e6d238de7e285f9439ccc819c8dd4e96da74a1b5fdc199a542d2f4bb0ff6",
+      "fingerprint": "b8bf913a767997cb9ea163ce06402408f25839323f57d25904050a04061fe448",
       "active": true
     },
     {
       "id": "EL-009606",
       "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Both",
-      "fingerprint": "c867b0634750c109059b968151917f72b60f9a66e959feea0025f9bf526bb718",
+      "fingerprint": "de597df75c89001d16ced8161285660ed6279babe2c057bcfd6d6c59fdf0f917",
       "active": true
     },
     {
@@ -57646,7 +57646,7 @@
     {
       "id": "EL-009608",
       "identity": "components/TabNav.jsx|TabNav|div|div",
-      "fingerprint": "f76c1c1df923d7be8dda514f21ed69c9ac857418e757073450974343952a077a",
+      "fingerprint": "275b7cb3c5f7b51df0349edb1fed4abb53228e7ce327e05de11c7304957796fd",
       "active": true
     },
     {
@@ -57659,12 +57659,12 @@
       "id": "EL-009610",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|Import .json Export .json More .txt Proxies Cart",
       "fingerprint": "79f670bb9bd4b35f58ccbcbcec9ca226397a10bccc38b39f0155336dea86eac0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009611",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|button|More",
-      "fingerprint": "9f1d019ad504f640d61aef1905bd2dfdd366cb1ce7e8ad4897cd450ed25bccc7",
+      "fingerprint": "81554125c0611c040d18b656d749c710d21f3a72672ea7daf0cd46a7ba9cd415",
       "active": true
     },
     {
@@ -57676,20 +57676,20 @@
     {
       "id": "EL-009613",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|div|.txt Proxies Cart",
-      "fingerprint": "b5b1b6017be7de6b5e63b32e985aef32c9b4bdc94688f20342989ec98df7515c",
+      "fingerprint": "b657ca3b183dad333d956f0337c758eb0fc9cb6e856f6f7e4a95f92c39d6fd7e",
       "active": true
     },
     {
       "id": "EL-009614",
       "identity": "pages/Settings.jsx|Settings|div|div",
       "fingerprint": "99d518fd897e9b9a3bdab0f18bd900cdd3029ff4a33a8febbbec1559e5e834eb",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009615",
       "identity": "pages/Settings.jsx|Settings|div|div",
       "fingerprint": "505e767a6029bf081662689fbd8cb2985b547e83e3a0d8a9f12c2feaaf5b379d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009616",
@@ -57719,7 +57719,7 @@
       "id": "EL-009620",
       "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|p|Compare cards, conditions, cash, and vendor trade-in percentages live. Export .pokevault-t",
       "fingerprint": "e1b48ee7b78923566308dc38a5e58cb99a78d1a6662f9881536ca27f4d42f319",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009621",
@@ -57731,13 +57731,13 @@
       "id": "EL-009622",
       "identity": "pages/Trades.jsx|Trades|div|div",
       "fingerprint": "4867d4ce88776f79798d0aeceee19008df16d022c05390301a9a1648c1a5a506",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009623",
       "identity": "pages/Trades.jsx|Trades|div|div",
       "fingerprint": "f918ba5db1888a1962ae71f8678e9eb11488d760fccdd3579e1e4f106f278f4a",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009624",
@@ -58018,7 +58018,7 @@
     {
       "id": "EL-009670",
       "identity": "components/UnifiedCardScanner.jsx|AdminCardScanner|div|div",
-      "fingerprint": "cc3f6d3337abb141a847a1a080817d51fe59f280fb411229d340ea8e3065fe07",
+      "fingerprint": "22ef83bd373138445eb24c2f3c28d9427eb20dd5c97885d8296f171497b40efa",
       "active": true
     },
     {
@@ -58114,13 +58114,13 @@
     {
       "id": "EL-009686",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Front cover image Create cover logo Manag",
-      "fingerprint": "0f27a602d406d8dc142f040a49e80b5e1279be43cedf69591b52f4ceb7b19d50",
+      "fingerprint": "8956c563cf3490c5b2b2a84a23ae756be9fc4b9da6734eb9b87fd0700df881d6",
       "active": true
     },
     {
       "id": "EL-009687",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Front cover image Create cover logo Manag",
-      "fingerprint": "94e0f6af15fefc54c1e6edd75383cd2ac043214c6ad770959618a26354bd4a21",
+      "fingerprint": "0351b34f25f091627c7b17bab856385d3f300d84945d925751eb673fcebd308d",
       "active": true
     },
     {
@@ -58235,31 +58235,31 @@
       "id": "EL-009706",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
       "fingerprint": "f0b7c944c071796e8f714ec2c30c080bdcf8e1207d0bc35b80136cb2b203402d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009707",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|header|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
       "fingerprint": "1558cad35cf358454e8941733504d093c419328c932d8330afbfce6ee23933ab",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009708",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator Create custom Pokémon-themed binder cover emblems and exact-millimet",
       "fingerprint": "9cb46a390406d59d97ff8a143bbdad75ec89b38257a1b3c1ddd618698dfac5bd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009709",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder Logo Generator",
       "fingerprint": "c2046688293d2533cac04b3b19a9b2c6d0d5eef66bf7647f863f65fdb66a11f6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009710",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h1|Binder Logo Generator",
       "fingerprint": "e6038d0fd91f6c74d617ca2e04f0110c1efae3b4ff78176c2fa70b1328f3e173",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009711",
@@ -58277,13 +58277,13 @@
       "id": "EL-009713",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Create custom Pokémon-themed binder cover emblems and exact-millimeter spine labels with m",
       "fingerprint": "483b95fc0898f314d7a7f7caacb1bccc6fba81bfbdec3cafeab922b34404a9c8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009714",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Import .json Export .json Reset",
       "fingerprint": "b1b81ae4daf481f087cf8da6e549a771010e7ac44ee94fe6cc62ef485cacd2a2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009715",
@@ -58294,7 +58294,7 @@
     {
       "id": "EL-009716",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Import .json",
-      "fingerprint": "a1c4fc5cd465de296d884ee28777012ba60ea3d643d4643dc4329876d856dd6c",
+      "fingerprint": "94e914f6b6f7aa59fc699a64010b443fc03fd37248be45a616f5b5ac98ae8586",
       "active": true
     },
     {
@@ -58306,7 +58306,7 @@
     {
       "id": "EL-009718",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Export .json",
-      "fingerprint": "ae6e89eae48e4df87ff5e38ef3bbb44a970ae345693ba50115e1dd99eb84cf84",
+      "fingerprint": "b00cf3e765d745553f31af88cf584650dee9ae4170dfcc99fea4b8aee068a50b",
       "active": true
     },
     {
@@ -58318,7 +58318,7 @@
     {
       "id": "EL-009720",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Reset",
-      "fingerprint": "256d92fb45f5ccd086cf5b215b032d926ef5f8e3ea36fec1ac4f6a314d836fc8",
+      "fingerprint": "14d1a10d1a948c52806601c646cf12fe81deea534d9844bd1283eff3cdb06b93",
       "active": true
     },
     {
@@ -58331,42 +58331,42 @@
       "id": "EL-009722",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|aria-label:Logo canvas mode",
       "fingerprint": "ab88cc23cfb0e0b8c6277e221fa3137afa34c5b5bc63e30b81d603e7944161ca",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009723",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
-      "fingerprint": "aabb96c12c3c06fff96e3d99aa094e863cd610d6991f8db1a8e3f7677b406093",
+      "fingerprint": "7fad7f99076d694c81e224bc97d88d6f0f4cd34bb54b1cfe7e0db704f95e0fa9",
       "active": true
     },
     {
       "id": "EL-009724",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
       "fingerprint": "9269611393d6b9252a9326ce51915f3595084671547926581f56da5fe75fdc94",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009725",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
       "fingerprint": "a9f3f5f3a14ebb6d3f817c5993a29602f535e561bb7b3736508e2c39c6ab3231",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009726",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-      "fingerprint": "ee6d72a0f116a5470a72958f75ca6c446df58fb9e5b3112d384724ff97e8ddef",
+      "fingerprint": "22eac9eba790de547d889798919cd193fbe960aa196e7c660143afae869bc0c2",
       "active": true
     },
     {
       "id": "EL-009727",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-      "fingerprint": "a0ff12cb146b535f445eff1eb30bdfb81a4a5a45bbfe6fd2b2d8fbb6b7a0dbae",
+      "fingerprint": "ea5c05d72c0875e2cbca22f5a20473f66bf14c40eba2b666358086f3b545ca16",
       "active": true
     },
     {
       "id": "EL-009728",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Live logo preview",
-      "fingerprint": "336c383c33249655521e0a23205f38ab3f728ac5e5c3b9105e7cc3683c9628e6",
+      "fingerprint": "b08b4c41c2b6287fc999f5018eae14c97d512d1cf287c5e2974573ca74aa47df",
       "active": true
     },
     {
@@ -58414,7 +58414,7 @@
     {
       "id": "EL-009736",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
-      "fingerprint": "c222b0067b3660dac886a85108241e874264bcc4efc0a4cec886eaed1476ab14",
+      "fingerprint": "87dc6b39eabbfa48d0b16a7eee0aeae05b7323f103e7181ea71dfde7c27cf8f8",
       "active": true
     },
     {
@@ -58456,19 +58456,19 @@
     {
       "id": "EL-009743",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Fit to mm Split 2 strips",
-      "fingerprint": "970ed7f00697ed8ed69e49276e2c22b26cc7a91413e8715514bc30fe8ecc0635",
+      "fingerprint": "070a847c6ae2753a7eaeae702254af19c48b0f24a328191c079cb5df582e88c1",
       "active": true
     },
     {
       "id": "EL-009744",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Fit to mm",
-      "fingerprint": "861135bca0c7309f2a257cc3dba03b1b5dcea577f69b26a7ebdd7ef22ddc5631",
+      "fingerprint": "0ede9e8e026fa54f30df5a910ea3ea01f0f8dbfba718ec1cbdba3bd54d701f41",
       "active": true
     },
     {
       "id": "EL-009745",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Split 2 strips",
-      "fingerprint": "c7ea73cd87f1e192c5f933d0caff37c9e562df96f2906f8abd308af17a0910a3",
+      "fingerprint": "2a5a1cbea6394b9a569b96fb955327be74b5d55e76d486f57fc7a43d419e0282",
       "active": true
     },
     {
@@ -58822,19 +58822,19 @@
     {
       "id": "EL-009804",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
-      "fingerprint": "664be5f60f545e8f401e577a618a1c05d33b12decc9d97d26018be417c64bbe9",
+      "fingerprint": "8e53f2b9116eb60923319f66591d23e5934881a6fa2305abde0ceaa3f52ea42d",
       "active": true
     },
     {
       "id": "EL-009805",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:One-click style presets",
-      "fingerprint": "d85ce0dc0c85ef1a29db5029f431f6693c0199770c918ee5405819f2e567513a",
+      "fingerprint": "c5ed9a824a2bf27c1fc65d9371d0f9057162d8334af3538b023405fa3cffeaac",
       "active": true
     },
     {
       "id": "EL-009806",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
-      "fingerprint": "596bdd91107d2ffd1ff221d8a23fff081a9acf547ecf60196dd11cbf0fc365e3",
+      "fingerprint": "1bd57577b2fedc4725b1d7ab34b6f26f18aa4a75ece18d5b25ac3339ed7ff1fc",
       "active": true
     },
     {
@@ -58846,13 +58846,13 @@
     {
       "id": "EL-009808",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-      "fingerprint": "082e62fdbfe84d1258942020e0ccb2264a6863ec9181fac5fef2581f88e75247",
+      "fingerprint": "2b23bc849e586e2a4e30722a578ceb332112cfa2cd7c5cbdc215596642acda44",
       "active": true
     },
     {
       "id": "EL-009809",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
-      "fingerprint": "341a69c7414e9cee7645cece03c6833496cbefe8510afe526b68fcba3f393f7a",
+      "fingerprint": "3f8bc4fa8aa04bb396033bcb331d644ecc3eba65dea7b28e0d13ba870bf3fca0",
       "active": true
     },
     {
@@ -58882,37 +58882,37 @@
     {
       "id": "EL-009814",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Logo customization controls",
-      "fingerprint": "a62551e11ac41dc41ecf1209b8e93447a6ff210c813d1a8f37de1695f68125ad",
+      "fingerprint": "08785bcacdb479395afae346c405f20f96b31e120cb2f2849fcf299e59c182d3",
       "active": true
     },
     {
       "id": "EL-009815",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-      "fingerprint": "1b7d29888b142a9fb3095e91d36bf8343f27074052860aba6d2f600bfd73930b",
+      "fingerprint": "0423b96a5758a285052d4b3e39b49f3f355058b0a348ebd1a4b77f93c733a853",
       "active": true
     },
     {
       "id": "EL-009816",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
-      "fingerprint": "0cc5352eaf339d422b3ebfe2481cad9cefb33cd8b092adac4fff653e9ef3ac94",
+      "fingerprint": "fa026270443563401689ca2c9831b431b35257120d6eb5797a3750949c3c6da8",
       "active": true
     },
     {
       "id": "EL-009817",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|Icon|Icon",
       "fingerprint": "15790b29a9540c3dedb8dccd948d1ceba5f0a2dd69a54444c7755c7beef0d3eb",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009818",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
       "fingerprint": "74cdc699166d301dfbb11c731216fedcebd6f29ab559efbd9f38e0fb5342b31d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009819",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-      "fingerprint": "20a1372e2021ef4fa3610af752a039b2a560267e2b3c5e8ad27e207226ed56b0",
+      "fingerprint": "1de6ddcb6160db69c16b1f777ae21438e53584d8b0fb8715ca3bc9e9c931da30",
       "active": true
     },
     {
@@ -58996,7 +58996,7 @@
     {
       "id": "EL-009833",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|UPPERCASE text",
-      "fingerprint": "6eb371e5ebf7d68bfaad29eee713c55c1f7a9a94d77345fa5c7102c6afcb09b9",
+      "fingerprint": "8f6a5a96e28240d93dcfa303fbd53ace489a6e5e4a983aee33d4539f110f6103",
       "active": true
     },
     {
@@ -59020,14 +59020,14 @@
     {
       "id": "EL-009837",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-      "fingerprint": "4daa228d1d0401e1fff15d09bb013251adabcf5f1349e3305df6ca9205c61f7e",
+      "fingerprint": "d9317261cc86e501f27e9a926d11dc792bd5b02b548b4598a40235904b262cf6",
       "active": true
     },
     {
       "id": "EL-009838",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
       "fingerprint": "6d86b3fc2b52dbf0e875b9466fea20b5fa763ff88586428b273b0043642eb12b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009839",
@@ -59266,13 +59266,13 @@
     {
       "id": "EL-009878",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
-      "fingerprint": "e0a2452e70abd7147fe77a2b589f674cecc2a2ee9d7ecf17580cff490a037aab",
+      "fingerprint": "1dc1b3c98b6cc02aa704f30847c7aa86d6f8137ca9fff78b73b933e3200b833d",
       "active": true
     },
     {
       "id": "EL-009879",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
-      "fingerprint": "38036fadb049594929ace87b1635ad39da32cb3730e203720c5f689255235dfa",
+      "fingerprint": "cb0e37a673ebe91048603761777e852dd49d6feaba7754d1beb2884d1439f5f3",
       "active": true
     },
     {
@@ -59285,13 +59285,13 @@
       "id": "EL-009881",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
       "fingerprint": "53a0d348e6b2dd1916c574ae809b652442655a494214255d8556f49f19f4f0be",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009882",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
       "fingerprint": "37d948b5cdcb7266e1f4d1fd4ae077db06cd5827ed7e36b85786798fcef55044",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009883",
@@ -59428,13 +59428,13 @@
     {
       "id": "EL-009905",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
-      "fingerprint": "41345da3989cade0b2a90692eb10cf3491f8630a0642b37199ace8eabc4a422c",
+      "fingerprint": "c88b105a770214ee1375f590300cd164a4c97174262fc135b9a304211af8142a",
       "active": true
     },
     {
       "id": "EL-009906",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
-      "fingerprint": "2eb34270d8c8a6871b0e03d331844ddd5026f342c3042e24c6dc1dd8487a4bb0",
+      "fingerprint": "6e68468c82bf59945362f27d82328453dba5ebc1bac9820ceb8fd87097894b24",
       "active": true
     },
     {
@@ -59447,13 +59447,13 @@
       "id": "EL-009908",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
       "fingerprint": "9ff00663b21f50ad7cc5f02dc80ef4f8d52144f3d344ff77988b264fa72227da",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009909",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
       "fingerprint": "cf569905b078f19ba7efaab7a91f6475ac74cbe470370d6454a17c67f97c8b4d",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009910",
@@ -59741,6 +59741,624 @@
       "id": "EL-009957",
       "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|select|aria-label:Front cover local artwork",
       "fingerprint": "940c4652ff12393797c7830eb61f5c70886bab07c05c28acfcce28b018968115",
+      "active": true
+    },
+    {
+      "id": "EL-009958",
+      "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|Checkbox|Checkbox",
+      "fingerprint": "763c868b4d3ceb139c7728c7955e1fee11c32233be7a3e52fb9fbc87624978d4",
+      "active": true
+    },
+    {
+      "id": "EL-009959",
+      "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|span|span",
+      "fingerprint": "c66f34e2097e8f73ca45122a9297291c0371166e08d0193205a10766b78881b6",
+      "active": true
+    },
+    {
+      "id": "EL-009960",
+      "identity": "components/AiScannerSettingsCard.jsx|ScannerSettingsCard|Checkbox|Checkbox",
+      "fingerprint": "93df129b68431fa465bc012bdfde5e5e26c0f80cb9fd3bd925e280042dac66d3",
+      "active": true
+    },
+    {
+      "id": "EL-009961",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|SegmentedControl|SegmentedControl",
+      "fingerprint": "0cb0fbd9f76667758274a14e0d575a692c010c1c78ece0414d18d2944b5a0efb",
+      "active": true
+    },
+    {
+      "id": "EL-009962",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|code|.pokevault-binder.json",
+      "fingerprint": "bb38be2b2d57f44ceeb6cec6d050029599a9d9563284c2309e229c63fbb4dc0e",
+      "active": true
+    },
+    {
+      "id": "EL-009963",
+      "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|Modal|Stored temporarily in your browser only — never uploaded to the server . Export .pokevault",
+      "fingerprint": "73b54bed5295eb60d9b5e3fc5ccd6d67c25b166814809cc90d4779960ea94c0e",
+      "active": true
+    },
+    {
+      "id": "EL-009964",
+      "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Stored temporarily in your browser only — never uploaded to the server . Export .pokevault",
+      "fingerprint": "65ed0bac19ecc0b3cc257cf6671e2b98d74e5b5c54e6dbc049dfa15dfba6554c",
+      "active": true
+    },
+    {
+      "id": "EL-009965",
+      "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|div|Stored temporarily in your browser only — never uploaded to the server . Export .pokevault",
+      "fingerprint": "7503eda1642ef344850fc1c176ef6573b0b6bc9f09079baa4b1538857ad81c51",
+      "active": true
+    },
+    {
+      "id": "EL-009966",
+      "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|span|Stored temporarily in your browser only — never uploaded to the server . Export .pokevault",
+      "fingerprint": "5aa23ffafeadd79f763ee8f4221eb58be84b441702ff114b649489c96f1af179",
+      "active": true
+    },
+    {
+      "id": "EL-009967",
+      "identity": "components/binder-planner/LocalArtworkModal.jsx|LocalArtworkModal|code|.pokevault-binder.json",
+      "fingerprint": "bb38be2b2d57f44ceeb6cec6d050029599a9d9563284c2309e229c63fbb4dc0e",
+      "active": true
+    },
+    {
+      "id": "EL-009968",
+      "identity": "components/CardItem.jsx|CustomCardModal|Checkbox|Checkbox",
+      "fingerprint": "e579d74c4698f6bdd0e105b5c412f08d4948273900417ea58c31f08f7f45125c",
+      "active": true
+    },
+    {
+      "id": "EL-009969",
+      "identity": "components/checklists/ChecklistManager.jsx|Lists|PageContainer|Search Sort by Search list names and descriptions, or find lists containing a card, set, n",
+      "fingerprint": "f9025346b183cb6d69fb204114b474f3b76d031103e44d3a0d60a5e33c1e50a1",
+      "active": true
+    },
+    {
+      "id": "EL-009970",
+      "identity": "components/checklists/ChecklistManager.jsx|Lists|PageHeader|PageHeader",
+      "fingerprint": "e1e6f9d414f36621f115dcbbf2ec20c48fc2e69169ffd0a39fbd2d67d87ede49",
+      "active": true
+    },
+    {
+      "id": "EL-009971",
+      "identity": "components/checklists/ChecklistManager.jsx|CustomVariants|PageContainer|Selected proxies",
+      "fingerprint": "a2dcaecf268237c2bab8c2615a0c05312711d3baed3d405b18717574d95040d4",
+      "active": true
+    },
+    {
+      "id": "EL-009972",
+      "identity": "components/checklists/ChecklistManager.jsx|CustomVariants|PageHeader|PageHeader",
+      "fingerprint": "30698efd4329d0de4c48dde04eeb5d3e745557ec5ca187e0b4073d1a00db372b",
+      "active": true
+    },
+    {
+      "id": "EL-009973",
+      "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|PageContainer|PageContainer",
+      "fingerprint": "ea9f38d8b82d8fb4cbe9d6be170b7fe2e7f957698011c7a16456d1c5e9b47349",
+      "active": true
+    },
+    {
+      "id": "EL-009974",
+      "identity": "components/checklists/ChecklistPage.jsx|ChecklistPage|SegmentedControl|SegmentedControl",
+      "fingerprint": "95372d63399510a9f92cb2b57c0c8ac1a508b9e8eaf3e5a8460dd7257505dde2",
+      "active": true
+    },
+    {
+      "id": "EL-009975",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageContainer|All sets Started Complete Newest first Oldest first",
+      "fingerprint": "d7415f2672b3b21c8b579c8c4c02230d57f26716a035b93e64c3007ff9486720",
+      "active": true
+    },
+    {
+      "id": "EL-009976",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageHeader|PageHeader",
+      "fingerprint": "f061ae1ffa83ea4b1d9fcc0a7bdcb04e482909ea8d1c24763056e1aea9df1769",
+      "active": true
+    },
+    {
+      "id": "EL-009977",
+      "identity": "components/checklists/GradedCollectionPage.jsx|GradedCollectionPage|PageContainer|Graded Collection Share link Owned graded cards Graded collection value Newest release fir",
+      "fingerprint": "0e3ce8032261d8ebdcdd7085cd624d01d6b591244b9e1dce5594f2724e7475ba",
+      "active": true
+    },
+    {
+      "id": "EL-009978",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "002e1c8065bf8120ae26296dd6c7373821d818776fca92b9b1207af965f32a3d",
+      "active": true
+    },
+    {
+      "id": "EL-009979",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "c3c7d9bce38a7a8b7bb453c4ad3160b3284b3d7eb8d8f249da800aa235b73ffe",
+      "active": true
+    },
+    {
+      "id": "EL-009980",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "0c984b341f7df5bf26159973994d62c97c86a955d30919ff0ea3ba4a7f6ad7ef",
+      "active": true
+    },
+    {
+      "id": "EL-009981",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "ad8d6bb09cf9533fc90b568ff0c1b2dd061905a29081195d283600e4655c9b7e",
+      "active": true
+    },
+    {
+      "id": "EL-009982",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|SourceFilterCard|Checkbox|Checkbox",
+      "fingerprint": "e1858711fb53ccd27bd3bc34867ace8343f7462fc7260eca00334ed3297d0359",
+      "active": true
+    },
+    {
+      "id": "EL-009983",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|div|How include filters combine",
+      "fingerprint": "b248140f84731f54c23347f479cd76c5c6f2385bf8d4b1f2025c97934c7f3f3b",
+      "active": true
+    },
+    {
+      "id": "EL-009984",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|SegmentedControl|SegmentedControl",
+      "fingerprint": "d9ed1f112dfe71cb0e47a96b64537a6cb776fda0aaf3af5c7a919b24d5dd2ee2",
+      "active": true
+    },
+    {
+      "id": "EL-009985",
+      "identity": "components/saved-views/SavedViewFilterEditor.jsx|SavedViewFilterEditor|Checkbox|Checkbox",
+      "fingerprint": "6ed74fe57192e0c867dc34ace9b1cb5ea38f0b8322c017539aa5375c76cd60be",
+      "active": true
+    },
+    {
+      "id": "EL-009986",
+      "identity": "components/ui/PageContainer.jsx|PageContainer|div|div",
+      "fingerprint": "d5ea41b81af28a1ce5e1f63cbcc488c5353dd5fd9ca1265d307b4949b73853e9",
+      "active": true
+    },
+    {
+      "id": "EL-009987",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|header|header",
+      "fingerprint": "2cb79c6e9466677a39160d6c805c4e35df248c4032ba531d4a0971b2d75cd6b6",
+      "active": true
+    },
+    {
+      "id": "EL-009988",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|div|div",
+      "fingerprint": "2a84d5c8b2d77c4591cff9c339ddec76c12058b1a50afb23b59c9d483525714b",
+      "active": true
+    },
+    {
+      "id": "EL-009989",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|div|div",
+      "fingerprint": "06a67a34ec312cab42c8715e88eafcc3c2a55281ae539cc5fcdc0ecb7c9d80e4",
+      "active": true
+    },
+    {
+      "id": "EL-009990",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|p|p",
+      "fingerprint": "2684bcef28c9c1db792df21050a6c6de2ea858475b9d2f014ef2ab5a5ad4def2",
+      "active": true
+    },
+    {
+      "id": "EL-009991",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|div|div",
+      "fingerprint": "15306069c241b1c67f5919f8fd89f17e90fedab7b5246703f3c4c705bab77a46",
+      "active": true
+    },
+    {
+      "id": "EL-009992",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|h1|h1",
+      "fingerprint": "60828f1bfabdde461780d51e2de3b1814e5a8f32da51c3a6797d125b905ebaa1",
+      "active": true
+    },
+    {
+      "id": "EL-009993",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|Icon|Icon",
+      "fingerprint": "5eb04e8ebd8ab1bc28a06412171dd0ec65314edcc4cec9f21b87649f43648a5e",
+      "active": true
+    },
+    {
+      "id": "EL-009994",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|span|span",
+      "fingerprint": "0b38d9ee900f7ec8c2d330bdb022034981bb3cba568227469022fde63f253571",
+      "active": true
+    },
+    {
+      "id": "EL-009995",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|p|p",
+      "fingerprint": "9a1f874f1d4548359fa83c430a97408139dc397bb7106c2f616fde3c6785761c",
+      "active": true
+    },
+    {
+      "id": "EL-009996",
+      "identity": "components/ui/PageHeader.jsx|PageHeader|div|div",
+      "fingerprint": "cedfee722479b027b2db56f754f0abe0db079631cc5ecf800ebd1eb03df73031",
+      "active": true
+    },
+    {
+      "id": "EL-009997",
+      "identity": "components/ui/SectionTabs.jsx|SectionTabs|div|div",
+      "fingerprint": "f79815dce81571b6596cf4c019da13c4cf96f46d70b057f6f5d195034ddcfff3",
+      "active": true
+    },
+    {
+      "id": "EL-009998",
+      "identity": "components/ui/SectionTabs.jsx|module|button|button",
+      "fingerprint": "97951ed7946548156bc15d791259c48acb671ae5eaafb925e2b1fe77aded5c51",
+      "active": true
+    },
+    {
+      "id": "EL-009999",
+      "identity": "components/ui/SectionTabs.jsx|module|Icon|Icon",
+      "fingerprint": "988be629e2feb755e18692943662e294412de223d3af0a38d7cd8710f7af8241",
+      "active": true
+    },
+    {
+      "id": "EL-010000",
+      "identity": "components/ui/SectionTabs.jsx|module|span|span",
+      "fingerprint": "74cdc699166d301dfbb11c731216fedcebd6f29ab559efbd9f38e0fb5342b31d",
+      "active": true
+    },
+    {
+      "id": "EL-010001",
+      "identity": "components/ui/SectionTabs.jsx|SectionTabs|div|div",
+      "fingerprint": "144b90b4efa2001f8837a7e8d7f918e89039a6fdbaec1455a71fb6d91374735d",
+      "active": true
+    },
+    {
+      "id": "EL-010002",
+      "identity": "components/ui/SectionTabs.jsx|SectionTabs|div|div",
+      "fingerprint": "332aea9cd20b2c37655d8ce3244bb7594a1ad01135ac9b3d967d06501705852d",
+      "active": true
+    },
+    {
+      "id": "EL-010003",
+      "identity": "components/ui/SectionTabs.jsx|module|button|button",
+      "fingerprint": "fae10d44f23fcc7ce42e4cebb793e3c97298b292c616825d3e6e7cb09d4996ab",
+      "active": true
+    },
+    {
+      "id": "EL-010004",
+      "identity": "components/ui/SectionTabs.jsx|module|Icon|Icon",
+      "fingerprint": "988be629e2feb755e18692943662e294412de223d3af0a38d7cd8710f7af8241",
+      "active": true
+    },
+    {
+      "id": "EL-010005",
+      "identity": "components/ui/SectionTabs.jsx|module|span|span",
+      "fingerprint": "645bf5dbae1c938dd4609cefeea5db3346b1dab794e897212afe18de06aff8b9",
+      "active": true
+    },
+    {
+      "id": "EL-010006",
+      "identity": "components/ui/SectionTabs.jsx|SectionTabs|div|div",
+      "fingerprint": "505e767a6029bf081662689fbd8cb2985b547e83e3a0d8a9f12c2feaaf5b379d",
+      "active": true
+    },
+    {
+      "id": "EL-010007",
+      "identity": "components/ui/SegmentedControl.jsx|SegmentedControl|div|div",
+      "fingerprint": "2fea43726cee62edd68fd73411b8e6a93b69cf8a47dfdb296c2311dfa78238dc",
+      "active": true
+    },
+    {
+      "id": "EL-010008",
+      "identity": "components/ui/SegmentedControl.jsx|module|button|button",
+      "fingerprint": "16658edaa641f0cd3c034db4429a9a2fe51aad671fe79b475a02306f0fa1baf4",
+      "active": true
+    },
+    {
+      "id": "EL-010009",
+      "identity": "components/ui/SegmentedControl.jsx|module|Icon|Icon",
+      "fingerprint": "c3ada4d66dceb6993be7b8c1f40c6578ef1075c8556ee0ad0f3b89f96113b940",
+      "active": true
+    },
+    {
+      "id": "EL-010010",
+      "identity": "components/ui/SegmentedControl.jsx|module|span|span",
+      "fingerprint": "335bc748148dcc18600cc154a726df1b8c135baada1206d1fb845aa19fe3229d",
+      "active": true
+    },
+    {
+      "id": "EL-010011",
+      "identity": "components/ui/SegmentedControl.jsx|module|span|span",
+      "fingerprint": "3bda4d02bce7d1c6fc01fdb364e6c4d1d65c22781e1b0e9b0a8f806d91bf722e",
+      "active": true
+    },
+    {
+      "id": "EL-010012",
+      "identity": "components/ui/SegmentedControl.jsx|module|span|span",
+      "fingerprint": "53e62acbc721db533e39100f6879d102d00d50a70d1ade5e1c3552754f4ce936",
+      "active": true
+    },
+    {
+      "id": "EL-010013",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageContainer|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
+      "fingerprint": "bb841677182d60bb3e79517b30869219d4e0e551842dcf2af00d4a4d233dede1",
+      "active": true
+    },
+    {
+      "id": "EL-010014",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageHeader|PageHeader",
+      "fingerprint": "2875a9199c4088923472d34fdb9f1c4150ab066b76db367dc81e8352c09b645a",
+      "active": true
+    },
+    {
+      "id": "EL-010015",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SegmentedControl|SegmentedControl",
+      "fingerprint": "ff020e4fcaef0fe30854346978c78f89181a72561fa298872e0d84c1e1981ee0",
+      "active": true
+    },
+    {
+      "id": "EL-010016",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SegmentedControl|SegmentedControl",
+      "fingerprint": "4c8ff2bedb10fe37d12541fa9b7cba53042a21757fd00e3d048f03c700788c18",
+      "active": true
+    },
+    {
+      "id": "EL-010017",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SectionTabs|SectionTabs",
+      "fingerprint": "2213c02eac82134933f1e53d21d32a66efeeb6e6a5896472a5f1dda29d1a17b3",
+      "active": true
+    },
+    {
+      "id": "EL-010018",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|PageContainer|PageContainer",
+      "fingerprint": "f3b083a63bdc2109796968a48b74ea68c541912e76b7d724c49248f671643c58",
+      "active": true
+    },
+    {
+      "id": "EL-010019",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|PageHeader|PageHeader",
+      "fingerprint": "1e4cba5f5a2bee471978f84d6e97ef1442f3b42db819cab6b06a6a74bbe63088",
+      "active": true
+    },
+    {
+      "id": "EL-010020",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|Powered by local perceptual image matching . Scanning never changes collection ownership. ",
+      "fingerprint": "5cbd8b5cc4f271d9d7036a63a6c2a47d1171ac47aee0556f9d1986f2f3de4909",
+      "active": true
+    },
+    {
+      "id": "EL-010021",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|section|Powered by local perceptual image matching . Scanning never changes collection ownership.",
+      "fingerprint": "8952d29dd8e4533735da32ac42b5ca9ee8bc474fbf0c2bb07ac92490bd9c0fc2",
+      "active": true
+    },
+    {
+      "id": "EL-010022",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|div|div",
+      "fingerprint": "ad7ec2ed59fa1c2bc26c950ce2b598a6b4233cdba98e0fff9fb8949f89ea7a9e",
+      "active": true
+    },
+    {
+      "id": "EL-010023",
+      "identity": "pages/CardScannerPage.jsx|CardScannerPage|SegmentedControl|SegmentedControl",
+      "fingerprint": "f2df2b4cd247d37b3e1315bd036a8c042a80f5de68224c315d70c8740f2c5318",
+      "active": true
+    },
+    {
+      "id": "EL-010024",
+      "identity": "pages/Collection.jsx|selectionCheckbox|Checkbox|Checkbox",
+      "fingerprint": "5f8cadea2540e41250cb5904def2e087df757cd04448bdb4a472dd4058ecafd4",
+      "active": true
+    },
+    {
+      "id": "EL-010025",
+      "identity": "pages/Collection.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "a2eaabe14e40950aaffd94320376e30a32d206fe5eda8bb1a7d0ae2ff7eff751",
+      "active": true
+    },
+    {
+      "id": "EL-010026",
+      "identity": "pages/Collection.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "874b60346db57c854110177ccfc35cbe0126ba8c73c45e713367f99fd870fcc3",
+      "active": true
+    },
+    {
+      "id": "EL-010027",
+      "identity": "pages/Collection.jsx|Collection|Checkbox|Checkbox",
+      "fingerprint": "3ba8b04b447c97ca47c16dd709150e565081fe9ffd39b56c2f366fd139aa750c",
+      "active": true
+    },
+    {
+      "id": "EL-010028",
+      "identity": "pages/FetchLogs.jsx|FetchLogs|PageContainer|Fetch failures are the JSON request log. The full application debug log includes API timin",
+      "fingerprint": "50d42caff4d231b4102313b2de14c21bf3ecb24f6ec792c19cb8017666a727b1",
+      "active": true
+    },
+    {
+      "id": "EL-010029",
+      "identity": "pages/FetchLogs.jsx|FetchLogs|PageHeader|PageHeader",
+      "fingerprint": "0f83e620a9b4a46310d9fa0c2f16f2c87d60aee7519952c1301737bec46647f7",
+      "active": true
+    },
+    {
+      "id": "EL-010030",
+      "identity": "pages/Pokedex.jsx|Pokedex|PageContainer|PokeVault Generate proxies / % Pokédex collection language Each language has its own progr",
+      "fingerprint": "cf635900535e3c70d73576ad0ca4dd671be63719527faf97102210b37c6e0aea",
+      "active": true
+    },
+    {
+      "id": "EL-010031",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|PageContainer|1. Add cards 2. Filter, exclude &amp; adjust copies included ( total ) 3. Print layout, pr",
+      "fingerprint": "07bb495a329b846b4f72d0717ca234116961b4abfa9d3d03438c67eca1568cf2",
+      "active": true
+    },
+    {
+      "id": "EL-010032",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|PageHeader|PageHeader",
+      "fingerprint": "7f4f8de4cdd9ba4551b4688d8f152b3e4ea98c85226a6454d3871fa5a16de7b5",
+      "active": true
+    },
+    {
+      "id": "EL-010033",
+      "identity": "pages/ProxyGeneratorPage.jsx|ProxyGeneratorPageInner|SegmentedControl|SegmentedControl",
+      "fingerprint": "7163dd35dbdfdf2bc02b25a8ba139dd0be3c5ad348fd0cd4373cbabd138f8ab5",
+      "active": true
+    },
+    {
+      "id": "EL-010034",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|Wrapper|Page Add cards Tray ( ) Artwork Art PDF Pages Settings",
+      "fingerprint": "de0515555f770aa1c2ee7b4991f80fbedfa514b460ecb5f73c56150c709feacf",
+      "active": true
+    },
+    {
+      "id": "EL-010035",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|PageHeader|PageHeader",
+      "fingerprint": "711d733246e3470c895c60d7c06ac5114a34d10be7967c4111ad14fabf52f66d",
+      "active": true
+    },
+    {
+      "id": "EL-010036",
+      "identity": "pages/PublicBinderPlannerPage.jsx|PublicBinderPlannerInner|SegmentedControl|SegmentedControl",
+      "fingerprint": "0cb0fbd9f76667758274a14e0d575a692c010c1c78ece0414d18d2944b5a0efb",
+      "active": true
+    },
+    {
+      "id": "EL-010037",
+      "identity": "pages/SavedViews.jsx|SavedViews|PageContainer|Your saved views",
+      "fingerprint": "89d389d257e93d530fe57ec8d9d627ed4e22fde4608fa02b8dac81faf1f5fcee",
+      "active": true
+    },
+    {
+      "id": "EL-010038",
+      "identity": "pages/SavedViews.jsx|SavedViews|PageHeader|PageHeader",
+      "fingerprint": "97e3257894571952b8960631841d9775943aa0a090b28f8c2077ec80f6c182a6",
+      "active": true
+    },
+    {
+      "id": "EL-010039",
+      "identity": "pages/Settings.jsx|module|Checkbox|Checkbox",
+      "fingerprint": "8b6ae7931394d089769d5e243e1e5545ad6d328a70e8f8f4089985709288a0b5",
+      "active": true
+    },
+    {
+      "id": "EL-010040",
+      "identity": "pages/Settings.jsx|Settings|PageContainer|PageContainer",
+      "fingerprint": "84c6b49ebd9bbb900b365f63cb2ebd71c74fecef0d24cdc4377c5a308cde2394",
+      "active": true
+    },
+    {
+      "id": "EL-010041",
+      "identity": "pages/Settings.jsx|Settings|PageHeader|PageHeader",
+      "fingerprint": "a00337b7aa0d72b0604eca5df989be86cb8b26b44d4ba8ec269f2f78a0ae2cae",
+      "active": true
+    },
+    {
+      "id": "EL-010042",
+      "identity": "pages/Settings.jsx|Settings|SectionTabs|SectionTabs",
+      "fingerprint": "67ccd1605d11b0ecadf88c80a25f244ea39aa5b82d29cc4b0fa1a03d8ba79740",
+      "active": true
+    },
+    {
+      "id": "EL-010043",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|PageContainer|PageContainer",
+      "fingerprint": "1a1af433b9a2649f918905e0113868c2648ec56299c9f49ad41edef39a38bbec",
+      "active": true
+    },
+    {
+      "id": "EL-010044",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|PageHeader|PageHeader",
+      "fingerprint": "1b52498753795a90d387d9ddead49681f131e8cefb41a5fcbba10354194e692d",
+      "active": true
+    },
+    {
+      "id": "EL-010045",
+      "identity": "pages/Shops.jsx|ShopFormModal|Checkbox|Checkbox",
+      "fingerprint": "748b17ff99a558d460f671f7546ba418c009a6c22aa84fc2ddd20f1a63f4dfde",
+      "active": true
+    },
+    {
+      "id": "EL-010046",
+      "identity": "pages/Shops.jsx|ShopFormModal|Checkbox|Checkbox",
+      "fingerprint": "790346e1f49486ca871d074f2ceffc798b92d2463a30b4fc7e3e747b1e734148",
+      "active": true
+    },
+    {
+      "id": "EL-010047",
+      "identity": "pages/Shops.jsx|ShopFormModal|Checkbox|Checkbox",
+      "fingerprint": "bd69e4d6bd8afb99b93ad0d98c6383987609f7ecd9670bc62ded677f168f4271",
+      "active": true
+    },
+    {
+      "id": "EL-010048",
+      "identity": "pages/Shops.jsx|ShopDetailView|PageContainer|All Shops Open on Cardmarket Seller: Last full sync: Total active offers Singles (prioriti",
+      "fingerprint": "03baff76cf525cfc6d48a4f4e350157cbd495640410efb45b0279bb35f158f3f",
+      "active": true
+    },
+    {
+      "id": "EL-010049",
+      "identity": "pages/Shops.jsx|ShopDetailView|SegmentedControl|SegmentedControl",
+      "fingerprint": "9a8b6490c1dfb7b013748c89922863947961e9f064e757f883a7b2b6b51c3d44",
+      "active": true
+    },
+    {
+      "id": "EL-010050",
+      "identity": "pages/Shops.jsx|ShopDetailView|Checkbox|Checkbox",
+      "fingerprint": "b046e4587e9194a6e762cf03b39a9f0b7a5ac59013a117972aa64c5927b522f6",
+      "active": true
+    },
+    {
+      "id": "EL-010051",
+      "identity": "pages/Shops.jsx|ShopDetailView|Checkbox|Checkbox",
+      "fingerprint": "b11f4aca2f780cad720cda0ab0a3a3686991ff3f22a9da40125058040ad68ccb",
+      "active": true
+    },
+    {
+      "id": "EL-010052",
+      "identity": "pages/Shops.jsx|ShopDetailView|span|Matched cards only",
+      "fingerprint": "821aa0258d952e9af187fe3ab68e865295ca57fabb5d137a2d440b96ad5381bb",
+      "active": true
+    },
+    {
+      "id": "EL-010053",
+      "identity": "pages/Shops.jsx|ShopsInner|PageContainer|PageContainer",
+      "fingerprint": "39c5dc6b97f5b71a7ee5da69126bc45b7282b66f6a167420619e5ee8b6b6f6ca",
+      "active": true
+    },
+    {
+      "id": "EL-010054",
+      "identity": "pages/Shops.jsx|ShopsInner|PageHeader|PageHeader",
+      "fingerprint": "e2a70b798179d748af760aea50a900085fbf387660b7ee8992beb147dac1c75c",
+      "active": true
+    },
+    {
+      "id": "EL-010055",
+      "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|PageContainer|Swap sides Condition % Reset Vendor / Trade-In Mode Trade Fairness Meter My Side Their Sid",
+      "fingerprint": "0c67402dcbcf66c770b865968be860af67c26607f1fc47eb758e80d7cad2a4cc",
+      "active": true
+    },
+    {
+      "id": "EL-010056",
+      "identity": "pages/TradeCalculatorPage.jsx|TradeCalculatorPageInner|PageHeader|PageHeader",
+      "fingerprint": "e7e53e0c6c7d1faa1bd6e983b4485f690860a3c5fd4d823e49a5addfa6e71575",
+      "active": true
+    },
+    {
+      "id": "EL-010057",
+      "identity": "pages/Trades.jsx|Trades|PageContainer|PageContainer",
+      "fingerprint": "b26873401ba885e83e70132dc165fb647f5c76cb80ab2f8006724895bd03e7f7",
+      "active": true
+    },
+    {
+      "id": "EL-010058",
+      "identity": "pages/Trades.jsx|Trades|PageHeader|PageHeader",
+      "fingerprint": "533512dd9e88c0417d9544493dcec32d84b86bad8b7b326aa716294902fddb04",
+      "active": true
+    },
+    {
+      "id": "EL-010059",
+      "identity": "pages/Trades.jsx|Trades|SegmentedControl|SegmentedControl",
+      "fingerprint": "649ccf0225b47ba82170f7f108a90e668ac2f6e501da1488e5e2a918b9265c4a",
+      "active": true
+    },
+    {
+      "id": "EL-010060",
+      "identity": "pages/Trades.jsx|Trades|p|Type 2+ characters to search catalogue",
+      "fingerprint": "56bb5bb980bd8306e4f24daa20441de19436e61b10a5e6ec9721b6a679ff91b4",
       "active": true
     }
   ]

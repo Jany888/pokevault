@@ -720,7 +720,7 @@ function PhotoThumb({ url, onZoom, t }) {
     <div className="w-24 flex-shrink-0 self-start space-y-1.5">
       <button type="button" onClick={onZoom} disabled={!url}
         title={t('scanner.expandCard')} aria-label={t('scanner.expandCard')}
-        className="grid aspect-[2.5/3.5] w-full place-items-center overflow-hidden rounded-xl border border-white/10 bg-bg-primary/50 ring-1 ring-transparent transition-all hover:ring-brand-red/40 disabled:cursor-default">
+        className="grid aspect-[2.5/3.5] w-full place-items-center overflow-hidden rounded-xl border border-border bg-bg/50 ring-1 ring-transparent transition-all hover:ring-brand-red/40 disabled:cursor-default">
         {url
           ? <img src={url} alt={t('scanner.yourPhoto')} className="h-full w-full object-contain" />
           : <Camera size={28} className="text-text-muted opacity-50" />}
