@@ -61,6 +61,7 @@ import {
   getLogicalCanvasSize,
   getPhysicalSizeMm,
   loadCustomFontFile,
+  loadDefaultLogoSizes,
   loadLogoDraft,
   loadSavedLogoTemplates,
   loadSpinePrintQueue,
@@ -69,6 +70,7 @@ import {
   planBatchSpineLayout,
   renderBinderLogoToCanvas,
   renderLogoAsUploadFile,
+  saveDefaultLogoSize,
   saveLogoDraft,
   saveLogoTemplates,
   saveSpinePrintQueue,
@@ -187,6 +189,7 @@ function BinderLogoGeneratorInner() {
   const [savedTemplates, setSavedTemplates] = useState(() => loadSavedLogoTemplates())
   const [templateName, setTemplateName] = useState('')
   const [spineQueue, setSpineQueue] = useState(() => loadSpinePrintQueue())
+  const [defaultLogoSizes, setDefaultLogoSizes] = useState(() => loadDefaultLogoSizes())
 
   // Export options
   const [pngQuality, setPngQuality] = useState('300dpi')
@@ -378,6 +381,7 @@ function BinderLogoGeneratorInner() {
         selectedSetId: null,
         selectedSetName: '',
         selectedSetCode: '',
+        selectedSetLogoUrl: null,
         selectedSetSymbolUrl: null,
         ...(config.emblem === 'set_symbol' ? { emblem: 'pokeball' } : {}),
       })
@@ -389,26 +393,52 @@ function BinderLogoGeneratorInner() {
     const total = found.printed_total || found.total || found.checklist?.entry_count
     const year = found.release_date ? String(found.release_date).slice(0, 4) : ''
     const subtitleParts = [code, total ? `${total} CARDS` : year, 'EN'].filter(Boolean)
+    const logoUrl = resolveSetImageUrl(found, 'logo')
     const symbolUrl = resolveSetImageUrl(found, 'symbol')
+    const savedSize = defaultLogoSizes[config.mode]
     updateConfig({
       selectedSetId: String(found.id),
       selectedSetName: found.name || '',
       selectedSetCode: code,
+      selectedSetLogoUrl: logoUrl,
       selectedSetSymbolUrl: symbolUrl,
       eyebrow: found.series || code || 'OFFICIAL SET',
       title: found.name || config.title,
       subtitle: subtitleParts.join(' · '),
-      emblem: symbolUrl ? 'set_symbol' : config.emblem,
+      emblem: (logoUrl || symbolUrl) ? 'set_symbol' : config.emblem,
+      ...(savedSize ? { emblemSize: savedSize } : {}),
     })
     toast.success(`Filled from ${found.name}`)
+  }
+
+  const handlePickCollectionLogoOnly = setId => {
+    if (!setId) {
+      updateConfig({ selectedSetId: null, selectedSetName: '', selectedSetLogoUrl: null, selectedSetSymbolUrl: null })
+      return
+    }
+    const found = officialSets.find(s => String(s.id) === String(setId))
+    if (!found) return
+    const logoUrl = resolveSetImageUrl(found, 'logo')
+    const symbolUrl = resolveSetImageUrl(found, 'symbol')
+    const savedSize = defaultLogoSizes[config.mode]
+    updateConfig({
+      emblem: 'set_symbol',
+      selectedSetId: String(found.id),
+      selectedSetName: found.name || '',
+      selectedSetLogoUrl: logoUrl,
+      selectedSetSymbolUrl: symbolUrl,
+      ...(savedSize ? { emblemSize: savedSize } : {}),
+    })
   }
 
   const handleModeChange = nextMode => {
     if (nextMode === config.mode) return
     setSpineZoom(1)
+    const modeDefaultSize = defaultLogoSizes[nextMode]
     updateConfig(prev => ({
       ...prev,
       mode: nextMode,
+      ...(prev.emblem === 'set_symbol' && modeDefaultSize ? { emblemSize: modeDefaultSize } : {}),
       // Give spines a solid/plaque strip by default if currently transparent so cut guides look crisp
       frameStyle: nextMode === 'spine' && prev.frameStyle === 'transparent' ? 'plaque' : prev.frameStyle,
     }))
@@ -1588,10 +1618,11 @@ function BinderLogoGeneratorInner() {
               {activeTab === 'emblem' && (
                 <>
                   <div className="space-y-3 rounded-xl border border-border bg-bg-elevated/35 p-3">
-                    <span className="block text-xs font-bold text-text-primary">Emblem / Set Symbol</span>
+                    <span className="block text-xs font-bold text-text-primary">Emblem / Collection Logo</span>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                       {EMBLEM_OPTIONS.map(opt => {
-                        const disabled = opt.id === 'set_symbol' && !config.selectedSetSymbolUrl
+                        const hasOfficialLogo = Boolean(config.selectedSetLogoUrl || config.selectedSetSymbolUrl || config.selectedSetId || officialSets.length > 0)
+                        const disabled = opt.id === 'set_symbol' && !hasOfficialLogo
                         const selected = config.emblem === opt.id
                         return (
                           <button
@@ -1611,16 +1642,67 @@ function BinderLogoGeneratorInner() {
                       })}
                     </div>
 
+                    {config.emblem === 'set_symbol' && officialSets.length > 0 && (
+                      <label className="block space-y-1 text-xs text-text-secondary">
+                        <span>Official Collection Logo</span>
+                        <select
+                          aria-label="Official Collection Logo"
+                          className="select-sm w-full text-xs"
+                          value={config.selectedSetId || ''}
+                          onChange={e => handlePickCollectionLogoOnly(e.target.value)}
+                        >
+                          <option value="">Choose an official collection logo…</option>
+                          {officialSets.map(item => (
+                            <option key={item.id} value={item.id}>
+                              {item.name} {item.abbreviation ? `(${item.abbreviation})` : ''}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+
+                    {config.emblem === 'set_symbol' && (config.selectedSetLogoUrl || config.selectedSetSymbolUrl) && (
+                      <div className="flex items-center gap-3 rounded-xl border border-border bg-bg-card px-3 py-2">
+                        <img
+                          src={config.selectedSetLogoUrl || config.selectedSetSymbolUrl}
+                          alt={`${config.selectedSetName || 'Official collection'} logo`}
+                          className="h-10 w-24 shrink-0 object-contain"
+                        />
+                        <div className="min-w-0 flex-1 text-[11px]">
+                          <p className="truncate font-bold text-text-primary">{config.selectedSetName || 'Official Collection'}</p>
+                          <p className="text-text-muted">Uses the official Collection logo image from Collections.</p>
+                        </div>
+                      </div>
+                    )}
+
                     {config.emblem !== 'none' && (
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <RangeSlider
-                          label="Emblem size"
-                          value={config.emblemSize}
-                          min={28}
-                          max={140}
-                          unit="px"
-                          onChange={v => updateConfig({ emblemSize: v })}
-                        />
+                        <div className="space-y-1.5">
+                          <RangeSlider
+                            label={config.emblem === 'set_symbol' && config.mode === 'spine' ? 'Collection logo width' : 'Emblem / logo size'}
+                            value={config.emblem === 'set_symbol' && config.mode === 'spine' ? Math.min(100, config.emblemSize) : config.emblemSize}
+                            min={25}
+                            max={config.emblem === 'set_symbol' && config.mode === 'spine' ? 100 : 180}
+                            unit={config.emblem === 'set_symbol' && config.mode === 'spine' ? '%' : 'px'}
+                            onChange={v => updateConfig({ emblemSize: v })}
+                          />
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span className="text-text-muted">
+                              Default ({config.mode}): <strong className="font-mono text-text-primary">{defaultLogoSizes[config.mode]}{config.emblem === 'set_symbol' && config.mode === 'spine' ? '%' : 'px'}</strong>
+                            </span>
+                            <button
+                              type="button"
+                              className="btn-ghost-sm h-auto min-h-0 px-2 py-0.5 text-[11px] font-semibold text-brand-red"
+                              onClick={() => {
+                                const next = saveDefaultLogoSize(config.mode, config.emblemSize)
+                                setDefaultLogoSizes(next)
+                                toast.success(`Saved default ${config.mode} logo size (${config.emblemSize})`)
+                              }}
+                            >
+                              Set as default
+                            </button>
+                          </div>
+                        </div>
                         {config.emblem !== 'set_symbol' && (
                           <ColorSwatchInput
                             label="Emblem accent"

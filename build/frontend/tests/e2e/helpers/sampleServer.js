@@ -647,6 +647,16 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
         ],
       })
     }
+    const setImageMatch = path.match(/^\/api\/images\/set\/([^/]+)\/(logo|symbol)$/)
+    if (setImageMatch) {
+      const setId = decodeURIComponent(setImageMatch[1])
+      const kind = setImageMatch[2]
+      const label = setId === 'sv3_en' ? 'OBSIDIAN FLAMES' : setId === 'sv3pt5_en' ? '151' : setId.toUpperCase()
+      const svg = kind === 'logo'
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120"><rect x="4" y="8" width="312" height="104" rx="18" fill="#1e293b" stroke="#f5c842" stroke-width="6"/><text x="160" y="72" text-anchor="middle" fill="#ffe84d" font-family="sans-serif" font-weight="900" font-size="28">${label}</text></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#f5c842"/><circle cx="32" cy="32" r="10" fill="#1e293b"/></svg>`
+      return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: svg })
+    }
     if (path.startsWith('/api/checklists/collections/')) {
       const setId = decodeURIComponent(path.split('/').at(-1))
       const setCards = state.cards.filter(c => c.set_ref.id === setId)

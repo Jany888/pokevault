@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Image as ImageIcon } from 'lucide-react'
 import { buildOccupancyMap, spreadPages, totalSpreads } from '../../utils/binderPlannerGrid'
 import { PocketPage } from './BinderFlipBook'
+import BinderCoverVisual from './BinderCoverVisual'
 
 const defaultResolveArtworkUrl = id => (
   id ? `/api/binder-planner/artworks/${encodeURIComponent(id)}/image` : null
@@ -44,7 +45,6 @@ export default function BinderFlatSpread({
   )
 
   const pageAspect = `${(cols * 68) / (rows * 97)}`
-  const coverUrl = planner.cover_artwork_id ? resolveArtworkUrl(planner.cover_artwork_id) : null
 
   return (
     <div
@@ -59,22 +59,11 @@ export default function BinderFlatSpread({
           className="relative flex max-h-full w-full max-w-[380px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/15 p-6 text-center text-white shadow-2xl transition-opacity hover:opacity-95"
           style={{ backgroundColor: outerColor || '#1e293b', aspectRatio: pageAspect }}
         >
-          {coverUrl && (
-            <img
-              src={coverUrl}
-              alt={`${planner.name} front cover`}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-            />
-          )}
-          {(!coverUrl || planner.show_cover_title !== false) && (
-            <div className={`relative z-10 flex flex-col items-center gap-2.5 rounded-2xl px-5 py-4 ${coverUrl ? 'bg-black/55 backdrop-blur-[2px]' : ''}`}>
-              <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
-                {cols}×{rows} · {cols * rows * pages} Pockets
-              </span>
-              <h2 className="max-w-xs break-words text-2xl font-black tracking-tight">{planner.name}</h2>
-              <p className="text-xs text-white/75">Click to open binder (2D flat spread)</p>
-            </div>
-          )}
+          <BinderCoverVisual
+            planner={planner}
+            resolveArtworkUrl={resolveArtworkUrl}
+            subtitle="Click to open binder (2D flat spread)"
+          />
         </button>
       ) : spread.kind === 'back-cover' ? (
         <button

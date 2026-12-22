@@ -6,6 +6,7 @@ import {
   cellKey,
   totalSpreads,
 } from '../../utils/binderPlannerGrid'
+import BinderCoverVisual from './BinderCoverVisual'
 
 const defaultResolveArtworkUrl = id => (
   id ? `/api/binder-planner/artworks/${encodeURIComponent(id)}/image` : null
@@ -382,34 +383,19 @@ export default function BinderFlipBook({
               {/* Front face (visible on right side before flipping) */}
               <div className="binder-face binder-face--front">
                 {isFrontCover ? (
-                  <button
-                    type="button"
-                    onClick={() => onChangeSpread(1)}
-                    aria-label={`Open ${planner.name} front cover`}
-                    className="binder-cover-face relative flex h-full w-full flex-col gap-3 overflow-hidden text-white transition-opacity hover:opacity-95"
-                    style={{ backgroundColor: outerColor || '#1e293b' }}
-                  >
-                    {planner.cover_artwork_id && resolveArtworkUrl(planner.cover_artwork_id) && (
-                      <img
-                        src={resolveArtworkUrl(planner.cover_artwork_id)}
-                        alt={`${planner.name} front cover`}
-                        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                    <button
+                      type="button"
+                      onClick={() => onChangeSpread(1)}
+                      aria-label={`Open ${planner.name} front cover`}
+                      className="binder-cover-face relative flex h-full w-full flex-col gap-3 overflow-hidden text-white transition-opacity hover:opacity-95"
+                      style={{ backgroundColor: outerColor || '#1e293b' }}
+                    >
+                      <BinderCoverVisual
+                        planner={planner}
+                        resolveArtworkUrl={resolveArtworkUrl}
+                        subtitle="Click or drag to open binder (Page 1 on right)"
                       />
-                    )}
-                    {(!planner.cover_artwork_id || planner.show_cover_title !== false) && (
-                      <div
-                        className={`relative z-10 flex flex-col items-center gap-3 rounded-2xl px-5 py-4 ${
-                          planner.cover_artwork_id ? 'bg-black/50 backdrop-blur-[2px]' : ''
-                        }`}
-                      >
-                        <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
-                          {cols}×{rows} · {cols * rows * pages} Pockets
-                        </span>
-                        <h2 className="max-w-xs break-words text-2xl font-black tracking-tight sm:text-3xl">{planner.name}</h2>
-                        <p className="text-xs text-white/75">Click or drag to open binder (Page 1 on right)</p>
-                      </div>
-                    )}
-                  </button>
+                    </button>
                 ) : isBackCover ? (
                   <div
                     className="binder-cover-face flex h-full w-full flex-col gap-2 text-white/75"

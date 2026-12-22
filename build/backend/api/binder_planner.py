@@ -27,6 +27,14 @@ class CreatePlannerBody(BaseModel):
     outer_color: str = service.DEFAULT_OUTER_COLOR
     inside_color: str = service.DEFAULT_INSIDE_COLOR
     cover_artwork_id: str | None = None
+    cover_zoom: float = Field(1.0, ge=0.2, le=5.0)
+    cover_offset_x: float = Field(0.0, ge=-100.0, le=100.0)
+    cover_offset_y: float = Field(0.0, ge=-100.0, le=100.0)
+    cover_logo_set_id: str | None = Field(None, max_length=120)
+    cover_logo_url: str | None = Field(None, max_length=300)
+    cover_logo_size: float = Field(55.0, ge=10.0, le=100.0)
+    cover_logo_x: float = Field(0.0, ge=-50.0, le=50.0)
+    cover_logo_y: float = Field(0.0, ge=-50.0, le=50.0)
     show_cover_title: bool = True
     linked_sources: list[LinkedSourceModel] = Field(..., min_length=1)
 
@@ -39,6 +47,14 @@ class UpdatePlannerBody(BaseModel):
     outer_color: str | None = None
     inside_color: str | None = None
     cover_artwork_id: str | None = None
+    cover_zoom: float | None = Field(None, ge=0.2, le=5.0)
+    cover_offset_x: float | None = Field(None, ge=-100.0, le=100.0)
+    cover_offset_y: float | None = Field(None, ge=-100.0, le=100.0)
+    cover_logo_set_id: str | None = Field(None, max_length=120)
+    cover_logo_url: str | None = Field(None, max_length=300)
+    cover_logo_size: float | None = Field(None, ge=10.0, le=100.0)
+    cover_logo_x: float | None = Field(None, ge=-50.0, le=50.0)
+    cover_logo_y: float | None = Field(None, ge=-50.0, le=50.0)
     show_cover_title: bool | None = None
     linked_sources: list[LinkedSourceModel] | None = None
     placements: list[dict] | None = None
@@ -146,6 +162,14 @@ def create_planner(
         outer_color=body.outer_color,
         inside_color=body.inside_color,
         cover_artwork_id=body.cover_artwork_id,
+        cover_zoom=body.cover_zoom,
+        cover_offset_x=body.cover_offset_x,
+        cover_offset_y=body.cover_offset_y,
+        cover_logo_set_id=body.cover_logo_set_id,
+        cover_logo_url=body.cover_logo_url,
+        cover_logo_size=body.cover_logo_size,
+        cover_logo_x=body.cover_logo_x,
+        cover_logo_y=body.cover_logo_y,
         show_cover_title=body.show_cover_title,
         linked_sources=[src.model_dump() for src in body.linked_sources],
         commit=False,

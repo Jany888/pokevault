@@ -39,6 +39,16 @@ test.describe('Public Binder Logo & Spine Generator (zero server storage)', () =
     await page.getByRole('button', { name: 'Reset spine zoom to fit' }).click()
     await expect(page.getByTestId('spine-zoom-value')).toHaveText('100%')
 
+    // Verify Official Collection Logo in Spine mode uses the /logo endpoint (not /symbol) and saves default size
+    await page.getByRole('button', { name: 'Frame & Icon' }).click()
+    await page.getByRole('button', { name: 'Official Collection Logo' }).click()
+    await page.getByLabel('Official Collection Logo').selectOption('sv3_en')
+    const setLogoImg = page.getByAltText('Obsidian Flames logo')
+    await expect(setLogoImg).toBeVisible()
+    await expect(setLogoImg).toHaveAttribute('src', '/api/images/set/sv3_en/logo')
+    await page.getByRole('button', { name: /Set as default/i }).click()
+    await expect(page.getByText(/Default \(spine\):/i)).toBeVisible()
+
     // Add 2 spines to Batch Spine Print Sheet
     await page.getByRole('button', { name: /Add spine to sheet/i }).click()
     await page.getByRole('button', { name: 'Text & Size' }).click()
@@ -51,7 +61,7 @@ test.describe('Public Binder Logo & Spine Generator (zero server storage)', () =
     await page.getByRole('tab', { name: /Front Cover Logo/i }).click()
     await page.getByRole('button', { name: /Use as Binder Cover/i }).click()
     await expect(page).toHaveURL(/\/binder-planner$/)
-    await expect(page.getByText('My Binder Plan')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'My Binder Plan' })).toBeVisible()
 
     // Open Binder Settings and verify the "Create cover logo" shortcut links back with title pre-filled
     await page.getByRole('button', { name: /Settings/i }).click()

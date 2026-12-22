@@ -181,3 +181,314 @@ export async function downloadBinderArtworkPdf({
   pdf.save(artworkPdfFilename(planner.name))
   return { count: completed }
 }
+
+// ---------------------------------------------------------------------------
+// Front Cover PDF Export (Full Color / Light Trace / Outline Trace for Painting)
+// ---------------------------------------------------------------------------
+
+const COVER_PAPER_MM = {
+  a4: { widthMm: 210, heightMm: 297, format: 'a4', label: 'A4 (210 × 297 mm)' },
+  letter: { widthMm: 215.9, heightMm: 279.4, format: 'letter', label: 'US Letter (215.9 × 279.4 mm)' },
+}
+
+const COVER_PRINT_MARGIN_MM = 10
+
+export function getDefaultCoverPhysicalSizeMm(cols = 3, rows = 3) {
+  const key = `${cols}x${rows}`
+  const presets = {
+    '2x2': { widthMm: 165, heightMm: 215 },
+    '3x3': { widthMm: 240, heightMm: 305 },
+    '4x3': { widthMm: 305, heightMm: 310 },
+    '4x4': { widthMm: 325, heightMm: 405 },
+  }
+  if (presets[key]) return presets[key]
+  return {
+    widthMm: Math.max(120, Math.min(450, Math.round(cols * 68 + 36))),
+    heightMm: Math.max(150, Math.min(500, Math.round(rows * 97 + 14))),
+  }
+}
+
+export function planCoverPdfTiles(coverWidthMm, coverHeightMm, paper = 'a4', scaleMode = 'fit') {
+  const spec = COVER_PAPER_MM[paper] || COVER_PAPER_MM.a4
+  const printableW = spec.widthMm - COVER_PRINT_MARGIN_MM * 2
+  const printableH = spec.heightMm - COVER_PRINT_MARGIN_MM * 2 - 8 // Reserve footer note strip
+  const wMm = Math.max(80, Math.min(600, Number(coverWidthMm) || 240))
+  const hMm = Math.max(80, Math.min(600, Number(coverHeightMm) || 305))
+
+  if (scaleMode === 'fit' || (wMm <= printableW + 0.1 && hMm <= printableH + 0.1)) {
+    const scale = Math.min(1, printableW / wMm, printableH / hMm)
+    const drawW = Number((wMm * scale).toFixed(2))
+    const drawH = Number((hMm * scale).toFixed(2))
+    return {
+      paper: spec,
+      coverWidthMm: wMm,
+      coverHeightMm: hMm,
+      scaleMode: scale < 0.999 ? 'fit' : 'actual',
+      cols: 1,
+      rows: 1,
+      pages: [
+        {
+          row: 0,
+          col: 0,
+          srcXFrac: 0,
+          srcYFrac: 0,
+          srcWFrac: 1,
+          srcHFrac: 1,
+          drawXMm: Number(((spec.widthMm - drawW) / 2).toFixed(2)),
+          drawYMm: Number(((spec.heightMm - drawH) / 2 - 2).toFixed(2)),
+          drawWMm: drawW,
+          drawHMm: drawH,
+        },
+      ],
+    }
+  }
+
+  const tileCols = Math.ceil(wMm / printableW)
+  const tileRows = Math.ceil(hMm / printableH)
+  const pages = []
+  for (let r = 0; r < tileRows; r++) {
+    const yStartMm = r * printableH
+    const sliceHMm = Math.min(printableH, hMm - yStartMm)
+    for (let c = 0; c < tileCols; c++) {
+      const xStartMm = c * printableW
+      const sliceWMm = Math.min(printableW, wMm - xStartMm)
+      pages.push({
+        row: r,
+        col: c,
+        srcXFrac: xStartMm / wMm,
+        srcYFrac: yStartMm / hMm,
+        srcWFrac: sliceWMm / wMm,
+        srcHFrac: sliceHMm / hMm,
+        drawXMm: Number(((spec.widthMm - sliceWMm) / 2).toFixed(2)),
+        drawYMm: Number(((spec.heightMm - sliceHMm) / 2 - 2).toFixed(2)),
+        drawWMm: Number(sliceWMm.toFixed(2)),
+        drawHMm: Number(sliceHMm.toFixed(2)),
+      })
+    }
+  }
+  return {
+    paper: spec,
+    coverWidthMm: wMm,
+    coverHeightMm: hMm,
+    scaleMode: 'actual',
+    cols: tileCols,
+    rows: tileRows,
+    pages,
+  }
+}
+
+function applySobelOutlineFilter(ctx, width, height) {
+  const imgData = ctx.getImageData(0, 0, width, height)
+  const src = imgData.data
+  const gray = new Float32Array(width * height)
+  for (let i = 0, p = 0; i < gray.length; i++, p += 4) {
+    gray[i] = 0.299 * src[p] + 0.587 * src[p + 1] + 0.114 * src[p + 2]
+  }
+  const out = ctx.createImageData(width, height)
+  const dst = out.data
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const idx = (y * width + x) * 4
+      if (x === 0 || y === 0 || x === width - 1 || y === height - 1) {
+        dst[idx] = 255
+        dst[idx + 1] = 255
+        dst[idx + 2] = 255
+        dst[idx + 3] = 255
+        continue
+      }
+      const tl = gray[(y - 1) * width + (x - 1)]
+      const t = gray[(y - 1) * width + x]
+      const tr = gray[(y - 1) * width + (x + 1)]
+      const l = gray[y * width + (x - 1)]
+      const r = gray[y * width + (x + 1)]
+      const bl = gray[(y + 1) * width + (x - 1)]
+      const b = gray[(y + 1) * width + x]
+      const br = gray[(y + 1) * width + (x + 1)]
+      const gx = -tl - 2 * l - bl + tr + 2 * r + br
+      const gy = -tl - 2 * t - tr + bl + 2 * b + br
+      const mag = Math.min(255, Math.sqrt(gx * gx + gy * gy) * 1.15)
+      const val = mag < 28 ? 255 : Math.max(0, Math.round(255 - mag))
+      dst[idx] = val
+      dst[idx + 1] = val
+      dst[idx + 2] = val
+      dst[idx + 3] = 255
+    }
+  }
+  ctx.putImageData(out, 0, 0)
+}
+
+export function renderBinderCoverCanvas({
+  planner,
+  coverImage = null,
+  logoImage = null,
+  widthPx = 1400,
+  heightPx = 1800,
+  paintStyle = 'color',
+}) {
+  const canvas = document.createElement('canvas')
+  canvas.width = widthPx
+  canvas.height = heightPx
+  const ctx = canvas.getContext('2d')
+
+  const isLightTrace = paintStyle === 'light'
+  const isOutline = paintStyle === 'outline'
+  ctx.fillStyle = (isLightTrace || isOutline) ? '#ffffff' : (planner?.outer_color || '#1e293b')
+  ctx.fillRect(0, 0, widthPx, heightPx)
+
+  const coverZoom = Math.max(0.2, Math.min(5, Number(planner?.cover_zoom ?? 1)))
+  const coverOffsetX = Math.max(-100, Math.min(100, Number(planner?.cover_offset_x ?? 0)))
+  const coverOffsetY = Math.max(-100, Math.min(100, Number(planner?.cover_offset_y ?? 0)))
+
+  if (coverImage && coverImage.naturalWidth > 0) {
+    const imgRatio = coverImage.naturalWidth / Math.max(1, coverImage.naturalHeight)
+    const boxRatio = widthPx / heightPx
+    let drawW = widthPx
+    let drawH = heightPx
+    if (imgRatio >= boxRatio) {
+      drawH = heightPx
+      drawW = heightPx * imgRatio
+    } else {
+      drawW = widthPx
+      drawH = widthPx / imgRatio
+    }
+    ctx.save()
+    if (isLightTrace) ctx.globalAlpha = 0.42
+    ctx.translate(widthPx / 2 + (coverOffsetX / 100) * widthPx, heightPx / 2 + (coverOffsetY / 100) * heightPx)
+    ctx.scale(coverZoom, coverZoom)
+    ctx.drawImage(coverImage, -drawW / 2, -drawH / 2, drawW, drawH)
+    ctx.restore()
+  }
+
+  if (logoImage && logoImage.naturalWidth > 0) {
+    const logoSizePct = Math.max(10, Math.min(100, Number(planner?.cover_logo_size ?? 55)))
+    const logoX = Math.max(-50, Math.min(50, Number(planner?.cover_logo_x ?? 0)))
+    const logoY = Math.max(-50, Math.min(50, Number(planner?.cover_logo_y ?? 0)))
+    const maxW = (logoSizePct / 100) * widthPx
+    const maxH = heightPx * 0.82
+    const scale = Math.min(maxW / logoImage.naturalWidth, maxH / logoImage.naturalHeight)
+    const dw = logoImage.naturalWidth * scale
+    const dh = logoImage.naturalHeight * scale
+    const cx = widthPx / 2 + (logoX / 100) * widthPx
+    const cy = heightPx / 2 + (logoY / 100) * heightPx
+    ctx.save()
+    if (isLightTrace) ctx.globalAlpha = 0.55
+    ctx.drawImage(logoImage, cx - dw / 2, cy - dh / 2, dw, dh)
+    ctx.restore()
+  }
+
+  if (isOutline) {
+    applySobelOutlineFilter(ctx, widthPx, heightPx)
+  }
+
+  return canvas
+}
+
+export function coverPdfFilename(binderName = 'binder-cover', paintStyle = 'color') {
+  const slug = String(binderName || 'binder-cover')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'binder-cover'
+  const suffix = paintStyle === 'outline' ? '-paint-outline' : paintStyle === 'light' ? '-paint-trace' : '-cover'
+  return `${slug}${suffix}.pdf`
+}
+
+export async function downloadBinderCoverPdf({
+  planner,
+  paper = 'a4',
+  scaleMode = 'fit',
+  coverWidthMm,
+  coverHeightMm,
+  paintStyle = 'color',
+  cutLines = true,
+  resolveArtworkUrl,
+  signal,
+}) {
+  if (!planner) throw new Error('No binder planner selected.')
+  signal?.throwIfAborted()
+
+  const defaults = getDefaultCoverPhysicalSizeMm(planner.cols, planner.rows)
+  const plan = planCoverPdfTiles(
+    coverWidthMm ?? defaults.widthMm,
+    coverHeightMm ?? defaults.heightMm,
+    paper,
+    scaleMode,
+  )
+
+  const coverUrl = planner.cover_artwork_id
+    ? (resolveArtworkUrl ? resolveArtworkUrl(planner.cover_artwork_id) : `/api/binder-planner/artworks/${encodeURIComponent(planner.cover_artwork_id)}/image`)
+    : null
+  const logoUrl = planner.cover_logo_url || null
+
+  const [coverImage, logoImage] = await Promise.all([
+    coverUrl ? loadImage(coverUrl, signal) : Promise.resolve(null),
+    logoUrl ? loadImage(logoUrl, signal) : Promise.resolve(null),
+  ])
+  signal?.throwIfAborted()
+
+  // High-resolution render (max ~2400px on longest side so 1:1 tiled prints stay crisp while fast in browser)
+  const targetMaxPx = paintStyle === 'outline' ? 1600 : 2400
+  const aspect = plan.coverWidthMm / Math.max(1, plan.coverHeightMm)
+  const renderW = aspect >= 1 ? targetMaxPx : Math.max(400, Math.round(targetMaxPx * aspect))
+  const renderH = aspect >= 1 ? Math.max(400, Math.round(targetMaxPx / aspect)) : targetMaxPx
+
+  const masterCanvas = renderBinderCoverCanvas({
+    planner,
+    coverImage,
+    logoImage,
+    widthPx: renderW,
+    heightPx: renderH,
+    paintStyle,
+  })
+
+  const { jsPDF } = await import('jspdf')
+  signal?.throwIfAborted()
+
+  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: plan.paper.format, compress: true })
+  pdf.setProperties({
+    title: `${planner.name || 'Binder'} Front Cover`,
+    subject: 'PokeVault Binder Cover Painting Template — print at 100% / Actual Size',
+    creator: 'PokeVault Binder Planner',
+  })
+
+  const sliceCanvas = document.createElement('canvas')
+  const sliceCtx = sliceCanvas.getContext('2d')
+
+  plan.pages.forEach((tile, idx) => {
+    if (idx > 0) pdf.addPage()
+    const sx = Math.round(tile.srcXFrac * renderW)
+    const sy = Math.round(tile.srcYFrac * renderH)
+    const sw = Math.max(1, Math.round(tile.srcWFrac * renderW))
+    const sh = Math.max(1, Math.round(tile.srcHFrac * renderH))
+    sliceCanvas.width = sw
+    sliceCanvas.height = sh
+    sliceCtx.fillStyle = '#ffffff'
+    sliceCtx.fillRect(0, 0, sw, sh)
+    sliceCtx.drawImage(masterCanvas, sx, sy, sw, sh, 0, 0, sw, sh)
+
+    const imgData = sliceCanvas.toDataURL('image/jpeg', 0.94)
+    pdf.addImage(imgData, 'JPEG', tile.drawXMm, tile.drawYMm, tile.drawWMm, tile.drawHMm)
+
+    if (cutLines) {
+      pdf.setDrawColor(120, 128, 140)
+      pdf.setLineWidth(0.25)
+      pdf.setLineDashPattern?.([2.4, 1.8], 0)
+      pdf.rect(tile.drawXMm, tile.drawYMm, tile.drawWMm, tile.drawHMm)
+      pdf.setLineDashPattern?.([], 0)
+    }
+
+    pdf.setFontSize(7.5)
+    pdf.setTextColor(100, 110, 125)
+    const tileTag = plan.pages.length > 1 ? ` · Tile Row ${tile.row + 1}/${plan.rows}, Col ${tile.col + 1}/${plan.cols}` : ''
+    const modeTag = plan.scaleMode === 'actual' ? '1:1 Actual Size' : 'Fit to Page'
+    pdf.text(
+      `PokeVault Binder Cover · ${plan.coverWidthMm} × ${plan.coverHeightMm} mm (${modeTag}${tileTag}) · Print at 100% scale`,
+      plan.paper.widthMm / 2,
+      plan.paper.heightMm - 5,
+      { align: 'center' },
+    )
+  })
+
+  signal?.throwIfAborted()
+  pdf.save(coverPdfFilename(planner.name, paintStyle))
+  return { pages: plan.pages.length, widthMm: plan.coverWidthMm, heightMm: plan.coverHeightMm }
+}

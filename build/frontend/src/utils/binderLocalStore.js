@@ -5,6 +5,7 @@
  */
 
 import { buildOccupancyMap, cellKey, spreadPages } from './binderPlannerGrid'
+import { renderBinderCoverCanvas } from './binderArtworkPdf'
 
 export const PUBLIC_BINDER_SIZES = [
   { id: '2x2', name: '2×2 (160 cards)', cols: 2, rows: 2, pages: 40, capacity: 160 },
@@ -22,6 +23,27 @@ const IDB_NAME = 'pokevault-public-binder-planner-v1'
 const IDB_STORE = 'drafts'
 const IDB_KEY = 'current'
 const FALLBACK_LS_KEY = 'pokevault-public-binder-draft-v1'
+export const DEFAULT_COVER_LOGO_SIZE_KEY = 'pokevault-default-cover-logo-size-v1'
+
+export function loadDefaultCoverLogoSize() {
+  try {
+    const raw = Number(localStorage.getItem(DEFAULT_COVER_LOGO_SIZE_KEY))
+    if (Number.isFinite(raw) && raw >= 10 && raw <= 100) return Math.round(raw)
+  } catch {
+    // ignore storage errors
+  }
+  return 55
+}
+
+export function saveDefaultCoverLogoSize(sizePct) {
+  const clamped = Math.max(10, Math.min(100, Math.round(Number(sizePct) || 55)))
+  try {
+    localStorage.setItem(DEFAULT_COVER_LOGO_SIZE_KEY, String(clamped))
+  } catch {
+    // ignore storage errors
+  }
+  return clamped
+}
 
 export function createDefaultLocalBinderState() {
   return {
@@ -35,6 +57,14 @@ export function createDefaultLocalBinderState() {
       outer_color: '#1e293b',
       inside_color: '#0f172a',
       cover_artwork_id: null,
+      cover_zoom: 1,
+      cover_offset_x: 0,
+      cover_offset_y: 0,
+      cover_logo_set_id: null,
+      cover_logo_url: null,
+      cover_logo_size: loadDefaultCoverLogoSize(),
+      cover_logo_x: 0,
+      cover_logo_y: 0,
       show_cover_title: true,
       placements: [],
     },
@@ -172,6 +202,14 @@ export function normalizeLocalBinderState(raw) {
       outer_color: String(p.outer_color || '#1e293b'),
       inside_color: String(p.inside_color || '#0f172a'),
       cover_artwork_id: coverArtworkId,
+      cover_zoom: Math.max(0.2, Math.min(5, Number(p.cover_zoom ?? 1) || 1)),
+      cover_offset_x: Math.max(-100, Math.min(100, Number(p.cover_offset_x ?? 0) || 0)),
+      cover_offset_y: Math.max(-100, Math.min(100, Number(p.cover_offset_y ?? 0) || 0)),
+      cover_logo_set_id: p.cover_logo_set_id ? String(p.cover_logo_set_id).slice(0, 120) : null,
+      cover_logo_url: typeof p.cover_logo_url === 'string' && p.cover_logo_url.startsWith('/api/images/set/') ? p.cover_logo_url : null,
+      cover_logo_size: Math.max(10, Math.min(100, Number(p.cover_logo_size ?? loadDefaultCoverLogoSize()) || 55)),
+      cover_logo_x: Math.max(-50, Math.min(50, Number(p.cover_logo_x ?? 0) || 0)),
+      cover_logo_y: Math.max(-50, Math.min(50, Number(p.cover_logo_y ?? 0) || 0)),
       show_cover_title: p.show_cover_title !== false,
       placements,
     },
@@ -286,6 +324,14 @@ export function serializeBinderPlanFile({ planner, cards = [], artworks = [] }) 
       outer_color: planner?.outer_color || '#1e293b',
       inside_color: planner?.inside_color || '#0f172a',
       cover_artwork_id: planner?.cover_artwork_id || null,
+      cover_zoom: Number(planner?.cover_zoom ?? 1),
+      cover_offset_x: Number(planner?.cover_offset_x ?? 0),
+      cover_offset_y: Number(planner?.cover_offset_y ?? 0),
+      cover_logo_set_id: planner?.cover_logo_set_id || null,
+      cover_logo_url: planner?.cover_logo_url || null,
+      cover_logo_size: Number(planner?.cover_logo_size ?? 55),
+      cover_logo_x: Number(planner?.cover_logo_x ?? 0),
+      cover_logo_y: Number(planner?.cover_logo_y ?? 0),
       show_cover_title: planner?.show_cover_title !== false,
       placements: Array.isArray(planner?.placements) ? planner.placements : [],
     },
@@ -437,29 +483,31 @@ export async function downloadBinderSpreadPng({
   const occ = buildOccupancyMap(planner.placements || [], cols, rows, pages)
 
   const drawCover = async (x, y, isFront) => {
+    if (isFront) {
+      const coverUrl = planner.cover_artwork_id ? resolveArtworkUrl?.(planner.cover_artwork_id) : null
+      const coverCanvas = await renderBinderCoverCanvas({
+        planner,
+        coverArtworkUrl: coverUrl,
+        widthPx: pageW,
+        heightPx: pageH,
+        style: 'color',
+        includeTitle: planner.show_cover_title !== false,
+      })
+      ctx.drawImage(coverCanvas, x, y, pageW, pageH)
+      return
+    }
     ctx.fillStyle = planner.outer_color || '#1e293b'
     ctx.fillRect(x, y, pageW, pageH)
-    if (isFront && planner.cover_artwork_id) {
-      const url = resolveArtworkUrl?.(planner.cover_artwork_id)
-      if (url) {
-        try {
-          const img = await loadImageElement(url)
-          ctx.drawImage(img, x, y, pageW, pageH)
-        } catch { /* fallback solid color */ }
-      }
-    }
-    if (!isFront || !planner.cover_artwork_id || planner.show_cover_title !== false) {
-      ctx.fillStyle = 'rgba(0,0,0,0.45)'
-      ctx.fillRect(x + 32, y + pageH / 2 - 54, pageW - 64, 108)
-      ctx.fillStyle = '#ffffff'
-      ctx.textAlign = 'center'
-      ctx.font = 'bold 28px system-ui, sans-serif'
-      ctx.fillText(planner.name || 'My Binder', x + pageW / 2, y + pageH / 2)
-      ctx.fillStyle = 'rgba(255,255,255,0.75)'
-      ctx.font = '14px system-ui, sans-serif'
-      ctx.fillText(`${cols}×${rows} · ${cols * rows * pages} Pockets`, x + pageW / 2, y + pageH / 2 + 28)
-      ctx.textAlign = 'left'
-    }
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'
+    ctx.fillRect(x + 32, y + pageH / 2 - 54, pageW - 64, 108)
+    ctx.fillStyle = '#ffffff'
+    ctx.textAlign = 'center'
+    ctx.font = 'bold 28px system-ui, sans-serif'
+    ctx.fillText(planner.name || 'My Binder', x + pageW / 2, y + pageH / 2)
+    ctx.fillStyle = 'rgba(255,255,255,0.75)'
+    ctx.font = '14px system-ui, sans-serif'
+    ctx.fillText(`${cols}×${rows} · ${cols * rows * pages} Pockets`, x + pageW / 2, y + pageH / 2 + 28)
+    ctx.textAlign = 'left'
   }
 
   const drawInsideCover = (x, y, label) => {

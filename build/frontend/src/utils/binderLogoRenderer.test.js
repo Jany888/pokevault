@@ -8,6 +8,7 @@ import {
   createDefaultLogoConfig,
   getExportPixelSize,
   getPhysicalSizeMm,
+  loadDefaultLogoSizes,
   loadLogoDraft,
   measureTrackedTextMetrics,
   mmToPx,
@@ -15,6 +16,7 @@ import {
   parseLogoFile,
   planBatchSpineLayout,
   renderBinderLogoSvg,
+  saveDefaultLogoSize,
   saveLogoDraft,
   serializeLogoFile,
 } from './binderLogoRenderer'
@@ -214,5 +216,30 @@ describe('binderLogoRenderer utilities', () => {
     const loaded = loadLogoDraft()
     expect(loaded.title).toBe('BASE SET')
     expect(loaded.mode).toBe('spine')
+  })
+
+  it('persists official collection logo URL and per-mode default logo sizes', () => {
+    const defaults = loadDefaultLogoSizes()
+    expect(defaults).toEqual({ cover: 84, spine: 92 })
+
+    const updatedSpine = saveDefaultLogoSize('spine', 104)
+    expect(updatedSpine).toEqual({ cover: 84, spine: 104 })
+    const updatedCover = saveDefaultLogoSize('cover', 110)
+    expect(updatedCover).toEqual({ cover: 110, spine: 104 })
+    expect(loadDefaultLogoSizes()).toEqual({ cover: 110, spine: 104 })
+
+    // Clamping out-of-range values (28..180)
+    expect(saveDefaultLogoSize('spine', 999).spine).toBe(180)
+    expect(saveDefaultLogoSize('cover', 1).cover).toBe(28)
+
+    const cfg = normalizeLogoConfig({
+      mode: 'spine',
+      emblem: 'set_symbol',
+      selectedSetId: 'sv3_en',
+      selectedSetLogoUrl: '/api/images/set/sv3_en/logo',
+      emblemSize: 92,
+    })
+    expect(cfg.selectedSetLogoUrl).toBe('/api/images/set/sv3_en/logo')
+    expect(cfg.emblemSize).toBe(92)
   })
 })

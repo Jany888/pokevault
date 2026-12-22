@@ -21,6 +21,7 @@ export const LOGO_FILE_VERSION = 1
 export const LOGO_DRAFT_STORAGE_KEY = 'pokevault-binder-logo-draft-v1'
 export const LOGO_TEMPLATES_STORAGE_KEY = 'pokevault-binder-logo-templates-v1'
 export const LOGO_SPINE_QUEUE_STORAGE_KEY = 'pokevault-binder-logo-spine-queue-v1'
+export const LOGO_DEFAULT_SIZES_STORAGE_KEY = 'pokevault-binder-logo-default-sizes-v1'
 
 export const CURATED_LOGO_FONTS = [
   { id: 'Luckiest Guy', label: 'Luckiest Guy', css: '"Luckiest Guy", Impact, sans-serif', weight: 400, vibe: 'Chunky classic anime title' },
@@ -75,7 +76,7 @@ export const EMBLEM_OPTIONS = [
   { id: 'dragon', label: 'Dragon Energy' },
   { id: 'dark', label: 'Dark Energy' },
   { id: 'fairy', label: 'Fairy Energy' },
-  { id: 'set_symbol', label: 'Official Set Symbol' },
+  { id: 'set_symbol', label: 'Official Collection Logo' },
 ]
 
 export const FRAME_STYLES = [
@@ -568,6 +569,7 @@ export function createDefaultLogoConfig() {
     selectedSetId: null,
     selectedSetName: '',
     selectedSetCode: '',
+    selectedSetLogoUrl: null,
     selectedSetSymbolUrl: null,
     frameStyle: 'transparent',
     bgFillType: 'gradient',
@@ -637,11 +639,12 @@ export function normalizeLogoConfig(raw) {
     extrusionColor: cleanHex(raw.extrusionColor, base.extrusionColor),
     emblem: EMBLEM_OPTIONS.some(e => e.id === raw.emblem) ? raw.emblem : base.emblem,
     emblemPosition,
-    emblemSize: clamp(raw.emblemSize, 24, 150, base.emblemSize),
+    emblemSize: clamp(raw.emblemSize, 24, 180, base.emblemSize),
     emblemColor: cleanHex(raw.emblemColor, base.emblemColor),
     selectedSetId: raw.selectedSetId ? String(raw.selectedSetId) : null,
     selectedSetName: String(raw.selectedSetName || ''),
     selectedSetCode: String(raw.selectedSetCode || ''),
+    selectedSetLogoUrl: raw.selectedSetLogoUrl ? String(raw.selectedSetLogoUrl) : null,
     selectedSetSymbolUrl: raw.selectedSetSymbolUrl ? String(raw.selectedSetSymbolUrl) : null,
     frameStyle,
     bgFillType,
@@ -989,14 +992,16 @@ function drawFrameBackground(ctx, cfg, width, height) {
   ctx.restore()
 }
 
-function drawVectorEmblem(ctx, emblemId, cx, cy, size, color, setSymbolImg = null) {
+function drawVectorEmblem(ctx, emblemId, cx, cy, size, color, setSymbolImg = null, { maxWidth = null, maxHeight = null } = {}) {
   if (!emblemId || emblemId === 'none') return
   const r = size / 2
   ctx.save()
   ctx.translate(cx, cy)
 
   if (emblemId === 'set_symbol' && setSymbolImg && setSymbolImg.naturalWidth > 0) {
-    const scale = Math.min(size / setSymbolImg.naturalWidth, size / setSymbolImg.naturalHeight)
+    const boxW = maxWidth || size
+    const boxH = maxHeight || size
+    const scale = Math.min(boxW / setSymbolImg.naturalWidth, boxH / setSymbolImg.naturalHeight)
     const dw = setSymbolImg.naturalWidth * scale
     const dh = setSymbolImg.naturalHeight * scale
     ctx.shadowColor = 'rgba(0,0,0,0.45)'
@@ -1507,8 +1512,14 @@ export async function renderBinderLogoToCanvas(canvas, rawConfig, options = {}) 
   ctx.clearRect(0, 0, targetW, targetH)
 
   let setSymbolImg = options.setSymbolImage || null
-  if (!setSymbolImg && cfg.emblem === 'set_symbol' && cfg.selectedSetSymbolUrl) {
-    setSymbolImg = await loadImageQuiet(cfg.selectedSetSymbolUrl)
+  if (!setSymbolImg && cfg.emblem === 'set_symbol') {
+    const preferredUrl = cfg.selectedSetLogoUrl || (cfg.selectedSetId ? `/api/images/set/${encodeURIComponent(cfg.selectedSetId)}/logo` : null)
+    if (preferredUrl) {
+      setSymbolImg = await loadImageQuiet(preferredUrl)
+    }
+    if (!setSymbolImg && cfg.selectedSetSymbolUrl) {
+      setSymbolImg = await loadImageQuiet(cfg.selectedSetSymbolUrl)
+    }
   }
 
   ctx.save()
@@ -1617,7 +1628,12 @@ function renderCoverLayout(ctx, cfg, width, height, { eyebrow, lines, subtitle, 
   let cursorY = (height - finalTotalH) / 2
 
   if (topEmblem) {
-    drawVectorEmblem(ctx, cfg.emblem, textCenterX, cursorY + finalTopEmblemSize / 2, finalTopEmblemSize, cfg.emblemColor, setSymbolImg)
+    const isCollectionLogo = cfg.emblem === 'set_symbol' && setSymbolImg && setSymbolImg.naturalWidth > 0
+    const logoBoxW = isCollectionLogo ? Math.min(usableW * 0.88, finalTopEmblemSize * 3.1) : finalTopEmblemSize
+    drawVectorEmblem(ctx, cfg.emblem, textCenterX, cursorY + finalTopEmblemSize / 2, finalTopEmblemSize, cfg.emblemColor, setSymbolImg, {
+      maxWidth: logoBoxW,
+      maxHeight: finalTopEmblemSize,
+    })
     cursorY += finalTopEmblemH
   }
 
@@ -1625,7 +1641,10 @@ function renderCoverLayout(ctx, cfg, width, height, { eyebrow, lines, subtitle, 
     const emblemX = cfg.emblemPosition === 'left'
       ? pad + finalTopEmblemSize / 2
       : width - pad - finalTopEmblemSize / 2
-    drawVectorEmblem(ctx, cfg.emblem, emblemX, height / 2, finalTopEmblemSize, cfg.emblemColor, setSymbolImg)
+    drawVectorEmblem(ctx, cfg.emblem, emblemX, height / 2, finalTopEmblemSize, cfg.emblemColor, setSymbolImg, {
+      maxWidth: finalTopEmblemSize * 1.4,
+      maxHeight: finalTopEmblemSize,
+    })
   }
 
   if (eyebrow) {
@@ -1674,16 +1693,35 @@ function renderSpineLayout(ctx, cfg, width, height, { eyebrow, lines, subtitle, 
   const padX = Math.max(10, Math.min(28, width * 0.12))
   const padY = Math.max(24, Math.min(54, height * 0.04))
   const hasEmblem = cfg.emblem && cfg.emblem !== 'none'
-  const emblemSize = hasEmblem ? Math.min(cfg.emblemSize, width - padX * 1.4, 120) : 0
+  const isCollectionLogo = cfg.emblem === 'set_symbol' && setSymbolImg && setSymbolImg.naturalWidth > 0
+  const maxSpineLogoW = Math.max(40, width - padX * 1.1)
+  let emblemDrawW = 0
+  let emblemDrawH = 0
+  if (hasEmblem) {
+    if (isCollectionLogo) {
+      const targetW = Math.min(maxSpineLogoW, Math.max(36, (cfg.emblemSize / 100) * maxSpineLogoW))
+      const aspect = setSymbolImg.naturalWidth / Math.max(1, setSymbolImg.naturalHeight)
+      emblemDrawW = targetW
+      emblemDrawH = Math.min(180, Math.max(24, targetW / aspect))
+    } else {
+      const sz = Math.min(cfg.emblemSize, width - padX * 1.4, 140)
+      emblemDrawW = sz
+      emblemDrawH = sz
+    }
+  }
+  const emblemSize = emblemDrawH
   const topZoneEnd = padY + (hasEmblem ? emblemSize + 24 : 0) + (eyebrow ? 34 : 0)
   const bottomZoneH = subtitle ? 64 : 0
   const bottomZoneStart = height - padY - bottomZoneH
   const titleZoneH = Math.max(160, bottomZoneStart - topZoneEnd)
   const titleCenterY = topZoneEnd + titleZoneH / 2
 
-  // Top emblem (always upright!)
+  // Top emblem / official collection logo (always upright!)
   if (hasEmblem) {
-    drawVectorEmblem(ctx, cfg.emblem, width / 2, padY + emblemSize / 2, emblemSize, cfg.emblemColor, setSymbolImg)
+    drawVectorEmblem(ctx, cfg.emblem, width / 2, padY + emblemSize / 2, Math.max(emblemDrawW, emblemDrawH), cfg.emblemColor, setSymbolImg, {
+      maxWidth: emblemDrawW,
+      maxHeight: emblemDrawH,
+    })
   }
 
   // Optional eyebrow code directly under top emblem
@@ -2121,6 +2159,31 @@ export async function downloadBatchSpineSheetPdf(
 // ---------------------------------------------------------------------------
 // Local Draft, Saved Templates, Spine Queue & .pokevault-logo.json
 // ---------------------------------------------------------------------------
+
+export function loadDefaultLogoSizes() {
+  try {
+    const raw = localStorage.getItem(LOGO_DEFAULT_SIZES_STORAGE_KEY)
+    const parsed = raw ? JSON.parse(raw) : {}
+    return {
+      cover: clamp(parsed?.cover, 28, 180, 84),
+      spine: clamp(parsed?.spine, 28, 180, 92),
+    }
+  } catch {
+    return { cover: 84, spine: 92 }
+  }
+}
+
+export function saveDefaultLogoSize(mode, size) {
+  const current = loadDefaultLogoSizes()
+  const key = mode === 'spine' ? 'spine' : 'cover'
+  const next = { ...current, [key]: clamp(size, 28, 180, current[key]) }
+  try {
+    localStorage.setItem(LOGO_DEFAULT_SIZES_STORAGE_KEY, JSON.stringify(next))
+  } catch {
+    // Ignore storage quota errors
+  }
+  return next
+}
 
 export function loadLogoDraft() {
   try {

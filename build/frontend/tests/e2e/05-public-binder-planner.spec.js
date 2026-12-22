@@ -58,6 +58,36 @@ test.describe('Public Binder / Page Planner (/binder-planner)', () => {
     await expect(page.getByText(/Page 1 of 14/i)).toBeVisible()
     await expect(page.locator('[data-pocket-card] img[alt="Pikachu"]').first()).toBeVisible()
 
+    // 7. Open Settings -> verify visual Cover Studio (artwork previews, official Collection Logo, default size & Cover PDF panel)
+    await page.getByRole('button', { name: 'Settings', exact: true }).click()
+    const settingsDialog = page.getByRole('dialog')
+    await expect(settingsDialog.getByTestId('binder-cover-studio')).toBeVisible()
+    await expect(settingsDialog.getByRole('listbox', { name: 'Front cover artwork thumbnails' })).toBeVisible()
+
+    // Switch to Collection Logo tab, pick Obsidian Flames logo, resize & save as default size
+    await settingsDialog.getByRole('button', { name: /Collection Logo/i }).click()
+    const logoOption = settingsDialog.getByRole('option', { name: /Obsidian Flames/i })
+    await expect(logoOption).toBeVisible()
+    await expect(logoOption.locator('img')).toHaveAttribute('src', '/api/images/set/sv3_en/logo')
+    await logoOption.click()
+
+    const previewLogo = settingsDialog.getByTestId('binder-cover-live-preview').getByAltText('Collection logo')
+    await expect(previewLogo).toBeVisible()
+    await expect(previewLogo).toHaveAttribute('src', '/api/images/set/sv3_en/logo')
+
+    await settingsDialog.getByRole('slider', { name: 'Collection logo size' }).fill('72')
+    await settingsDialog.getByRole('button', { name: /Set as default size/i }).click()
+    await expect(settingsDialog.getByText(/Saved default:\s*72%/)).toBeVisible()
+
+    // Open Cover PDF export controls for painting and verify Outline + 1:1 multi-page tiling readout
+    await settingsDialog.getByRole('button', { name: 'Export Cover PDF' }).click()
+    const pdfPanel = settingsDialog.getByTestId('binder-cover-pdf-panel')
+    await expect(pdfPanel).toBeVisible()
+    await pdfPanel.getByRole('button', { name: 'Outline', exact: true }).click()
+    await expect(pdfPanel.getByText(/4 A4 pages/i)).toBeVisible()
+    await pdfPanel.getByRole('button', { name: 'Fit to 1 Page' }).click()
+    await expect(pdfPanel.getByText(/1 A4 page/i)).toBeVisible()
+
     // Zero backend database mutations or file uploads
     expect(harness.dbWrites).toEqual([])
     expect(harness.pageErrors).toEqual([])

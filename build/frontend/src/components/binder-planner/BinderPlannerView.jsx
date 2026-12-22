@@ -46,7 +46,7 @@ import {
 } from '../../utils/binderPlannerGrid'
 import { useConfirmDialog } from '../../contexts/ConfirmDialogContext'
 import { downloadBinderArtworkPdf } from '../../utils/binderArtworkPdf'
-import { extractArtworkGroups, groupArtworksForSelect } from '../../utils/binderArtworkGroups'
+import { extractArtworkGroups } from '../../utils/binderArtworkGroups'
 import Checkbox from '../ui/Checkbox'
 import LoadingIndicator from '../ui/LoadingIndicator'
 import Modal from '../ui/Modal'
@@ -54,10 +54,12 @@ import SearchableCheckboxList from '../ui/SearchableCheckboxList'
 import SegmentedControl from '../ui/SegmentedControl'
 import BinderFlipBook from './BinderFlipBook'
 import BinderFlatSpread from './BinderFlatSpread'
+import BinderCoverStudio from './BinderCoverStudio'
 import ArtworkToolModal from './ArtworkToolModal'
 import ArtworkManagerModal from './ArtworkManagerModal'
 import {
   downloadBinderSpreadPng,
+  loadDefaultCoverLogoSize,
   parseBinderPlanFile,
   serializeBinderPlanFile,
   triggerFileDownload,
@@ -65,31 +67,19 @@ import {
 
 const COLOR_SWATCHES = ['#1e293b', '#0f172a', '#7f1d1d', '#14532d', '#1e3a8a', '#4c1d95', '#78350f', '#18181b', '#f8fafc']
 
-function renderArtworkSelectOptions(artworks) {
-  const { grouped, ungrouped } = groupArtworksForSelect(artworks)
-  if (!grouped.length) {
-    return ungrouped.map(art => (
-      <option key={art.id} value={art.id}>{art.name}</option>
-    ))
+function defaultCoverFields() {
+  return {
+    cover_artwork_id: null,
+    cover_zoom: 1,
+    cover_offset_x: 0,
+    cover_offset_y: 0,
+    cover_logo_set_id: null,
+    cover_logo_url: null,
+    cover_logo_size: loadDefaultCoverLogoSize(),
+    cover_logo_x: 0,
+    cover_logo_y: 0,
+    show_cover_title: true,
   }
-  return (
-    <>
-      {grouped.map(({ group, items }) => (
-        <optgroup key={group} label={group}>
-          {items.map(art => (
-            <option key={art.id} value={art.id}>{art.name}</option>
-          ))}
-        </optgroup>
-      ))}
-      {ungrouped.length > 0 && (
-        <optgroup label="Ungrouped">
-          {ungrouped.map(art => (
-            <option key={art.id} value={art.id}>{art.name}</option>
-          ))}
-        </optgroup>
-      )}
-    </>
-  )
 }
 
 export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle = 'Binder Planner' }) {
@@ -143,15 +133,13 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
   const [newSizeId, setNewSizeId] = useState('3x3')
   const [newOuterColor, setNewOuterColor] = useState('#1e293b')
   const [newInsideColor, setNewInsideColor] = useState('#0f172a')
-  const [newCoverArtworkId, setNewCoverArtworkId] = useState('')
-  const [newShowCoverTitle, setNewShowCoverTitle] = useState(true)
+  const [newCover, setNewCover] = useState(() => defaultCoverFields())
 
   // Settings form state
   const [editName, setEditName] = useState('')
   const [editOuterColor, setEditOuterColor] = useState('#1e293b')
   const [editInsideColor, setEditInsideColor] = useState('#0f172a')
-  const [editCoverArtworkId, setEditCoverArtworkId] = useState('')
-  const [editShowCoverTitle, setEditShowCoverTitle] = useState(true)
+  const [editCover, setEditCover] = useState(() => defaultCoverFields())
   const [resizeWarning, setResizeWarning] = useState(null)
 
   useEffect(() => {
@@ -193,13 +181,19 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
       setCoverUploadName('')
       if (planner) {
-        setEditCoverArtworkId(uploaded.id)
+        setEditCover(prev => ({ ...prev, cover_artwork_id: uploaded.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }))
         updateMutation.mutate(
-          { cover_artwork_id: uploaded.id, show_cover_title: editShowCoverTitle },
+          {
+            cover_artwork_id: uploaded.id,
+            cover_zoom: 1,
+            cover_offset_x: 0,
+            cover_offset_y: 0,
+            show_cover_title: editCover.show_cover_title,
+          },
           { onSuccess: () => toast.success(`Front cover "${uploaded.name}" uploaded and applied`) },
         )
       } else {
-        setNewCoverArtworkId(uploaded.id)
+        setNewCover(prev => ({ ...prev, cover_artwork_id: uploaded.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }))
         toast.success(`Cover "${uploaded.name}" uploaded to Artwork Library`)
       }
     },
@@ -220,11 +214,38 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
     setEditName(planner.name || defaultTitle)
     setEditOuterColor(planner.outer_color || '#1e293b')
     setEditInsideColor(planner.inside_color || '#0f172a')
-    setEditCoverArtworkId(planner.cover_artwork_id || '')
-    setEditShowCoverTitle(planner.show_cover_title !== false)
+    setEditCover({
+      cover_artwork_id: planner.cover_artwork_id || null,
+      cover_zoom: Number(planner.cover_zoom ?? 1),
+      cover_offset_x: Number(planner.cover_offset_x ?? 0),
+      cover_offset_y: Number(planner.cover_offset_y ?? 0),
+      cover_logo_set_id: planner.cover_logo_set_id || null,
+      cover_logo_url: planner.cover_logo_url || null,
+      cover_logo_size: Number(planner.cover_logo_size ?? loadDefaultCoverLogoSize()),
+      cover_logo_x: Number(planner.cover_logo_x ?? 0),
+      cover_logo_y: Number(planner.cover_logo_y ?? 0),
+      show_cover_title: planner.show_cover_title !== false,
+    })
     const maxSpread = totalSpreads(planner.pages) - 1
     setSpreadIndex(prev => Math.min(prev, maxSpread))
-  }, [planner?.id, planner?.pages, planner?.name, planner?.outer_color, planner?.inside_color, planner?.cover_artwork_id, planner?.show_cover_title, defaultTitle])
+  }, [
+    planner?.id,
+    planner?.pages,
+    planner?.name,
+    planner?.outer_color,
+    planner?.inside_color,
+    planner?.cover_artwork_id,
+    planner?.cover_zoom,
+    planner?.cover_offset_x,
+    planner?.cover_offset_y,
+    planner?.cover_logo_set_id,
+    planner?.cover_logo_url,
+    planner?.cover_logo_size,
+    planner?.cover_logo_x,
+    planner?.cover_logo_y,
+    planner?.show_cover_title,
+    defaultTitle,
+  ])
 
   // Start closed on the front cover and auto-flip to Page 1 after 2 seconds (once per loaded binder).
   useEffect(() => {
@@ -268,8 +289,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       size_id: newSizeId,
       outer_color: newOuterColor,
       inside_color: newInsideColor,
-      cover_artwork_id: newCoverArtworkId || null,
-      show_cover_title: newShowCoverTitle,
+      ...newCover,
+      cover_artwork_id: newCover.cover_artwork_id || null,
       linked_sources: [{ kind: sourceKind, id: String(sourceId) }],
     }),
     onSuccess: created => {
@@ -614,8 +635,66 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         </div>
       )
     }
+    const selectedNewSize = sizes.find(item => item.id === newSizeId) || { cols: 3, rows: 3, pages: 40 }
+    const newPreviewPlanner = {
+      name: newName || defaultTitle,
+      cols: selectedNewSize.cols,
+      rows: selectedNewSize.rows,
+      pages: selectedNewSize.pages,
+      outer_color: newOuterColor,
+      inside_color: newInsideColor,
+      ...newCover,
+    }
+    const coverUploadControls = (
+      <>
+        <datalist id={coverGroupListId}>
+          {artworkGroups.map(group => <option key={group} value={group} />)}
+        </datalist>
+        <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
+          <input
+            type="text"
+            maxLength={120}
+            aria-label="Cover upload name"
+            placeholder="Image name (optional)"
+            className="input-sm text-xs"
+            value={coverUploadName}
+            onChange={event => setCoverUploadName(event.target.value)}
+          />
+          <input
+            type="text"
+            maxLength={60}
+            list={coverGroupListId}
+            aria-label="Cover upload group"
+            placeholder="Group (optional, e.g. Covers)"
+            className="input-sm text-xs"
+            value={coverUploadGroup}
+            onChange={event => setCoverUploadGroup(event.target.value)}
+          />
+          <label className="btn-secondary-sm cursor-pointer whitespace-nowrap text-xs">
+            <Upload size={13} aria-hidden="true" />
+            {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={event => {
+                const file = event.target.files?.[0]
+                if (file) {
+                  uploadCoverMutation.mutate({
+                    file,
+                    name: coverUploadName.trim() || undefined,
+                    group: coverUploadGroup.trim() || undefined,
+                  })
+                }
+                event.target.value = ''
+              }}
+            />
+          </label>
+        </div>
+      </>
+    )
     return (
-      <section className="mx-auto max-w-xl space-y-4 rounded-2xl border border-border bg-bg-card p-5" aria-label="Create binder planner">
+      <section className="mx-auto max-w-3xl space-y-4 rounded-2xl border border-border bg-bg-card p-5" aria-label="Create binder planner">
         <div className="flex items-start gap-3">
           <span className="rounded-xl border border-border bg-bg-elevated p-2.5 text-brand-red">
             <BookOpen size={22} aria-hidden="true" />
@@ -656,97 +735,15 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               <input className="input flex-1 font-mono text-xs" value={newInsideColor} onChange={event => setNewInsideColor(event.target.value)} />
             </div>
           </label>
-          <div className="space-y-2 sm:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-text-muted">Front cover image (optional)</span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
-                  className="btn-ghost px-2 py-1 text-xs text-brand-red"
-                  onClick={() => navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(newName || defaultTitle || '')}`)}
-                >
-                  <Sparkles size={13} aria-hidden="true" /> Create cover logo
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost px-2 py-1 text-xs"
-                  onClick={() => setArtworkManagerOpen(true)}
-                >
-                  <FolderOpen size={13} aria-hidden="true" /> Manage artworks
-                </button>
-              </div>
-            </div>
-            <datalist id={coverGroupListId}>
-              {artworkGroups.map(group => <option key={group} value={group} />)}
-            </datalist>
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                aria-label="Front cover image"
-                className="select min-w-0 flex-1 text-xs"
-                value={newCoverArtworkId}
-                onChange={event => setNewCoverArtworkId(event.target.value)}
-              >
-                <option value="">None (solid color cover)</option>
-                {renderArtworkSelectOptions(artworks)}
-              </select>
-            </div>
-            <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
-              <input
-                type="text"
-                maxLength={120}
-                aria-label="Cover upload name"
-                placeholder="Image name (optional)"
-                className="input py-1.5 text-xs"
-                value={coverUploadName}
-                onChange={event => setCoverUploadName(event.target.value)}
-              />
-              <input
-                type="text"
-                maxLength={60}
-                list={coverGroupListId}
-                aria-label="Cover upload group"
-                placeholder="Group (optional, e.g. Covers)"
-                className="input py-1.5 text-xs"
-                value={coverUploadGroup}
-                onChange={event => setCoverUploadGroup(event.target.value)}
-              />
-              <label className="btn-secondary cursor-pointer whitespace-nowrap py-1.5 text-xs">
-                <Upload size={13} aria-hidden="true" />
-                {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={event => {
-                    const file = event.target.files?.[0]
-                    if (file) {
-                      uploadCoverMutation.mutate({
-                        file,
-                        name: coverUploadName.trim() || undefined,
-                        group: coverUploadGroup.trim() || undefined,
-                      })
-                    }
-                    event.target.value = ''
-                  }}
-                />
-              </label>
-            </div>
-            {newCoverArtworkId && (
-              <div className="flex items-center gap-3">
-                <img
-                  src={`/api/binder-planner/artworks/${encodeURIComponent(newCoverArtworkId)}/image`}
-                  alt="Selected front cover preview"
-                  className="h-14 w-11 rounded border border-border object-cover"
-                />
-                <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-                  <Checkbox
-                    checked={newShowCoverTitle}
-                    onChange={event => setNewShowCoverTitle(event.target.checked)}
-                  />
-                  Show title & pocket count over cover image
-                </label>
-              </div>
-            )}
+          <div className="sm:col-span-2">
+            <BinderCoverStudio
+              planner={newPreviewPlanner}
+              artworks={artworks}
+              onChange={patch => setNewCover(prev => ({ ...prev, ...patch }))}
+              onCreateCoverLogo={() => navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(newName || defaultTitle || '')}`)}
+              onManageArtworks={() => setArtworkManagerOpen(true)}
+              uploadSlot={coverUploadControls}
+            />
           </div>
         </div>
         <button type="button" className="btn-primary w-full" disabled={createMutation.isPending} onClick={() => createMutation.mutate()}>
@@ -755,8 +752,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         <ArtworkManagerModal
           isOpen={artworkManagerOpen}
           onClose={() => setArtworkManagerOpen(false)}
-          selectedArtworkId={newCoverArtworkId}
-          onSelectArtwork={art => setNewCoverArtworkId(art.id)}
+          selectedArtworkId={newCover.cover_artwork_id || ''}
+          onSelectArtwork={art => setNewCover(prev => ({ ...prev, cover_artwork_id: art.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }))}
         />
       </section>
     )
@@ -1186,100 +1183,71 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 </div>
               </div>
 
-              <div className="space-y-2 sm:col-span-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-text-muted">Front cover image</span>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      className="btn-ghost px-2 py-1 text-xs text-brand-red"
-                      onClick={() => {
-                        setSettingsOpen(false)
-                        navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(editName || planner?.name || '')}`)
-                      }}
-                    >
-                      <Sparkles size={13} aria-hidden="true" /> Create cover logo
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-ghost px-2 py-1 text-xs"
-                      onClick={() => setArtworkManagerOpen(true)}
-                    >
-                      <FolderOpen size={13} aria-hidden="true" /> Manage artworks
-                    </button>
-                  </div>
-                </div>
-                <datalist id={coverGroupListId}>
-                  {artworkGroups.map(group => <option key={group} value={group} />)}
-                </datalist>
-                <div className="flex flex-wrap items-center gap-2">
-                  <select
-                    aria-label="Front cover image"
-                    className="select min-w-0 flex-1 text-xs"
-                    value={editCoverArtworkId}
-                    onChange={event => setEditCoverArtworkId(event.target.value)}
-                  >
-                    <option value="">None (solid color cover)</option>
-                    {renderArtworkSelectOptions(artworks)}
-                  </select>
-                </div>
-                <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
-                  <input
-                    type="text"
-                    maxLength={120}
-                    aria-label="Cover upload name"
-                    placeholder="Image name (optional)"
-                    className="input py-1.5 text-xs"
-                    value={coverUploadName}
-                    onChange={event => setCoverUploadName(event.target.value)}
-                  />
-                  <input
-                    type="text"
-                    maxLength={60}
-                    list={coverGroupListId}
-                    aria-label="Cover upload group"
-                    placeholder="Group (optional, e.g. Covers)"
-                    className="input py-1.5 text-xs"
-                    value={coverUploadGroup}
-                    onChange={event => setCoverUploadGroup(event.target.value)}
-                  />
-                  <label className="btn-secondary cursor-pointer whitespace-nowrap py-1.5 text-xs">
-                    <Upload size={13} aria-hidden="true" />
-                    {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={event => {
-                        const file = event.target.files?.[0]
-                        if (file) {
-                          uploadCoverMutation.mutate({
-                            file,
-                            name: coverUploadName.trim() || undefined,
-                            group: coverUploadGroup.trim() || undefined,
-                          })
-                        }
-                        event.target.value = ''
-                      }}
-                    />
-                  </label>
-                </div>
-                {editCoverArtworkId && (
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={`/api/binder-planner/artworks/${encodeURIComponent(editCoverArtworkId)}/image`}
-                      alt="Selected front cover preview"
-                      className="h-14 w-11 rounded border border-border object-cover"
-                    />
-                    <label className="flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-                      <Checkbox
-                        checked={editShowCoverTitle}
-                        onChange={event => setEditShowCoverTitle(event.target.checked)}
-                      />
-                      Show title & pocket count over cover image
-                    </label>
-                  </div>
-                )}
+              <div className="sm:col-span-2">
+                <BinderCoverStudio
+                  planner={{
+                    ...planner,
+                    name: editName || planner.name,
+                    outer_color: editOuterColor,
+                    inside_color: editInsideColor,
+                    ...editCover,
+                  }}
+                  artworks={artworks}
+                  onChange={patch => setEditCover(prev => ({ ...prev, ...patch }))}
+                  onCreateCoverLogo={() => {
+                    setSettingsOpen(false)
+                    navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(editName || planner?.name || '')}`)
+                  }}
+                  onManageArtworks={() => setArtworkManagerOpen(true)}
+                  uploadSlot={(
+                    <>
+                      <datalist id={coverGroupListId}>
+                        {artworkGroups.map(group => <option key={group} value={group} />)}
+                      </datalist>
+                      <div className="grid gap-2 sm:grid-cols-[1.1fr_1fr_auto]">
+                        <input
+                          type="text"
+                          maxLength={120}
+                          aria-label="Cover upload name"
+                          placeholder="Image name (optional)"
+                          className="input-sm text-xs"
+                          value={coverUploadName}
+                          onChange={event => setCoverUploadName(event.target.value)}
+                        />
+                        <input
+                          type="text"
+                          maxLength={60}
+                          list={coverGroupListId}
+                          aria-label="Cover upload group"
+                          placeholder="Group (optional, e.g. Covers)"
+                          className="input-sm text-xs"
+                          value={coverUploadGroup}
+                          onChange={event => setCoverUploadGroup(event.target.value)}
+                        />
+                        <label className="btn-secondary-sm cursor-pointer whitespace-nowrap text-xs">
+                          <Upload size={13} aria-hidden="true" />
+                          {uploadCoverMutation.isPending ? 'Uploading…' : 'Upload'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={event => {
+                              const file = event.target.files?.[0]
+                              if (file) {
+                                uploadCoverMutation.mutate({
+                                  file,
+                                  name: coverUploadName.trim() || undefined,
+                                  group: coverUploadGroup.trim() || undefined,
+                                })
+                              }
+                              event.target.value = ''
+                            }}
+                          />
+                        </label>
+                      </div>
+                    </>
+                  )}
+                />
               </div>
 
               <div className="sm:col-span-2">
@@ -1291,8 +1259,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                       name: editName,
                       outer_color: editOuterColor,
                       inside_color: editInsideColor,
-                      cover_artwork_id: editCoverArtworkId || null,
-                      show_cover_title: editShowCoverTitle,
+                      ...editCover,
+                      cover_artwork_id: editCover.cover_artwork_id || null,
                     },
                     { onSuccess: () => toast.success('Binder appearance saved') },
                   )}
@@ -1519,6 +1487,14 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                         outer_color: imported.planner.outer_color,
                         inside_color: imported.planner.inside_color,
                         cover_artwork_id: mappedCover,
+                        cover_zoom: imported.planner.cover_zoom,
+                        cover_offset_x: imported.planner.cover_offset_x,
+                        cover_offset_y: imported.planner.cover_offset_y,
+                        cover_logo_set_id: imported.planner.cover_logo_set_id,
+                        cover_logo_url: imported.planner.cover_logo_url,
+                        cover_logo_size: imported.planner.cover_logo_size,
+                        cover_logo_x: imported.planner.cover_logo_x,
+                        cover_logo_y: imported.planner.cover_logo_y,
                         show_cover_title: imported.planner.show_cover_title,
                         placements: mappedPlacements,
                       })
@@ -1581,8 +1557,8 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         <ArtworkManagerModal
           isOpen={artworkManagerOpen}
           onClose={() => setArtworkManagerOpen(false)}
-          selectedArtworkId={editCoverArtworkId}
-          onSelectArtwork={art => setEditCoverArtworkId(art.id)}
+          selectedArtworkId={editCover.cover_artwork_id || ''}
+          onSelectArtwork={art => setEditCover(prev => ({ ...prev, cover_artwork_id: art.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }))}
         />
       )}
 

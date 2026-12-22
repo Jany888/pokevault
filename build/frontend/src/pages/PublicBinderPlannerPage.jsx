@@ -70,6 +70,7 @@ import {
 } from '../utils/binderLocalStore'
 import BinderFlipBook from '../components/binder-planner/BinderFlipBook'
 import BinderFlatSpread from '../components/binder-planner/BinderFlatSpread'
+import BinderCoverStudio from '../components/binder-planner/BinderCoverStudio'
 import LocalArtworkModal from '../components/binder-planner/LocalArtworkModal'
 import PublicToolDisabledNotice from '../components/tools/PublicToolDisabledNotice'
 import Checkbox from '../components/ui/Checkbox'
@@ -929,7 +930,7 @@ function PublicBinderPlannerInner() {
 
       {/* Binder Settings Modal */}
       {settingsOpen && (
-        <Modal isOpen title="Binder Settings" onClose={() => setSettingsOpen(false)} size="md">
+        <Modal isOpen title="Binder Settings" onClose={() => setSettingsOpen(false)} size="lg">
           <div className="space-y-4">
             <label className="block text-xs text-text-secondary">
               Binder title
@@ -1007,37 +1008,20 @@ function PublicBinderPlannerInner() {
               </div>
             </div>
 
-            <div className="space-y-2 rounded-xl border border-border bg-bg-elevated/40 p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-text-secondary">Front cover local artwork</span>
-                <button
-                  type="button"
-                  className="btn-ghost px-2 py-1 text-xs text-brand-red"
-                  onClick={() => {
-                    setSettingsOpen(false)
-                    navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(planner.name || '')}`)
-                  }}
-                >
-                  <Sparkles size={13} aria-hidden="true" /> Create cover logo
-                </button>
-              </div>
-              <select
-                aria-label="Front cover local artwork"
-                className="select w-full text-xs"
-                value={planner.cover_artwork_id || ''}
-                onChange={e => updatePlanner({ cover_artwork_id: e.target.value || null })}
-              >
-                <option value="">None (solid color cover)</option>
-                {artworks.map(art => <option key={art.id} value={art.id}>{art.name}</option>)}
-              </select>
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-                <Checkbox
-                  checked={planner.show_cover_title !== false}
-                  onChange={e => updatePlanner({ show_cover_title: e.target.checked })}
-                />
-                <span>Show binder title on cover</span>
-              </label>
-            </div>
+            <BinderCoverStudio
+              planner={planner}
+              artworks={artworks}
+              resolveArtworkUrl={resolveArtworkUrl}
+              onChange={patch => updatePlanner(patch)}
+              onCreateCoverLogo={() => {
+                setSettingsOpen(false)
+                navigate(`/logo-generator?mode=cover&title=${encodeURIComponent(planner.name || '')}`)
+              }}
+              onManageArtworks={() => {
+                setSettingsOpen(false)
+                setArtworkModalOpen(true)
+              }}
+            />
 
             <div className="flex items-center justify-between border-t border-border pt-3">
               <button

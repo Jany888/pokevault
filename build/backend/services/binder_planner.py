@@ -373,6 +373,27 @@ def get_pokedex_binder_mode(db: Session) -> str:
     return value if value in {"per_generation", "national"} else "per_generation"
 
 
+def _validate_cover_logo_url(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = str(value).strip()
+    if not cleaned:
+        return None
+    if cleaned.startswith("/api/images/set/") and len(cleaned) <= 300 and ".." not in cleaned:
+        return cleaned
+    raise HTTPException(422, "Invalid collection logo URL.")
+
+
+def _clamp_float(value, lo: float, hi: float, fallback: float, digits: int = 2) -> float:
+    if value is None:
+        return fallback
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return fallback
+    return round(max(lo, min(hi, num)), digits)
+
+
 def create_planner(
     db: Session,
     *,
@@ -383,6 +404,14 @@ def create_planner(
     inside_color: str = DEFAULT_INSIDE_COLOR,
     cover_artwork_id: str | None = None,
     show_cover_title: bool = True,
+    cover_zoom: float = 1.0,
+    cover_offset_x: float = 0.0,
+    cover_offset_y: float = 0.0,
+    cover_logo_set_id: str | None = None,
+    cover_logo_url: str | None = None,
+    cover_logo_size: float = 55.0,
+    cover_logo_x: float = 0.0,
+    cover_logo_y: float = 0.0,
     commit: bool = True,
 ) -> dict:
     sources = []
@@ -401,6 +430,9 @@ def create_planner(
     if cleaned_cover and db.get(Setting, ARTWORK_PREFIX + cleaned_cover) is None:
         raise HTTPException(404, "Selected cover artwork not found.")
 
+    cleaned_logo_set_id = str(cover_logo_set_id).strip()[:120] if cover_logo_set_id else None
+    cleaned_logo_url = _validate_cover_logo_url(cover_logo_url)
+
     size = get_size(db, size_id)
     now = _now_iso()
     planner = {
@@ -414,6 +446,14 @@ def create_planner(
         "outer_color": _validate_color(outer_color, DEFAULT_OUTER_COLOR),
         "inside_color": _validate_color(inside_color, DEFAULT_INSIDE_COLOR),
         "cover_artwork_id": cleaned_cover,
+        "cover_zoom": _clamp_float(cover_zoom, 0.2, 5.0, 1.0, 3),
+        "cover_offset_x": _clamp_float(cover_offset_x, -100.0, 100.0, 0.0, 2),
+        "cover_offset_y": _clamp_float(cover_offset_y, -100.0, 100.0, 0.0, 2),
+        "cover_logo_set_id": cleaned_logo_set_id,
+        "cover_logo_url": cleaned_logo_url,
+        "cover_logo_size": _clamp_float(cover_logo_size, 10.0, 100.0, 55.0, 1),
+        "cover_logo_x": _clamp_float(cover_logo_x, -50.0, 50.0, 0.0, 2),
+        "cover_logo_y": _clamp_float(cover_logo_y, -50.0, 50.0, 0.0, 2),
         "show_cover_title": bool(show_cover_title),
         "linked_sources": sources,
         "placements": [],
@@ -442,6 +482,23 @@ def update_planner(db: Session, planner_id: str, updates: dict, *, commit: bool 
         if cleaned_cover and db.get(Setting, ARTWORK_PREFIX + cleaned_cover) is None:
             raise HTTPException(404, "Selected cover artwork not found.")
         planner["cover_artwork_id"] = cleaned_cover
+    if "cover_zoom" in updates and updates["cover_zoom"] is not None:
+        planner["cover_zoom"] = _clamp_float(updates["cover_zoom"], 0.2, 5.0, 1.0, 3)
+    if "cover_offset_x" in updates and updates["cover_offset_x"] is not None:
+        planner["cover_offset_x"] = _clamp_float(updates["cover_offset_x"], -100.0, 100.0, 0.0, 2)
+    if "cover_offset_y" in updates and updates["cover_offset_y"] is not None:
+        planner["cover_offset_y"] = _clamp_float(updates["cover_offset_y"], -100.0, 100.0, 0.0, 2)
+    if "cover_logo_set_id" in updates:
+        raw_logo_set = updates["cover_logo_set_id"]
+        planner["cover_logo_set_id"] = str(raw_logo_set).strip()[:120] if raw_logo_set else None
+    if "cover_logo_url" in updates:
+        planner["cover_logo_url"] = _validate_cover_logo_url(updates["cover_logo_url"])
+    if "cover_logo_size" in updates and updates["cover_logo_size"] is not None:
+        planner["cover_logo_size"] = _clamp_float(updates["cover_logo_size"], 10.0, 100.0, 55.0, 1)
+    if "cover_logo_x" in updates and updates["cover_logo_x"] is not None:
+        planner["cover_logo_x"] = _clamp_float(updates["cover_logo_x"], -50.0, 50.0, 0.0, 2)
+    if "cover_logo_y" in updates and updates["cover_logo_y"] is not None:
+        planner["cover_logo_y"] = _clamp_float(updates["cover_logo_y"], -50.0, 50.0, 0.0, 2)
     if "show_cover_title" in updates and updates["show_cover_title"] is not None:
         planner["show_cover_title"] = bool(updates["show_cover_title"])
     if "size_locked" in updates and updates["size_locked"] is not None:
