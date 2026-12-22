@@ -19,6 +19,8 @@ import {
   Trash2,
   Type,
   Upload,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import {
@@ -79,6 +81,11 @@ const CONTROL_TABS = [
   { id: 'borders', label: 'Borders & 3D', icon: Layers },
   { id: 'emblem', label: 'Frame & Icon', icon: Sparkles },
 ]
+
+const SPINE_ZOOM_MIN = 1
+const SPINE_ZOOM_MAX = 4.5
+const SPINE_ZOOM_STEP = 0.5
+const SPINE_BASE_HEIGHT_PX = 420
 
 const CHECKERBOARD_STYLE = {
   backgroundColor: '#111827',
@@ -188,9 +195,13 @@ function BinderLogoGeneratorInner() {
   const [pdfCutLines, setPdfCutLines] = useState(true)
   const [pdfCropMarks, setPdfCropMarks] = useState(true)
   const [spineOverflowMode, setSpineOverflowMode] = useState('fit')
+  const [spineZoom, setSpineZoom] = useState(1)
+  const [isPanning, setIsPanning] = useState(false)
   const [busyAction, setBusyAction] = useState('')
 
   const canvasRef = useRef(null)
+  const previewViewportRef = useRef(null)
+  const panStateRef = useRef(null)
   const importJsonRef = useRef(null)
   const customFontRef = useRef(null)
 
@@ -223,7 +234,7 @@ function BinderLogoGeneratorInner() {
     saveSpinePrintQueue(spineQueue)
   }, [spineQueue])
 
-  // Render live 60fps Canvas preview whenever config or fonts update
+  // Render live 60fps Canvas preview whenever config, fonts, or spine zoom update
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return undefined
@@ -231,16 +242,92 @@ function BinderLogoGeneratorInner() {
     const frame = requestAnimationFrame(async () => {
       if (cancelled) return
       const logical = getLogicalCanvasSize(config)
+      const zoomScale = config.mode === 'spine' ? Math.min(2.5, Math.max(1, spineZoom)) : 1
       await renderBinderLogoToCanvas(canvas, config, {
-        width: logical.width,
-        height: logical.height,
+        width: Math.round(logical.width * zoomScale),
+        height: Math.round(logical.height * zoomScale),
       })
     })
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
     }
-  }, [config, fontsReady, customFonts])
+  }, [config, fontsReady, customFonts, spineZoom])
+
+  const applySpineZoom = nextZoomOrUpdater => {
+    const viewport = previewViewportRef.current
+    const prevRelX = viewport && viewport.scrollWidth > 0
+      ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth
+      : 0.5
+    const prevRelY = viewport && viewport.scrollHeight > 0
+      ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight
+      : 0.5
+
+    setSpineZoom(prev => {
+      const raw = typeof nextZoomOrUpdater === 'function' ? nextZoomOrUpdater(prev) : nextZoomOrUpdater
+      const clamped = Math.max(SPINE_ZOOM_MIN, Math.min(SPINE_ZOOM_MAX, Number(raw) || SPINE_ZOOM_MIN))
+      return Math.round(clamped * 100) / 100
+    })
+
+    if (viewport) {
+      requestAnimationFrame(() => {
+        const el = previewViewportRef.current
+        if (!el) return
+        el.scrollLeft = Math.max(0, prevRelX * el.scrollWidth - el.clientWidth / 2)
+        el.scrollTop = Math.max(0, prevRelY * el.scrollHeight - el.clientHeight / 2)
+      })
+    }
+  }
+
+  const handleSpineWheel = event => {
+    if (config.mode !== 'spine' || !event.ctrlKey) return
+    event.preventDefault()
+    const delta = event.deltaY < 0 ? 0.25 : -0.25
+    applySpineZoom(prev => prev + delta)
+  }
+
+  const handleSpinePointerDown = event => {
+    if (config.mode !== 'spine' || spineZoom <= 1 || event.button !== 0) return
+    const viewport = previewViewportRef.current
+    if (!viewport) return
+    panStateRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      scrollLeft: viewport.scrollLeft,
+      scrollTop: viewport.scrollTop,
+      dragging: false,
+    }
+  }
+
+  const handleSpinePointerMove = event => {
+    const pan = panStateRef.current
+    const viewport = previewViewportRef.current
+    if (!pan || !viewport) return
+    const dx = event.clientX - pan.startX
+    const dy = event.clientY - pan.startY
+    if (!pan.dragging && Math.hypot(dx, dy) > 3) {
+      pan.dragging = true
+      setIsPanning(true)
+      event.currentTarget.setPointerCapture?.(pan.pointerId)
+    }
+    if (pan.dragging) {
+      viewport.scrollLeft = pan.scrollLeft - dx
+      viewport.scrollTop = pan.scrollTop - dy
+    }
+  }
+
+  const handleSpinePointerUp = event => {
+    if (!panStateRef.current) return
+    const wasDragging = panStateRef.current.dragging
+    panStateRef.current = null
+    if (wasDragging) {
+      setIsPanning(false)
+      if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId)
+      }
+    }
+  }
 
   const updateConfig = patch => {
     setConfig(prev => normalizeLogoConfig(typeof patch === 'function' ? patch(prev) : { ...prev, ...patch }))
@@ -318,6 +405,7 @@ function BinderLogoGeneratorInner() {
 
   const handleModeChange = nextMode => {
     if (nextMode === config.mode) return
+    setSpineZoom(1)
     updateConfig(prev => ({
       ...prev,
       mode: nextMode,
@@ -517,6 +605,7 @@ function BinderLogoGeneratorInner() {
               type="button"
               className="btn-ghost-sm whitespace-nowrap"
               onClick={() => {
+                setSpineZoom(1)
                 setConfig(createDefaultLogoConfig())
                 toast.success('Reset to default logo')
               }}
@@ -573,9 +662,82 @@ function BinderLogoGeneratorInner() {
               </span>
             </div>
 
+            {/* Spine Zoom Toolbar */}
+            {config.mode === 'spine' && (
+              <div
+                className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-bg-elevated/25 px-3.5 py-2"
+                aria-label="Spine preview zoom controls"
+              >
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-semibold text-text-muted">Zoom:</span>
+                  <button
+                    type="button"
+                    aria-label="Zoom out spine preview"
+                    disabled={spineZoom <= SPINE_ZOOM_MIN}
+                    onClick={() => applySpineZoom(prev => prev - SPINE_ZOOM_STEP)}
+                    className="btn-secondary-sm min-w-8 px-2 disabled:opacity-40"
+                  >
+                    <ZoomOut size={14} aria-hidden="true" />
+                  </button>
+                  <input
+                    type="range"
+                    aria-label="Spine zoom level"
+                    min={Math.round(SPINE_ZOOM_MIN * 100)}
+                    max={Math.round(SPINE_ZOOM_MAX * 100)}
+                    step={25}
+                    value={Math.round(spineZoom * 100)}
+                    onChange={event => applySpineZoom(Number(event.target.value) / 100)}
+                    className="w-24 accent-brand-red sm:w-32"
+                  />
+                  <button
+                    type="button"
+                    aria-label="Zoom in spine preview"
+                    disabled={spineZoom >= SPINE_ZOOM_MAX}
+                    onClick={() => applySpineZoom(prev => prev + SPINE_ZOOM_STEP)}
+                    className="btn-secondary-sm min-w-8 px-2 disabled:opacity-40"
+                  >
+                    <ZoomIn size={14} aria-hidden="true" />
+                  </button>
+                  <span
+                    data-testid="spine-zoom-value"
+                    className="min-w-[3.25rem] text-center font-mono text-[11px] font-bold tabular-nums text-text-primary"
+                  >
+                    {Math.round(spineZoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Reset spine zoom to fit"
+                    disabled={spineZoom <= SPINE_ZOOM_MIN}
+                    onClick={() => applySpineZoom(SPINE_ZOOM_MIN)}
+                    className="btn-ghost-sm px-2.5 text-[11px] disabled:opacity-40"
+                  >
+                    Fit
+                  </button>
+                </div>
+                <span className="hidden text-[11px] text-text-muted sm:inline">
+                  {spineZoom > 1 ? 'Drag or scroll to pan · Double-click to reset' : 'Double-click or Ctrl+scroll to zoom'}
+                </span>
+              </div>
+            )}
+
             {/* Canvas Stage */}
             <div
-              className="relative flex min-h-[260px] items-center justify-center p-4 sm:min-h-[340px] sm:p-6"
+              ref={previewViewportRef}
+              onWheel={handleSpineWheel}
+              onPointerDown={handleSpinePointerDown}
+              onPointerMove={handleSpinePointerMove}
+              onPointerUp={handleSpinePointerUp}
+              onPointerCancel={handleSpinePointerUp}
+              onDoubleClick={config.mode === 'spine'
+                ? () => applySpineZoom(prev => (prev > 1.05 ? SPINE_ZOOM_MIN : 2.5))
+                : undefined}
+              className={
+                config.mode === 'spine'
+                  ? `relative flex h-[452px] overflow-auto p-4 sm:p-6 ${
+                      spineZoom > 1 ? (isPanning ? 'cursor-grabbing select-none' : 'cursor-grab') : ''
+                    }`
+                  : 'relative flex min-h-[260px] items-center justify-center p-4 sm:min-h-[340px] sm:p-6'
+              }
               style={previewSurfaceStyle}
             >
               <canvas
@@ -584,8 +746,18 @@ function BinderLogoGeneratorInner() {
                 aria-label={`${config.mode === 'spine' ? 'Binder spine' : 'Binder front cover'} logo preview`}
                 className={
                   config.mode === 'spine'
-                    ? 'max-h-[420px] w-auto max-w-full rounded shadow-2xl ring-1 ring-white/15'
+                    ? 'm-auto shrink-0 rounded shadow-2xl ring-1 ring-white/15'
                     : 'max-h-[380px] w-full max-w-full object-contain drop-shadow-xl'
+                }
+                style={
+                  config.mode === 'spine'
+                    ? {
+                        height: `${Math.round(SPINE_BASE_HEIGHT_PX * spineZoom)}px`,
+                        width: 'auto',
+                        maxHeight: spineZoom <= 1 ? `${SPINE_BASE_HEIGHT_PX}px` : 'none',
+                        maxWidth: spineZoom <= 1 ? '100%' : 'none',
+                      }
+                    : undefined
                 }
               />
             </div>

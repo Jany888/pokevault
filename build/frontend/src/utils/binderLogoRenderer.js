@@ -1180,65 +1180,176 @@ function drawVectorEmblem(ctx, emblemId, cx, cy, size, color, setSymbolImg = nul
   ctx.restore()
 }
 
-function measureTrackedTextWidth(ctx, text, letterSpacing) {
-  const chars = [...text]
-  if (chars.length === 0) return 0
-  let total = 0
-  for (let i = 0; i < chars.length; i++) {
-    total += ctx.measureText(chars[i]).width
-    if (i < chars.length - 1) total += letterSpacing
+/**
+ * Measure a text run's advance width AND exact visual ink bounding box so
+ * slanted, pixel, and asymmetric-bearing display fonts (Bangers, Luckiest Guy,
+ * Press Start 2P, custom .ttf fonts, etc.) center optically in both X and Y.
+ */
+export function measureTrackedTextMetrics(ctx, text, letterSpacing = 0) {
+  const str = String(text || '')
+  const chars = [...str]
+  if (chars.length === 0) {
+    return {
+      advanceWidth: 0,
+      minX: 0,
+      maxX: 0,
+      inkWidth: 0,
+      inkCenterX: 0,
+      maxAscent: 0,
+      maxDescent: 0,
+      opticalOffsetY: 0,
+      glyphs: [],
+      useWholeString: false,
+    }
   }
-  return total
+
+  ctx.textAlign = 'left'
+  ctx.textBaseline = 'middle'
+
+  let cursor = 0
+  let minX = Infinity
+  let maxX = -Infinity
+  let maxAscent = 0
+  let maxDescent = 0
+  let hasInkX = false
+  let hasInkY = false
+  const glyphs = []
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i]
+    const m = ctx.measureText(ch)
+    const advance = Number.isFinite(m.width) ? m.width : 0
+    const isVisible = ch.trim().length > 0
+    const hasBoxX = isVisible && Number.isFinite(m.actualBoundingBoxLeft) && Number.isFinite(m.actualBoundingBoxRight)
+    const hasBoxY = isVisible && Number.isFinite(m.actualBoundingBoxAscent) && Number.isFinite(m.actualBoundingBoxDescent)
+
+    if (hasBoxX && (m.actualBoundingBoxLeft !== 0 || m.actualBoundingBoxRight !== 0)) {
+      minX = Math.min(minX, cursor - m.actualBoundingBoxLeft)
+      maxX = Math.max(maxX, cursor + m.actualBoundingBoxRight)
+      hasInkX = true
+    } else if (isVisible) {
+      minX = Math.min(minX, cursor)
+      maxX = Math.max(maxX, cursor + advance)
+      hasInkX = true
+    }
+
+    if (hasBoxY && (m.actualBoundingBoxAscent !== 0 || m.actualBoundingBoxDescent !== 0)) {
+      maxAscent = Math.max(maxAscent, m.actualBoundingBoxAscent)
+      maxDescent = Math.max(maxDescent, m.actualBoundingBoxDescent)
+      hasInkY = true
+    }
+
+    glyphs.push({ ch, x: cursor, advance })
+    cursor += advance
+    if (i < chars.length - 1) cursor += letterSpacing
+  }
+
+  const useWholeString = Math.abs(letterSpacing) < 0.01
+  if (useWholeString) {
+    const full = ctx.measureText(str)
+    const fullAdvance = Number.isFinite(full.width) ? full.width : cursor
+    const hasFullX = Number.isFinite(full.actualBoundingBoxLeft) && Number.isFinite(full.actualBoundingBoxRight)
+      && (full.actualBoundingBoxLeft !== 0 || full.actualBoundingBoxRight !== 0)
+    const hasFullY = Number.isFinite(full.actualBoundingBoxAscent) && Number.isFinite(full.actualBoundingBoxDescent)
+      && (full.actualBoundingBoxAscent !== 0 || full.actualBoundingBoxDescent !== 0)
+    const fMinX = hasFullX ? -full.actualBoundingBoxLeft : (hasInkX ? minX : 0)
+    const fMaxX = hasFullX ? full.actualBoundingBoxRight : (hasInkX ? maxX : fullAdvance)
+    const fAsc = hasFullY ? full.actualBoundingBoxAscent : maxAscent
+    const fDesc = hasFullY ? full.actualBoundingBoxDescent : maxDescent
+    return {
+      advanceWidth: fullAdvance,
+      minX: fMinX,
+      maxX: fMaxX,
+      inkWidth: Math.max(0, fMaxX - fMinX),
+      inkCenterX: (fMinX + fMaxX) / 2,
+      maxAscent: fAsc,
+      maxDescent: fDesc,
+      opticalOffsetY: (hasFullY || hasInkY) ? (fAsc - fDesc) / 2 : 0,
+      glyphs,
+      useWholeString: true,
+    }
+  }
+
+  const advanceWidth = cursor
+  const resolvedMinX = hasInkX ? minX : 0
+  const resolvedMaxX = hasInkX ? maxX : advanceWidth
+  const inkWidth = Math.max(0, resolvedMaxX - resolvedMinX)
+  const inkCenterX = (resolvedMinX + resolvedMaxX) / 2
+  const opticalOffsetY = hasInkY ? (maxAscent - maxDescent) / 2 : 0
+
+  return {
+    advanceWidth,
+    minX: resolvedMinX,
+    maxX: resolvedMaxX,
+    inkWidth,
+    inkCenterX,
+    maxAscent,
+    maxDescent,
+    opticalOffsetY,
+    glyphs,
+    useWholeString: false,
+  }
 }
 
-function paintTextGlyphs(ctx, text, cx, cy, { letterSpacing = 0, arcCurve = 0, mode = 'fill' }) {
-  const chars = [...text]
-  if (!chars.length) return
-  const totalWidth = measureTrackedTextWidth(ctx, text, letterSpacing)
+function measureTrackedTextWidth(ctx, text, letterSpacing) {
+  const metrics = measureTrackedTextMetrics(ctx, text, letterSpacing)
+  return Math.max(metrics.advanceWidth, metrics.inkWidth)
+}
 
-  if (Math.abs(arcCurve) < 1 || chars.length <= 1) {
-    let x = cx - totalWidth / 2
+function paintTextGlyphs(ctx, text, cx, cy, { letterSpacing = 0, arcCurve = 0, mode = 'fill', metrics: precomputedMetrics = null, opticalOffsetYOverride = null }) {
+  const metrics = precomputedMetrics || measureTrackedTextMetrics(ctx, text, letterSpacing)
+  const { glyphs, inkWidth, advanceWidth, inkCenterX, useWholeString } = metrics
+  if (!glyphs.length) return
+
+  const drawOffsetY = opticalOffsetYOverride !== null ? opticalOffsetYOverride : metrics.opticalOffsetY
+
+  if (Math.abs(arcCurve) < 1 || glyphs.length <= 1) {
+    const startX = cx - inkCenterX
+    const drawY = cy + drawOffsetY
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    for (let i = 0; i < chars.length; i++) {
-      const ch = chars[i]
-      if (mode === 'stroke') ctx.strokeText(ch, x, cy)
-      else ctx.fillText(ch, x, cy)
-      x += ctx.measureText(ch).width + letterSpacing
+    if (useWholeString) {
+      if (mode === 'stroke') ctx.strokeText(text, startX, drawY)
+      else ctx.fillText(text, startX, drawY)
+      return
+    }
+    for (let i = 0; i < glyphs.length; i++) {
+      const g = glyphs[i]
+      if (mode === 'stroke') ctx.strokeText(g.ch, startX + g.x, drawY)
+      else ctx.fillText(g.ch, startX + g.x, drawY)
     }
     return
   }
 
-  // Circular arc text placement: positive arcCurve arches upward (rainbow), negative arches downward.
+  // Circular arc text placement centered optically around inkCenterX:
+  // positive arcCurve arches upward (rainbow), negative arches downward.
+  const arcSpanWidth = Math.max(inkWidth, advanceWidth, 1)
   const sign = arcCurve > 0 ? 1 : -1
   const strength = Math.abs(arcCurve) / 40 // 0..1
   const totalAngle = Math.max(0.15, Math.min(Math.PI * 0.85, strength * 1.35))
-  const radius = Math.max(totalWidth * 0.65, totalWidth / totalAngle)
+  const radius = Math.max(arcSpanWidth * 0.65, arcSpanWidth / totalAngle)
   const arcCenterY = cy + sign * radius
-  const startAngle = -sign * (Math.PI / 2) - (sign * totalWidth) / (2 * radius)
+  const apexAngle = -sign * (Math.PI / 2)
 
-  ctx.textAlign = 'center'
+  ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  let offset = 0
-  for (let i = 0; i < chars.length; i++) {
-    const ch = chars[i]
-    const cw = ctx.measureText(ch).width
-    const charCenter = offset + cw / 2
-    const theta = startAngle + (sign * charCenter) / radius
+  for (let i = 0; i < glyphs.length; i++) {
+    const g = glyphs[i]
+    const charPivotX = g.x + g.advance / 2
+    const theta = apexAngle + (sign * (charPivotX - inkCenterX)) / radius
     const px = cx + Math.cos(theta) * radius
     const py = arcCenterY + Math.sin(theta) * radius
     const rot = theta + sign * (Math.PI / 2)
     ctx.save()
     ctx.translate(px, py)
     ctx.rotate(rot)
-    if (mode === 'stroke') ctx.strokeText(ch, 0, 0)
-    else ctx.fillText(ch, 0, 0)
+    if (mode === 'stroke') ctx.strokeText(g.ch, -g.advance / 2, drawOffsetY)
+    else ctx.fillText(g.ch, -g.advance / 2, drawOffsetY)
     ctx.restore()
-    offset += cw + letterSpacing
   }
 }
 
-function drawLayeredTitleLine(ctx, line, cx, cy, fontSize, cfg, boxWidth) {
+function drawLayeredTitleLine(ctx, line, cx, cy, fontSize, cfg, boxWidth, { opticalOffsetYOverride = null } = {}) {
   if (!line) return
   const fontCss = resolveFontCss(cfg.fontFamily)
   ctx.font = `${cfg.fontWeight} ${fontSize}px ${fontCss}`
@@ -1252,7 +1363,13 @@ function drawLayeredTitleLine(ctx, line, cx, cy, fontSize, cfg, boxWidth) {
   const totalOuterStroke = outerW > 0 ? (innerW * 2 + outerW * 2) : 0
   const totalInnerStroke = innerW > 0 ? innerW * 2 : 0
   const letterSpacing = cfg.letterSpacing * scaleFactor
-  const opts = { letterSpacing, arcCurve: cfg.mode === 'cover' ? cfg.arcCurve : 0 }
+  const metrics = measureTrackedTextMetrics(ctx, line, letterSpacing)
+  const opts = {
+    letterSpacing,
+    arcCurve: cfg.mode === 'cover' ? cfg.arcCurve : 0,
+    metrics,
+    opticalOffsetYOverride,
+  }
 
   ctx.save()
   if (cfg.slantDeg !== 0) {
@@ -1352,9 +1469,10 @@ function drawPillText(ctx, text, cx, cy, fontSize, { bg = 'rgba(15,23,42,0.85)',
     ctx.stroke()
   }
   ctx.fillStyle = color
-  ctx.textAlign = 'center'
+  const pillMetrics = measureTrackedTextMetrics(ctx, text, 0)
+  ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
-  ctx.fillText(text, cx, cy + 0.5)
+  ctx.fillText(text, cx - pillMetrics.inkCenterX, cy + pillMetrics.opticalOffsetY)
   ctx.restore()
 }
 
@@ -1469,19 +1587,31 @@ function renderCoverLayout(ctx, cfg, width, height, { eyebrow, lines, subtitle, 
   const finalTopEmblemH = topEmblem ? finalTopEmblemSize + 14 : 0
   const finalTotalH = finalTopEmblemH + (finalEyebrowH ? finalEyebrowH + eyebrowGap : 0) + finalTitleH + (finalSubtitleH ? finalSubtitleH + 22 : 0)
 
+  // Pre-measure every title line at final fontSize for uniform multi-line vertical rhythm
+  // and exact optical edge alignment for left / center / right textAlign.
+  ctx.font = `${cfg.fontWeight} ${fontSize}px ${fontCss}`
+  const finalLetterSpacing = cfg.letterSpacing * (fontSize / 108)
+  const lineMetrics = lines.map(line => measureTrackedTextMetrics(ctx, line, finalLetterSpacing))
+  const blockMaxAscent = Math.max(...lineMetrics.map(m => m.maxAscent))
+  const blockMaxDescent = Math.max(...lineMetrics.map(m => m.maxDescent))
+  const sharedOpticalOffsetY = (blockMaxAscent > 0 || blockMaxDescent > 0)
+    ? (blockMaxAscent - blockMaxDescent) / 2
+    : null
+  const finalStrokeHalfPad = (strokePadding * (fontSize / 108)) / 2
+
+  const leftEdge = pad + (cfg.emblemPosition === 'left' && sideEmblem ? finalTopEmblemSize + emblemGap : 0)
+  const rightEdge = width - pad - (cfg.emblemPosition === 'right' && sideEmblem ? finalTopEmblemSize + emblemGap : 0)
+  const maxInkWidth = Math.max(...lineMetrics.map(m => Math.max(m.inkWidth, m.advanceWidth)))
+
   let textCenterX = width / 2
   if (sideEmblem) {
     const shift = (finalTopEmblemSize + emblemGap) / 2
     textCenterX = cfg.emblemPosition === 'left' ? width / 2 + shift : width / 2 - shift
   }
   if (cfg.textAlign === 'left') {
-    const measured = measureMaxLine(fontSize)
-    const leftEdge = pad + (cfg.emblemPosition === 'left' && sideEmblem ? finalTopEmblemSize + emblemGap : 0)
-    textCenterX = leftEdge + measured / 2
+    textCenterX = leftEdge + maxInkWidth / 2 + finalStrokeHalfPad
   } else if (cfg.textAlign === 'right') {
-    const measured = measureMaxLine(fontSize)
-    const rightEdge = width - pad - (cfg.emblemPosition === 'right' && sideEmblem ? finalTopEmblemSize + emblemGap : 0)
-    textCenterX = rightEdge - measured / 2
+    textCenterX = rightEdge - maxInkWidth / 2 - finalStrokeHalfPad
   }
 
   let cursorY = (height - finalTotalH) / 2
@@ -1501,22 +1631,32 @@ function renderCoverLayout(ctx, cfg, width, height, { eyebrow, lines, subtitle, 
   if (eyebrow) {
     ctx.save()
     ctx.font = `800 ${finalEyebrowH}px "Inter", system-ui, sans-serif`
-    ctx.textAlign = 'center'
+    const eyebrowMetrics = measureTrackedTextMetrics(ctx, eyebrow, 0)
+    ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
     ctx.fillStyle = cfg.innerBorderEnabled ? cfg.innerBorderColor : '#e2e8f0'
     ctx.strokeStyle = cfg.outerBorderEnabled ? cfg.outerBorderColor : '#0f172a'
     ctx.lineWidth = Math.max(3, finalEyebrowH * 0.22)
     ctx.lineJoin = 'round'
     const ey = cursorY + finalEyebrowH / 2
-    ctx.strokeText(eyebrow, textCenterX, ey)
-    ctx.fillText(eyebrow, textCenterX, ey)
+    ctx.strokeText(eyebrow, textCenterX - eyebrowMetrics.inkCenterX, ey + eyebrowMetrics.opticalOffsetY)
+    ctx.fillText(eyebrow, textCenterX - eyebrowMetrics.inkCenterX, ey + eyebrowMetrics.opticalOffsetY)
     ctx.restore()
     cursorY += finalEyebrowH + eyebrowGap
   }
 
   for (let i = 0; i < lines.length; i++) {
     const ly = cursorY + finalLineStep * i + finalLineStep / 2
-    drawLayeredTitleLine(ctx, lines[i], textCenterX, ly, fontSize, cfg, textAreaW)
+    const lineSpan = lineMetrics[i].inkWidth > 0 ? lineMetrics[i].inkWidth : lineMetrics[i].advanceWidth
+    let lineCx = textCenterX
+    if (cfg.textAlign === 'left') {
+      lineCx = leftEdge + lineSpan / 2 + finalStrokeHalfPad
+    } else if (cfg.textAlign === 'right') {
+      lineCx = rightEdge - lineSpan / 2 - finalStrokeHalfPad
+    }
+    drawLayeredTitleLine(ctx, lines[i], lineCx, ly, fontSize, cfg, textAreaW, {
+      opticalOffsetYOverride: sharedOpticalOffsetY,
+    })
   }
   cursorY += finalTitleH
 
@@ -1699,7 +1839,9 @@ export function renderBinderLogoSvg(rawConfig) {
     const transform = rotateDeg || skewAttr
       ? ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})${rotateDeg ? ` rotate(${rotateDeg})` : ''}${skewAttr}"`
       : ` transform="translate(${x.toFixed(1)},${y.toFixed(1)})"`
-    const common = `x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="${fontCss}" font-weight="${cfg.fontWeight}" font-size="${fontSize}" letter-spacing="${cfg.letterSpacing}" stroke-linejoin="round" stroke-linecap="round"`
+    // Compensate for trailing SVG letter-spacing after the last glyph so text-anchor="middle" stays centered.
+    const letterSpacingComp = cfg.letterSpacing ? ` dx="${(cfg.letterSpacing / 2).toFixed(1)}"` : ''
+    const common = `x="0" y="0"${letterSpacingComp} text-anchor="middle" dominant-baseline="central" font-family="${fontCss}" font-weight="${cfg.fontWeight}" font-size="${fontSize}" letter-spacing="${cfg.letterSpacing}" stroke-linejoin="round" stroke-linecap="round"`
     const layers = []
     if (outerW > 0) {
       layers.push(`<text ${common} fill="none" stroke="${cfg.outerBorderColor}" stroke-width="${outerW}"${shadowAttr}>${escapeXml(text)}</text>`)

@@ -9,6 +9,7 @@ import {
   getExportPixelSize,
   getPhysicalSizeMm,
   loadLogoDraft,
+  measureTrackedTextMetrics,
   mmToPx,
   normalizeLogoConfig,
   parseLogoFile,
@@ -145,6 +146,48 @@ describe('binderLogoRenderer utilities', () => {
     })
     expect(spineSvg).toContain('width="38mm" height="290mm"')
     expect(spineSvg).toContain('rotate(-90)')
+    expect(spineSvg).toContain('dx="1.5"')
+  })
+
+  it('computes optical horizontal and vertical ink centering for slanted and asymmetric fonts', () => {
+    // Simulate a right-slanted comic font (like Bangers) with positive right overhang and top-heavy ascent
+    const italicCtx = {
+      textAlign: 'left',
+      textBaseline: 'middle',
+      measureText: ch => ({
+        width: 50,
+        actualBoundingBoxLeft: ch === 'A' ? -4 : 0, // 4px blank left sidebearing on first char
+        actualBoundingBoxRight: 66, // 16px italic overhang past advance width
+        actualBoundingBoxAscent: 58,
+        actualBoundingBoxDescent: 14,
+      }),
+    }
+    const italicMetrics = measureTrackedTextMetrics(italicCtx, 'AB', 6)
+    // Char 0 at x=0 -> ink [4, 66]; Char 1 at x=56 -> ink [56, 122] => span [4, 122]
+    expect(italicMetrics.minX).toBe(4)
+    expect(italicMetrics.maxX).toBe(122)
+    expect(italicMetrics.inkWidth).toBe(118)
+    expect(italicMetrics.inkCenterX).toBe(63) // vs advanceWidth/2 = 53 (fixes 10px rightward drift!)
+    expect(italicMetrics.opticalOffsetY).toBe(22) // (58 - 14) / 2 (fixes 22px upward/spine-sideways drift!)
+
+    // Simulate a pixel font (like Press Start 2P) with trailing 10px blank column inside each 80px cell
+    const pixelCtx = {
+      textAlign: 'left',
+      textBaseline: 'middle',
+      measureText: () => ({
+        width: 80,
+        actualBoundingBoxLeft: 0,
+        actualBoundingBoxRight: 70,
+        actualBoundingBoxAscent: 40,
+        actualBoundingBoxDescent: 40,
+      }),
+    }
+    const pixelMetrics = measureTrackedTextMetrics(pixelCtx, 'HI', 4)
+    // Char 0 at x=0 -> [0, 70]; Char 1 at x=84 -> [84, 154] => span [0, 154]
+    expect(pixelMetrics.minX).toBe(0)
+    expect(pixelMetrics.maxX).toBe(154)
+    expect(pixelMetrics.inkCenterX).toBe(77) // vs advanceWidth/2 = 82 (fixes 5px leftward drift!)
+    expect(pixelMetrics.opticalOffsetY).toBe(0)
   })
 
   it('serializes and parses .pokevault-logo.json files and local drafts', () => {

@@ -25,6 +25,20 @@ test.describe('Public Binder Logo & Spine Generator (zero server storage)', () =
     await expect(page.getByText(/exceeds A4 printable height/i)).toBeVisible()
     await page.getByRole('button', { name: 'Split 2 strips' }).click()
 
+    // Spine preview zoom controls work cleanly (buttons, zoom out, double-click & Fit)
+    await expect(page.getByTestId('spine-zoom-value')).toHaveText('100%')
+    const fitHeight = await page.getByTestId('logo-preview-canvas').evaluate(el => el.getBoundingClientRect().height)
+    await page.getByRole('button', { name: 'Zoom in spine preview' }).click()
+    await expect(page.getByTestId('spine-zoom-value')).toHaveText('150%')
+    const zoomedHeight = await page.getByTestId('logo-preview-canvas').evaluate(el => el.getBoundingClientRect().height)
+    expect(zoomedHeight).toBeGreaterThan(fitHeight * 1.35)
+    await page.getByRole('button', { name: 'Zoom out spine preview' }).click()
+    await expect(page.getByTestId('spine-zoom-value')).toHaveText('100%')
+    await page.getByTestId('logo-preview-canvas').dblclick()
+    await expect(page.getByTestId('spine-zoom-value')).toHaveText('250%')
+    await page.getByRole('button', { name: 'Reset spine zoom to fit' }).click()
+    await expect(page.getByTestId('spine-zoom-value')).toHaveText('100%')
+
     // Add 2 spines to Batch Spine Print Sheet
     await page.getByRole('button', { name: /Add spine to sheet/i }).click()
     await page.getByRole('button', { name: 'Text & Size' }).click()
@@ -48,6 +62,90 @@ test.describe('Public Binder Logo & Spine Generator (zero server storage)', () =
 
     // Strictly zero backend database writes for guest!
     expect(harness.dbWrites).toEqual([])
+    expect(harness.pageErrors).toEqual([])
+  })
+
+  test('all curated fonts render optically centered horizontally in cover and spine modes', async ({ page }) => {
+    const harness = await installSampleApp(page, { role: 'guest' })
+
+    const baseDraft = {
+      mode: 'cover',
+      eyebrow: '',
+      title: 'FLAMES',
+      subtitle: '',
+      uppercase: true,
+      textAlign: 'center',
+      fontSize: 120,
+      letterSpacing: 4,
+      arcCurve: 0,
+      slantDeg: 0,
+      innerBorderEnabled: false,
+      outerBorderEnabled: false,
+      depthMode: 'none',
+      emblem: 'none',
+      frameStyle: 'transparent',
+      spineWidthMm: 45,
+      spineHeightMm: 290,
+      spineOrientation: '90cw',
+    }
+
+    await page.addInitScript(draft => {
+      window.localStorage.setItem('pokevault-binder-logo-draft-v1', JSON.stringify(draft))
+    }, baseDraft)
+
+    await page.goto('/logo-generator')
+    await expect(page.getByTestId('logo-preview-canvas')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+
+    const measureCanvasHorizontalDrift = async () => page.getByTestId('logo-preview-canvas').evaluate(canvas => {
+      const ctx = canvas.getContext('2d')
+      const { width, height } = canvas
+      const data = ctx.getImageData(0, 0, width, height).data
+      let minX = width
+      let maxX = -1
+      for (let y = 0; y < height; y++) {
+        const rowOffset = y * width * 4
+        for (let x = 0; x < width; x++) {
+          if (data[rowOffset + x * 4 + 3] > 20) {
+            if (x < minX) minX = x
+            if (x > maxX) maxX = x
+          }
+        }
+      }
+      const inkCenter = (minX + maxX) / 2
+      const canvasCenter = (width - 1) / 2
+      return {
+        width,
+        minX,
+        maxX,
+        driftPx: Math.abs(inkCenter - canvasCenter),
+      }
+    })
+
+    // Switch to Font & Fill tab and test every bundled font in Cover mode
+    await page.getByRole('button', { name: 'Font & Fill' }).click()
+    const fonts = ['Luckiest Guy', 'Bangers', 'Titan One', 'Chakra Petch', 'Cinzel', 'Press Start 2P', 'Inter Black']
+    for (const fontLabel of fonts) {
+      await page.getByRole('button', { name: new RegExp(`^${fontLabel}`, 'i') }).click()
+      await page.waitForTimeout(80)
+      const res = await measureCanvasHorizontalDrift()
+      expect(res.maxX, `Cover ${fontLabel} rendered pixels`).toBeGreaterThan(res.minX)
+      expect(res.driftPx, `Cover ${fontLabel} horizontal centering drift`).toBeLessThanOrEqual(4)
+    }
+
+    // Switch to Spine mode (90° CW), keep frame transparent, and verify every bundled font stays centered horizontally across the spine strip
+    await page.getByRole('tab', { name: /Binder Spine Label/i }).click()
+    await page.getByRole('button', { name: 'Frame & Icon' }).click()
+    await page.getByRole('button', { name: 'Transparent', exact: true }).click()
+    await page.getByRole('button', { name: 'Font & Fill' }).click()
+    for (const fontLabel of fonts) {
+      await page.getByRole('button', { name: new RegExp(`^${fontLabel}`, 'i') }).click()
+      await page.waitForTimeout(80)
+      const res = await measureCanvasHorizontalDrift()
+      expect(res.maxX, `Spine ${fontLabel} rendered pixels`).toBeGreaterThan(res.minX)
+      expect(res.driftPx, `Spine ${fontLabel} horizontal centering drift`).toBeLessThanOrEqual(3)
+    }
+
     expect(harness.pageErrors).toEqual([])
   })
 })

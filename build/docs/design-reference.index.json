@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "19b78709d53a0ed7748d3a7da8ebcdb201d01d80950fa9d741b002e2eaab345d",
+  "sourceHash": "ad336365d145f77e5e4b5f4e8a3e7f87325daf62d20dc3c9ee309c4ad5bc887b",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -218,7 +218,7 @@
     "build/frontend/src/index.css": "f001d37be3e8590761a6a32da6db102f0ea2020f3563e4d86c9fa5fa9ee27141",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/AdminSetup.jsx": "115605d39d16da5ec95961460596eb55f4845b00ac23a5f0e8911751b5c5dd36",
-    "build/frontend/src/pages/BinderLogoGeneratorPage.jsx": "b40e31e9b282189ae2711fbdbbcee99148a51b698817f6df26098b9130d6a391",
+    "build/frontend/src/pages/BinderLogoGeneratorPage.jsx": "3c420ace46f5ab28defa2b9613fdab282d1737b287f33bbf206fbfea563a3b29",
     "build/frontend/src/pages/CardMigration.jsx": "af8ca5a4ffc8d3c8d3c87d62bf34d52831289dd48966e68777eb44a214ecb057",
     "build/frontend/src/pages/CardScannerPage.jsx": "f83994c0fec040c1352382a7d32e7511fb3296ae86cd0ba4f9fa8d9f6630bee0",
     "build/frontend/src/pages/CardSearch.jsx": "c055b49baa1a57ad721b5763dd4b0429e4c795cbab727c7787dc5f68c90e1fd3",
@@ -245,7 +245,7 @@
     "build/frontend/src/utils/binderCards.js": "6fa8933438760018708fc62b5f03f462493ba937aee9877d0694f4647720ddb2",
     "build/frontend/src/utils/binderCounts.js": "7e0256d513817117597b660cea56d52fad434c03dd72101b49f88498397271be",
     "build/frontend/src/utils/binderLocalStore.js": "00616dcf6851b6d6288ee1756650158cca15180722418ba2e4bb371534176f44",
-    "build/frontend/src/utils/binderLogoRenderer.js": "99e24255a045cf471783d53928294a8c1b634fb13b8b20ae7f256f4915d90702",
+    "build/frontend/src/utils/binderLogoRenderer.js": "afc6f631f409385c796eb7ae6f3d26476e29c4cc52aabeaa4d8b0e38fdae09b7",
     "build/frontend/src/utils/binderPlannerGrid.js": "5fb711a0bfb345f217b90095b9c078fc2027f47083efd255b0cea00694f1159b",
     "build/frontend/src/utils/binderQuantity.js": "180fba19ef46ba6de0c7304086d2353738811cd416ee0b1a21c843a03d3454e1",
     "build/frontend/src/utils/cardListPicker.js": "6a95b781e1af7343db5a15ffcfe7a763fd417c7b749a0871b53ab9fda69b1d60",
@@ -95343,7 +95343,7 @@
       "file": "pages/BinderLogoGeneratorPage.jsx",
       "name": "BinderLogoGeneratorPage",
       "id": "SRC-pages-binderlogogeneratorpage",
-      "hash": "b40e31e9b282189ae2711fbdbbcee99148a51b698817f6df26098b9130d6a391",
+      "hash": "3c420ace46f5ab28defa2b9613fdab282d1737b287f33bbf206fbfea563a3b29",
       "routes": [
         {
           "path": "/logo-generator",
@@ -95369,7 +95369,7 @@
           "semantic": "label",
           "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|label|label",
           "fingerprint": "316291d4afa6f72adb180ad96171277726414e36116b492789b91a9b7399a9ba",
-          "line": 96,
+          "line": 103,
           "roles": [
             "admin",
             "guest"
@@ -95387,7 +95387,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
           "fingerprint": "fe763336de61e488d0d1a430c8662960b2b78790805e0f423c73083f8820c235",
-          "line": 97,
+          "line": 104,
           "roles": [
             "admin",
             "guest"
@@ -95405,7 +95405,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
           "fingerprint": "418f4900659052afdd6c4bedfee6a22fb970e1abbf40f585fa2728a671529903",
-          "line": 98,
+          "line": 105,
           "roles": [
             "admin",
             "guest"
@@ -95423,7 +95423,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|span|span",
           "fingerprint": "7a2eb65521699ce62aa281b96ae67b49b9976fff356fd10c19fca757aa2390ec",
-          "line": 99,
+          "line": 106,
           "roles": [
             "admin",
             "guest"
@@ -95441,7 +95441,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|RangeSlider|input|input",
           "fingerprint": "8bf47a4f289c83ee98f49355751365f79d6c39cf44792af0dc403ba1e9e3342c",
-          "line": 103,
+          "line": 110,
           "roles": [
             "admin",
             "guest"
@@ -95459,7 +95459,7 @@
           "semantic": "label",
           "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|label|label",
           "fingerprint": "22195395f9306b5c7a77d9c678cb7f7f7bf79810df29da6ad8aa602f339d1245",
-          "line": 118,
+          "line": 125,
           "roles": [
             "admin",
             "guest"
@@ -95477,7 +95477,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|span|span",
           "fingerprint": "6b369bd131735f0be48f3bfa3102263e8e9e8aaae2f96c13bcd088a590a14d92",
-          "line": 119,
+          "line": 126,
           "roles": [
             "admin",
             "guest"
@@ -95495,7 +95495,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|div|div",
           "fingerprint": "a7bbc63a3c03a35397f302dc03be5062cc14f9019235b9510c9dfbf734b8c35a",
-          "line": 120,
+          "line": 127,
           "roles": [
             "admin",
             "guest"
@@ -95513,7 +95513,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|input|input",
           "fingerprint": "277af4d922b485c7e90c4c21e00c7202781aab346056b519ca923c38b6a9d56a",
-          "line": 121,
+          "line": 128,
           "roles": [
             "admin",
             "guest"
@@ -95531,7 +95531,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|ColorSwatchInput|input|input",
           "fingerprint": "776000c4eb6abf5e3c7c57ebb7f438b1b95835e94dc114822f6b56e5a31fbdee",
-          "line": 128,
+          "line": 135,
           "roles": [
             "admin",
             "guest"
@@ -95549,7 +95549,7 @@
           "semantic": "PublicToolDisabledNotice",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorPage|PublicToolDisabledNotice|PublicToolDisabledNotice",
           "fingerprint": "ccf5003d78bdeb24b1b18c2d363acd2acc40c1e205372987a8f5f2bdcd2b2dff",
-          "line": 151,
+          "line": 158,
           "roles": [
             "admin",
             "guest"
@@ -95567,7 +95567,7 @@
           "semantic": "BinderLogoGeneratorInner",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorPage|BinderLogoGeneratorInner|BinderLogoGeneratorInner",
           "fingerprint": "521003b925c6012cb06174c1df2bfcc92f3d33ec7459425367094805e5635c06",
-          "line": 153,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -95584,8 +95584,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageContainer|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "fingerprint": "bb841677182d60bb3e79517b30869219d4e0e551842dcf2af00d4a4d233dede1",
-          "line": 482,
+          "fingerprint": "9ab45530be26961c10db14c5566ef2ca98f305698ba07cd64fdf84046f0cb514",
+          "line": 570,
           "roles": [
             "admin",
             "guest"
@@ -95593,7 +95593,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "sourceLength": 54476,
+          "sourceLength": 58497,
           "truncated": true,
           "id": "EL-010013"
         },
@@ -95602,8 +95602,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "PageHeader",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageHeader|PageHeader",
-          "fingerprint": "2875a9199c4088923472d34fdb9f1c4150ab066b76db367dc81e8352c09b645a",
-          "line": 483,
+          "fingerprint": "bc25c3b88b36411c2d2c8ce0c4ef1939a57d8b3b4f9bae989d2aee0d00ca7979",
+          "line": 571,
           "roles": [
             "admin",
             "guest"
@@ -95611,7 +95611,7 @@
           "conditions": [],
           "kind": "component",
           "label": "PageHeader",
-          "sourceLength": 1765,
+          "sourceLength": 1797,
           "truncated": true,
           "id": "EL-010014"
         },
@@ -95621,7 +95621,7 @@
           "semantic": "Browser-only · nothing saved on server",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Browser-only · nothing saved on server",
           "fingerprint": "54c47acf3ec29aa492253f745394af6ed2950167bbf3636aede3d26474f6cd47",
-          "line": 488,
+          "line": 576,
           "roles": [
             "guest"
           ],
@@ -95640,7 +95640,7 @@
           "semantic": "ShieldCheck",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ShieldCheck|ShieldCheck",
           "fingerprint": "d1cc4205b603055ef47f2f05666cc5c255bdb0a65f347e8e6c8922f6ebfe3918",
-          "line": 489,
+          "line": 577,
           "roles": [
             "guest"
           ],
@@ -95659,7 +95659,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "c0501cef8ede57ceca54b5fd36a03dd5be08efd2b42ec5de5a4d1fa8720698ba",
-          "line": 495,
+          "line": 583,
           "roles": [
             "admin",
             "guest"
@@ -95677,7 +95677,7 @@
           "semantic": "Import .json",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Import .json",
           "fingerprint": "94e914f6b6f7aa59fc699a64010b443fc03fd37248be45a616f5b5ac98ae8586",
-          "line": 502,
+          "line": 590,
           "roles": [
             "admin",
             "guest"
@@ -95695,7 +95695,7 @@
           "semantic": "Upload",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Upload|Upload",
           "fingerprint": "0cefb7f7c8d750e37aba65eb1170ea0189f8571314ca732f0c07640bc406b3ff",
-          "line": 507,
+          "line": 595,
           "roles": [
             "admin",
             "guest"
@@ -95713,7 +95713,7 @@
           "semantic": "Export .json",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Export .json",
           "fingerprint": "b00cf3e765d745553f31af88cf584650dee9ae4170dfcc99fea4b8aee068a50b",
-          "line": 509,
+          "line": 597,
           "roles": [
             "admin",
             "guest"
@@ -95731,7 +95731,7 @@
           "semantic": "Download",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Download|Download",
           "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
-          "line": 514,
+          "line": 602,
           "roles": [
             "admin",
             "guest"
@@ -95748,8 +95748,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "Reset",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Reset",
-          "fingerprint": "14d1a10d1a948c52806601c646cf12fe81deea534d9844bd1283eff3cdb06b93",
-          "line": 516,
+          "fingerprint": "599b9b99567ab2760610b24bbde926edfcb3f56fbef739f82db283beda82ca6f",
+          "line": 604,
           "roles": [
             "admin",
             "guest"
@@ -95757,7 +95757,7 @@
           "conditions": [],
           "kind": "control",
           "label": "Reset",
-          "sourceLength": 347,
+          "sourceLength": 379,
           "truncated": false,
           "id": "EL-009720"
         },
@@ -95767,7 +95767,7 @@
           "semantic": "RotateCcw",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RotateCcw|RotateCcw",
           "fingerprint": "d2aa06d845d7e2c8baa4a38293535f45e974e29a5e6be2df23465f262aee708b",
-          "line": 524,
+          "line": 613,
           "roles": [
             "admin",
             "guest"
@@ -95785,7 +95785,7 @@
           "semantic": "SegmentedControl",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SegmentedControl|SegmentedControl",
           "fingerprint": "ff020e4fcaef0fe30854346978c78f89181a72561fa298872e0d84c1e1981ee0",
-          "line": 531,
+          "line": 620,
           "roles": [
             "admin",
             "guest"
@@ -95802,8 +95802,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "fingerprint": "22eac9eba790de547d889798919cd193fbe960aa196e7c660143afae869bc0c2",
-          "line": 545,
+          "fingerprint": "83fe1d19132004c11f0eebd2a2f548013f6d12e16332e17980ac1a1af4d3a3dc",
+          "line": 634,
           "roles": [
             "admin",
             "guest"
@@ -95811,7 +95811,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "sourceLength": 52158,
+          "sourceLength": 56147,
           "truncated": true,
           "id": "EL-009726"
         },
@@ -95820,8 +95820,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "fingerprint": "ea5c05d72c0875e2cbca22f5a20473f66bf14c40eba2b666358086f3b545ca16",
-          "line": 547,
+          "fingerprint": "7fd390c107bf06077d461e0b81dec5b6f13e0571d0e7460b0854ac1bd2ab6ed5",
+          "line": 636,
           "roles": [
             "admin",
             "guest"
@@ -95829,7 +95829,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-          "sourceLength": 14194,
+          "sourceLength": 18183,
           "truncated": true,
           "id": "EL-009727"
         },
@@ -95838,8 +95838,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "aria-label:Live logo preview",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Live logo preview",
-          "fingerprint": "b08b4c41c2b6287fc999f5018eae14c97d512d1cf287c5e2974573ca74aa47df",
-          "line": 548,
+          "fingerprint": "55a80e626a4778eb4c465e1b4043437dd395db3373b599bc22156d7d372f0a06",
+          "line": 637,
           "roles": [
             "admin",
             "guest"
@@ -95847,7 +95847,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Live logo preview",
-          "sourceLength": 4617,
+          "sourceLength": 8606,
           "truncated": true,
           "id": "EL-009728"
         },
@@ -95857,7 +95857,7 @@
           "semantic": "Binder surface: × mm · × px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px",
           "fingerprint": "4554eeee1e18ed009b47ce8454d0b750c7510a19727ee231cb23fce22f2553f0",
-          "line": 550,
+          "line": 639,
           "roles": [
             "admin",
             "guest"
@@ -95875,7 +95875,7 @@
           "semantic": "Binder surface:",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface:",
           "fingerprint": "1ae379d2b0519c7e795c350dc48019422f149c79d2ba694053bbed607937f771",
-          "line": 551,
+          "line": 640,
           "roles": [
             "admin",
             "guest"
@@ -95893,7 +95893,7 @@
           "semantic": "Binder surface:",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Binder surface:",
           "fingerprint": "bb09483aaeb15b856c0861c470e1340957d2288ca11cfe3c271bd07dc898ddf4",
-          "line": 552,
+          "line": 641,
           "roles": [
             "admin",
             "guest"
@@ -95911,7 +95911,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "d036a9f4625388f6666314039964bb22c82d1a256e85575a30793b492fa78378",
-          "line": 556,
+          "line": 645,
           "roles": [
             "admin",
             "guest"
@@ -95929,7 +95929,7 @@
           "semantic": "× mm · × px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|× mm · × px",
           "fingerprint": "fdf43cf6b98d95a9ecf54c5e22984508c7c0570d90bc015afdb7631394b18c81",
-          "line": 571,
+          "line": 660,
           "roles": [
             "admin",
             "guest"
@@ -95944,10 +95944,230 @@
         {
           "tag": "div",
           "owner": "BinderLogoGeneratorInner",
+          "semantic": "aria-label:Spine preview zoom controls",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|aria-label:Spine preview zoom controls",
+          "fingerprint": "f77a08e1c29fefdcf7572aefa9f13cfb942ce90e5fcd636e9657be0ffaa6d9e9",
+          "line": 667,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "markup",
+          "label": "Spine preview zoom controls",
+          "sourceLength": 2715,
+          "truncated": true,
+          "id": "EL-010061"
+        },
+        {
+          "tag": "div",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "Zoom: % Fit",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Zoom: % Fit",
+          "fingerprint": "8c5aa769dc2a8e9ac3ab05c7e7aef3cd9ab27c8431b59cae25f32a2ec260b256",
+          "line": 671,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "markup",
+          "label": "Zoom: % Fit",
+          "sourceLength": 2241,
+          "truncated": true,
+          "id": "EL-010062"
+        },
+        {
+          "tag": "span",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "Zoom:",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Zoom:",
+          "fingerprint": "a737323461443de5ed11aedd90b566126302bbc7155ec91fcb18a84c03220f08",
+          "line": 672,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "markup",
+          "label": "Zoom:",
+          "sourceLength": 72,
+          "truncated": false,
+          "id": "EL-010063"
+        },
+        {
+          "tag": "button",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "aria-label:Zoom out spine preview",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Zoom out spine preview",
+          "fingerprint": "e09ec309f67524d9c1533afad47b22dbe74c00999ddeecbec15b2bdbcc4ab714",
+          "line": 673,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "control",
+          "label": "Zoom out spine preview",
+          "sourceLength": 430,
+          "truncated": false,
+          "id": "EL-010064"
+        },
+        {
+          "tag": "ZoomOut",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "ZoomOut",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ZoomOut|ZoomOut",
+          "fingerprint": "27c18f90558a6e9d714321d9448eda2ff2a2522b2319b730995b857b58fb40bf",
+          "line": 680,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "component",
+          "label": "ZoomOut",
+          "sourceLength": 40,
+          "truncated": false,
+          "id": "EL-010065"
+        },
+        {
+          "tag": "input",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "aria-label:Spine zoom level",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|aria-label:Spine zoom level",
+          "fingerprint": "3a668ccadf0e3e06a568a9fee004676fe9902d7dfcfd234409bd7eab84768c22",
+          "line": 682,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "control",
+          "label": "Spine zoom level",
+          "sourceLength": 465,
+          "truncated": false,
+          "id": "EL-010066"
+        },
+        {
+          "tag": "button",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "aria-label:Zoom in spine preview",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Zoom in spine preview",
+          "fingerprint": "b9a486a977a1d11464b3498b8b44221c04d09faaa82aa5164a9f165769732051",
+          "line": 692,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "control",
+          "label": "Zoom in spine preview",
+          "sourceLength": 428,
+          "truncated": false,
+          "id": "EL-010067"
+        },
+        {
+          "tag": "ZoomIn",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "ZoomIn",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ZoomIn|ZoomIn",
+          "fingerprint": "b75e07761687e6cd4fbca42dfa2cfa65eb2f078fe4797089c3ed28612a4a081b",
+          "line": 699,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "component",
+          "label": "ZoomIn",
+          "sourceLength": 39,
+          "truncated": false,
+          "id": "EL-010068"
+        },
+        {
+          "tag": "span",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "data-testid:spine-zoom-value",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|data-testid:spine-zoom-value",
+          "fingerprint": "994409d4ec0893dd14d6e8cd38d67ee84650e28c821aa461864c7ea92f498792",
+          "line": 701,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "markup",
+          "label": "spine-zoom-value",
+          "sourceLength": 276,
+          "truncated": false,
+          "id": "EL-010069"
+        },
+        {
+          "tag": "button",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "aria-label:Reset spine zoom to fit",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Reset spine zoom to fit",
+          "fingerprint": "775f88ee71d39f09082d5e35ecc4d94eb82c7f327ce8ea9e05b610639a40cb2e",
+          "line": 707,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "control",
+          "label": "Reset spine zoom to fit",
+          "sourceLength": 380,
+          "truncated": false,
+          "id": "EL-010070"
+        },
+        {
+          "tag": "span",
+          "owner": "BinderLogoGeneratorInner",
+          "semantic": "span",
+          "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|span",
+          "fingerprint": "277e929b23744a0a468e6408fcbf849594254d841550f69eebb21af7386e5aa1",
+          "line": 717,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(config.mode === 'spine')"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 211,
+          "truncated": false,
+          "id": "EL-010071"
+        },
+        {
+          "tag": "div",
+          "owner": "BinderLogoGeneratorInner",
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-          "fingerprint": "96e12d9f7dca6189abd5abba9f2cb19bd97228ab9983aaec04deb566589ceb35",
-          "line": 577,
+          "fingerprint": "307511b7d1942745156894340ae901662a792deed3d134ecaeb3c97a428d5db2",
+          "line": 724,
           "roles": [
             "admin",
             "guest"
@@ -95955,8 +96175,8 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 691,
-          "truncated": false,
+          "sourceLength": 1853,
+          "truncated": true,
           "id": "EL-009734"
         },
         {
@@ -95964,8 +96184,8 @@
           "owner": "BinderLogoGeneratorInner",
           "semantic": "data-testid:logo-preview-canvas",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|canvas|data-testid:logo-preview-canvas",
-          "fingerprint": "c2a5a8fb3931bb0ecb28218f48eec9c1b862dc0f922e9ea618fd7b3a043a9e57",
-          "line": 581,
+          "fingerprint": "ffd2a06516251513be5d3c5bfd1c79e1955a42c406eea69316b6af58bdb7fd12",
+          "line": 743,
           "roles": [
             "admin",
             "guest"
@@ -95973,7 +96193,7 @@
           "conditions": [],
           "kind": "component",
           "label": "logo-preview-canvas",
-          "sourceLength": 487,
+          "sourceLength": 917,
           "truncated": false,
           "id": "EL-009735"
         },
@@ -95983,7 +96203,7 @@
           "semantic": "× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "fingerprint": "87dc6b39eabbfa48d0b16a7eee0aeae05b7323f103e7181ea71dfde7c27cf8f8",
-          "line": 595,
+          "line": 767,
           "roles": [
             "admin",
             "guest"
@@ -96003,7 +96223,7 @@
           "semantic": "× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "fingerprint": "2d8832e8b6282a2c6654343375940edf1ea8312a8393d3ab4dabfc97f6f75be5",
-          "line": 599,
+          "line": 771,
           "roles": [
             "admin",
             "guest"
@@ -96023,7 +96243,7 @@
           "semantic": "AlertTriangle",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|AlertTriangle|AlertTriangle",
           "fingerprint": "b12e619a465738883fbe33d3ae390a73c3cf388e478aa6f4fed2cd6c7a5c3aa6",
-          "line": 600,
+          "line": 772,
           "roles": [
             "admin",
             "guest"
@@ -96043,7 +96263,7 @@
           "semantic": "× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|× mm exceeds printable height ( mm). Choose Fit to mm or Split into 2 aligned strips ( mm ",
           "fingerprint": "7922ce1fe3c36b425b991a84eadaea0d3fcd09b6556b42c321fa0d57af38b457",
-          "line": 601,
+          "line": 773,
           "roles": [
             "admin",
             "guest"
@@ -96063,7 +96283,7 @@
           "semantic": "× mm",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|× mm",
           "fingerprint": "6903a3716991830d21e7556010dd21873b23a4acc9467bd09a8b3255cb7aba89",
-          "line": 602,
+          "line": 774,
           "roles": [
             "admin",
             "guest"
@@ -96083,7 +96303,7 @@
           "semantic": "Fit to mm",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Fit to mm",
           "fingerprint": "1d063ad2fa4b5b62bf10de33f8084f579aa540623f8eec57bbefaae5b323823d",
-          "line": 603,
+          "line": 775,
           "roles": [
             "admin",
             "guest"
@@ -96103,7 +96323,7 @@
           "semantic": "Split into 2 aligned strips",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Split into 2 aligned strips",
           "fingerprint": "3476e884042d5a56c7912078427e36bcfe711b99642e8e209b06bc46d1dc89ab",
-          "line": 603,
+          "line": 775,
           "roles": [
             "admin",
             "guest"
@@ -96123,7 +96343,7 @@
           "semantic": "Fit to mm Split 2 strips",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Fit to mm Split 2 strips",
           "fingerprint": "070a847c6ae2753a7eaeae702254af19c48b0f24a328191c079cb5df582e88c1",
-          "line": 606,
+          "line": 778,
           "roles": [
             "admin",
             "guest"
@@ -96143,7 +96363,7 @@
           "semantic": "Fit to mm",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Fit to mm",
           "fingerprint": "0ede9e8e026fa54f30df5a910ea3ea01f0f8dbfba718ec1cbdba3bd54d701f41",
-          "line": 607,
+          "line": 779,
           "roles": [
             "admin",
             "guest"
@@ -96163,7 +96383,7 @@
           "semantic": "Split 2 strips",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Split 2 strips",
           "fingerprint": "2a5a1cbea6394b9a569b96fb955327be74b5d55e76d486f57fc7a43d419e0282",
-          "line": 618,
+          "line": 790,
           "roles": [
             "admin",
             "guest"
@@ -96183,7 +96403,7 @@
           "semantic": "aria-label:Export and print controls",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Export and print controls",
           "fingerprint": "cddcf66ce032dbfd49a277555bde64af778a370a58e11cf8fe48a0af6823a571",
-          "line": 635,
+          "line": 807,
           "roles": [
             "admin",
             "guest"
@@ -96201,7 +96421,7 @@
           "semantic": "Export & Print (100% Client-Side) Print PDFs at 100% / Actual Size",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Export & Print (100% Client-Side) Print PDFs at 100% / Actual Size",
           "fingerprint": "03d48376f3413e4bb6a97651dea7b37d29ee35cc993521ef3315a7987df31df2",
-          "line": 636,
+          "line": 808,
           "roles": [
             "admin",
             "guest"
@@ -96219,7 +96439,7 @@
           "semantic": "Export & Print (100% Client-Side)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|Export & Print (100% Client-Side)",
           "fingerprint": "5805a11b6c2913f563c5b6e34a9a9754819ef871d13bf98c70d3d2177cd49556",
-          "line": 637,
+          "line": 809,
           "roles": [
             "admin",
             "guest"
@@ -96237,7 +96457,7 @@
           "semantic": "Print PDFs at 100% / Actual Size",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Print PDFs at 100% / Actual Size",
           "fingerprint": "f28ddb6bd644c383252a2a430a9c8896f4bd23026d20145ae8f9587a34a41674",
-          "line": 640,
+          "line": 812,
           "roles": [
             "admin",
             "guest"
@@ -96255,7 +96475,7 @@
           "semantic": "PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px PDF Paper Size",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px PDF Paper Size",
           "fingerprint": "ff44d1bc10cfbf7090d9a3115cd0d284f498c9680c1570edfae34b97b0ed467d",
-          "line": 644,
+          "line": 816,
           "roles": [
             "admin",
             "guest"
@@ -96273,7 +96493,7 @@
           "semantic": "PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|PNG Resolution Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
           "fingerprint": "24918c9e66765c1a84398964da0cbe32e29f07439fbd0352ccb40a2e3201ef78",
-          "line": 645,
+          "line": 817,
           "roles": [
             "admin",
             "guest"
@@ -96291,7 +96511,7 @@
           "semantic": "Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|Exact 300 DPI ( × px) High-Res 2048px Standard 1080px",
           "fingerprint": "e25ecf013afb38c3da1af10b83158af7e337134ef1f60ba3e96cd7b4c29595bf",
-          "line": 647,
+          "line": 819,
           "roles": [
             "admin",
             "guest"
@@ -96309,7 +96529,7 @@
           "semantic": "Exact 300 DPI ( × px)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|Exact 300 DPI ( × px)",
           "fingerprint": "91c411c6eecfa21215b20f2a36cb826826bc5c44199aeaa7f86b22e390359f9e",
-          "line": 652,
+          "line": 824,
           "roles": [
             "admin",
             "guest"
@@ -96327,7 +96547,7 @@
           "semantic": "High-Res 2048px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|High-Res 2048px",
           "fingerprint": "09bc682f669e5a7e6d34a451a939e19446673708b202fa05acf7c96a0142941f",
-          "line": 653,
+          "line": 825,
           "roles": [
             "admin",
             "guest"
@@ -96345,7 +96565,7 @@
           "semantic": "Standard 1080px",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|option|Standard 1080px",
           "fingerprint": "74ba46f20c70f5333a3300941bc5f2f8ac2e9df81f01b667a6ca9628ad2f1f74",
-          "line": 654,
+          "line": 826,
           "roles": [
             "admin",
             "guest"
@@ -96363,7 +96583,7 @@
           "semantic": "PDF Paper Size",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|PDF Paper Size",
           "fingerprint": "669fa32c613cfab7d24818111b948784949e2437fe6e588b4968093634b7298d",
-          "line": 658,
+          "line": 830,
           "roles": [
             "admin",
             "guest"
@@ -96381,7 +96601,7 @@
           "semantic": "select",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
           "fingerprint": "60209d861c4fa898193cacd6ce33c5c12d60da7c9c7e9ecbfca5078056e1568b",
-          "line": 660,
+          "line": 832,
           "roles": [
             "admin",
             "guest"
@@ -96399,7 +96619,7 @@
           "semantic": "option",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
           "fingerprint": "0e85f25683afaf77025c71821920419eaa5a16cd4a4bdb1e6b505652e5c90295",
-          "line": 666,
+          "line": 838,
           "roles": [
             "admin",
             "guest"
@@ -96417,7 +96637,7 @@
           "semantic": "Transparent PNG background Dashed cut lines Corner crop marks",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Transparent PNG background Dashed cut lines Corner crop marks",
           "fingerprint": "58b6dc55a019f3930a81332156b62ca103a76a04a25ec567f064e1185ddd8c21",
-          "line": 672,
+          "line": 844,
           "roles": [
             "admin",
             "guest"
@@ -96435,7 +96655,7 @@
           "semantic": "Transparent PNG background",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Transparent PNG background",
           "fingerprint": "c7d9333bddf12938417f0ca14b3c48c2d00729038a2335e434b4c6c60704035d",
-          "line": 673,
+          "line": 845,
           "roles": [
             "admin",
             "guest"
@@ -96453,7 +96673,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "47469a87eb33ff1a35f7519ecd133351750ffe053e8f8a2f763bc73ba0ed84fd",
-          "line": 674,
+          "line": 846,
           "roles": [
             "admin",
             "guest"
@@ -96471,7 +96691,7 @@
           "semantic": "Transparent PNG background",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Transparent PNG background",
           "fingerprint": "dfbe6b311a771bbb6cf94211b9adec227270919ec511946da09c2180e4be1e0d",
-          "line": 675,
+          "line": 847,
           "roles": [
             "admin",
             "guest"
@@ -96489,7 +96709,7 @@
           "semantic": "Dashed cut lines",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Dashed cut lines",
           "fingerprint": "ffada042d37e131ad432ad7d8e57e14ad2c786eb0ec809ca0d9f9d533ade7aa1",
-          "line": 677,
+          "line": 849,
           "roles": [
             "admin",
             "guest"
@@ -96507,7 +96727,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "6df97dcaa666d93ee95e2d12b30fb58596062ec68e826da55419386a3a0e9d74",
-          "line": 678,
+          "line": 850,
           "roles": [
             "admin",
             "guest"
@@ -96525,7 +96745,7 @@
           "semantic": "Dashed cut lines",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Dashed cut lines",
           "fingerprint": "67aade2e0cb71077437607d483206db26259eccb7cef773a8cbebe37cc698ea6",
-          "line": 679,
+          "line": 851,
           "roles": [
             "admin",
             "guest"
@@ -96543,7 +96763,7 @@
           "semantic": "Corner crop marks",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Corner crop marks",
           "fingerprint": "2c5225c13e63292ba1fba5a71f767b8cff3810f5bdd1002db3017a8758d71d51",
-          "line": 681,
+          "line": 853,
           "roles": [
             "admin",
             "guest"
@@ -96561,7 +96781,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "db3df88f0ee59ae0931a04ef6933926c769c87dd8730c37717bd8b34cbc6a94c",
-          "line": 682,
+          "line": 854,
           "roles": [
             "admin",
             "guest"
@@ -96579,7 +96799,7 @@
           "semantic": "Corner crop marks",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Corner crop marks",
           "fingerprint": "54bf48906a2a47cb73d7030171b5b0bdded438f125ccb30a45aa5ebc2287cbbc",
-          "line": 683,
+          "line": 855,
           "roles": [
             "admin",
             "guest"
@@ -96597,7 +96817,7 @@
           "semantic": "Download SVG",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Download SVG",
           "fingerprint": "43651f681ba904e7df953b4de45a349f011173bba501f74c25c625e2c1e955fd",
-          "line": 688,
+          "line": 860,
           "roles": [
             "admin",
             "guest"
@@ -96615,7 +96835,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
           "fingerprint": "8e0dbb21bd0472e57506723ebb674e6a56397861d547dadcfa5ebec786f1315c",
-          "line": 689,
+          "line": 861,
           "roles": [
             "admin",
             "guest"
@@ -96633,7 +96853,7 @@
           "semantic": "Download",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Download|Download",
           "fingerprint": "a12f8228fccecc9fb54476bbd225c6ba94648cde336c8ed790f4e33928fc0865",
-          "line": 695,
+          "line": 867,
           "roles": [
             "admin",
             "guest"
@@ -96651,7 +96871,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
           "fingerprint": "ea433bf5c72d077b8e6870af2705c7d8658320b203279ef1de1fe07a3befb5bf",
-          "line": 698,
+          "line": 870,
           "roles": [
             "admin",
             "guest"
@@ -96669,7 +96889,7 @@
           "semantic": "Printer",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Printer|Printer",
           "fingerprint": "1ab8a5fef0988d87df7fa7f6c68e7e55a1599d025040dc61a854c49ad9beab78",
-          "line": 704,
+          "line": 876,
           "roles": [
             "admin",
             "guest"
@@ -96687,7 +96907,7 @@
           "semantic": "Download SVG",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Download SVG",
           "fingerprint": "16d41ddf89e7020debf9b965b0dd054f4a7c2470e379b734da3fe1495bd737aa",
-          "line": 707,
+          "line": 879,
           "roles": [
             "admin",
             "guest"
@@ -96705,7 +96925,7 @@
           "semantic": "FileCode2",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|FileCode2|FileCode2",
           "fingerprint": "b286afed3e0def171cca5d3b0aa5927d8a137343ed506333d079bc7ee2d2e5e9",
-          "line": 713,
+          "line": 885,
           "roles": [
             "admin",
             "guest"
@@ -96723,7 +96943,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "d68f75f11a8fe0a5b0648e8d5622ced9548a6a345226ee801c1031a5f3c13f2a",
-          "line": 719,
+          "line": 891,
           "roles": [
             "admin",
             "guest"
@@ -96741,7 +96961,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
           "fingerprint": "f06b1ae444ecfb2fecee3f5af453821ad36f3bed3daf963432df4427b8f28ba3",
-          "line": 720,
+          "line": 892,
           "roles": [
             "admin",
             "guest"
@@ -96759,7 +96979,7 @@
           "semantic": "BookOpen",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|BookOpen|BookOpen",
           "fingerprint": "a361a5e6dd43d474590e196717ce23647026cd1710ddabe8234294eab26dcb35",
-          "line": 726,
+          "line": 898,
           "roles": [
             "admin",
             "guest"
@@ -96777,7 +96997,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
           "fingerprint": "aa611276c9afdb17d42dff14128d76459ad2307b1b7db9ce55a7017add871c1d",
-          "line": 730,
+          "line": 902,
           "roles": [
             "admin"
           ],
@@ -96796,7 +97016,7 @@
           "semantic": "Save",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Save|Save",
           "fingerprint": "49ae3ecf960bc875d1c04c32cbe0619b3956445f32287a2dabb04a4ed5047d0a",
-          "line": 736,
+          "line": 908,
           "roles": [
             "admin"
           ],
@@ -96815,7 +97035,7 @@
           "semantic": "aria-label:Batch spine print sheet",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Batch spine print sheet",
           "fingerprint": "d1c224abb6d1c0d4a12b3e2b5913ee43a373ffdcea2f8f2767a644efd9fa2577",
-          "line": 745,
+          "line": 917,
           "roles": [
             "admin",
             "guest"
@@ -96835,7 +97055,7 @@
           "semantic": "Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
           "fingerprint": "2a0f96bf2077c83d34dabaaddc7d3922b12e29100b8f89230fe367b1737d79e1",
-          "line": 746,
+          "line": 918,
           "roles": [
             "admin",
             "guest"
@@ -96855,7 +97075,7 @@
           "semantic": "Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Batch Spine Print Sheet ( ) Pack multiple binder spines onto one sheet to save photo paper",
           "fingerprint": "03e9311d02b0f6a39c4984988735290f4819a3041a8e52505e17997c093092cf",
-          "line": 747,
+          "line": 919,
           "roles": [
             "admin",
             "guest"
@@ -96875,7 +97095,7 @@
           "semantic": "Batch Spine Print Sheet ( )",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|Batch Spine Print Sheet ( )",
           "fingerprint": "5476c88c886aca0a5ac85f34f7861acaa055ee5215da3571dcc9ab0e4ee4aa0e",
-          "line": 748,
+          "line": 920,
           "roles": [
             "admin",
             "guest"
@@ -96895,7 +97115,7 @@
           "semantic": "Pack multiple binder spines onto one sheet to save photo paper.",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Pack multiple binder spines onto one sheet to save photo paper.",
           "fingerprint": "005691b2423e4151b5344f14d697bb578009add33bc44a43fb802f906707ea44",
-          "line": 751,
+          "line": 923,
           "roles": [
             "admin",
             "guest"
@@ -96915,7 +97135,7 @@
           "semantic": "Add spine to sheet",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Add spine to sheet",
           "fingerprint": "fade64fd6ffd82d47523665b767dabbb9aaa47ef1bf0d29d604e2ca263684df7",
-          "line": 755,
+          "line": 927,
           "roles": [
             "admin",
             "guest"
@@ -96935,7 +97155,7 @@
           "semantic": "Plus",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Plus|Plus",
           "fingerprint": "05faf84aaf650cd3c9cdd545cab0ff8bdfa18e53c1d1e2b0df5050ab2875438e",
-          "line": 760,
+          "line": 932,
           "roles": [
             "admin",
             "guest"
@@ -96955,7 +97175,7 @@
           "semantic": "Customize each binder spine and click Add spine to sheet to pack 4–6 spines on a single pr",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|Customize each binder spine and click Add spine to sheet to pack 4–6 spines on a single pr",
           "fingerprint": "23696ec99e7f4195db8e7fabbdd1f3822f6f8aa800c15e9bd55f7c68344a3eb7",
-          "line": 765,
+          "line": 937,
           "roles": [
             "admin",
             "guest"
@@ -96976,7 +97196,7 @@
           "semantic": "Add spine to sheet",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|Add spine to sheet",
           "fingerprint": "5a72a43e7d64a20c7c70890031fdb68e1cdbff5912169a3de57b6d5b62276bfc",
-          "line": 766,
+          "line": 938,
           "roles": [
             "admin",
             "guest"
@@ -96997,7 +97217,7 @@
           "semantic": "ul",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ul|ul",
           "fingerprint": "2e7f2fec6168cb0bf7bc021f436fb150595cdca0cf319a1394a879e7d04f15e5",
-          "line": 770,
+          "line": 942,
           "roles": [
             "admin",
             "guest"
@@ -97018,7 +97238,7 @@
           "semantic": "× mm ·",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|li|× mm ·",
           "fingerprint": "e87b4de1c2a695df95cccbb778654882937d39bc45fd27165709337b7a986e73",
-          "line": 772,
+          "line": 944,
           "roles": [
             "admin",
             "guest"
@@ -97039,7 +97259,7 @@
           "semantic": "× mm ·",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|× mm ·",
           "fingerprint": "c27185b4244e2727a981261a28bd1c0dea86d8fc85967d4bba248646626108c6",
-          "line": 776,
+          "line": 948,
           "roles": [
             "admin",
             "guest"
@@ -97060,7 +97280,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
           "fingerprint": "a2fafcb2f50a0d29ce6c125e7120483b18b20ec0ac398506e3d97a058603b947",
-          "line": 782,
+          "line": 954,
           "roles": [
             "admin",
             "guest"
@@ -97081,7 +97301,7 @@
           "semantic": "× mm ·",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|× mm ·",
           "fingerprint": "7a5870c743052ac882f0c23c9a5af042d6e6b0a594380b0e899093cb4399615f",
-          "line": 783,
+          "line": 955,
           "roles": [
             "admin",
             "guest"
@@ -97102,7 +97322,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "cd65c2f0732588a54bf51226afe8ce25bf2b7009a2e35050e00e5107f4a3218c",
-          "line": 787,
+          "line": 959,
           "roles": [
             "admin",
             "guest"
@@ -97123,7 +97343,7 @@
           "semantic": "Trash2",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|Trash2|Trash2",
           "fingerprint": "f9a90ec45a8dc6b416c3aa91ac7bee66b38eae91e494db9aaa10dcecccffadda",
-          "line": 793,
+          "line": 965,
           "roles": [
             "admin",
             "guest"
@@ -97144,7 +97364,7 @@
           "semantic": "strip across page Clear",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|strip across page Clear",
           "fingerprint": "5cbaa4e0e4b2f5439f94405938719fb6faa9fcec29d9e5d8222db48fd60f9fbe",
-          "line": 798,
+          "line": 970,
           "roles": [
             "admin",
             "guest"
@@ -97165,7 +97385,7 @@
           "semantic": "strip across page",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|strip across page",
           "fingerprint": "83a124902c8589b41783f0e7c19fc4c3dbfe9be5866de2ccdacb347e61e9fc96",
-          "line": 799,
+          "line": 971,
           "roles": [
             "admin",
             "guest"
@@ -97186,7 +97406,7 @@
           "semantic": "page",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|strong|page",
           "fingerprint": "a6396e8312289ec17b9b6a34cf7d7ec9658c82305c34bcfc6c83819d89502ce2",
-          "line": 801,
+          "line": 973,
           "roles": [
             "admin",
             "guest"
@@ -97207,7 +97427,7 @@
           "semantic": "Clear",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Clear",
           "fingerprint": "4e49401899cc95e10878a66a3fb70c7e1ee08cb4747c1cad9ada005431576a80",
-          "line": 803,
+          "line": 975,
           "roles": [
             "admin",
             "guest"
@@ -97228,7 +97448,7 @@
           "semantic": "Clear",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Clear",
           "fingerprint": "93229375d72e9044b5b1908984062c13d6131a9b92d5e73b16ccec1f60bc8228",
-          "line": 804,
+          "line": 976,
           "roles": [
             "admin",
             "guest"
@@ -97249,7 +97469,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|button",
           "fingerprint": "6fa0d704b93f90a76183770807ee74705d35884c26051f28c29c385af784ea49",
-          "line": 811,
+          "line": 983,
           "roles": [
             "admin",
             "guest"
@@ -97270,7 +97490,7 @@
           "semantic": "FileText",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|FileText|FileText",
           "fingerprint": "30b85637237c6769d546e5e5b3da60cf4a00eb147eb732451f2961e50a3d72af",
-          "line": 817,
+          "line": 989,
           "roles": [
             "admin",
             "guest"
@@ -97291,7 +97511,7 @@
           "semantic": "1-Click Style Presets",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
           "fingerprint": "8e53f2b9116eb60923319f66591d23e5934881a6fa2305abde0ceaa3f52ea42d",
-          "line": 829,
+          "line": 1001,
           "roles": [
             "admin",
             "guest"
@@ -97309,7 +97529,7 @@
           "semantic": "aria-label:One-click style presets",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:One-click style presets",
           "fingerprint": "c5ed9a824a2bf27c1fc65d9371d0f9057162d8334af3538b023405fa3cffeaac",
-          "line": 831,
+          "line": 1003,
           "roles": [
             "admin",
             "guest"
@@ -97327,7 +97547,7 @@
           "semantic": "1-Click Style Presets",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|1-Click Style Presets",
           "fingerprint": "1bd57577b2fedc4725b1d7ab34b6f26f18aa4a75ece18d5b25ac3339ed7ff1fc",
-          "line": 832,
+          "line": 1004,
           "roles": [
             "admin",
             "guest"
@@ -97345,7 +97565,7 @@
           "semantic": "1-Click Style Presets",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|h2|1-Click Style Presets",
           "fingerprint": "ec6c24f7e2ae73f4578ae9d3a7240a045ba5e3e95d69e70e83a43ef22c6f6daa",
-          "line": 833,
+          "line": 1005,
           "roles": [
             "admin",
             "guest"
@@ -97363,7 +97583,7 @@
           "semantic": "SegmentedControl",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SegmentedControl|SegmentedControl",
           "fingerprint": "4c8ff2bedb10fe37d12541fa9b7cba53042a21757fd00e3d048f03c700788c18",
-          "line": 836,
+          "line": 1008,
           "roles": [
             "admin",
             "guest"
@@ -97381,7 +97601,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "d3b1d2229d5400f92bf2d04105aef66cc7644af6a5cc1c2773a9fc75cd19a232",
-          "line": 848,
+          "line": 1020,
           "roles": [
             "admin",
             "guest"
@@ -97399,7 +97619,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "b4e78e63215d09f09e8a4c6f93addb3fe017ec8d608d78018acce5105732fdd2",
-          "line": 850,
+          "line": 1022,
           "roles": [
             "admin",
             "guest"
@@ -97417,7 +97637,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
           "fingerprint": "30acd6c7d54646825bd0af6c670f5d7491673c3d5f1c1830d00989774c06a0f6",
-          "line": 859,
+          "line": 1031,
           "roles": [
             "admin",
             "guest"
@@ -97435,7 +97655,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
           "fingerprint": "033db75c27d2022514d8a999b3024f3992dbc029046fe216ec2459790a4414b0",
-          "line": 864,
+          "line": 1036,
           "roles": [
             "admin",
             "guest"
@@ -97453,7 +97673,7 @@
           "semantic": "aria-label:Logo customization controls",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Logo customization controls",
           "fingerprint": "08785bcacdb479395afae346c405f20f96b31e120cb2f2849fcf299e59c182d3",
-          "line": 871,
+          "line": 1043,
           "roles": [
             "admin",
             "guest"
@@ -97471,7 +97691,7 @@
           "semantic": "SectionTabs",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SectionTabs|SectionTabs",
           "fingerprint": "2213c02eac82134933f1e53d21d32a66efeeb6e6a5896472a5f1dda29d1a17b3",
-          "line": 872,
+          "line": 1044,
           "roles": [
             "admin",
             "guest"
@@ -97489,7 +97709,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "2b23bc849e586e2a4e30722a578ceb332112cfa2cd7c5cbdc215596642acda44",
-          "line": 881,
+          "line": 1053,
           "roles": [
             "admin",
             "guest"
@@ -97507,7 +97727,7 @@
           "semantic": "Quick-fill from Official Set (optional)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Quick-fill from Official Set (optional)",
           "fingerprint": "65c25bf6a13a1e420b96bdf2aeb760f8100446e62f9f57cdfb52aaf7b656573d",
-          "line": 886,
+          "line": 1058,
           "roles": [
             "admin",
             "guest"
@@ -97527,7 +97747,7 @@
           "semantic": "Quick-fill from Official Set (optional)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Quick-fill from Official Set (optional)",
           "fingerprint": "da9419faea50e819d80efb9826cf597ac1cffe9fe1d77231953700c405d04024",
-          "line": 887,
+          "line": 1059,
           "roles": [
             "admin",
             "guest"
@@ -97547,7 +97767,7 @@
           "semantic": "SearchableSelect",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|SearchableSelect|SearchableSelect",
           "fingerprint": "3fb90c5b3109ece12975e3cfa38c05ccfa18178f47613dcb78f25d1bf1fd738e",
-          "line": 890,
+          "line": 1062,
           "roles": [
             "admin",
             "guest"
@@ -97567,7 +97787,7 @@
           "semantic": "Primary title (multi-line supported)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Primary title (multi-line supported)",
           "fingerprint": "96447d2931551e169fe1db7255a6a8b529bb3ac9e7a4465f6005f58fad76bd3d",
-          "line": 898,
+          "line": 1070,
           "roles": [
             "admin",
             "guest"
@@ -97587,7 +97807,7 @@
           "semantic": "Primary title (multi-line supported)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Primary title (multi-line supported)",
           "fingerprint": "5bf2b3d90eb50b0b59f7e7b7ef3490d00d6db2eeec706209a3c3dc08d1f62765",
-          "line": 899,
+          "line": 1071,
           "roles": [
             "admin",
             "guest"
@@ -97607,7 +97827,7 @@
           "semantic": "textarea",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|textarea|textarea",
           "fingerprint": "43f1db0f51157bd373feea742da680d5605e7ea3727ec5a38476b74de5318bfd",
-          "line": 900,
+          "line": 1072,
           "roles": [
             "admin",
             "guest"
@@ -97627,7 +97847,7 @@
           "semantic": "Top eyebrow / series Bottom tag / code pill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Top eyebrow / series Bottom tag / code pill",
           "fingerprint": "786eaf5ea500ef957dd91bc0a0d23d1666a74542be372495356ea1f41480b0e2",
-          "line": 910,
+          "line": 1082,
           "roles": [
             "admin",
             "guest"
@@ -97647,7 +97867,7 @@
           "semantic": "Top eyebrow / series",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Top eyebrow / series",
           "fingerprint": "8e06ac88e39a2cd7e6cf5724313305f66665ae39f7f7d76106046a3bc78e1b9e",
-          "line": 911,
+          "line": 1083,
           "roles": [
             "admin",
             "guest"
@@ -97667,7 +97887,7 @@
           "semantic": "Top eyebrow / series",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Top eyebrow / series",
           "fingerprint": "5451496845604f610c63b45b69e12347395f2f87f5c8da5657798278775bbcec",
-          "line": 912,
+          "line": 1084,
           "roles": [
             "admin",
             "guest"
@@ -97687,7 +97907,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "561ffe543bc0f0dfd9e4cdc215d49cdee737fbc0f39399f24f864bb6af65c3f1",
-          "line": 913,
+          "line": 1085,
           "roles": [
             "admin",
             "guest"
@@ -97707,7 +97927,7 @@
           "semantic": "Bottom tag / code pill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Bottom tag / code pill",
           "fingerprint": "33509963ab0e9957c40e65300a55e5b86afe60512358f869834bacd6e83f708a",
-          "line": 922,
+          "line": 1094,
           "roles": [
             "admin",
             "guest"
@@ -97727,7 +97947,7 @@
           "semantic": "Bottom tag / code pill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Bottom tag / code pill",
           "fingerprint": "0df67a8dc86614c7e943985452eb052ab0cd08234d8e4486b60495e324044e32",
-          "line": 923,
+          "line": 1095,
           "roles": [
             "admin",
             "guest"
@@ -97747,7 +97967,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "e24b894b33668420f82d4be00d65bc76478f8b313ca9ad26d323c33fec7f4869",
-          "line": 924,
+          "line": 1096,
           "roles": [
             "admin",
             "guest"
@@ -97767,7 +97987,7 @@
           "semantic": "UPPERCASE text",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|UPPERCASE text",
           "fingerprint": "8f6a5a96e28240d93dcfa303fbd53ace489a6e5e4a983aee33d4539f110f6103",
-          "line": 935,
+          "line": 1107,
           "roles": [
             "admin",
             "guest"
@@ -97787,7 +98007,7 @@
           "semantic": "UPPERCASE text",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|UPPERCASE text",
           "fingerprint": "283e869479223f5d7cfa14efdebc6dfa26cd99e5fda3c4573a419d5f9275335d",
-          "line": 936,
+          "line": 1108,
           "roles": [
             "admin",
             "guest"
@@ -97807,7 +98027,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "6f6a470fa55b3dc0c6c698dd5a2c867a7a1ea55551faa4f2cc5b7a5c395e9bbd",
-          "line": 937,
+          "line": 1109,
           "roles": [
             "admin",
             "guest"
@@ -97827,7 +98047,7 @@
           "semantic": "UPPERCASE text",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|UPPERCASE text",
           "fingerprint": "0fea63ff08b5c9b645df0eb1ed67697d41a64646fb46701190ec6f73197421a0",
-          "line": 941,
+          "line": 1113,
           "roles": [
             "admin",
             "guest"
@@ -97847,7 +98067,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "0423b96a5758a285052d4b3e39b49f3f355058b0a348ebd1a4b77f93c733a853",
-          "line": 945,
+          "line": 1117,
           "roles": [
             "admin",
             "guest"
@@ -97868,7 +98088,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "7fad7f99076d694c81e224bc97d88d6f0f4cd34bb54b1cfe7e0db704f95e0fa9",
-          "line": 947,
+          "line": 1119,
           "roles": [
             "admin",
             "guest"
@@ -97889,7 +98109,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "3976f4c90b15ecf110e8188c6f4be12f068e8cec2734f29a509ac26165fe8b73",
-          "line": 965,
+          "line": 1137,
           "roles": [
             "admin",
             "guest"
@@ -97909,7 +98129,7 @@
           "semantic": "p",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|p|p",
           "fingerprint": "7b7ffe4109382bee8ae6a5320069d826386a9a8fc3dfdf68e5ae77ab91e74cdf",
-          "line": 966,
+          "line": 1138,
           "roles": [
             "admin",
             "guest"
@@ -97929,7 +98149,7 @@
           "semantic": "Binder Preset",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Binder Preset",
           "fingerprint": "575a576bfa10f8ef36620b21f2669b8532bcf27dd39727855ba02e6804d28c16",
-          "line": 972,
+          "line": 1144,
           "roles": [
             "admin",
             "guest"
@@ -97950,7 +98170,7 @@
           "semantic": "select",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
           "fingerprint": "ca66bf8d511c3df31bdd05d5a47953e4fa66dd35620d8011a45d535f97e1638a",
-          "line": 974,
+          "line": 1146,
           "roles": [
             "admin",
             "guest"
@@ -97971,7 +98191,7 @@
           "semantic": "option",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
           "fingerprint": "9c4c339c1d3801191f6a466296f8190ad7cd3f370563bea550d73d91e722406e",
-          "line": 991,
+          "line": 1163,
           "roles": [
             "admin",
             "guest"
@@ -97992,7 +98212,7 @@
           "semantic": "Width (mm) Height (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Width (mm) Height (mm)",
           "fingerprint": "3910e5ba1686d53277df4fe9ae2532e34310c52ac3c1b95d8204ea0b02ba1725",
-          "line": 998,
+          "line": 1170,
           "roles": [
             "admin",
             "guest"
@@ -98013,7 +98233,7 @@
           "semantic": "Width (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Width (mm)",
           "fingerprint": "a6f56d481358e292bfde1fe55950f175946cd9f60f938cfed9fa3a3c48195390",
-          "line": 999,
+          "line": 1171,
           "roles": [
             "admin",
             "guest"
@@ -98034,7 +98254,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "87e2b0f861742664fe00b3a6f66945b20e7db50e017bcea78b319fc86ddf4173",
-          "line": 1001,
+          "line": 1173,
           "roles": [
             "admin",
             "guest"
@@ -98055,7 +98275,7 @@
           "semantic": "Height (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Height (mm)",
           "fingerprint": "c723a8f1b705489533866a3ab108751b29e248a271c81a986085bb86776efd1c",
-          "line": 1010,
+          "line": 1182,
           "roles": [
             "admin",
             "guest"
@@ -98076,7 +98296,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "9d87d6dae020a760ba7de44ae95b24eb1682f14fff12e67e351df4fc3472b903",
-          "line": 1012,
+          "line": 1184,
           "roles": [
             "admin",
             "guest"
@@ -98097,7 +98317,7 @@
           "semantic": "Spine text orientation",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Spine text orientation",
           "fingerprint": "e5201594f31dc0ae8539102bf86e8fe3a54488b8224b213b2a005216ec9a61cf",
-          "line": 1023,
+          "line": 1195,
           "roles": [
             "admin",
             "guest"
@@ -98118,7 +98338,7 @@
           "semantic": "Spine text orientation",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Spine text orientation",
           "fingerprint": "6e8bd5cf22d682a7fa4f9b60899087a15894230afc1fb51c18ad184381caceba",
-          "line": 1024,
+          "line": 1196,
           "roles": [
             "admin",
             "guest"
@@ -98139,7 +98359,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "19571f012efb6fbb525f6634117068ab241572f550affc1b00c9c020deaffdf5",
-          "line": 1025,
+          "line": 1197,
           "roles": [
             "admin",
             "guest"
@@ -98160,7 +98380,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "ef02bad55b907a4142df705c916ad94483e17ea567073f627daf94d5af8807ab",
-          "line": 1031,
+          "line": 1203,
           "roles": [
             "admin",
             "guest"
@@ -98181,7 +98401,7 @@
           "semantic": "Cover Plaque Preset",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Cover Plaque Preset",
           "fingerprint": "ed6c731800680fe0464e1259c4e6f4f8ac8da7c3df9f67b79bf9d8394b552eaf",
-          "line": 1049,
+          "line": 1221,
           "roles": [
             "admin",
             "guest"
@@ -98202,7 +98422,7 @@
           "semantic": "select",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|select|select",
           "fingerprint": "d17d70b5f9ca946bcf7c5d87870fb8a783b0e3cb8a451838f2976d12fd5164aa",
-          "line": 1051,
+          "line": 1223,
           "roles": [
             "admin",
             "guest"
@@ -98223,7 +98443,7 @@
           "semantic": "option",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
           "fingerprint": "0e85f25683afaf77025c71821920419eaa5a16cd4a4bdb1e6b505652e5c90295",
-          "line": 1068,
+          "line": 1240,
           "roles": [
             "admin",
             "guest"
@@ -98244,7 +98464,7 @@
           "semantic": "Width (mm) Height (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Width (mm) Height (mm)",
           "fingerprint": "412621e9c2d952d4f0361a1bd2a44daf9ae43ffdd585438d59bea8fbba8bdba0",
-          "line": 1072,
+          "line": 1244,
           "roles": [
             "admin",
             "guest"
@@ -98265,7 +98485,7 @@
           "semantic": "Width (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Width (mm)",
           "fingerprint": "369b6b56772087b2b9ab61b430ffcb0f875c4ffc6f3086c283920fdc36445bec",
-          "line": 1073,
+          "line": 1245,
           "roles": [
             "admin",
             "guest"
@@ -98286,7 +98506,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "64776e64c970c018021595d201294198c174d4e29b5f5b02e0552980c02476f7",
-          "line": 1075,
+          "line": 1247,
           "roles": [
             "admin",
             "guest"
@@ -98307,7 +98527,7 @@
           "semantic": "Height (mm)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Height (mm)",
           "fingerprint": "bb3320b85129ec5d6f059bfee327a9a691e16aad1e85d71ccd3a55a9ceb6f492",
-          "line": 1084,
+          "line": 1256,
           "roles": [
             "admin",
             "guest"
@@ -98328,7 +98548,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "881f12dd0411d3e5b96436fc8fa8d76e1a8689fd6e9116ea00312d614698ed8c",
-          "line": 1086,
+          "line": 1258,
           "roles": [
             "admin",
             "guest"
@@ -98349,7 +98569,7 @@
           "semantic": "Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
           "fingerprint": "bcc5e9f2c6cb4c06747424c910303810afe07899cd9e2708c76c181b1eea4bdb",
-          "line": 1105,
+          "line": 1277,
           "roles": [
             "admin",
             "guest"
@@ -98369,7 +98589,7 @@
           "semantic": "Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Pokémon-Theme Fonts Load local font (.ttf/.otf/.woff2)",
           "fingerprint": "665d07a82c9a53ac8b0d7b09dd07a12ceb0158721c6af437f80518faf88ebfe0",
-          "line": 1106,
+          "line": 1278,
           "roles": [
             "admin",
             "guest"
@@ -98389,7 +98609,7 @@
           "semantic": "Pokémon-Theme Fonts",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Pokémon-Theme Fonts",
           "fingerprint": "d05b9c0dcc4394becf8b07339af4b80f2fd276092a7e0210f679b761f5e2503a",
-          "line": 1107,
+          "line": 1279,
           "roles": [
             "admin",
             "guest"
@@ -98409,7 +98629,7 @@
           "semantic": "Load local font (.ttf/.otf/.woff2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Load local font (.ttf/.otf/.woff2)",
           "fingerprint": "ccd407622718359484deb6280e48e4c6f6bf598fdc040db6df1f8c95b4f686c8",
-          "line": 1108,
+          "line": 1280,
           "roles": [
             "admin",
             "guest"
@@ -98429,7 +98649,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "9e40c92e5134b396dff56bb86feb544eda4ac625110fac6c394bf12b3b37bd34",
-          "line": 1109,
+          "line": 1281,
           "roles": [
             "admin",
             "guest"
@@ -98449,7 +98669,7 @@
           "semantic": "Load local font (.ttf/.otf/.woff2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Load local font (.ttf/.otf/.woff2)",
           "fingerprint": "f36f84e549628ea4aa417d0ee7bac0cc1212990c6e2d65157eb011683590c40b",
-          "line": 1116,
+          "line": 1288,
           "roles": [
             "admin",
             "guest"
@@ -98469,7 +98689,7 @@
           "semantic": "Upload",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Upload|Upload",
           "fingerprint": "88c1f1533197abf1d565dcaac0987b108109ea709b5737ea8431198e5255350d",
-          "line": 1121,
+          "line": 1293,
           "roles": [
             "admin",
             "guest"
@@ -98489,7 +98709,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "f5d5c0ed554cf57803fc75785cc53a4c81952915e69f99eab148920d9ad5139a",
-          "line": 1126,
+          "line": 1298,
           "roles": [
             "admin",
             "guest"
@@ -98509,7 +98729,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "d34e18bb45140e9a889991fe32407d849577e809afdb6c000ba912c8ca3fe3a8",
-          "line": 1130,
+          "line": 1302,
           "roles": [
             "admin",
             "guest"
@@ -98529,7 +98749,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
           "fingerprint": "4c1204b5455df00bc1ddcf3d860c414f94e99095bf674648522c6a50e8f70cab",
-          "line": 1140,
+          "line": 1312,
           "roles": [
             "admin",
             "guest"
@@ -98549,7 +98769,7 @@
           "semantic": "span",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|span|span",
           "fingerprint": "15bbf207b20e4d76688ad4ec5d1fbb9c06305f8dae1700c74a8d57431dc119e0",
-          "line": 1146,
+          "line": 1318,
           "roles": [
             "admin",
             "guest"
@@ -98569,7 +98789,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "c8bc5398d06d1173feb615f92f9f717b9728cbe790f3f84258a540464db7ed52",
-          "line": 1153,
+          "line": 1325,
           "roles": [
             "admin",
             "guest"
@@ -98589,7 +98809,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "3b32dbc8868efdd3c6778eae9fa31ad52b065e3376cda1a5db8d739220357f95",
-          "line": 1154,
+          "line": 1326,
           "roles": [
             "admin",
             "guest"
@@ -98609,7 +98829,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "70d857ce5c8ead0383ede376e970153b5b46d9155a9984afd60e7a193525894f",
-          "line": 1162,
+          "line": 1334,
           "roles": [
             "admin",
             "guest"
@@ -98629,7 +98849,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "bf854ab2eb2f06cc25173c81f7dd3072900dcda7dcccfbff94ba378255f27081",
-          "line": 1172,
+          "line": 1344,
           "roles": [
             "admin",
             "guest"
@@ -98650,7 +98870,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "0ae0a5da066343c65c5afdc73bf28f4c958e85af559c0d23666829af9aed0c19",
-          "line": 1180,
+          "line": 1352,
           "roles": [
             "admin",
             "guest"
@@ -98671,7 +98891,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "a477f74733ff3eaae8c3e42f29cadda10bab9099f23a280ea96151d6cb4534e0",
-          "line": 1190,
+          "line": 1362,
           "roles": [
             "admin",
             "guest"
@@ -98691,7 +98911,7 @@
           "semantic": "Text Fill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
           "fingerprint": "1dc1b3c98b6cc02aa704f30847c7aa86d6f8137ca9fff78b73b933e3200b833d",
-          "line": 1201,
+          "line": 1373,
           "roles": [
             "admin",
             "guest"
@@ -98711,7 +98931,7 @@
           "semantic": "Text Fill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Text Fill",
           "fingerprint": "cb0e37a673ebe91048603761777e852dd49d6feaba7754d1beb2884d1439f5f3",
-          "line": 1202,
+          "line": 1374,
           "roles": [
             "admin",
             "guest"
@@ -98731,7 +98951,7 @@
           "semantic": "Text Fill",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Text Fill",
           "fingerprint": "6c415217e7344462c627774c1c8c9837b94e1310df05b5daeaa303608b1f31e5",
-          "line": 1203,
+          "line": 1375,
           "roles": [
             "admin",
             "guest"
@@ -98751,7 +98971,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "1de6ddcb6160db69c16b1f777ae21438e53584d8b0fb8715ca3bc9e9c931da30",
-          "line": 1204,
+          "line": 1376,
           "roles": [
             "admin",
             "guest"
@@ -98771,7 +98991,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "3f8bc4fa8aa04bb396033bcb331d644ecc3eba65dea7b28e0d13ba870bf3fca0",
-          "line": 1206,
+          "line": 1378,
           "roles": [
             "admin",
             "guest"
@@ -98791,7 +99011,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "ed56372477b8e00a1c61e242ec066ad8d8b7c1452000d244d93d39fc1ab5926a",
-          "line": 1222,
+          "line": 1394,
           "roles": [
             "admin",
             "guest"
@@ -98811,7 +99031,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "9bc09fe8d3a14e40a6d66116213bd358b38d26bdf0ed28f1c57226d716df750b",
-          "line": 1223,
+          "line": 1395,
           "roles": [
             "admin",
             "guest"
@@ -98831,7 +99051,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "0104c5f163e6502c00e1649890aeaf773046ca57572b7a0eed95e716f1072ffb",
-          "line": 1229,
+          "line": 1401,
           "roles": [
             "admin",
             "guest"
@@ -98852,7 +99072,7 @@
           "semantic": "3-stop metallic / holographic gradient",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|3-stop metallic / holographic gradient",
           "fingerprint": "6248269b3f6243eed7f99c482c3fa1036df7111f01b845ecf681d5090ddaf33c",
-          "line": 1239,
+          "line": 1411,
           "roles": [
             "admin",
             "guest"
@@ -98873,7 +99093,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "b641731ba6c95ae5549c0138a8c50fb24ea18a2f2ea516973c3b8ff8deb4bc55",
-          "line": 1240,
+          "line": 1412,
           "roles": [
             "admin",
             "guest"
@@ -98894,7 +99114,7 @@
           "semantic": "3-stop metallic / holographic gradient",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|3-stop metallic / holographic gradient",
           "fingerprint": "212ef3a357e1fd31b18d191dffdfbe134a3d48b797aeac3f24506e61b7ce27f0",
-          "line": 1244,
+          "line": 1416,
           "roles": [
             "admin",
             "guest"
@@ -98915,7 +99135,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "94b93864f8ab6a56846a5b1a2db73cf70730a22cbf5e80cca51d7cabfe3ad83a",
-          "line": 1247,
+          "line": 1419,
           "roles": [
             "admin",
             "guest"
@@ -98937,7 +99157,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "9631c6722b5f95ed4a357fc89af5f2361fe9662a60ced82ee2b4bb5eefdeb6df",
-          "line": 1253,
+          "line": 1425,
           "roles": [
             "admin",
             "guest"
@@ -98958,7 +99178,7 @@
           "semantic": "Inner Border (Stroke 1)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Inner Border (Stroke 1)",
           "fingerprint": "8a49d08b55d8cf82f5356033ba528c6bffd38f656172df822a8ca5286dde72fc",
-          "line": 1271,
+          "line": 1443,
           "roles": [
             "admin",
             "guest"
@@ -98978,7 +99198,7 @@
           "semantic": "Inner Border (Stroke 1)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Inner Border (Stroke 1)",
           "fingerprint": "1c4ba53e69a9f76aa14e47759fcdad3a344e4d87e0601084969a8a8bb621f717",
-          "line": 1272,
+          "line": 1444,
           "roles": [
             "admin",
             "guest"
@@ -98998,7 +99218,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "2d01ec220efb18e3167cca91cc894e71ae8aa651aa586f17c1fa7aec2a00a531",
-          "line": 1273,
+          "line": 1445,
           "roles": [
             "admin",
             "guest"
@@ -99018,7 +99238,7 @@
           "semantic": "Inner Border (Stroke 1)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Inner Border (Stroke 1)",
           "fingerprint": "027e742aa48962a4dc3f08dadf31adeb2648f344f26cece6fb75623aa1b259b0",
-          "line": 1277,
+          "line": 1449,
           "roles": [
             "admin",
             "guest"
@@ -99038,7 +99258,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "0add7b3bc3e6271f819e09d971ccc02e1f561ca1a9eeb68295fe1349b1ce73ce",
-          "line": 1280,
+          "line": 1452,
           "roles": [
             "admin",
             "guest"
@@ -99059,7 +99279,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "fc0d74fb9ee8e7404ddb54d0fb7e69269d044af15c4621537531fc552db2cc96",
-          "line": 1281,
+          "line": 1453,
           "roles": [
             "admin",
             "guest"
@@ -99080,7 +99300,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "98821eaba6c083d292e1f4ebeb88e0642b2bc9dbc0d81fadcf8d52283b8a2baa",
-          "line": 1289,
+          "line": 1461,
           "roles": [
             "admin",
             "guest"
@@ -99101,7 +99321,7 @@
           "semantic": "Outer Border (Stroke 2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Outer Border (Stroke 2)",
           "fingerprint": "30e08b3c5035a8ecf30f2f2d3302899ac1d215d0ebed15b7e3ea09b5479a4d56",
-          "line": 1299,
+          "line": 1471,
           "roles": [
             "admin",
             "guest"
@@ -99121,7 +99341,7 @@
           "semantic": "Outer Border (Stroke 2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|label|Outer Border (Stroke 2)",
           "fingerprint": "3ec59a92819be6ba8d5c0bad26b42faaf3febd330c10ec62bdba47ea792224a1",
-          "line": 1300,
+          "line": 1472,
           "roles": [
             "admin",
             "guest"
@@ -99141,7 +99361,7 @@
           "semantic": "Checkbox",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Checkbox|Checkbox",
           "fingerprint": "9421c853a9aa58fbb24ca7f0c20fb7b209a4b5d13383e50e2dda4340ee71861c",
-          "line": 1301,
+          "line": 1473,
           "roles": [
             "admin",
             "guest"
@@ -99161,7 +99381,7 @@
           "semantic": "Outer Border (Stroke 2)",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Outer Border (Stroke 2)",
           "fingerprint": "fdc9bdd972fa0ac1a6e467242a40aeddcdd17f5aec13768fbcc059d78be4e6aa",
-          "line": 1305,
+          "line": 1477,
           "roles": [
             "admin",
             "guest"
@@ -99181,7 +99401,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "feb40fe2225d108d6c9bf7642242563216aff2620bb4b233bfb78f148610323d",
-          "line": 1308,
+          "line": 1480,
           "roles": [
             "admin",
             "guest"
@@ -99202,7 +99422,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "a26839cfca675c48cfd16b391fa58962d4803814a3da59b8c9f3a2431f6bafb3",
-          "line": 1309,
+          "line": 1481,
           "roles": [
             "admin",
             "guest"
@@ -99223,7 +99443,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "d05b5b01415f99cae786683fe49da81ee1d7f8b5d5fa191cc36b516cae22bc80",
-          "line": 1317,
+          "line": 1489,
           "roles": [
             "admin",
             "guest"
@@ -99244,7 +99464,7 @@
           "semantic": "Depth & Shadow",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
           "fingerprint": "c88b105a770214ee1375f590300cd164a4c97174262fc135b9a304211af8142a",
-          "line": 1327,
+          "line": 1499,
           "roles": [
             "admin",
             "guest"
@@ -99264,7 +99484,7 @@
           "semantic": "Depth & Shadow",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Depth & Shadow",
           "fingerprint": "6e68468c82bf59945362f27d82328453dba5ebc1bac9820ceb8fd87097894b24",
-          "line": 1328,
+          "line": 1500,
           "roles": [
             "admin",
             "guest"
@@ -99284,7 +99504,7 @@
           "semantic": "Depth & Shadow",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Depth & Shadow",
           "fingerprint": "6292b004ffc10599cd40bf578836f99a0590118bece6b4fc97b85b0b4da98dc7",
-          "line": 1329,
+          "line": 1501,
           "roles": [
             "admin",
             "guest"
@@ -99304,7 +99524,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "d9317261cc86e501f27e9a926d11dc792bd5b02b548b4598a40235904b262cf6",
-          "line": 1330,
+          "line": 1502,
           "roles": [
             "admin",
             "guest"
@@ -99324,7 +99544,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "fa026270443563401689ca2c9831b431b35257120d6eb5797a3750949c3c6da8",
-          "line": 1336,
+          "line": 1508,
           "roles": [
             "admin",
             "guest"
@@ -99344,7 +99564,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "64846356204e8b525ff9e2bab3d4fbbf014bcaad6f0029f6bb03783db5bdacc3",
-          "line": 1353,
+          "line": 1525,
           "roles": [
             "admin",
             "guest"
@@ -99365,7 +99585,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "4484d6f47fa188c77cb6a9af7f65b447227a696a4f5a6b98622eab0cfcbf6e62",
-          "line": 1354,
+          "line": 1526,
           "roles": [
             "admin",
             "guest"
@@ -99386,7 +99606,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "4d59b89223dfda979dc89732cae4de9cde96380932bd8ed13c20a6c43db3b496",
-          "line": 1359,
+          "line": 1531,
           "roles": [
             "admin",
             "guest"
@@ -99407,7 +99627,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "83624408bce6362d085bcb82b0ea98b3b5adbc4bce119d881a001b836c998cca",
-          "line": 1367,
+          "line": 1539,
           "roles": [
             "admin",
             "guest"
@@ -99428,7 +99648,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "55cb2149b89c356e29d4c8163bde701474ec4cf3c86fec3d556f04b8d0826fc6",
-          "line": 1375,
+          "line": 1547,
           "roles": [
             "admin",
             "guest"
@@ -99449,7 +99669,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "96eef4212ffc3b36e548d6f849db80df6146f3eee1b619f2175e6b1d41fd67e4",
-          "line": 1383,
+          "line": 1555,
           "roles": [
             "admin",
             "guest"
@@ -99470,7 +99690,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "042d1174fc721f36158448e8dbbaca657d77af4a12e5db2baab84cc43b7ed9ee",
-          "line": 1395,
+          "line": 1567,
           "roles": [
             "admin",
             "guest"
@@ -99491,7 +99711,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "95fe7c0085ffc5ce9d4ab28b3ebda9043a6a0c1156bd0e5f710ca600e14924e5",
-          "line": 1396,
+          "line": 1568,
           "roles": [
             "admin",
             "guest"
@@ -99512,7 +99732,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "3a8610a4633f51a1cdf0c508da64f983ad284e4d91cf33bb1aeb81b575dea33f",
-          "line": 1404,
+          "line": 1576,
           "roles": [
             "admin",
             "guest"
@@ -99533,7 +99753,7 @@
           "semantic": "Emblem / Set Symbol",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Emblem / Set Symbol",
           "fingerprint": "a3c264eeb17b2bb4f4c4bb7edfd3af0258d44a75bfc82616111db29d9ab23cc1",
-          "line": 1418,
+          "line": 1590,
           "roles": [
             "admin",
             "guest"
@@ -99553,7 +99773,7 @@
           "semantic": "Emblem / Set Symbol",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Emblem / Set Symbol",
           "fingerprint": "e8f01740b99756380a2b20b559afdde38fbeb88089548f66e8ec67679f59d95e",
-          "line": 1419,
+          "line": 1591,
           "roles": [
             "admin",
             "guest"
@@ -99573,7 +99793,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "3745fa8a467c74058b167ee05962970b506ff27d38da95197c3b57d78d79d597",
-          "line": 1420,
+          "line": 1592,
           "roles": [
             "admin",
             "guest"
@@ -99593,7 +99813,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "ca46fa955e4b52033779f2fcdb80100021180326e802c88e5aae5dcab3f3aeef",
-          "line": 1425,
+          "line": 1597,
           "roles": [
             "admin",
             "guest"
@@ -99613,7 +99833,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "813df2dd14d11a809f440e081228bf06686b3bdfa0d8e86b7e4ed82203f89ed2",
-          "line": 1443,
+          "line": 1615,
           "roles": [
             "admin",
             "guest"
@@ -99634,7 +99854,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "f6e3e3a893c9dd768e5cf57282be944cec37b910a1761afff316e2e3b03b4780",
-          "line": 1444,
+          "line": 1616,
           "roles": [
             "admin",
             "guest"
@@ -99655,7 +99875,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "231b9c71a6efc53804db17854baffb68a4fda8263d59c0fb3b97a99f4bcbcd62",
-          "line": 1453,
+          "line": 1625,
           "roles": [
             "admin",
             "guest"
@@ -99677,7 +99897,7 @@
           "semantic": "Emblem position",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Emblem position",
           "fingerprint": "4a3927d96ba851df9cc2b1c7ad36d14f72cd3a7475ea325acb56448ff5e2bdfe",
-          "line": 1460,
+          "line": 1632,
           "roles": [
             "admin",
             "guest"
@@ -99699,7 +99919,7 @@
           "semantic": "Emblem position",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Emblem position",
           "fingerprint": "a9c7696b4a08568f37eef887e5507fca5ef3c0341ffbc6a9ceccbce589376d15",
-          "line": 1461,
+          "line": 1633,
           "roles": [
             "admin",
             "guest"
@@ -99721,7 +99941,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "4cc7925fc5b5033008911f1724dda6b9d0e2a13ea70cc64c2c7166e7cac64311",
-          "line": 1462,
+          "line": 1634,
           "roles": [
             "admin",
             "guest"
@@ -99743,7 +99963,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "6d8006b076a230ec86aeb882ed9707330e91e17fd2d5500626ad855a24367c74",
-          "line": 1464,
+          "line": 1636,
           "roles": [
             "admin",
             "guest"
@@ -99765,7 +99985,7 @@
           "semantic": "Background Frame / Strip",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Background Frame / Strip",
           "fingerprint": "628422d0b1d7f5a7986fa17084ad9a11622eb1bc4e2293a8023b8c44697ab0b9",
-          "line": 1485,
+          "line": 1657,
           "roles": [
             "admin",
             "guest"
@@ -99785,7 +100005,7 @@
           "semantic": "Background Frame / Strip",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Background Frame / Strip",
           "fingerprint": "ae405434eb852f84bd60be29bd17821d6ca27d47f2cc399cd78edb5ad260fe77",
-          "line": 1486,
+          "line": 1658,
           "roles": [
             "admin",
             "guest"
@@ -99805,7 +100025,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "c28f74166b19cf278c2a0d9bf09985b81293d617539dd074ce511f20a5cccf9f",
-          "line": 1487,
+          "line": 1659,
           "roles": [
             "admin",
             "guest"
@@ -99825,7 +100045,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "fa80dd0245bfdc139974ddac801da7d4a17996c9d20d7b894d9e6ee9638632cd",
-          "line": 1489,
+          "line": 1661,
           "roles": [
             "admin",
             "guest"
@@ -99845,7 +100065,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "51a00e8a1a20270d7ce240950963bbf9008e1698c5ab49b9d5b71e50e4b087da",
-          "line": 1505,
+          "line": 1677,
           "roles": [
             "admin",
             "guest"
@@ -99866,7 +100086,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "709023196df20784b2f218e5ded6ccddf5ba625ecafb5f18f9adb2b80db7f103",
-          "line": 1506,
+          "line": 1678,
           "roles": [
             "admin",
             "guest"
@@ -99887,7 +100107,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "a99280410d49c1f8cb8f0843b1c5ca84b06dd1a770642750cbfc1501cf1011be",
-          "line": 1511,
+          "line": 1683,
           "roles": [
             "admin",
             "guest"
@@ -99908,7 +100128,7 @@
           "semantic": "ColorSwatchInput",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ColorSwatchInput|ColorSwatchInput",
           "fingerprint": "75380341352dfc04f331b006776cdd3b9a2137c13780aba9a6a544c721e0b5fa",
-          "line": 1516,
+          "line": 1688,
           "roles": [
             "admin",
             "guest"
@@ -99929,7 +100149,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "2e88a7c97490bfbbe02ae0c93fcff4f009f02f7318ed3afac2d918661d3a6c60",
-          "line": 1521,
+          "line": 1693,
           "roles": [
             "admin",
             "guest"
@@ -99950,7 +100170,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "04eaf0fe0d1349348e3799d54a2529a11a2a6606ffaa522406845be1480beb2a",
-          "line": 1529,
+          "line": 1701,
           "roles": [
             "admin",
             "guest"
@@ -99971,7 +100191,7 @@
           "semantic": "RangeSlider",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|RangeSlider|RangeSlider",
           "fingerprint": "22c5880259b221ee79b8aee4c4ba5afb32072900c332e8cfd7c11c4f9dd7f694",
-          "line": 1537,
+          "line": 1709,
           "roles": [
             "admin",
             "guest"
@@ -99992,7 +100212,7 @@
           "semantic": "My Saved Browser Templates Save style",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|My Saved Browser Templates Save style",
           "fingerprint": "a29b4e8251da8cbb61595a574e912053f3797496a51418cf9255b19dd3871990",
-          "line": 1550,
+          "line": 1722,
           "roles": [
             "admin",
             "guest"
@@ -100012,7 +100232,7 @@
           "semantic": "My Saved Browser Templates",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|My Saved Browser Templates",
           "fingerprint": "0bee5895fa648d2b2267991eb7e40091a238fd8f931c5108d0d79f457a1e2326",
-          "line": 1551,
+          "line": 1723,
           "roles": [
             "admin",
             "guest"
@@ -100032,7 +100252,7 @@
           "semantic": "Bookmark",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|Bookmark|Bookmark",
           "fingerprint": "42916ce27379661a1f4e55a7fd547ecbe9899cae7a54e4fe0e2bbbc15762fc25",
-          "line": 1552,
+          "line": 1724,
           "roles": [
             "admin",
             "guest"
@@ -100052,7 +100272,7 @@
           "semantic": "Save style",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Save style",
           "fingerprint": "87498d8e3bf1b71ec69c02f210982c04619106c0a21072013582e598e18b4017",
-          "line": 1555,
+          "line": 1727,
           "roles": [
             "admin",
             "guest"
@@ -100072,7 +100292,7 @@
           "semantic": "input",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|input",
           "fingerprint": "555ec656e11aadb88cbacb30ca2d90136df45985fe2e39797a31e10b171d6886",
-          "line": 1556,
+          "line": 1728,
           "roles": [
             "admin",
             "guest"
@@ -100092,7 +100312,7 @@
           "semantic": "Save style",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Save style",
           "fingerprint": "e4dfc9153926700418b23f2c1fa0744f7b129696be3f1d7ca255b5418b78d8a4",
-          "line": 1563,
+          "line": 1735,
           "roles": [
             "admin",
             "guest"
@@ -100112,7 +100332,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
           "fingerprint": "3c6eb9c9eefb4f4f78f75f74bae2fa8a309b68136e3452f3420fbc5b8983940f",
-          "line": 1572,
+          "line": 1744,
           "roles": [
             "admin",
             "guest"
@@ -100133,7 +100353,7 @@
           "semantic": "div",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|div|div",
           "fingerprint": "837c7c74dd388d9e88315fd7ad319494871a74c098282293b642fa337377ff68",
-          "line": 1574,
+          "line": 1746,
           "roles": [
             "admin",
             "guest"
@@ -100154,7 +100374,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "7944ecca159e0695ae5387b7c730ec2935f2ba47d9cdce8242573a233408fcde",
-          "line": 1578,
+          "line": 1750,
           "roles": [
             "admin",
             "guest"
@@ -100175,7 +100395,7 @@
           "semantic": "button",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|button|button",
           "fingerprint": "e26f3bbe2c8c85f33180c35dd4709ff43cf7b0b0b4e21af9a68016dd000dd158",
-          "line": 1588,
+          "line": 1760,
           "roles": [
             "admin",
             "guest"
@@ -100196,7 +100416,7 @@
           "semantic": "Trash2",
           "identity": "pages/BinderLogoGeneratorPage.jsx|module|Trash2|Trash2",
           "fingerprint": "b440de8b763f642ee5db7a574ead243d51a68d687067efa437dc07c5757af3c3",
-          "line": 1594,
+          "line": 1766,
           "roles": [
             "admin",
             "guest"

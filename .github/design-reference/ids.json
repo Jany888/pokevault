@@ -1,5 +1,5 @@
 {
-  "next": 10061,
+  "next": 10072,
   "entries": [
     {
       "id": "EL-000001",
@@ -58318,7 +58318,7 @@
     {
       "id": "EL-009720",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|Reset",
-      "fingerprint": "14d1a10d1a948c52806601c646cf12fe81deea534d9844bd1283eff3cdb06b93",
+      "fingerprint": "599b9b99567ab2760610b24bbde926edfcb3f56fbef739f82db283beda82ca6f",
       "active": true
     },
     {
@@ -58354,19 +58354,19 @@
     {
       "id": "EL-009726",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-      "fingerprint": "22eac9eba790de547d889798919cd193fbe960aa196e7c660143afae869bc0c2",
+      "fingerprint": "83fe1d19132004c11f0eebd2a2f548013f6d12e16332e17980ac1a1af4d3a3dc",
       "active": true
     },
     {
       "id": "EL-009727",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-      "fingerprint": "ea5c05d72c0875e2cbca22f5a20473f66bf14c40eba2b666358086f3b545ca16",
+      "fingerprint": "7fd390c107bf06077d461e0b81dec5b6f13e0571d0e7460b0854ac1bd2ab6ed5",
       "active": true
     },
     {
       "id": "EL-009728",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|section|aria-label:Live logo preview",
-      "fingerprint": "b08b4c41c2b6287fc999f5018eae14c97d512d1cf287c5e2974573ca74aa47df",
+      "fingerprint": "55a80e626a4778eb4c465e1b4043437dd395db3373b599bc22156d7d372f0a06",
       "active": true
     },
     {
@@ -58402,13 +58402,13 @@
     {
       "id": "EL-009734",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|div",
-      "fingerprint": "96e12d9f7dca6189abd5abba9f2cb19bd97228ab9983aaec04deb566589ceb35",
+      "fingerprint": "307511b7d1942745156894340ae901662a792deed3d134ecaeb3c97a428d5db2",
       "active": true
     },
     {
       "id": "EL-009735",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|canvas|data-testid:logo-preview-canvas",
-      "fingerprint": "c2a5a8fb3931bb0ecb28218f48eec9c1b862dc0f922e9ea618fd7b3a043a9e57",
+      "fingerprint": "ffd2a06516251513be5d3c5bfd1c79e1955a42c406eea69316b6af58bdb7fd12",
       "active": true
     },
     {
@@ -60076,13 +60076,13 @@
     {
       "id": "EL-010013",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageContainer|Binder surface: × mm · × px Export & Print (100% Client-Side) Print PDFs at 100% / Actual ",
-      "fingerprint": "bb841677182d60bb3e79517b30869219d4e0e551842dcf2af00d4a4d233dede1",
+      "fingerprint": "9ab45530be26961c10db14c5566ef2ca98f305698ba07cd64fdf84046f0cb514",
       "active": true
     },
     {
       "id": "EL-010014",
       "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|PageHeader|PageHeader",
-      "fingerprint": "2875a9199c4088923472d34fdb9f1c4150ab066b76db367dc81e8352c09b645a",
+      "fingerprint": "bc25c3b88b36411c2d2c8ce0c4ef1939a57d8b3b4f9bae989d2aee0d00ca7979",
       "active": true
     },
     {
@@ -60359,6 +60359,72 @@
       "id": "EL-010060",
       "identity": "pages/Trades.jsx|Trades|p|Type 2+ characters to search catalogue",
       "fingerprint": "56bb5bb980bd8306e4f24daa20441de19436e61b10a5e6ec9721b6a679ff91b4",
+      "active": true
+    },
+    {
+      "id": "EL-010061",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|aria-label:Spine preview zoom controls",
+      "fingerprint": "f77a08e1c29fefdcf7572aefa9f13cfb942ce90e5fcd636e9657be0ffaa6d9e9",
+      "active": true
+    },
+    {
+      "id": "EL-010062",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|div|Zoom: % Fit",
+      "fingerprint": "8c5aa769dc2a8e9ac3ab05c7e7aef3cd9ab27c8431b59cae25f32a2ec260b256",
+      "active": true
+    },
+    {
+      "id": "EL-010063",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|Zoom:",
+      "fingerprint": "a737323461443de5ed11aedd90b566126302bbc7155ec91fcb18a84c03220f08",
+      "active": true
+    },
+    {
+      "id": "EL-010064",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Zoom out spine preview",
+      "fingerprint": "e09ec309f67524d9c1533afad47b22dbe74c00999ddeecbec15b2bdbcc4ab714",
+      "active": true
+    },
+    {
+      "id": "EL-010065",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ZoomOut|ZoomOut",
+      "fingerprint": "27c18f90558a6e9d714321d9448eda2ff2a2522b2319b730995b857b58fb40bf",
+      "active": true
+    },
+    {
+      "id": "EL-010066",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|input|aria-label:Spine zoom level",
+      "fingerprint": "3a668ccadf0e3e06a568a9fee004676fe9902d7dfcfd234409bd7eab84768c22",
+      "active": true
+    },
+    {
+      "id": "EL-010067",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Zoom in spine preview",
+      "fingerprint": "b9a486a977a1d11464b3498b8b44221c04d09faaa82aa5164a9f165769732051",
+      "active": true
+    },
+    {
+      "id": "EL-010068",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|ZoomIn|ZoomIn",
+      "fingerprint": "b75e07761687e6cd4fbca42dfa2cfa65eb2f078fe4797089c3ed28612a4a081b",
+      "active": true
+    },
+    {
+      "id": "EL-010069",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|data-testid:spine-zoom-value",
+      "fingerprint": "994409d4ec0893dd14d6e8cd38d67ee84650e28c821aa461864c7ea92f498792",
+      "active": true
+    },
+    {
+      "id": "EL-010070",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|button|aria-label:Reset spine zoom to fit",
+      "fingerprint": "775f88ee71d39f09082d5e35ecc4d94eb82c7f327ce8ea9e05b610639a40cb2e",
+      "active": true
+    },
+    {
+      "id": "EL-010071",
+      "identity": "pages/BinderLogoGeneratorPage.jsx|BinderLogoGeneratorInner|span|span",
+      "fingerprint": "277e929b23744a0a468e6408fcbf849594254d841550f69eebb21af7386e5aa1",
       "active": true
     }
   ]
