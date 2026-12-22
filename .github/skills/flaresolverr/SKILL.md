@@ -65,9 +65,14 @@ The existing adapter sends a JSON POST to the helper's `/v1` endpoint:
 This is a contract example, not a request to execute during every task. The
 adapter uses a 50-second HTTP timeout with a 3-second connect timeout. It validates
 both helper success (`status: "ok"`) and the solution's status, HTTPS host and
-requested path, and rejects an unsolved challenge. HTTP 200 from the helper
-alone is not fetch success. JSON pagination may arrive wrapped in HTML `<pre>`;
-the existing adapter handles that case.
+normalized requested path, and rejects an unsolved challenge (on HTTP 200, only
+genuine Cloudflare interstitial pages count as unsolved — passive
+`/cdn-cgi/challenge-platform/` scripts on normal 200 pages are allowed). HTTP 200
+from the helper alone is not fetch success. JSON pagination may arrive wrapped in
+HTML `<pre>`; the existing adapter handles that case. Helper failures record a
+short diagnostic reason (`browser_helper_last_reason`, e.g. `unsolved_challenge`,
+`redirect_mismatch`, `non_200_status`, `ConnectError`) without logging HTML or
+cookies.
 
 Cookies and the matching User-Agent stay together in memory for 900 seconds;
 only matching public-site cookie domains are reused. Temporary browser sessions

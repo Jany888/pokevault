@@ -132,8 +132,10 @@ def stale(record, db=None):
 def parse_product(html, url):
     soup = BeautifulSoup(html, "html.parser")
     canonical = soup.select_one('link[rel="canonical"]')
-    if canonical and product_url(canonical.get("href")) != product_url(url):
-        raise ValueError("PriceCharting returned a different card")
+    if canonical and canonical.get("href"):
+        canonical_href = urljoin(website.BASE, canonical.get("href").strip()).rstrip("/")
+        if product_url(canonical_href).lower() != product_url(url).lower():
+            raise ValueError("PriceCharting returned a different card")
     prices = {}
     for row in soup.select("#full-prices tr"):
         cells = row.select("td")
@@ -265,7 +267,7 @@ def get_index(db, url, *, refresh=False, client=None, progress=None):
                 progress(message=f"PriceCharting: reading more prices (offset {params['cursor']})")
             seen.add(params["cursor"])
             try:
-                page = website._request(client, url, params={**params, "format": "json", "currency": "USD"}, source="pricecharting-prices").json()
+                page = website._request(client, url, params={**params, "format": "json", "view": "grid", "currency": "USD"}, source="pricecharting-prices").json()
             except (httpx.HTTPError, website.ArtworkUnavailable, ValueError):
                 complete = False
                 break
@@ -362,12 +364,17 @@ def _update_price_batch(db, card_ids, *, client, progress=None, refresh=False, d
     cached_only_ids = set(cached_only_ids)
     cards = db.query(Card).options(selectinload(Card.checklist_variants)).filter(Card.id.in_(card_ids)).order_by(Card.id).all()
     grouped = {}
+    skipped_cards = False
     for card in cards:
         if not card.is_custom and (not card.data_source_lang or card.data_source_lang == card.lang):
             grouped.setdefault(card.set_id + "_" + card.lang if card.set_id else "", []).append(card)
         else:
             card.last_price_sync_attempt_at = dt.datetime.utcnow()
             write(db, "pc_price_attempt:" + card.id, {"at": now()})
+            skipped_cards = True
+    if skipped_cards:
+        # Release SQLite's write lock before progress() writes sync job state on another connection.
+        db.commit()
     graded = set() if raw_only else {card_id for (card_id,) in db.query(BinderCard.card_id).join(Binder).filter(Binder.binder_type == "graded", BinderCard.card_id.in_(card_ids))}
     updated = []
     for group in grouped.values():
@@ -423,12 +430,15 @@ def _update_price_batch(db, card_ids, *, client, progress=None, refresh=False, d
                     continue  # Preserve a link supplied while the index was loading.
                 write(db, match_key(card.id, variant.name), {**old, "card_id": card.id, "variant": variant.name, "variant_id": variant.id,
                       "status": "review", "reason": reason or "No unique PriceCharting product for this set, number and variant", "checked_at": now()})
+                db.commit()
                 continue
             if raw_only and old.get('manual') and old.get('url') != row['url']:
                 continue
             options = {'raw_only': True} if raw_only else {}
             if _update_price_variant(db, card, variant, row, old, client=client, refresh=refresh, details=details or card.id in graded, **options):
                 successful.add(card.id)
+            # Commit each variant before the next progress() callback opens a second SQLite connection.
+            db.commit()
         for card in group:
             card.last_price_sync_attempt_at = dt.datetime.utcnow()
             write(db, "pc_price_attempt:" + card.id, {"at": now()})

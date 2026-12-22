@@ -126,12 +126,23 @@ def _challenge(response):
             b'id="challenge-running"',
             b'id="challenge-stage"',
             b'window._cf_chl_opt',
+            b'enable javascript and cookies to continue',
+            b'checking if the site connection is secure',
         ))
     return any(marker in body for marker in (
         b'/cdn-cgi/challenge-platform/',
         b'cf-chl-',
         b'<title>just a moment',
+        b'<title>attention required! | cloudflare',
         b'challenges.cloudflare.com',
+        b'id="challenge-running"',
+        b'id="challenge-stage"',
+        b'window._cf_chl_opt',
+        b'enable javascript and cookies to continue',
+        b'checking if the site connection is secure',
+        b'verify you are human',
+        b'__cf_chl_tk',
+        b'__cf_chl_rt_tk',
     ))
 
 
@@ -145,14 +156,30 @@ class _BrowserHelperError(ValueError):
 class CardmarketTransport(httpx.BaseTransport):
     def __init__(self):
         self.session = curl_requests.Session(impersonate='chrome', verify=os.environ.get('SSL_CERT_FILE') or True)
+        self._injected_user_agent = None
+
+    def _clear_injected_clearance(self):
+        if self._injected_user_agent and self.session.headers.get('User-Agent') == self._injected_user_agent:
+            self.session.headers.pop('User-Agent', None)
+        self._injected_user_agent = None
 
     def _use_clearance(self):
         with _state_guard:
             if _clearance['expires_at'] <= time.time():
+                self._clear_injected_clearance()
                 return
-            self.session.headers.update({'User-Agent': _clearance['user_agent']})
-            for cookie in _clearance['cookies']:
-                self.session.cookies.set(cookie['name'], cookie['value'], domain=cookie['domain'], path=cookie['path'])
+            user_agent = _clearance['user_agent']
+            cookies = list(_clearance['cookies'])
+        if user_agent:
+            self.session.headers.update({'User-Agent': user_agent})
+            self._injected_user_agent = user_agent
+        for cookie in cookies:
+            self.session.cookies.set(cookie['name'], cookie['value'], domain=cookie['domain'], path=cookie['path'])
+
+    def _invalidate_clearance(self):
+        with _state_guard:
+            _clearance.update(cookies=[], user_agent='', expires_at=0)
+        self._clear_injected_clearance()
 
     def _browser(self, request):
         endpoint = browser_endpoint()
@@ -279,6 +306,7 @@ class CardmarketTransport(httpx.BaseTransport):
         started = time.monotonic()
         response, effective_request = self._direct_get(request, headers)
         if _challenge(response):
+            self._invalidate_clearance()
             response.headers['cf-mitigated'] = 'challenge'
             solved = self._browser(effective_request)
             if solved is not None:

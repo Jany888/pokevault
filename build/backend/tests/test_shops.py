@@ -814,6 +814,124 @@ class ShopsDatabaseAndSyncTests(unittest.TestCase):
         self.assertIsNone(no_match_id)
         self.assertEqual(conf, 'unmatched')
 
+    def test_sync_shop_overcomes_cardmarket_page_cap_via_price_cursor_and_plateau_partitioning(self):
+        from urllib.parse import parse_qs, urlencode, urlparse
+
+        ensure_default_shops(self.db)
+        space = self.db.query(Shop).filter_by(seller_username='SpaceCardsKE').one()
+        base = space.url
+        singles_path = f'{base}/Singles'
+
+        # Simulate a Cardmarket seller whose server strictly caps ANY query at page_cap=2 pages (2 rows/page = max 4 offers per query):
+        # - 6 bulk cards ALL priced at €0.02 across 2 expansions (a flat-price plateau exceeding the 4-offer window!)
+        # - 5 cards across rising prices (€0.50, €1.25, €1.25, €4.50, €19.99) -> 11 total offers!
+        catalog = [
+            {'id': 1, 'name': 'Bulk A (OBF 001)', 'price': 0.02, 'exp': '101'},
+            {'id': 2, 'name': 'Bulk B (OBF 002)', 'price': 0.02, 'exp': '101'},
+            {'id': 3, 'name': 'Bulk C (OBF 003)', 'price': 0.02, 'exp': '101'},
+            {'id': 4, 'name': 'Bulk D (SVI 004)', 'price': 0.02, 'exp': '102'},
+            {'id': 5, 'name': 'Bulk E (SVI 005)', 'price': 0.02, 'exp': '102'},
+            {'id': 6, 'name': 'Bulk F (SVI 006)', 'price': 0.02, 'exp': '102'},
+            {'id': 7, 'name': 'Mid G (OBF 007)', 'price': 0.50, 'exp': '101'},
+            {'id': 8, 'name': 'Mid H (OBF 008)', 'price': 1.25, 'exp': '101'},
+            {'id': 9, 'name': 'Mid I (SVI 009)', 'price': 1.25, 'exp': '102'},
+            {'id': 10, 'name': 'Rare J (OBF 010)', 'price': 4.50, 'exp': '101'},
+            {'id': 11, 'name': 'Chase K (SVI 011)', 'price': 19.99, 'exp': '102'},
+        ]
+        per_page = 2
+        server_page_cap = 2
+
+        class _CappedCardmarketClient:
+            def __init__(self):
+                self.requested = []
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def get(self, url: str):
+                self.requested.append(url)
+                parsed = urlparse(url)
+                if parsed.path.rstrip('/').endswith('/Offers'):
+                    html = f'<html><body><a href="/en/Pokemon/Users/SpaceCardsKE/Offers/Singles">Singles</a></body></html>'
+                    return httpx.Response(200, text=html, request=httpx.Request('GET', url))
+                qs = parse_qs(parsed.query)
+                items = list(catalog)
+                if 'minPrice' in qs:
+                    lo = float(qs['minPrice'][0])
+                    items = [i for i in items if i['price'] >= lo]
+                if 'maxPrice' in qs:
+                    hi = float(qs['maxPrice'][0])
+                    items = [i for i in items if i['price'] <= hi]
+                if 'idExpansion' in qs:
+                    exp = qs['idExpansion'][0]
+                    items = [i for i in items if i['exp'] == exp]
+                sort_by = (qs.get('sortBy') or [''])[0]
+                if sort_by == 'price_asc':
+                    items.sort(key=lambda i: (i['price'], i['id']))
+                elif sort_by == 'name_desc':
+                    items.sort(key=lambda i: i['name'], reverse=True)
+                elif sort_by == 'price_desc':
+                    items.sort(key=lambda i: (-i['price'], -i['id']))
+
+                total_hits = len(items)
+                raw_pages = max(1, (total_hits + per_page - 1) // per_page)
+                capped_pages = min(raw_pages, server_page_cap)
+                site = int((qs.get('site') or ['1'])[0])
+                if site > capped_pages:
+                    page_items = []
+                else:
+                    page_items = items[(site - 1) * per_page: site * per_page]
+
+                rows_html = ''.join(
+                    f'<div id="articleRow{i["id"]}" class="row article-row">'
+                    f'<div class="col-seller"><a href="/en/Pokemon/Products/Singles/Set/Card-{i["id"]}">{i["name"]}</a></div>'
+                    f'<div class="col-offer"><span class="price-container">{i["price"]:.2f} €</span></div>'
+                    f'<div class="col-amount"><span class="item-count">1</span></div>'
+                    f'</div>'
+                    for i in page_items
+                )
+                next_html = ''
+                if site < capped_pages:
+                    next_params = {k: v[0] for k, v in qs.items()}
+                    next_params['site'] = str(site + 1)
+                    next_html = f'<a aria-label="Next" href="/en/Pokemon/Users/SpaceCardsKE/Offers/Singles?{urlencode(next_params)}">Next</a>'
+                html = (
+                    f'<html><body>'
+                    f'<form>'
+                    f'<select name="sortBy"><option value="price_asc">Price ascending</option><option value="name_desc">Name Z-A</option></select>'
+                    f'<select name="idExpansion"><option value="0">All</option><option value="101">OBF</option><option value="102">SVI</option></select>'
+                    f'<input name="minPrice"><input name="maxPrice">'
+                    f'</form>'
+                    f'<div class="total-count">{total_hits} Hits</div>'
+                    f'<div class="table-body">{rows_html}</div>'
+                    f'<nav class="pagination"><span>Page {site} of {capped_pages}</span>{next_html}</nav>'
+                    f'</body></html>'
+                )
+                return httpx.Response(200, text=html, request=httpx.Request('GET', url))
+
+        holder = []
+
+        def factory():
+            c = _CappedCardmarketClient()
+            holder.append(c)
+            return c
+
+        res = sync_shop(self.db, space.id, mode='full', page_cap=server_page_cap, client_factory=factory)
+        self.assertEqual(res['status'], 'ok')
+        # Even though the server strictly capped EVERY query at 4 offers (2 pages × 2 rows),
+        # unlimited price-cursor + plateau partitioning captured ALL 11 unique offers!
+        self.assertEqual(res['singles'], 11)
+        stored_keys = {
+            row.external_offer_key
+            for row in self.db.query(ShopOffer).filter_by(shop_id=space.id, is_active=True).all()
+        }
+        self.assertEqual(stored_keys, {f'cm:{i["id"]}' for i in catalog})
+        self.assertTrue(any('minPrice=' in u for u in holder[0].requested))
+        self.assertTrue(any('idExpansion=' in u for u in holder[0].requested))
+
 
 if __name__ == '__main__':
     unittest.main()

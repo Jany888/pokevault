@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "ad336365d145f77e5e4b5f4e8a3e7f87325daf62d20dc3c9ee309c4ad5bc887b",
+  "sourceHash": "140612f75c0c4aadea75b4dd70dd619514fbf2b69a5ecf6daa9411003b4963de",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -66,7 +66,7 @@
     "build/frontend/src/components/PokedexVisibility.jsx": "4d581bb4613d3660ba6c06a31cdd96df1a074d00fe5a983ddacd5941cb44ab79",
     "build/frontend/src/components/PriceChartingGuide.jsx": "50a245a2b77c4b204265fee2feb1a23afcf17685ab0136ce7d8f1de97ddcc563",
     "build/frontend/src/components/PriceChartingRawControls.jsx": "2a8bb2985062714f25a2c259d1a996e42d6f16b1a6b8d2ee29909020cb068634",
-    "build/frontend/src/components/PriceChartingSettings.jsx": "2d8d9f4bb90b6f55b46b51354b79f3c28d97241f6c1fbb9512162b3a88337dd6",
+    "build/frontend/src/components/PriceChartingSettings.jsx": "e0fe33d6bc25f7799dcfeeb344049c3bd65fdc9edd356d0e3edb89ccc777fcf5",
     "build/frontend/src/components/PriceHistoryHost.jsx": "7b3f891a8a0473cb2d99d434f331c9499193ba973bad664df5755ebc2b207efe",
     "build/frontend/src/components/PriceHistoryModal.jsx": "1ddc5506eb76580785f2ba491b23f99697aa36512558cec1f79a7452f1415fbe",
     "build/frontend/src/components/PriceValue.jsx": "604c317b1b79b5fcc027dd5a9a3e4aa2fab27455e4aef2241341f306fb5ee1ab",
@@ -70330,7 +70330,7 @@
       "file": "components/PriceChartingSettings.jsx",
       "name": "PriceChartingSettings",
       "id": "SRC-components-pricechartingsettings",
-      "hash": "2d8d9f4bb90b6f55b46b51354b79f3c28d97241f6c1fbb9512162b3a88337dd6",
+      "hash": "e0fe33d6bc25f7799dcfeeb344049c3bd65fdc9edd356d0e3edb89ccc777fcf5",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -70362,7 +70362,7 @@
           "owner": "PriceChartingSettings",
           "semantic": "aria-label:PriceCharting pricing controls",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|section|aria-label:PriceCharting pricing controls",
-          "fingerprint": "8f125af59c9e5383b68ac820072f2d3e48a650af753eb34cf64b4d9a3e1a1024",
+          "fingerprint": "37b5fc1858e6fa8824f23074ac35336c25fb124f29943dddaedce7d99ea3a722",
           "line": 37,
           "roles": [
             "admin",
@@ -70371,7 +70371,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "PriceCharting pricing controls",
-          "sourceLength": 6394,
+          "sourceLength": 6530,
           "truncated": true,
           "id": "EL-002703"
         },
@@ -70542,7 +70542,7 @@
           "owner": "PriceChartingSettings",
           "semantic": "aria-label:PriceCharting browser helper",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|div|aria-label:PriceCharting browser helper",
-          "fingerprint": "4b779f970612e9b31f8df22b7107ffe0ba9c7ce210cf0140910c832ae54663e3",
+          "fingerprint": "5ac2b32e19be259455a9d96702cf12d296270975578cdf5e702897af7f3fb41e",
           "line": 44,
           "roles": [
             "admin",
@@ -70553,7 +70553,7 @@
           ],
           "kind": "markup",
           "label": "PriceCharting browser helper",
-          "sourceLength": 1019,
+          "sourceLength": 1155,
           "truncated": true,
           "id": "EL-002713"
         },
@@ -70582,7 +70582,7 @@
           "owner": "PriceChartingSettings",
           "semantic": "p",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|p",
-          "fingerprint": "2a96f5ad631139d968471013fb80a9579a0eb469be7883a82264823fe3cacbcf",
+          "fingerprint": "f136d4896a4194632360b2c46e33a6c3064619fc1d13ba1b8a4acc694e66e49e",
           "line": 46,
           "roles": [
             "admin",
@@ -70594,7 +70594,7 @@
           ],
           "kind": "markup",
           "label": "p",
-          "sourceLength": 607,
+          "sourceLength": 743,
           "truncated": false,
           "id": "EL-002715"
         },
@@ -70604,7 +70604,7 @@
           "semantic": "Saved prices and images remain available. Pending jobs resume automatically after . Other ",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|div|Saved prices and images remain available. Pending jobs resume automatically after . Other ",
           "fingerprint": "1cd20b0921107ad0323970b37ec66b59b871bad5587b334f948d40bb613ab137",
-          "line": 51,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -70624,7 +70624,7 @@
           "semantic": "p",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|p",
           "fingerprint": "6cb353c9ae38d8345f9a2eccd2e8bed9da7e961cb8695de0204025fba43db22d",
-          "line": 52,
+          "line": 56,
           "roles": [
             "admin",
             "guest"
@@ -70644,7 +70644,7 @@
           "semantic": "Saved prices and images remain available. Pending jobs resume automatically after . Other ",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|Saved prices and images remain available. Pending jobs resume automatically after . Other ",
           "fingerprint": "ef5f968c1d3b7003621c24fbdee4367de8c42cbd91d07266184491adc638ca00",
-          "line": 53,
+          "line": 57,
           "roles": [
             "admin",
             "guest"
@@ -70664,7 +70664,7 @@
           "semantic": "p",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|p",
           "fingerprint": "24cc3c8323e4c3e9da8fa20053fa9e1a868a61240746ccc8edb38871687becbe",
-          "line": 54,
+          "line": 58,
           "roles": [
             "admin",
             "guest"
@@ -70685,7 +70685,7 @@
           "semantic": "View fetch diagnostics",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|Link|View fetch diagnostics",
           "fingerprint": "1925f76f78bb0b4d5a324b1851c93c1621337c5d794f00a9be5afd28f5dfbca8",
-          "line": 55,
+          "line": 59,
           "roles": [
             "admin",
             "guest"
@@ -70705,7 +70705,7 @@
           "semantic": "TCGCollector RAW prices",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|a|TCGCollector RAW prices",
           "fingerprint": "d642146e7b002179e33757d510d5beda5cbcc8c5f300f60a3f5359ffd0d61656",
-          "line": 57,
+          "line": 61,
           "roles": [
             "admin",
             "guest"
@@ -70723,7 +70723,7 @@
           "semantic": "ExternalLink",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|ExternalLink|ExternalLink",
           "fingerprint": "da01e90412e041253f03899e9769b8f4ee5e77890aeb46642cce209338b9e1de",
-          "line": 57,
+          "line": 61,
           "roles": [
             "admin",
             "guest"
@@ -70741,7 +70741,7 @@
           "semantic": "PriceCharting source",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|a|PriceCharting source",
           "fingerprint": "fda19e9308464e9558b3e99fed50a2a25fdf6eb091bb21cc1ed9be5c1907f2af",
-          "line": 58,
+          "line": 62,
           "roles": [
             "admin",
             "guest"
@@ -70759,7 +70759,7 @@
           "semantic": "ExternalLink",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|ExternalLink|ExternalLink",
           "fingerprint": "da01e90412e041253f03899e9769b8f4ee5e77890aeb46642cce209338b9e1de",
-          "line": 58,
+          "line": 62,
           "roles": [
             "admin",
             "guest"
@@ -70777,7 +70777,7 @@
           "semantic": "matched variants need price matching",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|div|matched variants need price matching",
           "fingerprint": "70a6e1dbe3127c19829cb3c66d3f1d7e47316cf246447a3573f46f5dfda031b6",
-          "line": 59,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -70795,7 +70795,7 @@
           "semantic": "matched variants",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|span|matched variants",
           "fingerprint": "fe838c59d69c107334bf5f14abc48cf4be3ca231b3f828e5b5421902f25b06b1",
-          "line": 59,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -70813,7 +70813,7 @@
           "semantic": "need price matching",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|span|need price matching",
           "fingerprint": "8eb38b8da83c3fa7715ffc41402ff391af2f7b1b523803193c44cadaec279d1c",
-          "line": 59,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -70831,7 +70831,7 @@
           "semantic": "Match an entire set Pricing collection Choose a collection PriceCharting pricing set URL S",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|details|Match an entire set Pricing collection Choose a collection PriceCharting pricing set URL S",
           "fingerprint": "e71700619f270183856eb1eb792a210dba61e50048f49c65e92af4416639714d",
-          "line": 60,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -70849,7 +70849,7 @@
           "semantic": "Match an entire set",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|summary|Match an entire set",
           "fingerprint": "5a25cc97edc49db76c13d64949db72d8d9388290b3da7d9da071333bb7ba7a28",
-          "line": 60,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -70867,7 +70867,7 @@
           "semantic": "Pricing collection Choose a collection PriceCharting pricing set URL Save & fetch set pric",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|form|Pricing collection Choose a collection PriceCharting pricing set URL Save & fetch set pric",
           "fingerprint": "33ff05bdcbf2bd52d85ae7b5b0fb5c08afc303cdf84f2c80bd8c966cf31c06f0",
-          "line": 60,
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -70885,7 +70885,7 @@
           "semantic": "Pricing collection Choose a collection",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|label|Pricing collection Choose a collection",
           "fingerprint": "64800e281169e703d03e71d45aa19746a42b8494410d0ed93ba42fe573ca9ad0",
-          "line": 61,
+          "line": 65,
           "roles": [
             "admin",
             "guest"
@@ -70903,7 +70903,7 @@
           "semantic": "Choose a collection",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|select|Choose a collection",
           "fingerprint": "19b3bfa82b22e80dac704c8867b33905c1deacd6c49fd3990ed5549df065cae7",
-          "line": 61,
+          "line": 65,
           "roles": [
             "admin",
             "guest"
@@ -70921,7 +70921,7 @@
           "semantic": "Choose a collection",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|option|Choose a collection",
           "fingerprint": "08800f1df844fa06ed867617ccf087abca8e098f34936b500b8d00c5f02f7dd8",
-          "line": 61,
+          "line": 65,
           "roles": [
             "admin",
             "guest"
@@ -70939,7 +70939,7 @@
           "semantic": "·",
           "identity": "components/PriceChartingSettings.jsx|module|option|·",
           "fingerprint": "030abed6ce8e238ac5d1326825e3703b7243daedbbf581e11233e19700c1979a",
-          "line": 61,
+          "line": 65,
           "roles": [
             "admin",
             "guest"
@@ -70957,7 +70957,7 @@
           "semantic": "PriceCharting pricing set URL",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|label|PriceCharting pricing set URL",
           "fingerprint": "686749d4126509d61fb274a6c8b591a60a20f1e09067d21a09315954d45334e9",
-          "line": 62,
+          "line": 66,
           "roles": [
             "admin",
             "guest"
@@ -70975,7 +70975,7 @@
           "semantic": "input",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|input|input",
           "fingerprint": "244a388a57207bcda227e9b4c602e094a88d33863513dc91234f96b900325ef6",
-          "line": 62,
+          "line": 66,
           "roles": [
             "admin",
             "guest"
@@ -70993,7 +70993,7 @@
           "semantic": "Save & fetch set prices",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|button|Save & fetch set prices",
           "fingerprint": "68015728c76b6b4d3d3e73e2850270b55a5b4149b6d7b8ec5c39c3e0a8b1e199",
-          "line": 63,
+          "line": 67,
           "roles": [
             "admin",
             "guest"
@@ -71011,7 +71011,7 @@
           "semantic": "Review price matches",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|h3|Review price matches",
           "fingerprint": "ead23ed7e14bd399c0497aadb2de5556e1c7fdf422695de92eeb89a23c1374cb",
-          "line": 65,
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -71029,7 +71029,7 @@
           "semantic": "No pending price matches in this view.",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|No pending price matches in this view.",
           "fingerprint": "0238f7dd55d55b4bf96837afcf56ee5de8f266fee18eaa9f6303d85c766b1bc5",
-          "line": 66,
+          "line": 70,
           "roles": [
             "admin",
             "guest"
@@ -71049,7 +71049,7 @@
           "semantic": "· # · Review price guide",
           "identity": "components/PriceChartingSettings.jsx|module|div|· # · Review price guide",
           "fingerprint": "7984f07a0f5930bca742574637d98b49670da703af321131b13505a4be9f29a2",
-          "line": 68,
+          "line": 72,
           "roles": [
             "admin",
             "guest"
@@ -71067,7 +71067,7 @@
           "semantic": "· # ·",
           "identity": "components/PriceChartingSettings.jsx|module|div|· # ·",
           "fingerprint": "5990969002c0980fda2e508bf49a2302c66a26c9bbda6f64d5cc7369deae43b1",
-          "line": 69,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -71085,7 +71085,7 @@
           "semantic": "· # ·",
           "identity": "components/PriceChartingSettings.jsx|module|p|· # ·",
           "fingerprint": "24ddb263c848db90833bc9687fa8816c065729db9e72ef7ad56a4a427e0b42b4",
-          "line": 69,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -71103,7 +71103,7 @@
           "semantic": "p",
           "identity": "components/PriceChartingSettings.jsx|module|p|p",
           "fingerprint": "c1d2fbca5408e5a40423aac70f03405585137dab83567354a3c1f227548611f8",
-          "line": 69,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -71121,7 +71121,7 @@
           "semantic": "p",
           "identity": "components/PriceChartingSettings.jsx|module|p|p",
           "fingerprint": "7d8ea6bbde197987917013a9b862c7c5b5252252ee1137c7420f2b9f9721be22",
-          "line": 69,
+          "line": 73,
           "roles": [
             "admin",
             "guest"
@@ -71139,7 +71139,7 @@
           "semantic": "Review price guide",
           "identity": "components/PriceChartingSettings.jsx|module|button|Review price guide",
           "fingerprint": "61563819e6cc31fb680079772eada40a8dfdf37c4860f1169d22e22427d175be",
-          "line": 70,
+          "line": 74,
           "roles": [
             "admin",
             "guest"
@@ -71157,7 +71157,7 @@
           "semantic": "Modal",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|Modal|Modal",
           "fingerprint": "e3bdf6a36bc090deff02318609af77b2a550b1dd34fa540538c8efc011c80743",
-          "line": 73,
+          "line": 77,
           "roles": [
             "admin",
             "guest"
@@ -71177,7 +71177,7 @@
           "semantic": "div",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|div|div",
           "fingerprint": "dad62abfb39e55a8afe93986237c29f933993e9fc1fd3c8ec2207ab0b179a8e5",
-          "line": 73,
+          "line": 77,
           "roles": [
             "admin",
             "guest"
@@ -71197,7 +71197,7 @@
           "semantic": "PriceChartingGuide",
           "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|PriceChartingGuide|PriceChartingGuide",
           "fingerprint": "34b6b6bc5df19e3367ec565094bac544d32088ec0f02440987820ed8bac5cbe4",
-          "line": 73,
+          "line": 77,
           "roles": [
             "admin",
             "guest"

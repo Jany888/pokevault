@@ -4,7 +4,8 @@ import datetime as dt
 import hashlib
 import logging
 import re
-from urllib.parse import parse_qs, urljoin, urlparse
+import time
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse, urlunparse
 
 from bs4 import BeautifulSoup
 from sqlalchemy.orm import joinedload, selectinload
@@ -80,8 +81,14 @@ _CARD_NUM_PAREN_RE = re.compile(r'\((?:[A-Za-z0-9.-]+\s+)?(?P<num>[A-Za-z]{0,4}\
 _CARD_NUM_SLASH_RE = re.compile(r'(?P<num>[A-Za-z]{0,4}\d{1,4}[A-Za-z]?)(?:/\d+)?$')
 _PRODUCT_ID_IMG_RE = re.compile(r'/items/\d+/(?P<pid>\d+)(?:/|\.)')
 _PRICE_RE = re.compile(r'(?P<amount>\d{1,3}(?:[.,]\d{3})*[.,]\d{2}|\d+(?:[.,]\d{1,2})?)')
+_HITS_RE = re.compile(r'(\d[\d.,\s\xa0]*)\s*(?:hits|treffer|r[ée]sultats|risultati|resultados)\b', re.IGNORECASE)
 _NON_ALNUM_RE = re.compile(r'[^a-z0-9]+')
 _CATEGORY_LINK_RE = re.compile(r'^/[a-z]{2}/Pokemon/Users/[^/]+/Offers/(?P<slug>[A-Za-z0-9_-]+)$', re.IGNORECASE)
+
+# Cardmarket caps any single unfiltered seller-offers query at 50 pages (~1,000 offers).
+# When a shop hits this ceiling during a full sync, we automatically partition by
+# ascending price cursor (and filter facets on flat-price plateaus) so all offers are fetched.
+CARDMARKET_PAGE_CAP = 50
 
 
 def slugify_shop(value: str) -> str:
@@ -424,12 +431,101 @@ def parse_cardmarket_offers_html(html: str, *, page_url: str, default_category: 
             if slug not in discovered_categories:
                 discovered_categories.append(slug)
 
+    total_hits = None
+    hits_el = soup.select_one('.total-count, [data-total-count], .pagination-controls')
+    if hits_el:
+        raw_attr = hits_el.get('data-total-count')
+        if raw_attr and str(raw_attr).isdigit():
+            total_hits = int(raw_attr)
+        else:
+            hits_match = _HITS_RE.search(hits_el.get_text(' ', strip=True))
+            if hits_match:
+                digits = re.sub(r'\D+', '', hits_match.group(1))
+                if digits.isdigit():
+                    total_hits = int(digits)
+    if total_hits is None:
+        hits_match = _HITS_RE.search(soup.get_text(' ', strip=True)[:8000])
+        if hits_match:
+            digits = re.sub(r'\D+', '', hits_match.group(1))
+            if digits.isdigit():
+                total_hits = int(digits)
+
+    filter_form = _parse_offers_filter_form(soup)
+
     return {
         'offers': offers,
         'next_url': next_url,
         'total_pages': total_pages,
+        'total_hits': total_hits,
         'categories': discovered_categories,
+        'filter_form': filter_form,
     }
+
+
+def _parse_offers_filter_form(soup: BeautifulSoup) -> dict:
+    """Extract live Cardmarket filter field names and dropdown options from the offers page."""
+    info = {
+        'sort_param': 'sortBy',
+        'price_asc_value': 'price_asc',
+        'price_desc_value': 'price_desc',
+        'name_desc_value': 'name_desc',
+        'min_price_param': 'minPrice',
+        'max_price_param': 'maxPrice',
+        'split_filters': [],
+    }
+    split_candidates = []
+    for select in soup.select('select[name]'):
+        name = (select.get('name') or '').strip()
+        if not name:
+            continue
+        lname = name.lower()
+        options = [
+            ((opt.get('value') or '').strip(), opt.get_text(' ', strip=True).lower())
+            for opt in select.select('option')
+        ]
+        if 'sort' in lname:
+            info['sort_param'] = name
+            for val, label in options:
+                lval = val.lower()
+                if not val:
+                    continue
+                if ('price' in lval or 'price' in label) and ('asc' in lval or 'cheapest' in label or 'low' in label):
+                    info['price_asc_value'] = val
+                elif ('price' in lval or 'price' in label) and ('desc' in lval or 'expensive' in label or 'high' in label):
+                    info['price_desc_value'] = val
+                elif ('name' in lval or 'name' in label) and ('desc' in lval or 'z-a' in label or 'z - a' in label):
+                    info['name_desc_value'] = val
+            continue
+        priority = None
+        if 'expansion' in lname:
+            priority = 0
+        elif 'rarity' in lname:
+            priority = 1
+        elif 'lang' in lname:
+            priority = 2
+        elif 'condition' in lname:
+            priority = 3
+        if priority is not None:
+            values = []
+            seen_vals = set()
+            for val, _ in options:
+                if val and val != '0' and val not in seen_vals:
+                    seen_vals.add(val)
+                    values.append(val)
+            if values:
+                split_candidates.append((priority, name, values))
+
+    for inp in soup.select('input[name]'):
+        name = (inp.get('name') or '').strip()
+        lname = name.lower()
+        if lname in {'minprice', 'price_min', 'pricemin'}:
+            info['min_price_param'] = name
+        elif lname in {'maxprice', 'price_max', 'pricemax'}:
+            info['max_price_param'] = name
+
+    split_candidates.sort(key=lambda item: item[0])
+    info['split_filters'] = [(name, values) for _, name, values in split_candidates]
+    return info
 
 
 _SPECIAL_SET_MARKERS = (
@@ -667,6 +763,23 @@ def _build_category_url(base_url: str, category_slug: str | None) -> str:
     return f'{base}/{category_slug}' if category_slug else base
 
 
+def _with_query_params(base_url: str, extra_params: dict[str, str | None]) -> str:
+    parsed = urlparse(base_url)
+    params = parse_qs(parsed.query, keep_blank_values=False)
+    params.pop('site', None)
+    for key, val in extra_params.items():
+        if val is None or val == '':
+            params.pop(key, None)
+        else:
+            params[key] = [str(val)]
+    query = urlencode([(k, v) for k, vals in params.items() for v in vals])
+    return urlunparse(parsed._replace(query=query))
+
+
+def _format_price_param(value: float) -> str:
+    return f'{value:.2f}'
+
+
 def _response_error_message(resp) -> str:
     helper_reason = resp.headers.get('x-cardmarket-helper-reason')
     if resp.headers.get('cf-mitigated', '').lower() == 'challenge':
@@ -685,12 +798,29 @@ def _final_response_url(resp, fallback_url: str) -> str:
     return fallback_url
 
 
+def _fetch_page_with_retry(client, url: str):
+    resp = client.get(url)
+    if resp.status_code in {429, 502, 503, 504}:
+        retry_after = 0
+        if resp.status_code == 429:
+            raw_retry = (resp.headers.get('retry-after') or '').strip()
+            if raw_retry.isdigit():
+                retry_after = min(int(raw_retry), 15)
+            else:
+                retry_after = 2
+        if retry_after > 0:
+            time.sleep(retry_after)
+        resp = client.get(url)
+    return resp
+
+
 def sync_shop(
     db,
     shop_id: int,
     *,
     mode: str = 'full',
     max_pages_per_category: int | None = None,
+    page_cap: int = CARDMARKET_PAGE_CAP,
     client_factory=create_client,
     progress=None,
     report_page_progress: bool = False,
@@ -698,7 +828,9 @@ def sync_shop(
     """Fetch and persist Cardmarket offers for one shop.
 
     ``mode='full'`` crawls Singles first, then other discovered categories, upserts active offers,
-    and deactivates offers no longer present.
+    and deactivates offers no longer present. When a category hits Cardmarket's server-side
+    50-page pagination ceiling, it automatically partitions by ascending price cursor (and
+    filter facets on flat-price plateaus) with no fetch cap so every offer is captured.
     ``mode='check_new'`` checks the first page(s) of Singles (sorted newest first) to quickly detect
     newly listed cards without deactivating existing pages.
     """
@@ -719,16 +851,213 @@ def sync_shop(
     updated_count = 0
     deactivated_count = 0
 
+    def crawl_query(client, start_url: str, *, category_slug: str, label: str, page_limit: int | None, stop_if_capped_on_page_1: bool = False) -> dict:
+        nonlocal pages_fetched
+        current_url = start_url
+        chunk_pages = 0
+        known_total_pages = None
+        last_total_hits = None
+        last_filter_form = None
+        last_page_offer_count = 0
+        chunk_offers: list[dict] = []
+        chunk_seen: set[str] = set()
+        chunk_new_keys = 0
+        visited = set()
+
+        while current_url and current_url not in visited and (page_limit is None or chunk_pages < page_limit):
+            visited.add(current_url)
+            if progress:
+                page_label = f'{chunk_pages + 1} of {known_total_pages}' if known_total_pages else f'{chunk_pages + 1}'
+                update_kwargs = {'message': f'Fetching {shop.name} ({label}, page {page_label} · {len(fetched_offers)} offers)'}
+                if report_page_progress and known_total_pages:
+                    update_kwargs.update(current=chunk_pages, total=known_total_pages)
+                progress(**update_kwargs)
+            resp = _fetch_page_with_retry(client, current_url)
+            if resp.status_code == 404:
+                break
+            if resp.status_code != 200:
+                raise RuntimeError(_response_error_message(resp))
+            pages_fetched += 1
+            chunk_pages += 1
+            final_url = _final_response_url(resp, current_url)
+            parsed = parse_cardmarket_offers_html(
+                resp.text,
+                page_url=final_url,
+                default_category=category_slug,
+            )
+            if parsed.get('filter_form'):
+                last_filter_form = parsed['filter_form']
+            if parsed.get('total_hits') is not None:
+                last_total_hits = parsed['total_hits']
+            if parsed.get('total_pages'):
+                known_total_pages = min(parsed['total_pages'], page_limit) if page_limit is not None else parsed['total_pages']
+                if progress and report_page_progress:
+                    progress(
+                        current=chunk_pages,
+                        total=known_total_pages,
+                        message=f'Fetching {shop.name} ({label}, page {chunk_pages} of {known_total_pages} · {len(fetched_offers)} offers)',
+                    )
+            page_offers = parsed['offers']
+            last_page_offer_count = len(page_offers)
+            page_new_in_chunk = 0
+            for item in page_offers:
+                key = item['external_offer_key']
+                if key not in chunk_seen:
+                    chunk_seen.add(key)
+                    chunk_offers.append(item)
+                    page_new_in_chunk += 1
+                if key not in seen_keys:
+                    seen_keys.add(key)
+                    fetched_offers.append(item)
+                    chunk_new_keys += 1
+
+            # If page 1 already explicitly shows Cardmarket's server-side ceiling (e.g. "Page 1 of 50" + >1000 Hits),
+            # break early so the caller can switch straight to unlimited price-cursor partitioning without wasting 49 unsorted pages.
+            if (
+                stop_if_capped_on_page_1
+                and chunk_pages == 1
+                and parsed.get('total_pages') is not None
+                and parsed['total_pages'] == page_cap
+                and parsed.get('total_hits') is not None
+                and parsed['total_hits'] > page_cap * max(len(page_offers), 1)
+            ):
+                return {
+                    'pages': chunk_pages,
+                    'total_pages': parsed.get('total_pages'),
+                    'total_hits': last_total_hits,
+                    'offers': chunk_offers,
+                    'new_keys': chunk_new_keys,
+                    'last_page_offer_count': last_page_offer_count,
+                    'filter_form': last_filter_form,
+                    'hit_cap': True,
+                }
+
+            # Guard against infinite pagination loops if a site repeats an empty or identical page within this query.
+            if chunk_pages > 1 and (not page_offers or page_new_in_chunk == 0):
+                break
+            current_url = parsed['next_url']
+
+        hit_cap = bool(
+            (chunk_pages >= page_cap and last_page_offer_count > 0)
+            or (
+                known_total_pages is not None
+                and known_total_pages == page_cap
+                and last_total_hits is not None
+                and last_total_hits > len(chunk_seen)
+            )
+        )
+        return {
+            'pages': chunk_pages,
+            'total_pages': known_total_pages,
+            'total_hits': last_total_hits,
+            'offers': chunk_offers,
+            'new_keys': chunk_new_keys,
+            'last_page_offer_count': last_page_offer_count,
+            'filter_form': last_filter_form,
+            'hit_cap': hit_cap,
+        }
+
+    def crawl_partitioned_unlimited(client, category_base_url: str, *, category_slug: str, filter_form: dict | None):
+        """Overcome Cardmarket's 50-page server pagination ceiling with unlimited price-cursor & facet partitioning."""
+        ff = filter_form or {
+            'sort_param': 'sortBy',
+            'price_asc_value': 'price_asc',
+            'price_desc_value': 'price_desc',
+            'name_desc_value': 'name_desc',
+            'min_price_param': 'minPrice',
+            'max_price_param': 'maxPrice',
+            'split_filters': [],
+        }
+        sort_param = ff.get('sort_param') or 'sortBy'
+        price_asc = ff.get('price_asc_value') or 'price_asc'
+        price_desc = ff.get('price_desc_value') or 'price_desc'
+        name_desc = ff.get('name_desc_value') or 'name_desc'
+        min_param = ff.get('min_price_param') or 'minPrice'
+        max_param = ff.get('max_price_param') or 'maxPrice'
+        split_filters = ff.get('split_filters') or []
+
+        cursor_min_price: float | None = None
+        seen_cursors: set[float | None] = set()
+        consecutive_stalls = 0
+
+        while cursor_min_price not in seen_cursors:
+            seen_cursors.add(cursor_min_price)
+            params: dict[str, str | None] = {sort_param: price_asc}
+            if cursor_min_price is not None:
+                params[min_param] = _format_price_param(cursor_min_price)
+            chunk_url = _with_query_params(category_base_url, params)
+            chunk_label = f'{category_slug} · ≥ €{cursor_min_price:.2f}' if cursor_min_price is not None else f'{category_slug} · sorted'
+            res = crawl_query(client, chunk_url, category_slug=category_slug, label=chunk_label, page_limit=None)
+
+            if not res['hit_cap']:
+                break
+
+            chunk_prices = [o['price'] for o in res['offers'] if o.get('price') is not None]
+            if not chunk_prices:
+                # Category without numeric prices: partition using discovered filter dropdowns + reverse sort.
+                rev_url = _with_query_params(category_base_url, {sort_param: name_desc})
+                crawl_query(client, rev_url, category_slug=category_slug, label=f'{category_slug} · reverse', page_limit=None)
+                if split_filters:
+                    param_name, opt_values = split_filters[0]
+                    for val in opt_values:
+                        sub_url = _with_query_params(category_base_url, {param_name: val})
+                        crawl_query(client, sub_url, category_slug=category_slug, label=f'{category_slug} · {param_name}={val}', page_limit=None)
+                break
+
+            highest_price = round(max(chunk_prices), 2)
+            if cursor_min_price is None or highest_price > cursor_min_price:
+                if res['new_keys'] == 0:
+                    consecutive_stalls += 1
+                    if consecutive_stalls >= 2:
+                        break
+                else:
+                    consecutive_stalls = 0
+                cursor_min_price = highest_price
+            else:
+                # Flat-price plateau (> 50 pages at the exact same price P):
+                # 1) Crawl reverse sort at exact price P to capture the opposite tail of the plateau.
+                plateau_price = highest_price
+                exact_str = _format_price_param(plateau_price)
+                rev_plateau_url = _with_query_params(
+                    category_base_url,
+                    {min_param: exact_str, max_param: exact_str, sort_param: name_desc or price_desc},
+                )
+                rev_res = crawl_query(
+                    client,
+                    rev_plateau_url,
+                    category_slug=category_slug,
+                    label=f'{category_slug} · €{plateau_price:.2f} (reverse)',
+                    page_limit=None,
+                )
+                # 2) If even the exact-price slice exceeds Cardmarket's 50-page cap, split by discovered dropdown filters.
+                if rev_res['hit_cap'] and split_filters:
+                    param_name, opt_values = split_filters[0]
+                    for val in opt_values:
+                        sub_url = _with_query_params(
+                            category_base_url,
+                            {min_param: exact_str, max_param: exact_str, param_name: val},
+                        )
+                        crawl_query(
+                            client,
+                            sub_url,
+                            category_slug=category_slug,
+                            label=f'{category_slug} · €{plateau_price:.2f} ({param_name}={val})',
+                            page_limit=None,
+                        )
+                # 3) Step past the plateau by 1 cent and continue crawling higher prices.
+                cursor_min_price = round(plateau_price + 0.01, 2)
+                consecutive_stalls = 0
+
     try:
         with client_factory() as client:
             if mode == 'check_new':
-                targets = [('Singles', _build_category_url(shop.url, 'Singles') + '?sortBy=date_desc', 2)]
+                targets = [('Singles', _build_category_url(shop.url, 'Singles') + '?sortBy=date_desc', 2, None)]
             else:
                 targets = []
                 singles_start_url = _build_category_url(shop.url, 'Singles')
                 if progress:
                     progress(message=f'Fetching {shop.name} (checking categories & Singles)')
-                root_resp = client.get(shop.url)
+                root_resp = _fetch_page_with_retry(client, shop.url)
                 if root_resp.status_code == 200:
                     pages_fetched += 1
                     final_root_url = _final_response_url(root_resp, shop.url)
@@ -750,65 +1079,60 @@ def sync_shop(
                         landed_on_singles,
                     )
                     if landed_on_singles:
-                        if root_parsed['next_url']:
+                        root_hit_cap = bool(
+                            max_pages_per_category is None
+                            and root_parsed.get('total_pages') is not None
+                            and root_parsed['total_pages'] == page_cap
+                            and root_parsed.get('total_hits') is not None
+                            and root_parsed['total_hits'] > page_cap * max(len(root_parsed['offers']), 1)
+                        )
+                        if root_hit_cap:
+                            targets.append(('Singles', '__partition__', None, root_parsed.get('filter_form')))
+                        elif root_parsed['next_url']:
                             remaining = None if max_pages_per_category is None else max(1, max_pages_per_category - 1)
-                            targets.append(('Singles', root_parsed['next_url'], remaining))
+                            targets.append(('Singles', root_parsed['next_url'], remaining, root_parsed.get('filter_form')))
                     else:
-                        targets.append(('Singles', singles_start_url, max_pages_per_category))
+                        targets.append(('Singles', singles_start_url, max_pages_per_category, None))
                     for cat_slug in root_parsed['categories']:
                         if cat_slug.lower() != 'singles':
-                            targets.append((cat_slug, _build_category_url(shop.url, cat_slug), max_pages_per_category))
+                            targets.append((cat_slug, _build_category_url(shop.url, cat_slug), max_pages_per_category, None))
                 elif root_resp.status_code == 404:
-                    targets.append(('Singles', singles_start_url, max_pages_per_category))
+                    targets.append(('Singles', singles_start_url, max_pages_per_category, None))
                 else:
                     raise RuntimeError(_response_error_message(root_resp))
 
-            for category_slug, start_url, page_limit in targets:
-                current_url = start_url
-                category_pages = 0
-                known_total_pages = None
-                visited = set()
-                while current_url and current_url not in visited and (page_limit is None or category_pages < page_limit):
-                    visited.add(current_url)
-                    if progress:
-                        page_label = f'{category_pages + 1} of {known_total_pages}' if known_total_pages else f'{category_pages + 1}'
-                        update_kwargs = {'message': f'Fetching {shop.name} ({category_slug}, page {page_label})'}
-                        if report_page_progress and known_total_pages:
-                            update_kwargs.update(current=category_pages, total=known_total_pages)
-                        progress(**update_kwargs)
-                    resp = client.get(current_url)
-                    if resp.status_code in {502, 503, 504}:
-                        resp = client.get(current_url)
-                    if resp.status_code == 404:
-                        break
-                    if resp.status_code != 200:
-                        raise RuntimeError(_response_error_message(resp))
-                    pages_fetched += 1
-                    category_pages += 1
-                    final_url = _final_response_url(resp, current_url)
-                    parsed = parse_cardmarket_offers_html(
-                        resp.text,
-                        page_url=final_url,
-                        default_category=category_slug,
+            for category_slug, start_url, page_limit, initial_filter_form in targets:
+                category_base_url = _build_category_url(shop.url, category_slug)
+                if start_url == '__partition__':
+                    crawl_partitioned_unlimited(
+                        client,
+                        category_base_url,
+                        category_slug=category_slug,
+                        filter_form=initial_filter_form,
                     )
-                    if parsed.get('total_pages'):
-                        known_total_pages = min(parsed['total_pages'], page_limit) if page_limit is not None else parsed['total_pages']
-                        if progress and report_page_progress:
-                            progress(
-                                current=category_pages,
-                                total=known_total_pages,
-                                message=f'Fetching {shop.name} ({category_slug}, page {category_pages} of {known_total_pages})',
-                            )
-                    page_new_keys = 0
-                    for item in parsed['offers']:
-                        if item['external_offer_key'] not in seen_keys:
-                            seen_keys.add(item['external_offer_key'])
-                            fetched_offers.append(item)
-                            page_new_keys += 1
-                    # Guard against infinite pagination loops if a site repeats an empty or identical page.
-                    if category_pages > 1 and (not parsed['offers'] or page_new_keys == 0):
-                        break
-                    current_url = parsed['next_url']
+                    continue
+
+                initial_res = crawl_query(
+                    client,
+                    start_url,
+                    category_slug=category_slug,
+                    label=category_slug,
+                    page_limit=page_limit,
+                    stop_if_capped_on_page_1=(mode == 'full' and page_limit is None),
+                )
+                if mode == 'full' and page_limit is None and initial_res['hit_cap']:
+                    logger.info(
+                        'Cardmarket %s-page ceiling detected for shop_id=%s category=%s; switching to unlimited partitioned crawl',
+                        page_cap,
+                        shop.id,
+                        category_slug,
+                    )
+                    crawl_partitioned_unlimited(
+                        client,
+                        category_base_url,
+                        category_slug=category_slug,
+                        filter_form=initial_res.get('filter_form') or initial_filter_form,
+                    )
 
         existing_rows = {
             row.external_offer_key: row

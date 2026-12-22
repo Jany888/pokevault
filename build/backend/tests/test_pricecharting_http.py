@@ -1,13 +1,22 @@
 """Browser transport, challenge recovery, cookie reuse and failure boundaries."""
 
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import httpx
+from sqlalchemy.orm import sessionmaker
 
+from database import Base
+from models import Card, Set, Setting
+from services import fetch_diagnostics as diagnostics
 from services import pricecharting_http as browser
+from services import pricecharting_prices as pc
+from services.checklists import freeze_official_variants
+from services.sqlite_database import create_sqlite_engine, initialize_schema
 
 URL = 'https://www.pricecharting.com/game/pokemon-obsidian-flames/ninetales-199'
 
@@ -34,7 +43,13 @@ class PriceChartingHttpTests(unittest.TestCase):
         patch.dict(os.environ, {'PRICECHARTING_FLARESOLVERR_URL': ''}).start()
         patch.object(browser, '_clearance', {'cookies': [], 'user_agent': '', 'expires_at': 0}).start()
         patch.object(browser, '_last_browser_result', None).start()
+        patch.object(browser, '_last_browser_reason', None).start()
         patch.object(browser, '_last_browser_attempt', None).start()
+        self.temp_log_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp_log_dir.cleanup)
+        patch.object(diagnostics, 'FETCH_LOG_PATH', Path(self.temp_log_dir.name) / 'failures.jsonl').start()
+        self.addCleanup(diagnostics.clear_fetch_failures)
+        diagnostics.clear_fetch_failures()
 
     def challenge(self):
         self.session.get.return_value = upstream(403, b'<html>private challenge</html>', **{'cf-mitigated': 'challenge'})
@@ -115,3 +130,110 @@ class PriceChartingHttpTests(unittest.TestCase):
         with browser.create_client() as client, self.assertRaises(httpx.RequestError) as caught:
             client.get(URL)
         self.assertNotIn('private-cookie', str(caught.exception))
+
+    def test_normal_http_200_with_passive_cloudflare_scripts_is_not_treated_as_a_challenge(self):
+        passive_200 = b'<html><head><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script></head><body><div id="full-prices">Card guide</div></body></html>'
+        os.environ['PRICECHARTING_FLARESOLVERR_URL'] = 'http://flaresolverr:8191'
+        self.session.get.return_value = upstream(200, passive_200)
+        with patch.object(browser.httpx, 'post') as solve, browser.create_client() as client:
+            response = client.get(URL)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('Card guide', response.text)
+        solve.assert_not_called()
+
+    def test_flaresolverr_accepts_solved_200_with_passive_cf_scripts_and_normalized_path(self):
+        encoded_url = 'https://www.pricecharting.com/game/pokemon-scarlet-&-violet/professor%27s-research-189'
+        solved_url = "https://www.PriceCharting.com/game/pokemon-scarlet-&-violet/professor's-research-189/"
+        os.environ['PRICECHARTING_FLARESOLVERR_URL'] = 'http://flaresolverr:8191'
+        self.session.get.return_value = upstream(403, b'<html><script src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script></html>')
+        solved_html = '<html><script src="/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1"></script><div id="full-prices">Card guide</div></html>'
+        reply = solution(url=solved_url, response=solved_html)
+        with patch.object(browser.httpx, 'post', return_value=httpx.Response(200, json=reply, request=httpx.Request('POST', 'http://flaresolverr:8191/v1'))) as solve:
+            with browser.create_client() as client:
+                response = client.get(encoded_url)
+        solve.assert_called_once()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('Card guide', response.text)
+        self.assertEqual(browser.connection_details()['browser_helper_last_result'], 'solved')
+        self.assertEqual(browser.connection_details()['browser_helper_last_reason'], 'ok')
+
+    def test_direct_canonical_same_path_redirect_is_followed_but_cross_card_redirects_stop(self):
+        self.session.get.side_effect = [
+            upstream(301, b'', location=URL + '/?currency=USD'),
+            upstream(200, b'<html>Card guide</html>'),
+        ]
+        with browser.create_client() as client:
+            response = client.get(URL)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('Card guide', response.text)
+        self.assertEqual(self.session.get.call_count, 2)
+        self.assertFalse(self.session.get.call_args.kwargs['allow_redirects'])
+
+        # A redirect to a different card must NOT be followed automatically
+        self.session.get.reset_mock()
+        self.session.get.side_effect = [upstream(301, b'', location=URL.replace('ninetales-199', 'other-card-1'))]
+        with browser.create_client() as client:
+            response = client.get(URL)
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(self.session.get.call_count, 1)
+
+    def test_stale_clearance_is_invalidated_on_new_challenge_and_reason_is_recorded(self):
+        os.environ['PRICECHARTING_FLARESOLVERR_URL'] = 'http://flaresolverr:8191'
+        browser._clearance.update(
+            cookies=[{'name': 'cf_clearance', 'value': 'expired-token', 'domain': '.pricecharting.com', 'path': '/'}],
+            user_agent='Old Browser UA',
+            expires_at=9999999999,
+        )
+        self.session.get.return_value = upstream(403, b'<html><title>Attention Required! | Cloudflare</title></html>')
+        with patch.object(browser.httpx, 'post', side_effect=httpx.ReadTimeout('timed out')):
+            with browser.create_client() as client:
+                response = client.get(URL)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.headers.get('cf-mitigated'), 'challenge')
+        self.assertEqual(response.headers.get('x-pricecharting-helper-reason'), 'ReadTimeout')
+        self.assertEqual(browser.connection_details()['browser_helper_last_reason'], 'ReadTimeout')
+        self.assertEqual(browser._clearance['cookies'], [])
+        self.assertEqual(browser._clearance['expires_at'], 0)
+        events = diagnostics.read_fetch_failures()['events']
+        self.assertTrue(any(ev['error_type'] == 'FlareSolverr:ReadTimeout' for ev in events))
+
+    def test_price_batch_commits_before_progress_so_second_sqlite_connection_never_locks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            engine = create_sqlite_engine('sqlite:///' + (Path(tmp) / 'lock_test.sqlite3').as_posix())
+            initialize_schema(engine, Base.metadata)
+            SessionLocal = sessionmaker(bind=engine, autoflush=False)
+            try:
+                with SessionLocal() as db:
+                    db.add(Set(id='set_en', tcg_set_id='tcgc1', name='Obsidian Flames', lang='en', printed_total=197))
+                    c1 = Card(id='tcgc1_en', tcg_card_id='tcgc1', set_id='tcgc1', name='Pikachu', number='1', lang='en',
+                              variants_detailed=[{'variantId': 'v1', 'type': 'normal', 'label': 'Normal'}, {'variantId': 'v2', 'type': 'reverse', 'label': 'Reverse Holo'}])
+                    c2 = Card(id='tcgc2_en', tcg_card_id='tcgc2', set_id='tcgc1', name='Charmander', number='2', lang='en',
+                              variants_detailed=[{'variantId': 'v3', 'type': 'normal', 'label': 'Normal'}])
+                    db.add_all([c1, c2])
+                    freeze_official_variants(c1)
+                    freeze_official_variants(c2)
+                    db.commit()
+
+                progress_writes = []
+
+                def progress_on_second_connection(**values):
+                    # Mirror sync_jobs._change(): open a second SQLite connection and commit immediately.
+                    with SessionLocal() as other_db:
+                        row = other_db.get(Setting, 'sync_jobs_state')
+                        if row is None:
+                            row = Setting(key='sync_jobs_state', value='{}')
+                            other_db.add(row)
+                        row.value = '{"message": "ok"}'
+                        other_db.commit()
+                        progress_writes.append(values.get('message'))
+
+                fake_rows = [
+                    pc._index_row({'title': 'Pikachu #1', 'url': 'https://www.pricecharting.com/game/pokemon-obsidian-flames/pikachu-1', 'raw': '$1.50'},
+                                  'https://www.pricecharting.com/console/pokemon-obsidian-flames'),
+                ]
+                with SessionLocal() as db, patch.object(pc, 'get_index', return_value=fake_rows), patch.object(pc.website, 'check_available'):
+                    updated = pc.update_prices(db, ['tcgc1_en', 'tcgc2_en'], raw_only=True, details=False, progress=progress_on_second_connection)
+                self.assertEqual(updated, ['tcgc1_en'])
+                self.assertGreaterEqual(len(progress_writes), 3)
+            finally:
+                engine.dispose()

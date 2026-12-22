@@ -44,7 +44,11 @@ export default function PriceChartingSettings() {
     {connection?.transport && <div className="space-y-1 rounded-lg border border-border bg-bg-elevated/30 p-3 text-xs text-text-secondary" aria-label="PriceCharting browser helper">
       <p>Browser-profile requests enabled. {connection.browser_helper_configured ? 'FlareSolverr is configured to handle Cloudflare challenges.' : 'FlareSolverr browser fallback is disabled.'}</p>
       {connection.browser_helper_last_result && <p className={connection.browser_helper_last_result === 'solved' ? 'text-green' : connection.browser_helper_last_result === 'failed' ? 'text-yellow' : 'text-text-muted'}>
-        {{ running: 'Browser helper is solving a challenge.', solved: 'Last browser challenge was resolved.', failed: 'Last browser attempt failed. Check the browser helper container logs; automatic requests still respect the provider cooldown.' }[connection.browser_helper_last_result]}
+        {{
+          running: 'Browser helper is solving a challenge.',
+          solved: 'Last browser challenge was resolved.',
+          failed: `Last browser attempt failed${connection.browser_helper_last_reason ? ` (${connection.browser_helper_last_reason})` : ''}. Check the browser helper container logs; automatic requests still respect the provider cooldown.`,
+        }[connection.browser_helper_last_result]}
         {connection.browser_helper_last_attempt && <> · {new Date(connection.browser_helper_last_attempt).toLocaleString('en-GB')}</>}
       </p>}
     </div>}

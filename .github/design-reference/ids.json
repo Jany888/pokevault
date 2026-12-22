@@ -16216,7 +16216,7 @@
     {
       "id": "EL-002703",
       "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|section|aria-label:PriceCharting pricing controls",
-      "fingerprint": "8f125af59c9e5383b68ac820072f2d3e48a650af753eb34cf64b4d9a3e1a1024",
+      "fingerprint": "37b5fc1858e6fa8824f23074ac35336c25fb124f29943dddaedce7d99ea3a722",
       "active": true
     },
     {
@@ -16276,7 +16276,7 @@
     {
       "id": "EL-002713",
       "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|div|aria-label:PriceCharting browser helper",
-      "fingerprint": "4b779f970612e9b31f8df22b7107ffe0ba9c7ce210cf0140910c832ae54663e3",
+      "fingerprint": "5ac2b32e19be259455a9d96702cf12d296270975578cdf5e702897af7f3fb41e",
       "active": true
     },
     {
@@ -16288,7 +16288,7 @@
     {
       "id": "EL-002715",
       "identity": "components/PriceChartingSettings.jsx|PriceChartingSettings|p|p",
-      "fingerprint": "2a96f5ad631139d968471013fb80a9579a0eb469be7883a82264823fe3cacbcf",
+      "fingerprint": "f136d4896a4194632360b2c46e33a6c3064619fc1d13ba1b8a4acc694e66e49e",
       "active": true
     },
     {
