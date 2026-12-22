@@ -643,7 +643,7 @@ test('Cart availability stays on one line at phone and tablet widths', async ({ 
 })
 
 test('Shared cart grid fits its window and shows full finish and RAW labels', async ({ page }, testInfo) => {
-  const state = await fixture(page, { admin: true })
+  const state = await fixture(page, { admin: true, initial: [item('card_en')] })
   state.shares['A'.repeat(32)].items = [item('card_en'), item('card_en', { variant_key: 'reverse holo' }), item('card_ja'), item('card_ja', { variant_key: 'reverse holo' })]
   await page.goto('/cart/share/' + 'A'.repeat(32))
   const dialog = page.getByRole('dialog', { name: 'Shared cart', exact: true })

@@ -345,10 +345,38 @@ export function createSampleState(overrides = {}) {
         items: [],
       },
     ],
-    adminCart: {
+    adminCart: overrides.adminCart || {
       items: [{ card_id: cards[0].id, variant_key: 'normal', quantity: 2, kind: 'raw', company: 'PSA', grade: '10', special: 'standard' }],
       revision: 1,
       buy_percent: 85,
+    },
+    sharedCarts: {
+      ['S'.repeat(32)]: {
+        items: [
+          { card_id: cards[0].id, variant_key: 'normal', quantity: 2, kind: 'raw', company: 'PSA', grade: '10', special: 'standard', available: false, available_quantity: 0, buy_price: null, buy_currency: null },
+          { card_id: cards[1].id, variant_key: 'holo', quantity: 1, kind: 'raw', company: 'PSA', grade: '10', special: 'standard', available: false, available_quantity: 0, buy_price: null, buy_currency: null },
+        ],
+        buy_percent: 85,
+        editable: false,
+        availability_mode: 'device',
+        revision: 0,
+        created_at: '2026-12-18T10:00:00Z',
+        expires_at: null,
+        creator_type: 'admin',
+      },
+      ['E'.repeat(32)]: {
+        items: [
+          { card_id: cards[0].id, variant_key: 'normal', quantity: 2, kind: 'raw', company: 'PSA', grade: '10', special: 'standard', available: false, available_quantity: 0, buy_price: null, buy_currency: null },
+        ],
+        buy_percent: 100,
+        editable: true,
+        availability_mode: 'shared',
+        revision: 0,
+        created_at: '2026-12-18T10:00:00Z',
+        expires_at: null,
+        creator_type: 'admin',
+      },
+      ...(overrides.sharedCarts || {}),
     },
     lists: [
       { id: 1, name: 'Favorite Cards', type: 'binder', description: 'Shared binder', color: '#f5c842', is_public: true, entry_count: 2, owned_quantity: 1, required_quantity: 2, collected_quantity: 1, owned_value: 12.5, owned_value_quote: { amount: 12.5, currency: 'EUR' }, currency: 'EUR' },
@@ -391,8 +419,8 @@ export async function installVirtualCamera(page) {
   })
 }
 
-export async function installSampleApp(page, { role = 'guest', state: sharedState = null, settingsOverride = {}, virtualCamera = true } = {}) {
-  const state = sharedState || createSampleState({ settings: settingsOverride })
+export async function installSampleApp(page, { role = 'guest', state: sharedState = null, settingsOverride = {}, stateOverrides = {}, virtualCamera = true } = {}) {
+  const state = sharedState || createSampleState({ ...stateOverrides, settings: settingsOverride })
   if (sharedState && Object.keys(settingsOverride).length) {
     Object.assign(state.settings, settingsOverride)
   }
@@ -847,6 +875,23 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
         state.adminCart = { ...state.adminCart, ...body, revision: state.adminCart.revision + 1 }
       }
       return route.fulfill({ json: state.adminCart })
+    }
+    if (path === '/api/cart/resolve-selection' && method === 'POST') {
+      const items = Array.isArray(body?.items) ? body.items : []
+      return route.fulfill({ json: { items: items.map(item => ({ ...item, quantity: 1 })) } })
+    }
+    const cartShareMatch = path.match(/^\/api\/cart\/shares\/([^/]+)$/)
+    if (cartShareMatch) {
+      const shareToken = decodeURIComponent(cartShareMatch[1])
+      const found = state.sharedCarts?.[shareToken]
+      if (!found) return route.fulfill({ status: 404, json: { detail: 'This cart link is unavailable or has expired' } })
+      if (method === 'PUT' && body) {
+        if (!found.editable) return route.fulfill({ status: 403, json: { detail: 'Read-only snapshot' } })
+        found.items = body.items || []
+        found.buy_percent = body.buy_percent ?? found.buy_percent
+        found.revision = (found.revision || 0) + 1
+      }
+      return route.fulfill({ json: found })
     }
     if (path === '/api/cart/quote' && method === 'POST') {
       const items = Array.isArray(body?.items) ? body.items : []

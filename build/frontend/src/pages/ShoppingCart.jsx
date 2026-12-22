@@ -187,16 +187,50 @@ function EditableCartContents({ token, data }) {
   </div></ShoppingCartScope>
 }
 
-function SharedCartWindow({ token, onClose }) {
+function SharedCartWindow({ token, data, isPending, isFetching, isError, error, refetch, autoImportError, onClose }) {
   const cart = useShoppingCart()
-  const { data, isPending, isFetching, isError, error, refetch } = useQuery({ queryKey: ['shopping-cart-share', token], queryFn: () => getSharedShoppingCart(token), retry: false, gcTime: 0, refetchOnMount: 'always', refetchOnWindowFocus: false, refetchInterval: query => query.state.data?.editable ? 5000 : false })
+  const confirm = useConfirmDialog()
+  const closingConfirmRef = useRef(false)
   useEffect(() => { if (data) rememberCart(token, data) }, [token, data])
   const items = cartItems(data?.items)
-  const addAll = useMutation({ mutationFn: () => cart.mergeItems(items), onSuccess: onClose })
-  return <Modal isOpen title={isError ? cartLinkTitle(error) : 'Shared cart'} onClose={addAll.isPending ? undefined : onClose} size="xl">
-    <div className="space-y-4 p-4 sm:p-5">{!data?.editable && <p className="text-sm text-text-secondary">Your permanent admin cart is unchanged.</p>}
+  const addAll = useMutation({
+    mutationFn: () => cart.mergeItems(items),
+    onSuccess: () => onClose?.({ imported: true }),
+  })
+
+  const handleBackdropClose = async () => {
+    if (addAll.isPending || closingConfirmRef.current) return
+    if (isPending || isError) {
+      onClose?.({ imported: false, data: null })
+      return
+    }
+    closingConfirmRef.current = true
+    try {
+      const confirmed = await confirm({
+        title: 'Close shared cart?',
+        message: data?.editable
+          ? 'Are you sure you want to close this shared cart? You can reopen it anytime from Cart history or the shared link.'
+          : 'Are you sure you want to close this shared cart without adding its cards to your cart?',
+        confirmLabel: 'Close cart',
+        cancelLabel: 'Keep open',
+        destructive: false,
+      })
+      if (confirmed) onClose?.({ imported: false, data })
+    } finally {
+      closingConfirmRef.current = false
+    }
+  }
+
+  return <Modal
+    isOpen
+    title={isError ? cartLinkTitle(error) : 'Shared cart'}
+    onClose={addAll.isPending ? undefined : () => onClose?.({ imported: false, data: isError ? null : data })}
+    onBackdropClose={addAll.isPending ? undefined : handleBackdropClose}
+    size="xl"
+  >
+    <div className="space-y-4 p-4 sm:p-5">{!data?.editable && !isPending && !isError && <p className="text-sm text-text-secondary">Your permanent admin cart is unchanged.</p>}
       {!data?.editable && !isPending && !isError && !isFetching && items.length > 0 && <button type="button" className="btn-ghost min-h-11 w-full sm:w-auto cart-add-button" disabled={addAll.isPending || cart.busy || cart.loading || cart.error} onClick={() => addAll.mutate()} title="Combine matching quantities and keep existing buy prices and your cart percentage."><ShoppingCart size={16} />{addAll.isPending ? 'Adding cards...' : 'Add all to my cart'}</button>}
-      {addAll.isError && <p role="alert" className="text-sm text-brand-red">{addAll.error.response ? getApiErrorMessage(addAll.error) : addAll.error.message}</p>}
+      {(addAll.isError || autoImportError) && <p role="alert" className="text-sm text-brand-red">{addAll.isError ? (addAll.error.response ? getApiErrorMessage(addAll.error) : addAll.error.message) : autoImportError}</p>}
       {isPending ? <LoadingIndicator label="Loading shared cart" /> : isError ? <CartLinkError error={error} retry={refetch} /> : data?.editable ? <EditableCartContents token={token} data={data} /> : <CartContents items={items} buyPercent={cartBuyPercent(data?.buy_percent)} availabilityScope={`shared:${token}`} readOnly />}
     </div>
   </Modal>
@@ -206,22 +240,135 @@ export default function ShoppingCartPage() {
   const cart = useShoppingCart()
   const { settings } = useSettings()
   const scannerEnabled = settings.scanner_enabled === 'true'
-  const { token } = useParams()
+  const { token: rawToken } = useParams()
+  const token = rawToken?.trim() || ''
   const navigate = useNavigate()
   const confirm = useConfirmDialog()
   const imported = useRef(null)
+  const activeTokenRef = useRef(token)
+  activeTokenRef.current = token
   const [picker, setPicker] = useState(false)
   const [scannerOpen, setScannerOpen] = useState(false)
   const [cartHistory, setCartHistory] = useState(false)
-  const [importError, setImportError] = useState(false)
-  const { data: shared, isError: sharedError, isFetching: sharedFetching, error: shareError, refetch: retryShare } = useQuery({ queryKey: ['shopping-cart-share', token], queryFn: () => getSharedShoppingCart(token), enabled: Boolean(token && !cart.admin), retry: false, gcTime: 0, refetchOnMount: 'always', refetchOnWindowFocus: false })
+  const [autoImporting, setAutoImporting] = useState(false)
+  const [autoImportFailed, setAutoImportFailed] = useState({ token: null, message: '' })
+  const [lastClosedShare, setLastClosedShare] = useState(null)
+
+  const {
+    data: shared,
+    isPending: sharedPending,
+    isError: sharedError,
+    isFetching: sharedFetching,
+    error: shareError,
+    refetch: retryShare,
+  } = useQuery({
+    queryKey: ['shopping-cart-share', token],
+    queryFn: () => getSharedShoppingCart(token),
+    enabled: Boolean(token),
+    retry: false,
+    gcTime: 0,
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: false,
+    refetchInterval: query => query.state.data?.editable ? 5000 : false,
+  })
+
   useEffect(() => {
-    if (!token) { imported.current = null; setImportError(false); return }
-    if (cart.admin || !shared || sharedFetching || sharedError || imported.current === token || shared.editable) return
+    if (!token) {
+      imported.current = null
+      setAutoImporting(false)
+      setAutoImportFailed({ token: null, message: '' })
+      return
+    }
+    setLastClosedShare(null)
+    if (!shared || sharedFetching || sharedError || imported.current === token || shared.editable) return
+
+    const incomingItems = cartItems(shared.items)
+
+    // Guest opening a read-only snapshot -> auto-import directly into session cart
+    // (and still display in memory even if browser sessionStorage is blocked on mobile).
+    if (!cart.admin) {
+      imported.current = token
+      rememberCart(token, shared)
+      const { persisted } = cart.replaceGuest(shared.items, token, cartBuyPercent(shared.buy_percent))
+      if (!persisted) {
+        toast('Shared cart loaded for this view (browser session storage is restricted).', { icon: '⚠️' })
+      }
+      navigate('/cart', { replace: true })
+      return
+    }
+
+    // Admin opening a read-only snapshot while their cart is EMPTY -> auto-import it directly.
+    if (cart.loading || cart.error || cart.items.length > 0 || incomingItems.length === 0) return
     imported.current = token
     rememberCart(token, shared)
-    try { cart.replaceGuest(shared.items, token, cartBuyPercent(shared.buy_percent)); navigate('/cart', { replace: true }) } catch { setImportError(true) }
-  }, [token, cart.admin, shared, sharedFetching, sharedError])
+    setAutoImporting(true)
+    const totalCopies = incomingItems.reduce((sum, item) => sum + item.quantity, 0)
+    cart.mergeItems(incomingItems, {
+      buyPercentWhenEmpty: cartBuyPercent(shared.buy_percent),
+      toastMessage: `Imported ${totalCopies} card${totalCopies === 1 ? '' : 's'} from shared cart`,
+      silent: false,
+    }).then(() => {
+      if (activeTokenRef.current === token) {
+        setAutoImporting(false)
+        navigate('/cart', { replace: true })
+      }
+    }).catch(error => {
+      if (activeTokenRef.current === token) {
+        setAutoImporting(false)
+        setAutoImportFailed({
+          token,
+          message: error?.response ? getApiErrorMessage(error) : (error?.message || 'Could not auto-import shared cart.'),
+        })
+      }
+    })
+  }, [token, cart.admin, cart.loading, cart.error, cart.items.length, shared, sharedFetching, sharedError])
+
+  const shouldAutoImportAdminSnapshot = Boolean(
+    token
+    && cart.admin
+    && !sharedError
+    && shared
+    && !shared.editable
+    && !cart.loading
+    && !cart.error
+    && cart.items.length === 0
+    && cartItems(shared.items).length > 0
+    && autoImportFailed.token !== token,
+  )
+
+  const waitingForShareDecision = Boolean(
+    token
+    && !sharedError
+    && (
+      sharedPending
+      || sharedFetching && !shared
+      || (!cart.admin && !shared?.editable)
+      || (cart.admin && cart.loading)
+      || autoImporting
+      || shouldAutoImportAdminSnapshot
+    ),
+  )
+
+  const showSharedWindow = Boolean(
+    token
+    && !waitingForShareDecision
+    && (sharedError || shared?.editable || cart.admin),
+  )
+
+  const handleCloseSharedWindow = ({ imported: didImport = false, data: closedData = null } = {}) => {
+    if (!didImport && closedData && token) {
+      const closedItems = cartItems(closedData.items)
+      setLastClosedShare({
+        token,
+        editable: Boolean(closedData.editable),
+        count: closedItems.reduce((sum, item) => sum + item.quantity, 0),
+      })
+    } else {
+      setLastClosedShare(null)
+    }
+    navigate('/cart', { replace: true })
+  }
+
   return <PageContainer size="wide" className="pb-16">
     <ChecklistNav />
     <PageHeader
@@ -237,12 +384,48 @@ export default function ShoppingCartPage() {
         </>
       )}
     />
-    {token && !cart.admin && !sharedError && !shared?.editable ? importError ? <p role="alert" className="text-brand-red">Browser session storage is unavailable. Your existing cart was not replaced.</p> : <LoadingIndicator label="Opening shared cart" />
+    {!token && lastClosedShare && (
+      <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-card px-4 py-3 text-xs text-text-secondary">
+        <span>
+          Closed {lastClosedShare.editable ? 'editable shared cart' : 'shared cart'}
+          {lastClosedShare.count > 0 ? ` (${lastClosedShare.count} card${lastClosedShare.count === 1 ? '' : 's'})` : ''}.
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            className="btn-secondary-sm text-xs"
+            onClick={() => navigate(`/cart/share/${encodeURIComponent(lastClosedShare.token)}`)}
+          >
+            Reopen shared cart
+          </button>
+          <button
+            type="button"
+            className="btn-ghost-sm text-xs"
+            onClick={() => setLastClosedShare(null)}
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+    )}
+    {waitingForShareDecision ? <LoadingIndicator label={autoImporting ? 'Importing shared cart' : 'Opening shared cart'} />
       : cart.loading ? <p role="status">Loading saved cart…</p> : cart.error ? <div><p role="alert" className="text-brand-red">Your saved cart could not be loaded.</p><button className="btn-ghost" onClick={() => cart.retry()}>Try again</button></div> : <CartContents items={cart.items} buyPercent={cart.buyPercent} onBuyPercent={cart.setBuyPercent} availabilityScope={cart.availabilityScope} change={cart.change} busy={cart.busy} />}
-    {token && !cart.admin && sharedError && <Modal isOpen title={cartLinkTitle(shareError)} onClose={() => navigate('/cart', { replace: true })}><div className="p-5"><CartLinkError error={shareError} retry={retryShare} /></div></Modal>}
     {picker && <CataloguePicker selectionOnly publicCatalogue onClose={() => setPicker(false)} onSelect={card => { setPicker(false); cart.openEditor({ card }) }} />}
     {scannerOpen && cart.admin && scannerEnabled && <Suspense fallback={<LoadingIndicator label="Loading window" />}><UnifiedCardScanner isOpen onClose={() => setScannerOpen(false)} /></Suspense>}
     {cartHistory && <Suspense fallback={<LoadingIndicator label="Loading cart history" />}><CartHistory onClose={() => setCartHistory(false)} /></Suspense>}
-    {token && (cart.admin || shared?.editable) && <SharedCartWindow key={token} token={token} onClose={() => navigate('/cart', { replace: true })} />}
+    {showSharedWindow && (
+      <SharedCartWindow
+        key={token}
+        token={token}
+        data={shared}
+        isPending={sharedPending}
+        isFetching={sharedFetching}
+        isError={sharedError}
+        error={shareError}
+        refetch={retryShare}
+        autoImportError={autoImportFailed.token === token ? autoImportFailed.message : ''}
+        onClose={handleCloseSharedWindow}
+      />
+    )}
   </PageContainer>
 }

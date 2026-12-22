@@ -27,29 +27,41 @@ export function ShoppingCartProvider({ children }) {
   const items = admin ? cartItems(data?.items) : guestItems
   const replaceGuest = (next, sharedToken, buyPercent = guestBuyPercentRef.current) => {
     const normalized = withoutCartAvailability(next)
-    writeGuestCart(window.sessionStorage, normalized, buyPercent)
-    if (sharedToken) {
-      const scope = `shared:${sharedToken}`
-      window.sessionStorage.setItem(GUEST_CART_SCOPE_KEY, scope)
-      setGuestScope(scope)
+    const cleanPercent = cartBuyPercent(buyPercent)
+    let persisted = true
+    try {
+      writeGuestCart(window.sessionStorage, normalized, cleanPercent)
+      if (sharedToken) {
+        const scope = `shared:${sharedToken}`
+        window.sessionStorage.setItem(GUEST_CART_SCOPE_KEY, scope)
+        setGuestScope(scope)
+      }
+    } catch {
+      persisted = false
+      if (sharedToken) setGuestScope(`shared:${sharedToken}`)
     }
     guestItemsRef.current = normalized
-    guestBuyPercentRef.current = cartBuyPercent(buyPercent)
-    setGuestBuyPercent(guestBuyPercentRef.current)
+    guestBuyPercentRef.current = cleanPercent
+    setGuestBuyPercent(cleanPercent)
     setGuestItems(normalized)
+    return { persisted }
   }
   const change = (operation, options = {}) => {
     setPending(value => value + 1)
     const run = async () => {
       if (!admin) {
-        replaceGuest(operation(guestItemsRef.current), undefined, options.buyPercent ?? guestBuyPercentRef.current)
+        const current = guestItemsRef.current
+        const nextPercent = options.buyPercent ?? (options.buyPercentWhenEmpty != null && current.length === 0 ? options.buyPercentWhenEmpty : guestBuyPercentRef.current)
+        replaceGuest(operation(current), undefined, nextPercent)
         return
       }
       // Apply the user's operation to the latest saved cart, not a stale tab.
       for (let attempt = 0; attempt < 3; attempt += 1) {
         const current = await getAdminShoppingCart()
+        const currentItems = cartItems(current.items)
+        const nextPercent = options.buyPercent ?? (options.buyPercentWhenEmpty != null && currentItems.length === 0 ? options.buyPercentWhenEmpty : current.buy_percent)
         try {
-          const result = await saveAdminShoppingCart({ items: withoutCartAvailability(operation(cartItems(current.items))), revision: current.revision || 0, buy_percent: cartBuyPercent(options.buyPercent ?? current.buy_percent) })
+          const result = await saveAdminShoppingCart({ items: withoutCartAvailability(operation(currentItems)), revision: current.revision || 0, buy_percent: cartBuyPercent(nextPercent) })
           queryClient.setQueryData(queryKey, result)
           return
         } catch (error) {
@@ -72,7 +84,7 @@ export function ShoppingCartProvider({ children }) {
     },
     change, replaceGuest, openEditor: setEditor, editorOpen: Boolean(editor),
     add: async item => { await change(previous => addCartItem(previous, item)); toast.success('Added to cart') },
-    mergeItems: async incoming => {
+    mergeItems: async (incoming, options = {}) => {
       setPending(value => value + 1)
       let saving = false
       try {
@@ -83,10 +95,16 @@ export function ShoppingCartProvider({ children }) {
         const expected = new Set(additions.map(cartItemKey))
         if (!Array.isArray(resolved) || new Set(resolved.map(cartItemKey)).size !== expected.size || resolved.some(item => !expected.has(cartItemKey(item)))) throw new Error('Some cards could not be validated. Your cart was not changed.')
         saving = true
-        await change(previous => mergeCartItems(previous, additions))
-        toast.success(`${additions.reduce((sum, item) => sum + item.quantity, 0)} cards added to your cart`)
+        await change(
+          previous => mergeCartItems(previous, additions),
+          options.buyPercentWhenEmpty != null ? { buyPercentWhenEmpty: cartBuyPercent(options.buyPercentWhenEmpty) } : {},
+        )
+        const totalQty = additions.reduce((sum, item) => sum + item.quantity, 0)
+        if (!options.silent) {
+          toast.success(options.toastMessage || `${totalQty} cards added to your cart`)
+        }
       } catch (error) {
-        if (!saving) toast.error(error.response ? getApiErrorMessage(error) : error.message)
+        if (!saving && !options.silent) toast.error(error.response ? getApiErrorMessage(error) : error.message)
         throw error
       } finally { setPending(value => value - 1) }
     },

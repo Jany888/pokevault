@@ -24,6 +24,7 @@ const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)'
 export default function Modal({
   isOpen,
   onClose,
+  onBackdropClose,
   title,
   children,
   size = 'md',
@@ -83,7 +84,7 @@ export default function Modal({
   if (mobileSheet) {
     if (!isDesktop) {
       return (
-        <Sheet isOpen={isOpen} onClose={onClose} title={title} className={className} manageBodyScroll={false} restoreFocus={false} isObscured={isObscured}>
+        <Sheet isOpen={isOpen} onClose={onClose} onBackdropClose={onBackdropClose} title={title} className={className} manageBodyScroll={false} restoreFocus={false} isObscured={isObscured}>
           {children}
         </Sheet>
       )
@@ -93,6 +94,7 @@ export default function Modal({
       <DesktopModal
         isOpen={isOpen}
         onClose={onClose}
+        onBackdropClose={onBackdropClose}
         title={title}
         sizeClass={sizeClass}
         className={className}
@@ -111,6 +113,7 @@ export default function Modal({
     <DesktopModal
       isOpen={isOpen}
       onClose={onClose}
+      onBackdropClose={onBackdropClose}
       title={title}
       sizeClass={sizeClass}
       className={className}
@@ -124,17 +127,22 @@ export default function Modal({
   )
 }
 
-function DesktopModal({ isOpen, onClose, title, children, sizeClass, className = '', overlayClassName = 'z-50', closeLabel = 'Close', dialogLabel = 'Dialog', isObscured = false }) {
+function DesktopModal({ isOpen, onClose, onBackdropClose, title, children, sizeClass, className = '', overlayClassName = 'z-50', closeLabel = 'Close', dialogLabel = 'Dialog', isObscured = false }) {
   const titleId = useId()
-  const { dialogRef, onDialogKeyDown } = useDialogBehavior(isOpen, onClose, { restoreFocus: false })
+  const dismiss = onBackdropClose ?? onClose
+  const { dialogRef, onDialogKeyDown } = useDialogBehavior(isOpen, dismiss, { restoreFocus: false })
   if (!isOpen) return null
 
   return createPortal(
     <>
       {/* Backdrop */}
       <div
+        data-modal-backdrop="true"
         className={`fixed inset-0 ${overlayClassName} bg-black/60 animate-fade-in flex items-end sm:items-center justify-center p-4`}
-        onClick={onClose}
+        onClick={event => {
+          event.stopPropagation()
+          dismiss?.()
+        }}
       >
         {/* Panel — stop propagation so clicks inside don't close */}
         <div

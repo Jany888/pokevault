@@ -1,5 +1,5 @@
 {
-  "next": 10245,
+  "next": 10250,
   "entries": [
     {
       "id": "EL-000001",
@@ -7306,13 +7306,13 @@
     {
       "id": "EL-001218",
       "identity": "components/cart/CartShareModal.jsx|CartShareModal|Modal|Modal",
-      "fingerprint": "ce50a5fed3137941ed1d856de4d6cf3c3c6ca9e1832256de14b7512be5e0ce54",
+      "fingerprint": "c0767616b1a91c736be896c23077273a487b1033d0d7e8c68f089c42bfdd1518",
       "active": true
     },
     {
       "id": "EL-001219",
       "identity": "components/cart/CartShareModal.jsx|CartShareModal|div|div",
-      "fingerprint": "aefab99e84e9e3e8d9569b9b4ce7dd2baeada4d47d1c007a1d515876a8ad04fa",
+      "fingerprint": "414e16d3298bb05d89dda360e646b583b55b51f327bab5cb735a25756ff025c8",
       "active": true
     },
     {
@@ -7408,7 +7408,7 @@
     {
       "id": "EL-001235",
       "identity": "components/cart/CartShareModal.jsx|CartShareModal|p|p",
-      "fingerprint": "1f693f4e24f15cab017809ec8d634c9bf7ae65296d0b42ef71a0dd7268589dc9",
+      "fingerprint": "f306f671ce288a6c412b5b0283b8998e169dbeb8abf620bc9b27363c2d40f774",
       "active": true
     },
     {
@@ -19312,25 +19312,25 @@
     {
       "id": "EL-003219",
       "identity": "components/ui/Modal.jsx|Modal|Sheet|Sheet",
-      "fingerprint": "31d34c89312849ec07adfb89cf00681476ce8bd391ecb1ac79ec2badc1a5d5d3",
+      "fingerprint": "96c740f2892298dded29a6d6fc66ab166b4eddae8a6e411f1d6d68276071064f",
       "active": true
     },
     {
       "id": "EL-003220",
       "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-      "fingerprint": "da4b59061c43dbf3327f3c487fa2eaf51bdb7bfa0a6815d854cc6830c8e53f90",
+      "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
       "active": true
     },
     {
       "id": "EL-003221",
       "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-      "fingerprint": "da4b59061c43dbf3327f3c487fa2eaf51bdb7bfa0a6815d854cc6830c8e53f90",
+      "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
       "active": true
     },
     {
       "id": "EL-003222",
       "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-      "fingerprint": "b4898868c08e12aedfb3ca01e3f5f5d1bc82312b50bfb3743f325ecaa3be11ce",
+      "fingerprint": "a89f627efcd4aabb87ba0d63c2da93484f32c590373daa3da6aae0863453914c",
       "active": true
     },
     {
@@ -19630,13 +19630,13 @@
     {
       "id": "EL-003272",
       "identity": "components/ui/Sheet.jsx|Sheet|div|div",
-      "fingerprint": "998c3309044f1f442b76ad6f0b43068a42003284fd1e7c7726720d3f09ba037a",
+      "fingerprint": "cb58ebb2c2cc32af997d2ec67da12f07abbdce923eb09ed81f4eeeb8d6072e77",
       "active": true
     },
     {
       "id": "EL-003273",
       "identity": "components/ui/Sheet.jsx|Sheet|div|div",
-      "fingerprint": "42c3c7dc43fb4322372a8ee7d62354e2b5b974220cd8f2244b006d2960f90f26",
+      "fingerprint": "1b298d4c7e0f90974e75e042c35159579bb21a4e7aebc5b87f338aa2db86a72c",
       "active": true
     },
     {
@@ -39106,13 +39106,13 @@
     {
       "id": "EL-006518",
       "identity": "pages/ShoppingCart.jsx|SharedCartWindow|Modal|Modal",
-      "fingerprint": "f38e1c55190b4407244f205cb721df9c22076cd07e868537177895128b3a1966",
+      "fingerprint": "64c8b192e9adb20e9a9163153ab70dc3e587e11b814ec361228a080e262db721",
       "active": true
     },
     {
       "id": "EL-006519",
       "identity": "pages/ShoppingCart.jsx|SharedCartWindow|div|div",
-      "fingerprint": "fce7ae5439f957b4da6aff4059cd4a85d54fb9ca389105c6cc46a18027b7c346",
+      "fingerprint": "fdd48f00cb3fbd0d9a5215d93bf31eec8422734319d34bb218d46195e2f6bdb6",
       "active": true
     },
     {
@@ -39136,7 +39136,7 @@
     {
       "id": "EL-006523",
       "identity": "pages/ShoppingCart.jsx|SharedCartWindow|p|p",
-      "fingerprint": "311cb69c64c1c62f0b6c1ef776c03e3ae695ef9fb6fae5939edee1287d626640",
+      "fingerprint": "05c180a902ca0aadaa95eecac1604ad8be1790205f7384bce1df0ba8f525d281",
       "active": true
     },
     {
@@ -39257,12 +39257,12 @@
       "id": "EL-006543",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|p|Browser session storage is unavailable. Your existing cart was not replaced.",
       "fingerprint": "bd2ba4b54d24c24fc7435676c98605c358981c3cc5fd6fcfdb5a1a67cd6e23dd",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006544",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|LoadingIndicator|LoadingIndicator",
-      "fingerprint": "8bd4f2f05f30204c2528a34fff635ec3e67227823186977471e239fc5e88a65e",
+      "fingerprint": "1fee99b143529670f36bc04ba441543279ec7cfabb7c39cf808e0b445cc50257",
       "active": true
     },
     {
@@ -39299,19 +39299,19 @@
       "id": "EL-006550",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Modal|Modal",
       "fingerprint": "dc78ee88e3c3560d416ec25b2ff780402b926430e781d79b48058a040c96760b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006551",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|div",
       "fingerprint": "589a8aac265bb04204c1f4c27a2a2a78ab186434ff30a524b94050163fe5e1fc",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006552",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|CartLinkError|CartLinkError",
       "fingerprint": "a4de5e2044c1bddb4266d2849813133deb8c4eaecdcb25f1eb3b1dcbc7aa28b2",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-006553",
@@ -39358,7 +39358,7 @@
     {
       "id": "EL-006560",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|SharedCartWindow|SharedCartWindow",
-      "fingerprint": "92a1e46b01ec23e57be0235a9d4216f55a1555a9ecf7fa91fa397bd7b4d50d29",
+      "fingerprint": "8d5de6db50d7675f2566785f7bd9b792f3ce4775e8760a72a65f1a7d59852cd4",
       "active": true
     },
     {
@@ -60256,7 +60256,7 @@
     {
       "id": "EL-010043",
       "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|PageContainer|PageContainer",
-      "fingerprint": "1a1af433b9a2649f918905e0113868c2648ec56299c9f49ad41edef39a38bbec",
+      "fingerprint": "9e2878b9c00dd8a46715a29822a46d431ebfbb7b1c3b6676d04b3a3842700f6c",
       "active": true
     },
     {
@@ -61463,6 +61463,36 @@
       "id": "EL-010244",
       "identity": "pages/BinderLogoGeneratorPage.jsx|module|option|option",
       "fingerprint": "8a454edd85e4f0447c3e4a79a9266223fba7db8dcdc1dd90d8dde72ec9a3fe21",
+      "active": true
+    },
+    {
+      "id": "EL-010245",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Closed . Reopen shared cart Dismiss",
+      "fingerprint": "a3b8f917ccf099185ec4d4cfc33b74780403eb383e42f8e549fc93ecf10b0307",
+      "active": true
+    },
+    {
+      "id": "EL-010246",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|span|Closed .",
+      "fingerprint": "9e2d76516262c67e3dfe61c099ba32f10b361b1a0bd4188c026c48e772ba5f99",
+      "active": true
+    },
+    {
+      "id": "EL-010247",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Reopen shared cart Dismiss",
+      "fingerprint": "81d45c113987e2070127ac8617d420288c77f1222b18fd2a944bb6e75cdc0117",
+      "active": true
+    },
+    {
+      "id": "EL-010248",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Reopen shared cart",
+      "fingerprint": "9de9ba3defdb074e1a897147c9598eec1a3fd1907241da956771661019dffc1c",
+      "active": true
+    },
+    {
+      "id": "EL-010249",
+      "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Dismiss",
+      "fingerprint": "2e8beec985ebd49af69863d6cfc268eda300e85d6a1d42e891e029668a781ffd",
       "active": true
     }
   ]

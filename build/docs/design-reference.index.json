@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "c9a63109e3d06873488f70d3f13e0ad92ae25675968f87e5ac5ea5ae0fef40f7",
+  "sourceHash": "a9a573e91cb7626175bd7e70e62e4f3fd647973549fc3c25956a08ed544cff66",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -124,7 +124,7 @@
     "build/frontend/src/components/cart/CartItemEditor.jsx": "fa78971d0e8acdc98eef3d4409c12ea57aef8eabd24fa98500f6d802ab2ead78",
     "build/frontend/src/components/cart/CartPurchaseHistory.jsx": "dbc31bf2ccbfc0868584cb6bbba444b5b28b89b2d1042b0645bc79189a291481",
     "build/frontend/src/components/cart/CartPurchaseModal.jsx": "7c1a44aa7f57f3eb9d721fc35fb499f322c0389097a9b58b0a23a88a03af89c9",
-    "build/frontend/src/components/cart/CartShareModal.jsx": "d4aa0051f676276b757ec48451891ef6dde23b0f6fe1173649a49c5aa8ef7f5a",
+    "build/frontend/src/components/cart/CartShareModal.jsx": "869b7b85aa6955bdf90aa7e84f442e4e0fe03f6f55d602f00899d68e09093205",
     "build/frontend/src/components/cart/InlineBuyPrice.jsx": "3fed130e4f4ccfe734139b7623d0bf466dec676aa08e41e1846ff428d9732983",
     "build/frontend/src/components/cart/SharedCartHistory.jsx": "516a38866c4814406e23877a3fa083a6a8df9b484f306121902e6a726c8f8787",
     "build/frontend/src/components/checklists/CataloguePicker.jsx": "b1f99d020f4538d70f0e623b9f9498599f3d3b03f39a6594348bf4586c30673d",
@@ -174,7 +174,7 @@
     "build/frontend/src/components/ui/HelpTooltip.jsx": "283b4daa373e6484698775b2f3ffa963891c72694a03d2902d920dd882d409d2",
     "build/frontend/src/components/ui/LoadingImage.jsx": "b4cbfe7e40302ff284ae9feb8b6350be3c33b1b2ffd1d71a922b0c5c7c1f4f75",
     "build/frontend/src/components/ui/LoadingIndicator.jsx": "a24e8a7c207891cebe6351584c9dacbaebc213c664781d07a7d71164fc3e6493",
-    "build/frontend/src/components/ui/Modal.jsx": "ec31bbca5f6f129eda2db98ec870ce41ace62baa0c98816bc9a419e26fded187",
+    "build/frontend/src/components/ui/Modal.jsx": "bd8db1f699e52e3e8d702ae8c786332c7b9a89dfe610de48bdae1c6425e44118",
     "build/frontend/src/components/ui/OverflowMenu.jsx": "94f2ae2ca89b7ff338caf786d469aef6039b26f0c139dc0083c4ef9bf4f06187",
     "build/frontend/src/components/ui/OwnershipButton.jsx": "1975f869c955696420b800dd9e1900b139d7b0212276536ecbc5ee14ab855581",
     "build/frontend/src/components/ui/PageContainer.jsx": "93036f1b8d2a19848db8bcea6a2f240cd41c78a29990f8193b1159c893489dd9",
@@ -187,12 +187,12 @@
     "build/frontend/src/components/ui/SectionTabs.jsx": "99be49d4cba96c03e86616216a1769bdfc37195f29e03410afb1f69300bfb3e1",
     "build/frontend/src/components/ui/SegmentedControl.jsx": "d91d6df65a9883829dafdaaa0c49bb5807843d18f85190d9680887789fa99d1f",
     "build/frontend/src/components/ui/SelectionButton.jsx": "59c09037ba6dd3ce70ba753cdeae1596ba3c576bb15be32778510b3652a35132",
-    "build/frontend/src/components/ui/Sheet.jsx": "145ae8854c3b3f1f8fe16f6d5f48bdcb406dc703c42caee49007d204edbc7306",
+    "build/frontend/src/components/ui/Sheet.jsx": "24d84f7959595af6dce54118d2c99fb989984bda0f3fd0b01832b1729b797d3c",
     "build/frontend/src/components/ui/dialogBehavior.js": "b9b84b8e84eb6599fc8e2196fabcd23aece5f3eae220a3384b220d905d9aab05",
     "build/frontend/src/contexts/AuthContext.jsx": "a6863c632c13410fac5f87851d0c5b588d0729a787903bac815967c24faf0579",
     "build/frontend/src/contexts/ConfirmDialogContext.jsx": "5781a5f0ad8729449fe8aed1f583c9e2add96172ae7f2cfd02c2ddb3836ea46c",
     "build/frontend/src/contexts/SettingsContext.jsx": "8959600a64075be6022e72fd88b9c5032983df8cc4733265f7d5b163fd19370c",
-    "build/frontend/src/contexts/ShoppingCartContext.jsx": "1e352a7366bc2758137861c01f86f902a8289f1c0bc7640f5a2f7b0ec987c867",
+    "build/frontend/src/contexts/ShoppingCartContext.jsx": "f5cd8898d77aea1b5dd8a9a330beee5f45efe4f23acbd99834293f077af229eb",
     "build/frontend/src/contexts/authBootstrap.js": "a20ef46526b6a6daf7377a0cfb8006ead760f09644e01ca10ca942c59d10b33a",
     "build/frontend/src/hooks/useBulkRemoval.js": "33f6d87fdac72829fb67fbd7ffe009c137618e28a077fdf54f8ac0d3a3ac1a81",
     "build/frontend/src/hooks/useCardSelection.js": "dc4207b88b7a504f54e3d5f0a28ed807bef6b4ac411b8ec8fc0c664226f26902",
@@ -236,7 +236,7 @@
     "build/frontend/src/pages/SavedViews.jsx": "6b1d3d3f4be06e414cdef64c46d8ea00d0225cf8493df2d58dd3ab12bb43814f",
     "build/frontend/src/pages/ScanQueue.jsx": "e8e4f464c1b5fd723d2de1dcccbf9440fa336528ca4f95210cb743802740795e",
     "build/frontend/src/pages/Settings.jsx": "70132f5e748e4693f7fed3a052eba67fabf2d8a94c5ae2d07ea1338a59012013",
-    "build/frontend/src/pages/ShoppingCart.jsx": "47897497926f1aec3452823f4e22214490a58ba3e4b1c0418ef7568e7857d041",
+    "build/frontend/src/pages/ShoppingCart.jsx": "1af283623cd049f8ac65316e984e6639b1660e81acaa251ed79d0a291986220f",
     "build/frontend/src/pages/Shops.jsx": "c801ef7e0bd2aedd94f933cc56039901dc329af3fe2192fa41f36165204c89a4",
     "build/frontend/src/pages/TradeCalculatorPage.jsx": "921e6e972a55af31eb37b0b5a9519bdb15e820fa8b639ead15079cc2c52fdc28",
     "build/frontend/src/pages/Trades.jsx": "2ad0503cbb9e626020d9f2759f7ab4efd7fc66b4703e7606c53795cce29b3c84",
@@ -39640,7 +39640,7 @@
       "file": "components/cart/CartShareModal.jsx",
       "name": "CartShareModal",
       "id": "SRC-components-cart-cartsharemodal",
-      "hash": "d4aa0051f676276b757ec48451891ef6dde23b0f6fe1173649a49c5aa8ef7f5a",
+      "hash": "869b7b85aa6955bdf90aa7e84f442e4e0fe03f6f55d602f00899d68e09093205",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -39655,7 +39655,7 @@
           "owner": "CartShareModal",
           "semantic": "Modal",
           "identity": "components/cart/CartShareModal.jsx|CartShareModal|Modal|Modal",
-          "fingerprint": "ce50a5fed3137941ed1d856de4d6cf3c3c6ca9e1832256de14b7512be5e0ce54",
+          "fingerprint": "c0767616b1a91c736be896c23077273a487b1033d0d7e8c68f089c42bfdd1518",
           "line": 22,
           "roles": [
             "admin",
@@ -39664,7 +39664,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Modal",
-          "sourceLength": 2952,
+          "sourceLength": 2977,
           "truncated": true,
           "id": "EL-001218"
         },
@@ -39673,7 +39673,7 @@
           "owner": "CartShareModal",
           "semantic": "div",
           "identity": "components/cart/CartShareModal.jsx|CartShareModal|div|div",
-          "fingerprint": "aefab99e84e9e3e8d9569b9b4ce7dd2baeada4d47d1c007a1d515876a8ad04fa",
+          "fingerprint": "414e16d3298bb05d89dda360e646b583b55b51f327bab5cb735a25756ff025c8",
           "line": 23,
           "roles": [
             "admin",
@@ -39682,7 +39682,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2820,
+          "sourceLength": 2845,
           "truncated": true,
           "id": "EL-001219"
         },
@@ -40008,7 +40008,7 @@
           "owner": "CartShareModal",
           "semantic": "p",
           "identity": "components/cart/CartShareModal.jsx|CartShareModal|p|p",
-          "fingerprint": "1f693f4e24f15cab017809ec8d634c9bf7ae65296d0b42ef71a0dd7268589dc9",
+          "fingerprint": "f306f671ce288a6c412b5b0283b8998e169dbeb8abf620bc9b27363c2d40f774",
           "line": 30,
           "roles": [
             "admin",
@@ -40021,7 +40021,7 @@
           ],
           "kind": "markup",
           "label": "p",
-          "sourceLength": 400,
+          "sourceLength": 425,
           "truncated": false,
           "id": "EL-001235"
         },
@@ -89495,7 +89495,7 @@
       "file": "components/ui/Modal.jsx",
       "name": "Modal",
       "id": "SRC-components-ui-modal",
-      "hash": "ec31bbca5f6f129eda2db98ec870ce41ace62baa0c98816bc9a419e26fded187",
+      "hash": "bd8db1f699e52e3e8d702ae8c786332c7b9a89dfe610de48bdae1c6425e44118",
       "routes": [],
       "category": "UI primitives",
       "roles": [
@@ -89510,8 +89510,8 @@
           "owner": "Modal",
           "semantic": "Sheet",
           "identity": "components/ui/Modal.jsx|Modal|Sheet|Sheet",
-          "fingerprint": "31d34c89312849ec07adfb89cf00681476ce8bd391ecb1ac79ec2badc1a5d5d3",
-          "line": 86,
+          "fingerprint": "96c740f2892298dded29a6d6fc66ab166b4eddae8a6e411f1d6d68276071064f",
+          "line": 87,
           "roles": [
             "admin",
             "guest"
@@ -89519,7 +89519,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Sheet",
-          "sourceLength": 185,
+          "sourceLength": 219,
           "truncated": false,
           "id": "EL-003219"
         },
@@ -89528,8 +89528,8 @@
           "owner": "Modal",
           "semantic": "DesktopModal",
           "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-          "fingerprint": "da4b59061c43dbf3327f3c487fa2eaf51bdb7bfa0a6815d854cc6830c8e53f90",
-          "line": 93,
+          "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
+          "line": 94,
           "roles": [
             "admin",
             "guest"
@@ -89537,7 +89537,7 @@
           "conditions": [],
           "kind": "component",
           "label": "DesktopModal",
-          "sourceLength": 350,
+          "sourceLength": 392,
           "truncated": false,
           "id": "EL-003220"
         },
@@ -89546,8 +89546,8 @@
           "owner": "Modal",
           "semantic": "DesktopModal",
           "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-          "fingerprint": "da4b59061c43dbf3327f3c487fa2eaf51bdb7bfa0a6815d854cc6830c8e53f90",
-          "line": 111,
+          "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
+          "line": 113,
           "roles": [
             "admin",
             "guest"
@@ -89555,7 +89555,7 @@
           "conditions": [],
           "kind": "component",
           "label": "DesktopModal",
-          "sourceLength": 326,
+          "sourceLength": 366,
           "truncated": false,
           "id": "EL-003221"
         },
@@ -89564,8 +89564,8 @@
           "owner": "DesktopModal",
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-          "fingerprint": "b4898868c08e12aedfb3ca01e3f5f5d1bc82312b50bfb3743f325ecaa3be11ce",
-          "line": 135,
+          "fingerprint": "a89f627efcd4aabb87ba0d63c2da93484f32c590373daa3da6aae0863453914c",
+          "line": 139,
           "roles": [
             "admin",
             "guest"
@@ -89573,7 +89573,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1700,
+          "sourceLength": 1804,
           "truncated": true,
           "id": "EL-003222"
         },
@@ -89583,7 +89583,7 @@
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
           "fingerprint": "a25bea922b742e1688d283d8b2d077afd7643a4f224b438a6f4db0443e144bb0",
-          "line": 140,
+          "line": 148,
           "roles": [
             "admin",
             "guest"
@@ -89601,7 +89601,7 @@
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
           "fingerprint": "cebd78fac7791c46d9b25d45da17e9879fc93347763fa16fdc1ff935e53fdb33",
-          "line": 161,
+          "line": 169,
           "roles": [
             "admin",
             "guest"
@@ -89621,7 +89621,7 @@
           "semantic": "h2",
           "identity": "components/ui/Modal.jsx|DesktopModal|h2|h2",
           "fingerprint": "c4b33406d542868e84e8292d89d4a4307a298c90046dc99f944a4e04a0cc50cd",
-          "line": 162,
+          "line": 170,
           "roles": [
             "admin",
             "guest"
@@ -89641,7 +89641,7 @@
           "semantic": "button",
           "identity": "components/ui/Modal.jsx|DesktopModal|button|button",
           "fingerprint": "6486e94858b5eebb72afdff7d5fbe42e358d9a1419bb4bb8aa488d7099447734",
-          "line": 163,
+          "line": 171,
           "roles": [
             "admin",
             "guest"
@@ -89661,7 +89661,7 @@
           "semantic": "X",
           "identity": "components/ui/Modal.jsx|DesktopModal|X|X",
           "fingerprint": "bd49976649c1b6c802e3e17a93e91b75d05702266dab1b53b7a19c72821b39d6",
-          "line": 168,
+          "line": 176,
           "roles": [
             "admin",
             "guest"
@@ -89681,7 +89681,7 @@
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
           "fingerprint": "bd0057098431d96c27beedc1c99cc2f4577f32de69450a4ecd5bdfc0b5b46fe6",
-          "line": 174,
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -91394,7 +91394,7 @@
       "file": "components/ui/Sheet.jsx",
       "name": "Sheet",
       "id": "SRC-components-ui-sheet",
-      "hash": "145ae8854c3b3f1f8fe16f6d5f48bdcb406dc703c42caee49007d204edbc7306",
+      "hash": "24d84f7959595af6dce54118d2c99fb989984bda0f3fd0b01832b1729b797d3c",
       "routes": [],
       "category": "UI primitives",
       "roles": [
@@ -91409,8 +91409,8 @@
           "owner": "Sheet",
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
-          "fingerprint": "998c3309044f1f442b76ad6f0b43068a42003284fd1e7c7726720d3f09ba037a",
-          "line": 30,
+          "fingerprint": "cb58ebb2c2cc32af997d2ec67da12f07abbdce923eb09ed81f4eeeb8d6072e77",
+          "line": 31,
           "roles": [
             "admin",
             "guest"
@@ -91418,7 +91418,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 133,
+          "sourceLength": 237,
           "truncated": false,
           "id": "EL-003272"
         },
@@ -91427,8 +91427,8 @@
           "owner": "Sheet",
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
-          "fingerprint": "42c3c7dc43fb4322372a8ee7d62354e2b5b974220cd8f2244b006d2960f90f26",
-          "line": 37,
+          "fingerprint": "1b298d4c7e0f90974e75e042c35159579bb21a4e7aebc5b87f338aa2db86a72c",
+          "line": 42,
           "roles": [
             "admin",
             "guest"
@@ -91436,7 +91436,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1540,
+          "sourceLength": 1591,
           "truncated": true,
           "id": "EL-003273"
         },
@@ -91446,7 +91446,7 @@
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
           "fingerprint": "fa491fba129dd56edf13505f62ad9c246a3280a727c9500675caf30ec55b65c0",
-          "line": 56,
+          "line": 62,
           "roles": [
             "admin",
             "guest"
@@ -91464,7 +91464,7 @@
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
           "fingerprint": "277c344d95485e2eeb82c46a8977a5eb9c8d8159b7e637fee578721baebb8988",
-          "line": 57,
+          "line": 63,
           "roles": [
             "admin",
             "guest"
@@ -91482,7 +91482,7 @@
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
           "fingerprint": "736e526b8ac9ac77cc75f5037f832e0e2e91329e7dde9d53ec2fe7e5edf023db",
-          "line": 62,
+          "line": 68,
           "roles": [
             "admin",
             "guest"
@@ -91502,7 +91502,7 @@
           "semantic": "h2",
           "identity": "components/ui/Sheet.jsx|Sheet|h2|h2",
           "fingerprint": "c4b33406d542868e84e8292d89d4a4307a298c90046dc99f944a4e04a0cc50cd",
-          "line": 63,
+          "line": 69,
           "roles": [
             "admin",
             "guest"
@@ -91522,7 +91522,7 @@
           "semantic": "button",
           "identity": "components/ui/Sheet.jsx|Sheet|button|button",
           "fingerprint": "54dabd9c8ca633809b175b0d5f8c30600e2ea515a9f21d79f4a609bf393d9296",
-          "line": 64,
+          "line": 70,
           "roles": [
             "admin",
             "guest"
@@ -91542,7 +91542,7 @@
           "semantic": "X",
           "identity": "components/ui/Sheet.jsx|Sheet|X|X",
           "fingerprint": "bd49976649c1b6c802e3e17a93e91b75d05702266dab1b53b7a19c72821b39d6",
-          "line": 69,
+          "line": 75,
           "roles": [
             "admin",
             "guest"
@@ -91562,7 +91562,7 @@
           "semantic": "div",
           "identity": "components/ui/Sheet.jsx|Sheet|div|div",
           "fingerprint": "8072d70b41e2b1e96dcc439da746962e839501c3ec698d08e66468b9ba13b5d6",
-          "line": 75,
+          "line": 81,
           "roles": [
             "admin",
             "guest"
@@ -96882,7 +96882,7 @@
       "file": "contexts/ShoppingCartContext.jsx",
       "name": "ShoppingCartContext",
       "id": "SRC-contexts-shoppingcartcontext",
-      "hash": "1e352a7366bc2758137861c01f86f902a8289f1c0bc7640f5a2f7b0ec987c867",
+      "hash": "f5cd8898d77aea1b5dd8a9a330beee5f45efe4f23acbd99834293f077af229eb",
       "routes": [],
       "category": "Application shell",
       "roles": [
@@ -96897,7 +96897,7 @@
           "semantic": "ShoppingCartContext.Provider",
           "identity": "contexts/ShoppingCartContext.jsx|ShoppingCartProvider|ShoppingCartContext.Provider|ShoppingCartContext.Provider",
           "fingerprint": "20bc1fd6ce2b581ec2ba1d55b2dd9fefdcf4f29c8ad6537dc730223046401491",
-          "line": 103,
+          "line": 121,
           "roles": [
             "admin",
             "guest"
@@ -96915,7 +96915,7 @@
           "semantic": "Suspense",
           "identity": "contexts/ShoppingCartContext.jsx|ShoppingCartProvider|Suspense|Suspense",
           "fingerprint": "71ddf460a37f4009b9eb6cc244cd8b8628da43e13b587c9d6693aa575653943b",
-          "line": 105,
+          "line": 123,
           "roles": [
             "admin",
             "guest"
@@ -96935,7 +96935,7 @@
           "semantic": "LoadingIndicator",
           "identity": "contexts/ShoppingCartContext.jsx|ShoppingCartProvider|LoadingIndicator|LoadingIndicator",
           "fingerprint": "58d2c2432705aca9f288934b568e03964c3db5bac95252d23e34cc981669bf01",
-          "line": 105,
+          "line": 123,
           "roles": [
             "admin",
             "guest"
@@ -96955,7 +96955,7 @@
           "semantic": "CartItemEditor",
           "identity": "contexts/ShoppingCartContext.jsx|ShoppingCartProvider|CartItemEditor|CartItemEditor",
           "fingerprint": "b79e27f17bd91417e20c3aa0f60ce4d2d6de838325fbead1f91a5d95ca7c4473",
-          "line": 105,
+          "line": 123,
           "roles": [
             "admin",
             "guest"
@@ -147448,7 +147448,7 @@
       "file": "pages/ShoppingCart.jsx",
       "name": "ShoppingCart",
       "id": "SRC-pages-shoppingcart",
-      "hash": "47897497926f1aec3452823f4e22214490a58ba3e4b1c0418ef7568e7857d041",
+      "hash": "1af283623cd049f8ac65316e984e6639b1660e81acaa251ed79d0a291986220f",
       "routes": [
         {
           "path": "/cart",
@@ -149569,8 +149569,8 @@
           "owner": "SharedCartWindow",
           "semantic": "Modal",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|Modal|Modal",
-          "fingerprint": "f38e1c55190b4407244f205cb721df9c22076cd07e868537177895128b3a1966",
-          "line": 196,
+          "fingerprint": "64c8b192e9adb20e9a9163153ab70dc3e587e11b814ec361228a080e262db721",
+          "line": 224,
           "roles": [
             "admin",
             "guest"
@@ -149578,7 +149578,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Modal",
-          "sourceLength": 1260,
+          "sourceLength": 1500,
           "truncated": true,
           "id": "EL-006518"
         },
@@ -149587,8 +149587,8 @@
           "owner": "SharedCartWindow",
           "semantic": "div",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|div|div",
-          "fingerprint": "fce7ae5439f957b4da6aff4059cd4a85d54fb9ca389105c6cc46a18027b7c346",
-          "line": 197,
+          "fingerprint": "fdd48f00cb3fbd0d9a5215d93bf31eec8422734319d34bb218d46195e2f6bdb6",
+          "line": 231,
           "roles": [
             "admin",
             "guest"
@@ -149596,7 +149596,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1114,
+          "sourceLength": 1198,
           "truncated": true,
           "id": "EL-006519"
         },
@@ -149606,13 +149606,13 @@
           "semantic": "Your permanent admin cart is unchanged.",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|p|Your permanent admin cart is unchanged.",
           "fingerprint": "db21b9709294ba4576367356c9159dbaa306d6eadeebbc65a67aab9febebfefe",
-          "line": 197,
+          "line": 231,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(!data?.editable)"
+            "(!data?.editable && !isPending && !isError)"
           ],
           "kind": "markup",
           "label": "Your permanent admin cart is unchanged.",
@@ -149626,7 +149626,7 @@
           "semantic": "button",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|button|button",
           "fingerprint": "0fbe16a207d1d82ef19b8205b066334e051d553d8c60a8570f3f4838e5322db0",
-          "line": 198,
+          "line": 232,
           "roles": [
             "admin",
             "guest"
@@ -149646,7 +149646,7 @@
           "semantic": "ShoppingCart",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|ShoppingCart|ShoppingCart",
           "fingerprint": "28761b41a5d2667b10500e7f699e733658fdfc2e4988d92f3aa4db4de277e88d",
-          "line": 198,
+          "line": 232,
           "roles": [
             "admin",
             "guest"
@@ -149665,18 +149665,18 @@
           "owner": "SharedCartWindow",
           "semantic": "p",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|p|p",
-          "fingerprint": "311cb69c64c1c62f0b6c1ef776c03e3ae695ef9fb6fae5939edee1287d626640",
-          "line": 199,
+          "fingerprint": "05c180a902ca0aadaa95eecac1604ad8be1790205f7384bce1df0ba8f525d281",
+          "line": 233,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(addAll.isError)"
+            "(addAll.isError || autoImportError)"
           ],
           "kind": "markup",
           "label": "p",
-          "sourceLength": 136,
+          "sourceLength": 173,
           "truncated": false,
           "id": "EL-006523"
         },
@@ -149686,7 +149686,7 @@
           "semantic": "LoadingIndicator",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|LoadingIndicator|LoadingIndicator",
           "fingerprint": "5246f784e19f7427dd3c98400c73f82dbf45b17e0eb137836e0bd6ebfef925d1",
-          "line": 200,
+          "line": 234,
           "roles": [
             "admin",
             "guest"
@@ -149706,7 +149706,7 @@
           "semantic": "CartLinkError",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|CartLinkError|CartLinkError",
           "fingerprint": "0443de346ab4bf69c376a802c2ebd726c05397a2c43704b67f6937e64010505f",
-          "line": 200,
+          "line": 234,
           "roles": [
             "admin",
             "guest"
@@ -149727,7 +149727,7 @@
           "semantic": "EditableCartContents",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|EditableCartContents|EditableCartContents",
           "fingerprint": "c2d2f1759ad8c099a62d4647f1d8341690ace2d99e9c353959e2a65bdc718bdb",
-          "line": 200,
+          "line": 234,
           "roles": [
             "admin",
             "guest"
@@ -149749,7 +149749,7 @@
           "semantic": "CartContents",
           "identity": "pages/ShoppingCart.jsx|SharedCartWindow|CartContents|CartContents",
           "fingerprint": "e382748f3fade23ca8203be234998d98c280f4022ec1758fc31f25a8b0523afa",
-          "line": 200,
+          "line": 234,
           "roles": [
             "admin",
             "guest"
@@ -149770,8 +149770,8 @@
           "owner": "ShoppingCartPage",
           "semantic": "PageContainer",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|PageContainer|PageContainer",
-          "fingerprint": "1a1af433b9a2649f918905e0113868c2648ec56299c9f49ad41edef39a38bbec",
-          "line": 225,
+          "fingerprint": "9e2878b9c00dd8a46715a29822a46d431ebfbb7b1c3b6676d04b3a3842700f6c",
+          "line": 372,
           "roles": [
             "admin",
             "guest"
@@ -149779,7 +149779,7 @@
           "conditions": [],
           "kind": "component",
           "label": "PageContainer",
-          "sourceLength": 2866,
+          "sourceLength": 3794,
           "truncated": true,
           "id": "EL-010043"
         },
@@ -149789,7 +149789,7 @@
           "semantic": "ChecklistNav",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|ChecklistNav|ChecklistNav",
           "fingerprint": "8a16229bc96e69105b2f94f56a9467d26ed354fa86e67dd33f34f5ad051c7522",
-          "line": 226,
+          "line": 373,
           "roles": [
             "admin",
             "guest"
@@ -149807,7 +149807,7 @@
           "semantic": "PageHeader",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|PageHeader|PageHeader",
           "fingerprint": "1b52498753795a90d387d9ddead49681f131e8cefb41a5fcbba10354194e692d",
-          "line": 227,
+          "line": 374,
           "roles": [
             "admin",
             "guest"
@@ -149825,7 +149825,7 @@
           "semantic": "Add cards",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Add cards",
           "fingerprint": "ec3a4f8f2ffe3c3cd1c3e0ce05a36550a4cc12ef2da21515acdaef29c63c20d8",
-          "line": 233,
+          "line": 380,
           "roles": [
             "admin",
             "guest"
@@ -149843,7 +149843,7 @@
           "semantic": "Plus",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Plus|Plus",
           "fingerprint": "2984ccee0546635d5fc5b76b4afe80f2e393d434fbaf529b17bb0a8e93a2964a",
-          "line": 233,
+          "line": 380,
           "roles": [
             "admin",
             "guest"
@@ -149861,7 +149861,7 @@
           "semantic": "Cart history",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Cart history",
           "fingerprint": "85d0c74858bf749486e49a84a165bd9ddcfaf10d72cc4852aed1832075cf6cf0",
-          "line": 234,
+          "line": 381,
           "roles": [
             "admin",
             "guest"
@@ -149879,7 +149879,7 @@
           "semantic": "History",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|History|History",
           "fingerprint": "b8f53d014bb3d37d87ffcb9e2e829ecaa52a107dfddef26f4f7d3277bf5412bb",
-          "line": 234,
+          "line": 381,
           "roles": [
             "admin",
             "guest"
@@ -149897,7 +149897,7 @@
           "semantic": "Scan cards",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Scan cards",
           "fingerprint": "04141b0839ab60b6f31b315b73ff971abc9a48eadf979629353ab7adb9943537",
-          "line": 235,
+          "line": 382,
           "roles": [
             "admin",
             "guest"
@@ -149917,7 +149917,7 @@
           "semantic": "Camera",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Camera|Camera",
           "fingerprint": "1ecca362e89c13883a4f5d517077980476230c1d5b39ab56aebfb558801bc7ae",
-          "line": 235,
+          "line": 382,
           "roles": [
             "admin",
             "guest"
@@ -149937,7 +149937,7 @@
           "semantic": "Empty cart",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Empty cart",
           "fingerprint": "4aa93a4636f0cff5a9a5c45f585acfda01954c1f0331d5253a087e88bc4edbc7",
-          "line": 236,
+          "line": 383,
           "roles": [
             "admin",
             "guest"
@@ -149955,7 +149955,7 @@
           "semantic": "Trash2",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Trash2|Trash2",
           "fingerprint": "4d59c61a4181794d53df86cf74c2192acbac7477f77f6b65ea37639a799e6e8e",
-          "line": 236,
+          "line": 383,
           "roles": [
             "admin",
             "guest"
@@ -149968,44 +149968,122 @@
           "id": "EL-006542"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "ShoppingCartPage",
-          "semantic": "Browser session storage is unavailable. Your existing cart was not replaced.",
-          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|p|Browser session storage is unavailable. Your existing cart was not replaced.",
-          "fingerprint": "bd2ba4b54d24c24fc7435676c98605c358981c3cc5fd6fcfdb5a1a67cd6e23dd",
-          "line": 240,
+          "semantic": "Closed . Reopen shared cart Dismiss",
+          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Closed . Reopen shared cart Dismiss",
+          "fingerprint": "a3b8f917ccf099185ec4d4cfc33b74780403eb383e42f8e549fc93ecf10b0307",
+          "line": 388,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(token && !cart.admin && !sharedError && !shared?.editable)",
-            "(importError)"
+            "(!token && lastClosedShare)"
           ],
           "kind": "markup",
-          "label": "Browser session storage is unavailable. Your existing cart was not replaced.",
-          "sourceLength": 123,
+          "label": "Closed . Reopen shared cart Dismiss",
+          "sourceLength": 961,
           "truncated": false,
-          "id": "EL-006543"
+          "id": "EL-010245"
+        },
+        {
+          "tag": "span",
+          "owner": "ShoppingCartPage",
+          "semantic": "Closed .",
+          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|span|Closed .",
+          "fingerprint": "9e2d76516262c67e3dfe61c099ba32f10b361b1a0bd4188c026c48e772ba5f99",
+          "line": 389,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!token && lastClosedShare)"
+          ],
+          "kind": "markup",
+          "label": "Closed .",
+          "sourceLength": 232,
+          "truncated": false,
+          "id": "EL-010246"
+        },
+        {
+          "tag": "div",
+          "owner": "ShoppingCartPage",
+          "semantic": "Reopen shared cart Dismiss",
+          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Reopen shared cart Dismiss",
+          "fingerprint": "81d45c113987e2070127ac8617d420288c77f1222b18fd2a944bb6e75cdc0117",
+          "line": 393,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!token && lastClosedShare)"
+          ],
+          "kind": "markup",
+          "label": "Reopen shared cart Dismiss",
+          "sourceLength": 528,
+          "truncated": false,
+          "id": "EL-010247"
+        },
+        {
+          "tag": "button",
+          "owner": "ShoppingCartPage",
+          "semantic": "Reopen shared cart",
+          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Reopen shared cart",
+          "fingerprint": "9de9ba3defdb074e1a897147c9598eec1a3fd1907241da956771661019dffc1c",
+          "line": 394,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!token && lastClosedShare)"
+          ],
+          "kind": "control",
+          "label": "Reopen shared cart",
+          "sourceLength": 248,
+          "truncated": false,
+          "id": "EL-010248"
+        },
+        {
+          "tag": "button",
+          "owner": "ShoppingCartPage",
+          "semantic": "Dismiss",
+          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Dismiss",
+          "fingerprint": "2e8beec985ebd49af69863d6cfc268eda300e85d6a1d42e891e029668a781ffd",
+          "line": 401,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!token && lastClosedShare)"
+          ],
+          "kind": "control",
+          "label": "Dismiss",
+          "sourceLength": 189,
+          "truncated": false,
+          "id": "EL-010249"
         },
         {
           "tag": "LoadingIndicator",
           "owner": "ShoppingCartPage",
           "semantic": "LoadingIndicator",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|LoadingIndicator|LoadingIndicator",
-          "fingerprint": "8bd4f2f05f30204c2528a34fff635ec3e67227823186977471e239fc5e88a65e",
-          "line": 240,
+          "fingerprint": "1fee99b143529670f36bc04ba441543279ec7cfabb7c39cf808e0b445cc50257",
+          "line": 411,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(token && !cart.admin && !sharedError && !shared?.editable)",
-            "!(importError)"
+            "(waitingForShareDecision)"
           ],
           "kind": "component",
           "label": "LoadingIndicator",
-          "sourceLength": 48,
+          "sourceLength": 92,
           "truncated": false,
           "id": "EL-006544"
         },
@@ -150015,13 +150093,13 @@
           "semantic": "Loading saved cart…",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|p|Loading saved cart…",
           "fingerprint": "92e62a396d773b9eeecabc003850673b721550d7bc0a2edef5a83866d5fefaed",
-          "line": 241,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(token && !cart.admin && !sharedError && !shared?.editable)",
+            "!(waitingForShareDecision)",
             "(cart.loading)"
           ],
           "kind": "markup",
@@ -150036,13 +150114,13 @@
           "semantic": "Your saved cart could not be loaded. Try again",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|Your saved cart could not be loaded. Try again",
           "fingerprint": "df89c7ba52bd9cdb64826ad963771cf649156671d6f026cb64a82a47b58cd6af",
-          "line": 241,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(token && !cart.admin && !sharedError && !shared?.editable)",
+            "!(waitingForShareDecision)",
             "!(cart.loading)",
             "(cart.error)"
           ],
@@ -150058,13 +150136,13 @@
           "semantic": "Your saved cart could not be loaded.",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|p|Your saved cart could not be loaded.",
           "fingerprint": "677ff5e807f2a5708440adaacef6f46a28e6dca0ad2bee73b7b935f43a7d0d34",
-          "line": 241,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(token && !cart.admin && !sharedError && !shared?.editable)",
+            "!(waitingForShareDecision)",
             "!(cart.loading)",
             "(cart.error)"
           ],
@@ -150080,13 +150158,13 @@
           "semantic": "Try again",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|button|Try again",
           "fingerprint": "178ffca5213bd75667a4cfcb6d1bdb7be04f1173d10c5bd7fd3ce9964ae9700b",
-          "line": 241,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(token && !cart.admin && !sharedError && !shared?.editable)",
+            "!(waitingForShareDecision)",
             "!(cart.loading)",
             "(cart.error)"
           ],
@@ -150102,13 +150180,13 @@
           "semantic": "CartContents",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|CartContents|CartContents",
           "fingerprint": "2564b1aca70f711bcd8eb4ab9e7749fe2e790434c8af8657dd52c6f697a87bbe",
-          "line": 241,
+          "line": 412,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(token && !cart.admin && !sharedError && !shared?.editable)",
+            "!(waitingForShareDecision)",
             "!(cart.loading)",
             "!(cart.error)"
           ],
@@ -150119,72 +150197,12 @@
           "id": "EL-006549"
         },
         {
-          "tag": "Modal",
-          "owner": "ShoppingCartPage",
-          "semantic": "Modal",
-          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Modal|Modal",
-          "fingerprint": "dc78ee88e3c3560d416ec25b2ff780402b926430e781d79b48058a040c96760b",
-          "line": 242,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(token && !cart.admin && sharedError)"
-          ],
-          "kind": "component",
-          "label": "Modal",
-          "sourceLength": 191,
-          "truncated": false,
-          "id": "EL-006550"
-        },
-        {
-          "tag": "div",
-          "owner": "ShoppingCartPage",
-          "semantic": "div",
-          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|div|div",
-          "fingerprint": "589a8aac265bb04204c1f4c27a2a2a78ab186434ff30a524b94050163fe5e1fc",
-          "line": 242,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(token && !cart.admin && sharedError)"
-          ],
-          "kind": "markup",
-          "label": "div",
-          "sourceLength": 82,
-          "truncated": false,
-          "id": "EL-006551"
-        },
-        {
-          "tag": "CartLinkError",
-          "owner": "ShoppingCartPage",
-          "semantic": "CartLinkError",
-          "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|CartLinkError|CartLinkError",
-          "fingerprint": "a4de5e2044c1bddb4266d2849813133deb8c4eaecdcb25f1eb3b1dcbc7aa28b2",
-          "line": 242,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(token && !cart.admin && sharedError)"
-          ],
-          "kind": "component",
-          "label": "CartLinkError",
-          "sourceLength": 55,
-          "truncated": false,
-          "id": "EL-006552"
-        },
-        {
           "tag": "CataloguePicker",
           "owner": "ShoppingCartPage",
           "semantic": "CataloguePicker",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|CataloguePicker|CataloguePicker",
           "fingerprint": "c4245a200255e7c596e6a2b58d6677b5ddf46d6d91b12adb6a01df134dbb0ef7",
-          "line": 243,
+          "line": 413,
           "roles": [
             "admin",
             "guest"
@@ -150204,7 +150222,7 @@
           "semantic": "Suspense",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Suspense|Suspense",
           "fingerprint": "4a8b536c0707c48d6b41d43b0c199b87980bc74ad9dfc9f8c9e47f39d809f624",
-          "line": 244,
+          "line": 414,
           "roles": [
             "admin",
             "guest"
@@ -150224,7 +150242,7 @@
           "semantic": "LoadingIndicator",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|LoadingIndicator|LoadingIndicator",
           "fingerprint": "94f3b3dfe33806a8fa5d721e961c78f978232e0fa754ea032de8c4f9761b4779",
-          "line": 244,
+          "line": 414,
           "roles": [
             "admin",
             "guest"
@@ -150244,7 +150262,7 @@
           "semantic": "UnifiedCardScanner",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|UnifiedCardScanner|UnifiedCardScanner",
           "fingerprint": "f43a10d7b540cc294c2b5dac283c85e85d549522148a61b8a19a49828403bdee",
-          "line": 244,
+          "line": 414,
           "roles": [
             "admin",
             "guest"
@@ -150264,7 +150282,7 @@
           "semantic": "Suspense",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|Suspense|Suspense",
           "fingerprint": "4a86e21e4cdcf7bab395d530d11bd0172c70f2f43c5db7dd4053adc38a132ef4",
-          "line": 245,
+          "line": 415,
           "roles": [
             "admin",
             "guest"
@@ -150284,7 +150302,7 @@
           "semantic": "LoadingIndicator",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|LoadingIndicator|LoadingIndicator",
           "fingerprint": "b0413d02a4bbf5e083756a6fa3381f29b184f5492aa1c1eb6ffcc363cef136b5",
-          "line": 245,
+          "line": 415,
           "roles": [
             "admin",
             "guest"
@@ -150304,7 +150322,7 @@
           "semantic": "CartHistory",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|CartHistory|CartHistory",
           "fingerprint": "52640a72837947af04eca146cd1ee71f6f4ac4c3ca0ba137c2e783f356664851",
-          "line": 245,
+          "line": 415,
           "roles": [
             "admin",
             "guest"
@@ -150323,18 +150341,18 @@
           "owner": "ShoppingCartPage",
           "semantic": "SharedCartWindow",
           "identity": "pages/ShoppingCart.jsx|ShoppingCartPage|SharedCartWindow|SharedCartWindow",
-          "fingerprint": "92a1e46b01ec23e57be0235a9d4216f55a1555a9ecf7fa91fa397bd7b4d50d29",
-          "line": 246,
+          "fingerprint": "8d5de6db50d7675f2566785f7bd9b792f3ce4775e8760a72a65f1a7d59852cd4",
+          "line": 417,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(token && (cart.admin || shared?.editable))"
+            "(showSharedWindow)"
           ],
           "kind": "component",
           "label": "SharedCartWindow",
-          "sourceLength": 99,
+          "sourceLength": 390,
           "truncated": false,
           "id": "EL-006560"
         }

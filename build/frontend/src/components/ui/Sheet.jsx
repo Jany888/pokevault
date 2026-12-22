@@ -15,10 +15,11 @@ import { usePageScrollLock } from '../../hooks/usePageScrollLock'
  *   children {node}     — sheet content
  *   className {string}  — extra classes for the panel
  */
-export default function Sheet({ isOpen, onClose, title, children, className = '', manageBodyScroll = true, restoreFocus = true, isObscured = false }) {
+export default function Sheet({ isOpen, onClose, onBackdropClose, title, children, className = '', manageBodyScroll = true, restoreFocus = true, isObscured = false }) {
   const { t } = useSettings()
   const titleId = useId()
-  const { dialogRef, onDialogKeyDown } = useDialogBehavior(isOpen, onClose, { restoreFocus })
+  const dismiss = onBackdropClose ?? onClose
+  const { dialogRef, onDialogKeyDown } = useDialogBehavior(isOpen, dismiss, { restoreFocus })
 
   usePageScrollLock(isOpen && manageBodyScroll)
 
@@ -28,14 +29,19 @@ export default function Sheet({ isOpen, onClose, title, children, className = ''
     <>
       {/* Backdrop */}
       <div
+        data-sheet-backdrop="true"
         className="fixed inset-0 z-50 bg-black/50 animate-fade-in"
-        onClick={onClose}
+        onClick={event => {
+          event.stopPropagation()
+          dismiss?.()
+        }}
         aria-hidden="true"
       />
 
       {/* Sheet panel */}
       <div
         ref={dialogRef}
+        onClick={event => event.stopPropagation()}
         className={[
           'fixed bottom-0 left-0 right-0 z-50',
           'bg-bg-surface border-t border-border',
