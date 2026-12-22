@@ -56,7 +56,7 @@ export default function BinderFlatSpread({
           type="button"
           onClick={() => onChangeSpread(1)}
           aria-label={`Open ${planner.name} front cover`}
-          className="relative flex max-h-full w-full max-w-[380px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/15 p-6 text-center text-white shadow-2xl transition-opacity hover:opacity-95"
+          className="binder-cover-surface relative flex max-h-full w-full max-w-[380px] flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-white/15 p-4 text-center text-white shadow-2xl transition-opacity hover:opacity-95 sm:p-6"
           style={{ backgroundColor: outerColor || '#1e293b', aspectRatio: pageAspect }}
         >
           <BinderCoverVisual
@@ -69,11 +69,11 @@ export default function BinderFlatSpread({
         <button
           type="button"
           onClick={() => onChangeSpread(maxSpread - 1)}
-          className="flex max-h-full w-full max-w-[380px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 p-6 text-center text-white shadow-2xl transition-opacity hover:opacity-95"
+          className="binder-cover-surface flex max-h-full w-full max-w-[380px] flex-col items-center justify-center gap-2 rounded-2xl border border-white/15 p-4 text-center text-white shadow-2xl transition-opacity hover:opacity-95 sm:p-6"
           style={{ backgroundColor: outerColor || '#1e293b', aspectRatio: pageAspect }}
         >
-          <h3 className="text-xl font-black">{planner.name}</h3>
-          <p className="text-xs text-white/75">Back cover · Click to reopen</p>
+          <h3 className="binder-cover-heading font-black">{planner.name}</h3>
+          <p className="binder-cover-subtitle text-white/75">Back cover · Click to reopen</p>
         </button>
       ) : (
         <div className="flex h-full max-h-full w-full max-w-5xl flex-col items-center gap-2.5">

@@ -401,12 +401,12 @@ export default function BinderFlipBook({
                     className="binder-cover-face flex h-full w-full flex-col gap-2 text-white/75"
                     style={{ backgroundColor: insideColor || '#0f172a' }}
                   >
-                    <ImageIcon size={24} className="opacity-40" aria-hidden="true" />
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em]">Inside Back Cover</p>
+                    <ImageIcon size={20} className="opacity-40" aria-hidden="true" />
+                    <p className="binder-cover-subtitle font-semibold uppercase tracking-[0.14em]">Inside Back Cover</p>
                     <button
                       type="button"
                       onClick={() => onChangeSpread(maxSpread)}
-                      className="mt-2 rounded-lg border border-white/20 bg-black/25 px-3 py-1.5 text-xs font-semibold text-white hover:bg-black/40"
+                      className="mt-1 rounded-lg border border-white/20 bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-black/40"
                     >
                       Close binder
                     </button>
@@ -437,14 +437,14 @@ export default function BinderFlipBook({
                     className="binder-cover-face flex h-full w-full flex-col gap-2 text-white/75"
                     style={{ backgroundColor: insideColor || '#0f172a' }}
                   >
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em]">Inside Front Cover</p>
-                    <p className="max-w-xs text-[11px] text-white/60">
+                    <p className="binder-cover-subtitle font-semibold uppercase tracking-[0.14em]">Inside Front Cover</p>
+                    <p className="binder-cover-subtitle text-white/60">
                       Page 1 starts on the right. Flip forward for double-page spreads.
                     </p>
                     <button
                       type="button"
                       onClick={() => onChangeSpread(0)}
-                      className="mt-2 rounded-lg border border-white/20 bg-black/25 px-3 py-1.5 text-xs font-semibold text-white hover:bg-black/40"
+                      className="mt-1 rounded-lg border border-white/20 bg-black/25 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-black/40"
                     >
                       Close cover
                     </button>
@@ -456,8 +456,8 @@ export default function BinderFlipBook({
                     className="binder-cover-face flex h-full w-full flex-col gap-2 text-white transition-opacity hover:opacity-95"
                     style={{ backgroundColor: outerColor || '#1e293b' }}
                   >
-                    <h3 className="text-xl font-black">{planner.name}</h3>
-                    <p className="text-xs text-white/75">Back cover · Click to reopen</p>
+                    <h3 className="binder-cover-heading font-black">{planner.name}</h3>
+                    <p className="binder-cover-subtitle text-white/75">Back cover · Click to reopen</p>
                   </button>
                 ) : (
                   <PocketPage

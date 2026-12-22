@@ -81,17 +81,17 @@ export default function BinderCoverVisual({
 
       {showTitle && (
         <div
-          className={`relative z-10 flex flex-col items-center gap-2.5 rounded-2xl px-5 py-4 ${
+          className={`binder-cover-title-box relative z-10 flex flex-col items-center rounded-2xl ${
             hasCoverVisual ? 'bg-black/55 backdrop-blur-[2px]' : ''
           }`}
         >
-          <span className="rounded-full border border-white/25 bg-black/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em]">
+          <span className="binder-cover-pill rounded-full border border-white/25 bg-black/25 font-bold uppercase">
             {cols}×{rows} · {cols * rows * pages} Pockets
           </span>
-          <h2 className="max-w-xs break-words text-2xl font-black tracking-tight sm:text-3xl">
+          <h2 className="binder-cover-heading font-black tracking-tight">
             {planner?.name || 'Binder'}
           </h2>
-          {subtitle && <p className="text-xs text-white/75">{subtitle}</p>}
+          {subtitle && <p className="binder-cover-subtitle text-white/75">{subtitle}</p>}
         </div>
       )}
     </>

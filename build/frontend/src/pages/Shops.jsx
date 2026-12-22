@@ -1285,7 +1285,7 @@ function ShopsInner() {
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-bg-card px-4 py-2.5 text-xs text-text-secondary">
           <span className="inline-flex items-center gap-2">
             <Clock size={14} className="text-green" aria-hidden="true" />
-            Scheduled refresh: <strong className="text-text-primary">{schedule.enabled ? `Every ${schedule.amount} ${schedule.unit}` : 'Paused'}</strong>
+            Scheduled refresh: <strong className="text-text-primary">{schedule.enabled ? (schedule.amount && schedule.unit ? `Every ${schedule.amount} ${schedule.unit}` : 'Enabled') : 'Paused'}</strong>
             <span className="text-text-muted">(hidden shops are skipped automatically)</span>
           </span>
           <Link to="/settings" className="font-semibold text-blue hover:underline">

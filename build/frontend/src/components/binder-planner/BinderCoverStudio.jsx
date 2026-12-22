@@ -257,7 +257,7 @@ export default function BinderCoverStudio({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            className={`relative flex w-full max-w-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 p-3 text-center text-white shadow-lg ${
+            className={`binder-cover-surface relative flex w-full max-w-[210px] flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 p-3 text-center text-white shadow-lg ${
               effectiveDragTarget ? (dragging ? 'cursor-grabbing select-none' : 'cursor-grab') : ''
             }`}
             style={{

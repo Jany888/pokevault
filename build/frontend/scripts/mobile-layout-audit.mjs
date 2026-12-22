@@ -12,7 +12,7 @@
  */
 
 import { execFileSync } from 'node:child_process'
-import { createReadStream, existsSync, statSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { dirname, extname, normalize, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -24,6 +24,8 @@ const frontendDir = resolve(scriptDir, '..')
 const rootDir = resolve(frontendDir, '../..')
 const distDir = resolve(frontendDir, 'dist')
 const designRefPath = resolve(rootDir, 'build/docs/design-reference.html')
+const screenshotDir = resolve(rootDir, 'build/tmp/mobile-audit')
+const SAVE_SCREENSHOTS = process.argv.includes('--screenshots')
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -42,27 +44,27 @@ const MIME = {
 }
 
 const APP_ROUTES = [
-  { path: '/', role: 'admin', label: 'Home (Admin)', ready: 'Explore your collection' },
-  { path: '/', role: 'guest', label: 'Home (Guest)', ready: 'Public view' },
-  { path: '/collection', role: 'guest', label: 'Official Collections', ready: 'Obsidian Flames' },
-  { path: '/binders', role: 'admin', label: 'Binders', ready: 'Favorite Cards' },
-  { path: '/binders/1', role: 'admin', label: 'Binder Detail', ready: 'Favorite Cards' },
-  { path: '/decks', role: 'admin', label: 'Decks', ready: 'Decks' },
-  { path: '/graded', role: 'admin', label: 'Graded Collection', ready: 'Graded' },
-  { path: '/custom-entries', role: 'admin', label: 'Custom Entries', ready: 'Custom Entries' },
-  { path: '/shops', role: 'admin', label: 'Shops Overview', ready: 'SpaceCardsKE' },
-  { path: '/shops/1', role: 'admin', label: 'Shop Detail', ready: 'SpaceCardsKE' },
-  { path: '/proxies', role: 'guest', label: 'Proxy Generator', ready: 'Proxy Generator' },
-  { path: '/scanner', role: 'guest', label: 'Card Scanner', ready: 'Card Scanner' },
-  { path: '/binder-planner', role: 'guest', label: 'Public Binder Planner', ready: 'My Binder Plan' },
-  { path: '/trade-calculator', role: 'guest', label: 'Trade Calculator', ready: 'Trade Value Calculator' },
-  { path: '/logo-generator', role: 'guest', label: 'Binder Logo Generator', ready: 'Binder Logo Generator' },
-  { path: '/views', role: 'admin', label: 'Saved Views', ready: 'Missing at SpaceCardsKE' },
-  { path: '/cart', role: 'admin', label: 'Shopping Cart', ready: 'Shopping cart' },
-  { path: '/search', role: 'guest', label: 'Card Search', ready: 'Pikachu' },
-  { path: '/pokedex', role: 'guest', label: 'Pokédex', ready: 'Pokédex' },
-  { path: '/trades', role: 'admin', label: 'Admin Trades', ready: 'Trades' },
-  { path: '/settings', role: 'admin', label: 'Settings', ready: 'Settings' },
+  { path: '/', role: 'admin', label: 'Home (Admin)', ready: 'Explore your collection', shot: 'app-phone-home-admin.png' },
+  { path: '/', role: 'guest', label: 'Home (Guest)', ready: 'Public view', shot: 'app-phone-home-guest.png' },
+  { path: '/collection', role: 'guest', label: 'Official Collections', ready: 'Obsidian Flames', shot: 'app-phone-collections.png' },
+  { path: '/binders', role: 'admin', label: 'Binders', ready: 'Favorite Cards', shot: 'app-phone-binders.png' },
+  { path: '/binders/1', role: 'admin', label: 'Binder Detail', ready: 'Favorite Cards', shot: 'app-phone-binder-detail.png' },
+  { path: '/decks', role: 'admin', label: 'Decks', ready: 'Decks', shot: 'app-phone-decks.png' },
+  { path: '/graded', role: 'admin', label: 'Graded Collection', ready: 'Graded', shot: 'app-phone-graded.png' },
+  { path: '/custom-entries', role: 'admin', label: 'Custom Entries', ready: 'Custom Entries', shot: 'app-phone-custom-entries.png' },
+  { path: '/shops', role: 'admin', label: 'Shops Overview', ready: 'SpaceCardsKE', shot: 'app-phone-shops.png' },
+  { path: '/shops/1', role: 'admin', label: 'Shop Detail', ready: 'SpaceCardsKE', shot: 'app-phone-shop-detail.png' },
+  { path: '/proxies', role: 'guest', label: 'Proxy Generator', ready: 'Proxy Generator', shot: 'app-phone-proxies.png' },
+  { path: '/scanner', role: 'guest', label: 'Card Scanner', ready: 'Card Scanner', shot: 'app-phone-scanner.png' },
+  { path: '/binder-planner', role: 'guest', label: 'Public Binder Planner', ready: 'My Binder Plan', shot: 'app-phone-binder-planner.png' },
+  { path: '/trade-calculator', role: 'guest', label: 'Trade Calculator', ready: 'Trade Value Calculator', shot: 'app-phone-trade-calculator.png' },
+  { path: '/logo-generator', role: 'guest', label: 'Binder Logo Generator', ready: 'Binder Logo Generator', shot: 'app-phone-logo-generator.png' },
+  { path: '/views', role: 'admin', label: 'Saved Views', ready: 'Missing at SpaceCardsKE', shot: 'app-phone-saved-views.png' },
+  { path: '/cart', role: 'admin', label: 'Shopping Cart', ready: 'Shopping cart', shot: 'app-phone-cart.png' },
+  { path: '/search', role: 'guest', label: 'Card Search', ready: 'Pikachu', shot: 'app-phone-search.png' },
+  { path: '/pokedex', role: 'guest', label: 'Pokédex', ready: 'National Pokédex', shot: 'app-phone-pokedex.png' },
+  { path: '/trades', role: 'admin', label: 'Admin Trades', ready: 'Trades', shot: 'app-phone-trades.png' },
+  { path: '/settings', role: 'admin', label: 'Settings', ready: 'Settings', shot: 'app-phone-settings.png' },
 ]
 
 const NARROW_SPOT_CHECK = new Set([
@@ -174,7 +176,12 @@ async function main() {
   const { server, baseUrl } = await startStaticServer()
   let browser
   const failures = []
+  const report = []
   let checkedCount = 0
+
+  if (SAVE_SCREENSHOTS) {
+    mkdirSync(screenshotDir, { recursive: true })
+  }
 
   try {
     browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) })
@@ -200,7 +207,7 @@ async function main() {
           const prevErrCount = harness.pageErrors.length
           const prevConsoleCount = consoleErrors.length
           await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'domcontentloaded' })
-          await page.getByText(route.ready, { exact: false }).first().waitFor({ timeout: 10000 })
+          await page.locator('main').getByText(route.ready, { exact: false }).first().waitFor({ timeout: 10000 })
           await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
 
           const metrics = await inspectViewportMetrics(page)
@@ -218,9 +225,69 @@ async function main() {
           if (issues.length) {
             failures.push(`[${vp.name}] ${route.label} (${route.path}, ${role}): ${issues.join(' | ')}`)
           }
+          if (SAVE_SCREENSHOTS && vp.full && route.shot) {
+            await page.screenshot({ path: resolve(screenshotDir, route.shot), fullPage: false, animations: 'disabled' })
+            report.push({ viewport: vp.name, label: route.label, path: route.path, role, issues, screenshot: route.shot })
+          }
         }
         await ctx.close()
       }
+    }
+
+    // Dedicated 3D Book Binder Front Cover horizontal-text & framing check on mobile (390x844)
+    {
+      checkedCount++
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+      const page = await ctx.newPage()
+      await installSampleApp(page, { role: 'guest' })
+      await page.goto(`${baseUrl}/binder-planner`, { waitUntil: 'domcontentloaded' })
+      await page.locator('main').getByText('My Binder Plan', { exact: false }).first().waitFor({ timeout: 10000 })
+      // Rename to a longer realistic title like "Demo Showcase Binder" to stress-test 3D cover wrapping on phones
+      await page.getByRole('button', { name: 'Settings', exact: true }).click()
+      const settingsDialog = page.getByRole('dialog', { name: 'Binder Settings', exact: true })
+      await settingsDialog.getByLabel('Binder title').fill('Demo Showcase Binder')
+      await settingsDialog.getByRole('button', { name: 'Close', exact: true }).click()
+      // Explicitly switch to 3D Book mode and flip back to Front Cover (spread 0)
+      await page.getByRole('button', { name: '3D Book', exact: true }).click()
+      await page.getByRole('button', { name: 'Previous spread' }).click()
+      await page.getByText('Front Cover', { exact: true }).waitFor({ timeout: 5000 })
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
+      await page.getByTestId('binder-flipbook').scrollIntoViewIfNeeded()
+      const coverMetrics = await page.evaluate(() => {
+        const cover = document.querySelector('[aria-label$="front cover"]')
+        const heading = cover?.querySelector('.binder-cover-heading')
+        const pill = cover?.querySelector('.binder-cover-pill')
+        if (!cover || !heading) return { missing: true }
+        const cRect = cover.getBoundingClientRect()
+        const hRect = heading.getBoundingClientRect()
+        const pRect = pill?.getBoundingClientRect()
+        const hLineH = parseFloat(getComputedStyle(heading).lineHeight) || 18
+        const lines = Math.round(hRect.height / Math.max(1, hLineH))
+        return {
+          missing: false,
+          coverW: Math.round(cRect.width),
+          headingW: Math.round(hRect.width),
+          headingH: Math.round(hRect.height),
+          lines,
+          clippedBottom: Math.round(hRect.bottom - cRect.bottom),
+          pillH: pRect ? Math.round(pRect.height) : 0,
+        }
+      })
+      const coverIssues = []
+      if (coverMetrics.missing) coverIssues.push('frontCoverMissing')
+      else {
+        if (coverMetrics.lines > 3) coverIssues.push(`coverHeadingTooManyLines=${coverMetrics.lines}`)
+        if (coverMetrics.clippedBottom > 2) coverIssues.push(`coverHeadingClippedBottom=${coverMetrics.clippedBottom}px`)
+        if (coverMetrics.pillH > 32) coverIssues.push(`coverPillWrappedVertically=${coverMetrics.pillH}px`)
+      }
+      if (coverIssues.length) {
+        failures.push(`[390x844] 3D Binder Front Cover (/binder-planner): ${coverIssues.join(' | ')} (${JSON.stringify(coverMetrics)})`)
+      }
+      if (SAVE_SCREENSHOTS) {
+        await page.screenshot({ path: resolve(screenshotDir, 'app-phone-admin-planner.png'), fullPage: false, animations: 'disabled' })
+        report.push({ viewport: '390x844', label: '3D Binder Front Cover', path: '/binder-planner#3d-front-cover', role: 'guest', issues: coverIssues, coverMetrics, screenshot: 'app-phone-admin-planner.png' })
+      }
+      await ctx.close()
     }
 
     // Live 9-theme selector & persistence check via real Settings UI
@@ -291,8 +358,24 @@ async function main() {
         if (issues.length) {
           failures.push(`[${width}x844] design-reference.html: ${issues.join(' | ')}`)
         }
+        if (SAVE_SCREENSHOTS && width === 390) {
+          for (const [sec, shot] of [
+            ['showcase', 'design-ref-phone-combined.png'],
+            ['pages', 'design-ref-phone-pages.png'],
+            ['windows', 'design-ref-phone-windows.png'],
+            ['basics', 'design-ref-phone-basics.png'],
+          ]) {
+            await page.goto(pathToFileURL(designRefPath).href + `?role=admin&section=${sec}`, { waitUntil: 'load' })
+            await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))))
+            await page.screenshot({ path: resolve(screenshotDir, shot), fullPage: false, animations: 'disabled' })
+          }
+        }
         await ctx.close()
       }
+    }
+
+    if (SAVE_SCREENSHOTS) {
+      writeFileSync(resolve(screenshotDir, 'audit-report.json'), JSON.stringify({ generatedAt: new Date().toISOString(), checkedCount, failures, report }, null, 2))
     }
 
     if (failures.length) {

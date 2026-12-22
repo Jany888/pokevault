@@ -636,6 +636,22 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
       const visible = state.lists.filter(l => isAdminReq || l.is_public)
       return route.fulfill({ json: visible })
     }
+    if (path === '/api/checklists/custom-variants') {
+      return route.fulfill({
+        json: [
+          {
+            id: 701,
+            name: 'Gold Stamp Promo',
+            key: 'custom:gold-stamp',
+            card_id: state.cards[0].id,
+            card: state.cards[0],
+            usage_count: 1,
+            price_override: 15.0,
+            price_quote: { amount: 15.0, currency: 'EUR', source: 'Custom' },
+          },
+        ],
+      })
+    }
     const listDetailMatch = path.match(/^\/api\/checklists\/lists\/(\d+)$/)
     if (listDetailMatch && method === 'GET') {
       const targetId = Number(listDetailMatch[1])
@@ -674,6 +690,14 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
           { id: 'sv3pt5_en', name: 'Scarlet & Violet 151', lang: 'en', total: 1, printed_total: 165 },
         ],
       })
+    }
+    const cardImageMatch = path.match(/^\/api\/images\/card\/([^/]+)\/(small|large)$/)
+    if (cardImageMatch) {
+      const cardId = decodeURIComponent(cardImageMatch[1])
+      const found = state.cards.find(c => c.id === cardId) || state.cards[0]
+      const dataUrl = found?.images_small || ''
+      const svgBody = dataUrl.startsWith('data:image/svg+xml;utf8,') ? decodeURIComponent(dataUrl.slice('data:image/svg+xml;utf8,'.length)) : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 350"><rect width="250" height="350" fill="#121728"/></svg>'
+      return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: svgBody })
     }
     const setImageMatch = path.match(/^\/api\/images\/set\/([^/]+)\/(logo|symbol)$/)
     if (setImageMatch) {
@@ -821,7 +845,7 @@ export async function installSampleApp(page, { role = 'guest', state: sharedStat
         json: {
           shops: visible,
           available_icons: ['store', 'shopping-bag', 'sparkles', 'tag', 'package', 'flame', 'zap', 'shield', 'gem', 'star'],
-          schedule: isAdminReq ? { id: 'shop_offers', label: 'External shop offers', interval_minutes: 1440, enabled: true } : undefined,
+          schedule: isAdminReq ? { id: 'shop_offers', label: 'External shop offers', amount: 24, unit: 'hours', interval_minutes: 1440, enabled: true } : undefined,
         },
       })
     }

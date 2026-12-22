@@ -1333,6 +1333,16 @@ body {
   transform: translateX(25%);
 }
 
+@media (max-width: 639px) {
+  .binder-book--closed-front {
+    transform: scale(1.32) translateX(-25%);
+  }
+
+  .binder-book--closed-back {
+    transform: scale(1.32) translateX(25%);
+  }
+}
+
 .binder-sheet {
   position: absolute;
   top: 0;
@@ -1371,12 +1381,48 @@ body {
     0 12px 30px -10px rgba(0, 0, 0, 0.45);
 }
 
+.binder-cover-surface {
+  container-type: inline-size;
+}
+
 .binder-cover-face {
+  container-type: inline-size;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem;
+  padding: clamp(0.5rem, 6cqw, 2rem);
   border: 2px solid rgba(255, 255, 255, 0.14);
+}
+
+.binder-cover-title-box {
+  max-width: 100%;
+  padding: clamp(0.35rem, 4cqw, 1rem) clamp(0.45rem, 4.5cqw, 1.25rem);
+  gap: clamp(0.25rem, 2.5cqw, 0.625rem);
+}
+
+.binder-cover-pill {
+  max-width: 100%;
+  padding: clamp(0.15rem, 1.2cqw, 0.25rem) clamp(0.4rem, 3cqw, 0.75rem);
+  font-size: clamp(7.5px, 3.6cqw, 11px);
+  line-height: 1.25;
+  letter-spacing: clamp(0.03em, 0.35cqw, 0.18em);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.binder-cover-heading {
+  max-width: 100%;
+  font-size: clamp(0.8rem, 8.2cqw, 1.875rem);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.binder-cover-subtitle {
+  max-width: 100%;
+  font-size: clamp(8.5px, 3.8cqw, 12px);
+  line-height: 1.3;
 }
 
 .binder-spine-ring {

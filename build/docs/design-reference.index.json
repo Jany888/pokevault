@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "a9a573e91cb7626175bd7e70e62e4f3fd647973549fc3c25956a08ed544cff66",
+  "sourceHash": "e9a21e51d04d762c7977bffbbeebf936d299496580448a4eb8d75bba25d79684",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -92,10 +92,10 @@
     "build/frontend/src/components/binder-planner/ArtworkManagerModal.jsx": "54ea8db836049ee430354c6eb075d64296b54445c99581984c444706da369b29",
     "build/frontend/src/components/binder-planner/ArtworkManagerPanel.jsx": "288da00f0eeea8e7c2ca4d3c4d2413bd2e677b2b4559e12c7f1a4715f2bf0971",
     "build/frontend/src/components/binder-planner/ArtworkToolModal.jsx": "ec1fe6de2494786c309685e654b2cb02131bc5c80f750d459dde1cd70b0fd912",
-    "build/frontend/src/components/binder-planner/BinderCoverStudio.jsx": "d3e254aa8dab203aaa7bc57a865ed94825168da881450dd944b2a974d1897708",
-    "build/frontend/src/components/binder-planner/BinderCoverVisual.jsx": "fab0d817aa8d95babead9eb86dfc22bf7e9317b02eb19d67581633cd6af863cf",
-    "build/frontend/src/components/binder-planner/BinderFlatSpread.jsx": "0c66675de4c920a1a79b3bea9189ed5c72356da53dcaa78335483c78a66ab725",
-    "build/frontend/src/components/binder-planner/BinderFlipBook.jsx": "8c50da96604a56feed09e4f54ecb715fb62c693320c6b5b953ea57971eecd86d",
+    "build/frontend/src/components/binder-planner/BinderCoverStudio.jsx": "ca4f637d13ff761b56384cce2bc7adc508296921bfe22235395c0863d01143fa",
+    "build/frontend/src/components/binder-planner/BinderCoverVisual.jsx": "474583801108aaa995048213c83372f7b5a49e2e8f66b8eeffc64a1cffb6a8f2",
+    "build/frontend/src/components/binder-planner/BinderFlatSpread.jsx": "b881592bee151317f5d84a24218c9abbc9b49f437c4238d081b2ca9be32f969d",
+    "build/frontend/src/components/binder-planner/BinderFlipBook.jsx": "2f45451ee01167ced0fde1ee82242ba0887d10bc36decaeecbe35c7508294699",
     "build/frontend/src/components/binder-planner/BinderPlannerView.jsx": "ae2d0c97d588463ce5cde7c5c1813f8ac57fb5eaf5094ec902fac39773bf9201",
     "build/frontend/src/components/binder-planner/LocalArtworkModal.jsx": "1550bc536203958d16cb44271bd22e02d4aaf6edf6371a4f1fcae84ab0c1b220",
     "build/frontend/src/components/binders/BinderCsvImportModal.jsx": "4c1f8a3a0399ffbca10e64a70fcb99ae312e675b4e62aed4ee3fa12894251731",
@@ -217,7 +217,7 @@
     "build/frontend/src/hooks/useVisibleTcgdexLanguages.js": "bf999a06457afacd5241f2dc93cc3f1da41210812953f8a8e064d9d862795a3a",
     "build/frontend/src/i18n/en.js": "e0e09dc49e053f7fe0bf2781501807f9ac3df154c32f1f05175d8c1f390a2123",
     "build/frontend/src/i18n/locales/en.json": "575dba323d04b0f0471179ae05247e70aff25d4b24d1b320ae1d869c8571eb10",
-    "build/frontend/src/index.css": "f001d37be3e8590761a6a32da6db102f0ea2020f3563e4d86c9fa5fa9ee27141",
+    "build/frontend/src/index.css": "fc4eb1d7c70662b6336e3c426ce007619250a6b68a81d1fb85782dd339589126",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/AdminSetup.jsx": "115605d39d16da5ec95961460596eb55f4845b00ac23a5f0e8911751b5c5dd36",
     "build/frontend/src/pages/BinderLogoGeneratorPage.jsx": "fb79631d08520d40b33e736a9b608f9c4ffad224daeb3fc3e5fd8f354b547e8b",
@@ -237,7 +237,7 @@
     "build/frontend/src/pages/ScanQueue.jsx": "e8e4f464c1b5fd723d2de1dcccbf9440fa336528ca4f95210cb743802740795e",
     "build/frontend/src/pages/Settings.jsx": "70132f5e748e4693f7fed3a052eba67fabf2d8a94c5ae2d07ea1338a59012013",
     "build/frontend/src/pages/ShoppingCart.jsx": "1af283623cd049f8ac65316e984e6639b1660e81acaa251ed79d0a291986220f",
-    "build/frontend/src/pages/Shops.jsx": "c801ef7e0bd2aedd94f933cc56039901dc329af3fe2192fa41f36165204c89a4",
+    "build/frontend/src/pages/Shops.jsx": "6115afd8220c38a1bb1491c52af30c71edb0dc8f72e2a61d52c6d080a8d039a2",
     "build/frontend/src/pages/TradeCalculatorPage.jsx": "921e6e972a55af31eb37b0b5a9519bdb15e820fa8b639ead15079cc2c52fdc28",
     "build/frontend/src/pages/Trades.jsx": "2ad0503cbb9e626020d9f2759f7ab4efd7fc66b4703e7606c53795cce29b3c84",
     "build/frontend/src/pages/Wishlist.jsx": "2f7d6a45885ca49e4f88d9262bd55a6bbe9e08d7a3b28bb197c22494e8be4191",
@@ -9598,7 +9598,7 @@
       "file": "components/binder-planner/BinderCoverStudio.jsx",
       "name": "BinderCoverStudio",
       "id": "SRC-components-binder-planner-bindercoverstudio",
-      "hash": "d3e254aa8dab203aaa7bc57a865ed94825168da881450dd944b2a974d1897708",
+      "hash": "ca4f637d13ff761b56384cce2bc7adc508296921bfe22235395c0863d01143fa",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -9613,7 +9613,7 @@
           "owner": "BinderCoverStudio",
           "semantic": "data-testid:binder-cover-studio",
           "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|data-testid:binder-cover-studio",
-          "fingerprint": "64e9b91bd5f632976cf1a923f56aee255e2d054671c8c3ac98a718a986599100",
+          "fingerprint": "2ce8689060d3814bf914e2d576223817be4aaba33ec766ed4523de73b8a79e7c",
           "line": 218,
           "roles": [
             "admin",
@@ -9622,7 +9622,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "binder-cover-studio",
-          "sourceLength": 28093,
+          "sourceLength": 28114,
           "truncated": true,
           "id": "EL-010072"
         },
@@ -9801,7 +9801,7 @@
           "owner": "BinderCoverStudio",
           "semantic": "div",
           "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|div",
-          "fingerprint": "c106fb21060a5a7d0e064182e1b9b0174560ed33116e9b8d1b45509a14361107",
+          "fingerprint": "db749dfa4f6e0d5591e6fd0a703d017852e5c98043a573118dea0816f36e3afb",
           "line": 250,
           "roles": [
             "admin",
@@ -9810,7 +9810,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 21492,
+          "sourceLength": 21513,
           "truncated": true,
           "id": "EL-010082"
         },
@@ -9819,7 +9819,7 @@
           "owner": "BinderCoverStudio",
           "semantic": "div",
           "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|div",
-          "fingerprint": "03513340cd28d8f7337cefcfd8980734853d435ef2d74ee07b7dfd3d1d4f5811",
+          "fingerprint": "2bfa6ae05b1bd38c8accce1244a2de25a1e6680935552b65cb605a4f642dd6c8",
           "line": 252,
           "roles": [
             "admin",
@@ -9828,7 +9828,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3033,
+          "sourceLength": 3054,
           "truncated": true,
           "id": "EL-010083"
         },
@@ -9837,7 +9837,7 @@
           "owner": "BinderCoverStudio",
           "semantic": "data-testid:binder-cover-live-preview",
           "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|data-testid:binder-cover-live-preview",
-          "fingerprint": "035b38bb34dd4e8128642f4eb477555989c0ab360c7c3ef8b74f8cb95276fe5a",
+          "fingerprint": "34afe2392883c1cc7b1f03c777a85cce0e7b235a9119501b9bbaf43a7bc958f9",
           "line": 253,
           "roles": [
             "admin",
@@ -9846,7 +9846,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "binder-cover-live-preview",
-          "sourceLength": 948,
+          "sourceLength": 969,
           "truncated": false,
           "id": "EL-010084"
         },
@@ -12453,7 +12453,7 @@
       "file": "components/binder-planner/BinderCoverVisual.jsx",
       "name": "BinderCoverVisual",
       "id": "SRC-components-binder-planner-bindercovervisual",
-      "hash": "fab0d817aa8d95babead9eb86dfc22bf7e9317b02eb19d67581633cd6af863cf",
+      "hash": "474583801108aaa995048213c83372f7b5a49e2e8f66b8eeffc64a1cffb6a8f2",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -12508,7 +12508,7 @@
           "owner": "BinderCoverVisual",
           "semantic": "× · Pockets",
           "identity": "components/binder-planner/BinderCoverVisual.jsx|BinderCoverVisual|div|× · Pockets",
-          "fingerprint": "a54049ded07a6cd1f817d7e0923c4dd5e29d483a11bf45e610762fd18898f9cc",
+          "fingerprint": "97c61fbf3efaefd6bb074e58c60bae675a660e62251a02e9e1e6bcc4e300b5d2",
           "line": 83,
           "roles": [
             "admin",
@@ -12519,7 +12519,7 @@
           ],
           "kind": "markup",
           "label": "× · Pockets",
-          "sourceLength": 646,
+          "sourceLength": 623,
           "truncated": false,
           "id": "EL-010214"
         },
@@ -12528,7 +12528,7 @@
           "owner": "BinderCoverVisual",
           "semantic": "× · Pockets",
           "identity": "components/binder-planner/BinderCoverVisual.jsx|BinderCoverVisual|span|× · Pockets",
-          "fingerprint": "58d0beecec4a42a3b40bf7e13d0e74519abd43e99a824f426407ca1cfab24fe7",
+          "fingerprint": "823852ca084bc85e40fc3c2aad594d25addc6854c8abd7040860f19098eb5f40",
           "line": 88,
           "roles": [
             "admin",
@@ -12539,7 +12539,7 @@
           ],
           "kind": "markup",
           "label": "× · Pockets",
-          "sourceLength": 201,
+          "sourceLength": 180,
           "truncated": false,
           "id": "EL-010215"
         },
@@ -12548,7 +12548,7 @@
           "owner": "BinderCoverVisual",
           "semantic": "h2",
           "identity": "components/binder-planner/BinderCoverVisual.jsx|BinderCoverVisual|h2|h2",
-          "fingerprint": "d8b8bdda41e6a7aeda3544331167de224c7f3f48bcfcc13f8d1ab329bf3e73a9",
+          "fingerprint": "b29a76143b7b7e04ba1571e5fce0976837324ed785d703118e78ec5964b2b73e",
           "line": 91,
           "roles": [
             "admin",
@@ -12559,7 +12559,7 @@
           ],
           "kind": "markup",
           "label": "h2",
-          "sourceLength": 140,
+          "sourceLength": 119,
           "truncated": false,
           "id": "EL-010216"
         },
@@ -12568,7 +12568,7 @@
           "owner": "BinderCoverVisual",
           "semantic": "p",
           "identity": "components/binder-planner/BinderCoverVisual.jsx|BinderCoverVisual|p|p",
-          "fingerprint": "a543e9efd7d2275fee13f48718ee4d17af5c40ebfedfeeb1c3c4340156d05b8b",
+          "fingerprint": "3c5faa0cfdb14c97b23ed1893b4c679ef6941cc17cffa69ce340111f662f74d1",
           "line": 94,
           "roles": [
             "admin",
@@ -12580,7 +12580,7 @@
           ],
           "kind": "markup",
           "label": "p",
-          "sourceLength": 51,
+          "sourceLength": 65,
           "truncated": false,
           "id": "EL-010217"
         }
@@ -12590,7 +12590,7 @@
       "file": "components/binder-planner/BinderFlatSpread.jsx",
       "name": "BinderFlatSpread",
       "id": "SRC-components-binder-planner-binderflatspread",
-      "hash": "0c66675de4c920a1a79b3bea9189ed5c72356da53dcaa78335483c78a66ab725",
+      "hash": "b881592bee151317f5d84a24218c9abbc9b49f437c4238d081b2ca9be32f969d",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -12605,7 +12605,7 @@
           "owner": "BinderFlatSpread",
           "semantic": "data-testid:binder-flat-spread",
           "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|div|data-testid:binder-flat-spread",
-          "fingerprint": "464241e2df7a54d568f13a8bc45dc94cae9c7c0524a8a142edcf89ec54fb1734",
+          "fingerprint": "3872c102cff5ae8040a6b401f881dc5aa24de3b5e3830c5484771d1300f4fb15",
           "line": 50,
           "roles": [
             "admin",
@@ -12614,7 +12614,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "binder-flat-spread",
-          "sourceLength": 7427,
+          "sourceLength": 7510,
           "truncated": true,
           "id": "EL-008786"
         },
@@ -12623,7 +12623,7 @@
           "owner": "BinderFlatSpread",
           "semantic": "button",
           "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|button",
-          "fingerprint": "ffabd0e9dfbd7ec5588a4f4250d03fa2159ef2b26c4b04521418678b201b8e7d",
+          "fingerprint": "fc0f22faa44a461403814d2c4b4c569fff407a48fd32af788110a0eef8ae4442",
           "line": 55,
           "roles": [
             "admin",
@@ -12634,7 +12634,7 @@
           ],
           "kind": "control",
           "label": "button",
-          "sourceLength": 668,
+          "sourceLength": 696,
           "truncated": false,
           "id": "EL-008787"
         },
@@ -12663,7 +12663,7 @@
           "owner": "BinderFlatSpread",
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|button|Back cover · Click to reopen",
-          "fingerprint": "1fcb754609a65a4fad8a874fb393b611d8807ebfce417ceb43ec804d1cf7c93d",
+          "fingerprint": "d6361c0f03a62484328d41eb5e17c19533c68200135d7485f2adeb8a9f4501a4",
           "line": 69,
           "roles": [
             "admin",
@@ -12675,7 +12675,7 @@
           ],
           "kind": "control",
           "label": "Back cover · Click to reopen",
-          "sourceLength": 559,
+          "sourceLength": 614,
           "truncated": false,
           "id": "EL-008793"
         },
@@ -12684,7 +12684,7 @@
           "owner": "BinderFlatSpread",
           "semantic": "h3",
           "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|h3|h3",
-          "fingerprint": "53340e7402cd5ff683b48def2112aed356629d15497bff487c7bd559c0a61f2b",
+          "fingerprint": "5eddeb12ec185fd2aecdf1794155679c2cce761dd1b541b528734a1fd1ed03e8",
           "line": 75,
           "roles": [
             "admin",
@@ -12696,7 +12696,7 @@
           ],
           "kind": "markup",
           "label": "h3",
-          "sourceLength": 54,
+          "sourceLength": 67,
           "truncated": false,
           "id": "EL-008794"
         },
@@ -12705,7 +12705,7 @@
           "owner": "BinderFlatSpread",
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlatSpread.jsx|BinderFlatSpread|p|Back cover · Click to reopen",
-          "fingerprint": "99c42e4eb4d76f7387e9523a1ac17204e0450f37c2d83cee50da862253f3d422",
+          "fingerprint": "4e8df2366ad3ee1634ab49753c474b6e61d756df871616b464de405cfdcb6c54",
           "line": 76,
           "roles": [
             "admin",
@@ -12717,7 +12717,7 @@
           ],
           "kind": "markup",
           "label": "Back cover · Click to reopen",
-          "sourceLength": 69,
+          "sourceLength": 83,
           "truncated": false,
           "id": "EL-008795"
         },
@@ -13119,7 +13119,7 @@
       "file": "components/binder-planner/BinderFlipBook.jsx",
       "name": "BinderFlipBook",
       "id": "SRC-components-binder-planner-binderflipbook",
-      "hash": "8c50da96604a56feed09e4f54ecb715fb62c693320c6b5b953ea57971eecd86d",
+      "hash": "2f45451ee01167ced0fde1ee82242ba0887d10bc36decaeecbe35c7508294699",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -13604,7 +13604,7 @@
           "owner": "BinderFlipBook",
           "semantic": "data-testid:binder-flipbook",
           "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|data-testid:binder-flipbook",
-          "fingerprint": "b1f05e60528a12d9cce8e4d62282cdb08e718bc09a325fa680476714e4b14d9f",
+          "fingerprint": "3cefd2169682a9a5307548047d1a1edf352c84c1d83811d09d72429d429f678f",
           "line": 353,
           "roles": [
             "admin",
@@ -13613,7 +13613,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "binder-flipbook",
-          "sourceLength": 6320,
+          "sourceLength": 6384,
           "truncated": true,
           "id": "EL-007052"
         },
@@ -13622,7 +13622,7 @@
           "owner": "BinderFlipBook",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|BinderFlipBook|div|div",
-          "fingerprint": "f082728984bf70737155f1eddbb7eb67b061104eb4b9f306df3d1f83e855b8a1",
+          "fingerprint": "3820c879a8dc1192456fba96282fbc0ad8ac8ec8e422b29a3fb7040fe7a1f926",
           "line": 362,
           "roles": [
             "admin",
@@ -13631,7 +13631,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 5930,
+          "sourceLength": 5994,
           "truncated": true,
           "id": "EL-007053"
         },
@@ -13660,7 +13660,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "765892bdc518c8034e456703e119519ddb1b79b5aced077445ca7f3b2a6bebb0",
+          "fingerprint": "5138936a68f65343dd6abc9748dda79958ae536a2901ea585276e78411392e8f",
           "line": 378,
           "roles": [
             "admin",
@@ -13669,7 +13669,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 5052,
+          "sourceLength": 5116,
           "truncated": true,
           "id": "EL-007333"
         },
@@ -13678,7 +13678,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "20acf761224d7530a7ae91be879bb7eebfc2a8c6013fe67e63d861acc93c40d3",
+          "fingerprint": "8039b4243988a1c6707c3b1e0ad47198a1ab97399efc3d070dcc571513fa5d41",
           "line": 384,
           "roles": [
             "admin",
@@ -13687,7 +13687,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2394,
+          "sourceLength": 2412,
           "truncated": true,
           "id": "EL-007366"
         },
@@ -13736,7 +13736,7 @@
           "owner": "module",
           "semantic": "Inside Back Cover Close binder",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|Inside Back Cover Close binder",
-          "fingerprint": "515fe7c740cc1fc0a1633287755ffe82a99f8539a6def3f9904b14e13c8c9720",
+          "fingerprint": "8869b636924fa3928c1af2f7e886e61fb3c9d5e6191ceb8aa947ded3a44f4ae3",
           "line": 400,
           "roles": [
             "admin",
@@ -13748,7 +13748,7 @@
           ],
           "kind": "markup",
           "label": "Inside Back Cover Close binder",
-          "sourceLength": 777,
+          "sourceLength": 795,
           "truncated": false,
           "id": "EL-007061"
         },
@@ -13757,7 +13757,7 @@
           "owner": "module",
           "semantic": "ImageIcon",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|ImageIcon|ImageIcon",
-          "fingerprint": "0e07766d81a63240257318a9b5e865e78daf03b7eab61fbaf7f9984285f07688",
+          "fingerprint": "6f95958d41bd6124ea1264442734437f00c20fa8ed5272e8c8ce2a738c434a9d",
           "line": 404,
           "roles": [
             "admin",
@@ -13778,7 +13778,7 @@
           "owner": "module",
           "semantic": "Inside Back Cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Inside Back Cover",
-          "fingerprint": "d69aa2801ad4642593846f2fd3e58267386201624397b7da0b7ae257cda7d7f7",
+          "fingerprint": "cbddb4c2777145b09008fba8ff24470e8e869761e0c30c77ad2241fe6495be41",
           "line": 405,
           "roles": [
             "admin",
@@ -13790,7 +13790,7 @@
           ],
           "kind": "markup",
           "label": "Inside Back Cover",
-          "sourceLength": 86,
+          "sourceLength": 100,
           "truncated": false,
           "id": "EL-007063"
         },
@@ -13799,7 +13799,7 @@
           "owner": "module",
           "semantic": "Close binder",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Close binder",
-          "fingerprint": "e97680944a65f6d09d451b7079de533543bd28da28561ebec443d08a0f581734",
+          "fingerprint": "819eadd6e2c530fc8638ce465194baf2f335e87b629aad22d4e7e2dc6e30809f",
           "line": 406,
           "roles": [
             "admin",
@@ -13811,7 +13811,7 @@
           ],
           "kind": "control",
           "label": "Close binder",
-          "sourceLength": 342,
+          "sourceLength": 346,
           "truncated": false,
           "id": "EL-007064"
         },
@@ -13841,7 +13841,7 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|div",
-          "fingerprint": "822d0b8d0082ccb5d0acb1123f5a2fbcce17b7ff5eeaf8c3ad0416c8975a2dd5",
+          "fingerprint": "80d445a681ec354f67291af7dba7e5eab10c27c202d14ca0f9331c3caf5c55c5",
           "line": 434,
           "roles": [
             "admin",
@@ -13850,7 +13850,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2298,
+          "sourceLength": 2344,
           "truncated": true,
           "id": "EL-007367"
         },
@@ -13859,7 +13859,7 @@
           "owner": "module",
           "semantic": "Inside Front Cover Page 1 starts on the right. Flip forward for double-page spreads. Close",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|div|Inside Front Cover Page 1 starts on the right. Flip forward for double-page spreads. Close",
-          "fingerprint": "9c523b0c52ba84cdd1a5f4605d5646e4903eb48bfd2e1774b733b4a7dfac1951",
+          "fingerprint": "376cb12ce8e1572c3e39d355dbcc84ed0a2ef86165ffbcb887407d2777cd18d0",
           "line": 436,
           "roles": [
             "admin",
@@ -13870,7 +13870,7 @@
           ],
           "kind": "markup",
           "label": "Inside Front Cover Page 1 starts on the right. Flip forward for double-page spreads. Close",
-          "sourceLength": 867,
+          "sourceLength": 886,
           "truncated": false,
           "id": "EL-007067"
         },
@@ -13879,7 +13879,7 @@
           "owner": "module",
           "semantic": "Inside Front Cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Inside Front Cover",
-          "fingerprint": "7385484d4b43c313a5dd54ab4a4bcab703109da80c5c53c68fa4bf735c031425",
+          "fingerprint": "2b600e7d0219a7a34cd5e5490b567d26b093562bc02d8fd7bf9baffb67323673",
           "line": 440,
           "roles": [
             "admin",
@@ -13890,7 +13890,7 @@
           ],
           "kind": "markup",
           "label": "Inside Front Cover",
-          "sourceLength": 87,
+          "sourceLength": 101,
           "truncated": false,
           "id": "EL-007068"
         },
@@ -13899,7 +13899,7 @@
           "owner": "module",
           "semantic": "Page 1 starts on the right. Flip forward for double-page spreads.",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Page 1 starts on the right. Flip forward for double-page spreads.",
-          "fingerprint": "62f44b5d2b0313c4fba67b13b6b9003cc2dc9e752739507016e533cf6fd56195",
+          "fingerprint": "719102f5b97cced561b73413c2f8666146dcde88ec2f3716f02e3b7581c212ca",
           "line": 441,
           "roles": [
             "admin",
@@ -13910,7 +13910,7 @@
           ],
           "kind": "markup",
           "label": "Page 1 starts on the right. Flip forward for double-page spreads.",
-          "sourceLength": 163,
+          "sourceLength": 164,
           "truncated": false,
           "id": "EL-007069"
         },
@@ -13919,7 +13919,7 @@
           "owner": "module",
           "semantic": "Close cover",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Close cover",
-          "fingerprint": "27608b1eb81964b0f438de583a0668c8fdb9c8a1a7487afeb4cf8ce3f846cb54",
+          "fingerprint": "97886a5dc57b90b6b806724a6f5f67efcecd8bc9e9110552acf145b54c3fc933",
           "line": 444,
           "roles": [
             "admin",
@@ -13930,7 +13930,7 @@
           ],
           "kind": "control",
           "label": "Close cover",
-          "sourceLength": 333,
+          "sourceLength": 337,
           "truncated": false,
           "id": "EL-007070"
         },
@@ -13939,7 +13939,7 @@
           "owner": "module",
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|button|Back cover · Click to reopen",
-          "fingerprint": "d737bf2dd36fa96e1cc33900d416cc61cf62dc8a1ff687ddc4f7849e9a454a75",
+          "fingerprint": "d59643285d58651ea1b50aea00d705ae057d0499059daca8bfc0b71512c9d4ae",
           "line": 453,
           "roles": [
             "admin",
@@ -13951,7 +13951,7 @@
           ],
           "kind": "control",
           "label": "Back cover · Click to reopen",
-          "sourceLength": 524,
+          "sourceLength": 551,
           "truncated": false,
           "id": "EL-007071"
         },
@@ -13960,7 +13960,7 @@
           "owner": "module",
           "semantic": "h3",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|h3|h3",
-          "fingerprint": "53340e7402cd5ff683b48def2112aed356629d15497bff487c7bd559c0a61f2b",
+          "fingerprint": "5eddeb12ec185fd2aecdf1794155679c2cce761dd1b541b528734a1fd1ed03e8",
           "line": 459,
           "roles": [
             "admin",
@@ -13972,7 +13972,7 @@
           ],
           "kind": "markup",
           "label": "h3",
-          "sourceLength": 54,
+          "sourceLength": 67,
           "truncated": false,
           "id": "EL-007072"
         },
@@ -13981,7 +13981,7 @@
           "owner": "module",
           "semantic": "Back cover · Click to reopen",
           "identity": "components/binder-planner/BinderFlipBook.jsx|module|p|Back cover · Click to reopen",
-          "fingerprint": "99c42e4eb4d76f7387e9523a1ac17204e0450f37c2d83cee50da862253f3d422",
+          "fingerprint": "4e8df2366ad3ee1634ab49753c474b6e61d756df871616b464de405cfdcb6c54",
           "line": 460,
           "roles": [
             "admin",
@@ -13993,7 +13993,7 @@
           ],
           "kind": "markup",
           "label": "Back cover · Click to reopen",
-          "sourceLength": 69,
+          "sourceLength": 83,
           "truncated": false,
           "id": "EL-007073"
         },
@@ -150362,7 +150362,7 @@
       "file": "pages/Shops.jsx",
       "name": "Shops",
       "id": "SRC-pages-shops",
-      "hash": "c801ef7e0bd2aedd94f933cc56039901dc329af3fe2192fa41f36165204c89a4",
+      "hash": "6115afd8220c38a1bb1491c52af30c71edb0dc8f72e2a61d52c6d080a8d039a2",
       "routes": [
         {
           "path": "/shops",
@@ -154504,7 +154504,7 @@
           "owner": "ShopsInner",
           "semantic": "PageContainer",
           "identity": "pages/Shops.jsx|ShopsInner|PageContainer|PageContainer",
-          "fingerprint": "39c5dc6b97f5b71a7ee5da69126bc45b7282b66f6a167420619e5ee8b6b6f6ca",
+          "fingerprint": "02567115024798d192d9c12406c99677f3589dea0e5a4e3c75b1e8afbde37ab2",
           "line": 1260,
           "roles": [
             "admin",
@@ -154513,7 +154513,7 @@
           "conditions": [],
           "kind": "component",
           "label": "PageContainer",
-          "sourceLength": 9186,
+          "sourceLength": 9235,
           "truncated": true,
           "id": "EL-010053"
         },
@@ -154616,7 +154616,7 @@
           "owner": "ShopsInner",
           "semantic": "Scheduled refresh: (hidden shops are skipped automatically) Configure schedule",
           "identity": "pages/Shops.jsx|ShopsInner|div|Scheduled refresh: (hidden shops are skipped automatically) Configure schedule",
-          "fingerprint": "092cbe32f845f5e11435347d23f3e350c0bfe3c93e76a5031d7e62bc31f3390d",
+          "fingerprint": "ce629f413af1082dac09e08c876aeeac5225f80e9054ceb2811995bb947e323c",
           "line": 1285,
           "roles": [
             "admin"
@@ -154626,7 +154626,7 @@
           ],
           "kind": "markup",
           "label": "Scheduled refresh: (hidden shops are skipped automatically) Configure schedule",
-          "sourceLength": 698,
+          "sourceLength": 747,
           "truncated": false,
           "id": "EL-009357"
         },
@@ -154635,7 +154635,7 @@
           "owner": "ShopsInner",
           "semantic": "Scheduled refresh: (hidden shops are skipped automatically)",
           "identity": "pages/Shops.jsx|ShopsInner|span|Scheduled refresh: (hidden shops are skipped automatically)",
-          "fingerprint": "da9c57e101d4864f2eb1ff2c54acf4a3253b45219538e8b69d30617e30b3a89d",
+          "fingerprint": "80e76863a3405f44434ffac20ef95f5341628ffc25452b40013f24ccc1fb576e",
           "line": 1286,
           "roles": [
             "admin"
@@ -154645,7 +154645,7 @@
           ],
           "kind": "markup",
           "label": "Scheduled refresh: (hidden shops are skipped automatically)",
-          "sourceLength": 389,
+          "sourceLength": 438,
           "truncated": false,
           "id": "EL-009358"
         },
@@ -154673,7 +154673,7 @@
           "owner": "ShopsInner",
           "semantic": "strong",
           "identity": "pages/Shops.jsx|ShopsInner|strong|strong",
-          "fingerprint": "cc49223d743212f39a3802ae3fc9c92058769278e1e42dacb5c7a34802dc0eeb",
+          "fingerprint": "21f3be204add407e9dcb11a926676c138076ba2dff99f8082b3633965f6c9871",
           "line": 1288,
           "roles": [
             "admin"
@@ -154683,7 +154683,7 @@
           ],
           "kind": "markup",
           "label": "strong",
-          "sourceLength": 122,
+          "sourceLength": 171,
           "truncated": false,
           "id": "EL-009360"
         },
