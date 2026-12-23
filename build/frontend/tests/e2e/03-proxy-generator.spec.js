@@ -42,7 +42,7 @@ test.describe('Public Proxy Generator (/proxies)', () => {
     expect(harness.pageErrors).toEqual([])
   })
 
-  test('dragging the native scrollbar inside SearchableSelect dropdowns keeps the dropdown open and scrolls smoothly', async ({ page }) => {
+  test('dragging the wide slider inside SearchableSelect dropdowns keeps the dropdown open and scrolls smoothly', async ({ page }) => {
     const harness = await installSampleApp(page, { role: 'guest' })
     const manySets = Array.from({ length: 18 }, (_, i) => ({
       id: `sv_demo_${i + 1}_en`,
@@ -67,24 +67,45 @@ test.describe('Public Proxy Generator (/proxies)', () => {
     const listbox = page.getByRole('listbox', { name: 'Official set', exact: true })
     await expect(listbox).toBeVisible()
 
-    // Click and drag along the right-edge native scrollbar thumb inside the listbox
-    const box = await listbox.boundingBox()
-    expect(box).not.toBeNull()
-    const scrollbarX = box.x + box.width - 4
-    await page.mouse.move(scrollbarX, box.y + 18)
+    // Dedicated 16px slider rail & thumb must be visible and comfortably sized
+    const track = page.locator('[data-dropdown-scrollbar="true"]')
+    const thumb = page.locator('[data-dropdown-scrollbar-thumb="true"]')
+    await expect(track).toBeVisible()
+    await expect(thumb).toBeVisible()
+    const trackBox = await track.boundingBox()
+    const thumbBox = await thumb.boundingBox()
+    expect(trackBox.width).toBeGreaterThanOrEqual(14)
+    expect(thumbBox.height).toBeGreaterThanOrEqual(34)
+
+    // Drag the slider thumb downward (even drifting mouse horizontally outside the dropdown!)
+    const startX = thumbBox.x + thumbBox.width / 2
+    const startY = thumbBox.y + thumbBox.height / 2
+    await page.mouse.move(startX, startY)
     await page.mouse.down()
-    await page.mouse.move(scrollbarX, box.y + box.height - 16, { steps: 6 })
+    await page.mouse.move(startX + 80, trackBox.y + trackBox.height - 14, { steps: 10 })
     await page.mouse.up()
 
-    // Dropdown must STILL be open after clicking/dragging its scrollbar!
+    // Dropdown MUST stay open AND actually have scrolled far down!
     await expect(listbox).toBeVisible()
+    const scrolledTop = await listbox.evaluate(el => el.scrollTop)
+    expect(scrolledTop).toBeGreaterThan(200)
 
-    // Select an option near the bottom of the list
+    // Clicking an option at the bottom selects it cleanly
     const lastOption = listbox.getByRole('option', { name: /Demo Expansion 18/i })
     await lastOption.scrollIntoViewIfNeeded()
     await lastOption.click()
     await expect(listbox).toHaveCount(0)
     await expect(trigger).toContainText('Demo Expansion 18')
+
+    // Reopening the dropdown must restore the scrollbar right at the selected entry (Demo Expansion 18)!
+    await trigger.click()
+    const reopenedList = page.getByRole('listbox', { name: 'Official set', exact: true })
+    await expect(reopenedList).toBeVisible()
+    const restoredScrollTop = await reopenedList.evaluate(el => el.scrollTop)
+    expect(restoredScrollTop).toBeGreaterThan(200)
+    const reopenedThumb = await page.locator('[data-dropdown-scrollbar-thumb="true"]').boundingBox()
+    const reopenedTrack = await page.locator('[data-dropdown-scrollbar="true"]').boundingBox()
+    expect(reopenedThumb.y).toBeGreaterThan(reopenedTrack.y + reopenedTrack.height * 0.5)
 
     expect(harness.pageErrors).toEqual([])
   })

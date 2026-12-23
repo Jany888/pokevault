@@ -24,6 +24,7 @@ import Badge from './ui/Badge'
 import Checkbox from './ui/Checkbox'
 import LoadingIndicator from './ui/LoadingIndicator'
 import Modal from './ui/Modal'
+import ScrollableDropdownList from './ui/ScrollableDropdownList'
 import WebcamCapture from './WebcamCapture'
 
 const LANGUAGE_LABELS = [
@@ -432,47 +433,45 @@ export default function ImageHashLabModal({
               )}
             </label>
             {!expectedCard && dropdownOpen && deferredSearch.length >= 2 && (
-              <div
-                role="listbox"
-                aria-label="Expected card matches"
-                className="absolute left-0 right-0 z-30 mt-1 max-h-60 overflow-y-auto rounded-xl border border-border bg-bg-card p-1 shadow-xl"
-              >
-                {searchingCards ? (
-                  <div className="p-2 text-xs text-text-muted">Searching local catalogue…</div>
-                ) : suggestionCards.length === 0 ? (
-                  <div className="p-2 text-xs text-text-muted">No matching catalogue cards (raw ID will be checked if entered).</div>
-                ) : (
-                  suggestionCards.map(item => {
-                    const thumb = resolveCardImageUrl(item)
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="option"
-                        aria-selected="false"
-                        className="flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left text-xs hover:bg-bg-elevated"
-                        onPointerDown={event => event.preventDefault()}
-                        onClick={() => {
-                          setExpectedCard(item)
-                          setExpectedSearch('')
-                          setDropdownOpen(false)
-                        }}
-                      >
-                        {thumb && (
-                          <img src={thumb} alt="" className="h-9 w-7 shrink-0 rounded object-contain bg-bg-elevated" />
-                        )}
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate font-semibold text-text-primary">
-                            {item.name} {item.number ? `#${item.number}` : ''}
+              <div className="absolute left-0 right-0 z-30 mt-1 rounded-xl border border-border bg-bg-card p-1 shadow-xl">
+                <ScrollableDropdownList role="listbox" ariaLabel="Expected card matches" listClassName="max-h-60">
+                  {searchingCards ? (
+                    <div className="p-2 text-xs text-text-muted">Searching local catalogue…</div>
+                  ) : suggestionCards.length === 0 ? (
+                    <div className="p-2 text-xs text-text-muted">No matching catalogue cards (raw ID will be checked if entered).</div>
+                  ) : (
+                    suggestionCards.map(item => {
+                      const thumb = resolveCardImageUrl(item)
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="option"
+                          aria-selected="false"
+                          className="flex w-full items-center gap-2.5 rounded-lg p-1.5 text-left text-xs hover:bg-bg-elevated"
+                          onPointerDown={event => event.preventDefault()}
+                          onClick={() => {
+                            setExpectedCard(item)
+                            setExpectedSearch('')
+                            setDropdownOpen(false)
+                          }}
+                        >
+                          {thumb && (
+                            <img src={thumb} alt="" className="h-9 w-7 shrink-0 rounded object-contain bg-bg-elevated" />
+                          )}
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-semibold text-text-primary">
+                              {item.name} {item.number ? `#${item.number}` : ''}
+                            </span>
+                            <span className="block truncate text-[11px] text-text-secondary">
+                              {item.set_ref?.name || item.set_name || item.set_id} · {String(item.lang || 'en').toUpperCase()}
+                            </span>
                           </span>
-                          <span className="block truncate text-[11px] text-text-secondary">
-                            {item.set_ref?.name || item.set_name || item.set_id} · {String(item.lang || 'en').toUpperCase()}
-                          </span>
-                        </span>
-                      </button>
-                    )
-                  })
-                )}
+                        </button>
+                      )
+                    })
+                  )}
+                </ScrollableDropdownList>
               </div>
             )}
           </div>

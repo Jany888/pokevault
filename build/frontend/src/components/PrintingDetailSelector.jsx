@@ -5,6 +5,7 @@ import toast from 'react-hot-toast'
 import { createPrintingDetailTag, getPrintingDetailTags } from '../api/client'
 import { useSettings } from '../contexts/SettingsContext'
 import { shouldCloseDropdownOnBlur } from './ui/SearchableSelect'
+import ScrollableDropdownList from './ui/ScrollableDropdownList'
 import {
   arePrintingDetailNamesSimilar,
   normalizePrintingDetailName,
@@ -137,18 +138,20 @@ export default function PrintingDetailSelector({ value = [], onChange, disabled 
           </button>
         </div>
         {focused && (normalizedSearch || suggestions.length > 0) && (
-          <div className="mt-1 max-h-36 overflow-y-auto overscroll-contain rounded-lg border border-border bg-bg-surface p-1 shadow-lg">
-            {suggestions.slice(0, 8).map(tag => (
-              <button key={tag.id} type="button" onMouseDown={event => event.preventDefault()} onClick={() => addName(tag.name)} className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-bg-card">
-                <span>{tag.name}</span>
-                <span className="text-xs text-text-muted">{tag.usage_count || 0}</span>
-              </button>
-            ))}
-            {normalizedSearch && !exact && (
-              <button type="button" onMouseDown={event => event.preventDefault()} onClick={createCurrent} className="w-full rounded px-2 py-1.5 text-left text-sm text-blue hover:bg-bg-card">
-                {t('printingDetails.create')} “{search.trim()}”
-              </button>
-            )}
+          <div className="mt-1 rounded-lg border border-border bg-bg-surface p-1 shadow-lg">
+            <ScrollableDropdownList role="listbox" ariaLabel={t('printingDetails.searchOrCreate')} listClassName="max-h-40">
+              {suggestions.slice(0, 12).map(tag => (
+                <button key={tag.id} type="button" onMouseDown={event => event.preventDefault()} onClick={() => addName(tag.name)} className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-bg-card">
+                  <span>{tag.name}</span>
+                  <span className="text-xs text-text-muted">{tag.usage_count || 0}</span>
+                </button>
+              ))}
+              {normalizedSearch && !exact && (
+                <button type="button" onMouseDown={event => event.preventDefault()} onClick={createCurrent} className="w-full rounded px-2 py-1.5 text-left text-sm text-blue hover:bg-bg-card">
+                  {t('printingDetails.create')} “{search.trim()}”
+                </button>
+              )}
+            </ScrollableDropdownList>
           </div>
         )}
       </div>

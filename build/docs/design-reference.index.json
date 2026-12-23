@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "60c85ebcfadba3e5f8a8ca2c41b2a78e56be4078ca88e59b5c9af50ef8e4ff41",
+  "sourceHash": "d0134d1b74b712b1348db98439bfed93390c3de026a3ff59e3beb0a20af46acf",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -55,7 +55,7 @@
     "build/frontend/src/components/FloatingPageControls.jsx": "fd36679fe3aa81e8bff46dde424f09ff2dabbba18d52d727114f80a76b226bf4",
     "build/frontend/src/components/HeaderAccountActions.jsx": "c27048163db9639977ce7f68cef4b44d810dcc27cd00b25967b50065e0002563",
     "build/frontend/src/components/HomeContacts.jsx": "2fb1a116c11b54682fcd9265869f99e86fc5276c2a4ccf3b1812eefab1914a9d",
-    "build/frontend/src/components/ImageHashLabModal.jsx": "c32f7df63faa36bc56fb291a8942dceb41852d48fbb69f0890f8fc3e49caf5fe",
+    "build/frontend/src/components/ImageHashLabModal.jsx": "0abd60d7c229e31f02ab94298e0a89ddfebfb4be1120ce1f5061fd0fbb5eda52",
     "build/frontend/src/components/ImageZoomOverlay.jsx": "043b4af78c0763567829ebb7ec07d711bdda9b032093f17a310470261db51c46",
     "build/frontend/src/components/Layout.jsx": "dba7672225f789f040f49e3a1be05026f653f7b268509da43a2d5e76fbc84044",
     "build/frontend/src/components/MoneyInput.jsx": "dfdadf9ce0e67e63f7e003ce4c0124739fd6679f39a768a269ac65550524123b",
@@ -71,7 +71,7 @@
     "build/frontend/src/components/PriceHistoryModal.jsx": "1ddc5506eb76580785f2ba491b23f99697aa36512558cec1f79a7452f1415fbe",
     "build/frontend/src/components/PriceValue.jsx": "604c317b1b79b5fcc027dd5a9a3e4aa2fab27455e4aef2241341f306fb5ee1ab",
     "build/frontend/src/components/PrintingDetailBadges.jsx": "53d8c1f418fdf0674ed318e8dbc03b5241cc38e232107ba55ab5dccde04a9f85",
-    "build/frontend/src/components/PrintingDetailSelector.jsx": "3819766e9a87b1c4b5718fd12effe62fa52dc7fec0a1deb27b443af7450934a5",
+    "build/frontend/src/components/PrintingDetailSelector.jsx": "a7d47dedfd893104141c24dd24a6cc16781b547170b333c4ec0fe8f6c7ea0d9c",
     "build/frontend/src/components/PrintingDetailTagManager.jsx": "6cd7e016d1b46de5dfba6912fda51d55cdc5fda4e77eb8e077d47252d768d0a6",
     "build/frontend/src/components/ProductSourceList.jsx": "87da3ef34656da6e39b633aa1b8c057563565a0ad71591917091a665f2d64614",
     "build/frontend/src/components/QuickCardScanner.jsx": "f692c1ab8cacbdf9403f1f13325aabf52b53d3ff6469f4491e22fbcbef0bc68f",
@@ -182,8 +182,9 @@
     "build/frontend/src/components/ui/Pagination.jsx": "05af3c386c11303157bffcfed25026d713d4dd87b31ced7b3b1f3628411297e4",
     "build/frontend/src/components/ui/PokeBallIcon.jsx": "a792da8635e59cd0eb2bc33f9a41fe76346c1c07e360a4aba171b8b3b94572a2",
     "build/frontend/src/components/ui/QuantityInput.jsx": "4c567dd700498a676adf937060416f9186aafe62ad7e8a6a0f6e8ed9337626b2",
+    "build/frontend/src/components/ui/ScrollableDropdownList.jsx": "160e37e6cfe5c493f4daec0488a4fbabd46683ac38c34e25b7cff8d48ff09102",
     "build/frontend/src/components/ui/SearchableCheckboxList.jsx": "1aca0c72348021bb47f7f2a29bf134df858b13897c090c7e954107b4338af8ee",
-    "build/frontend/src/components/ui/SearchableSelect.jsx": "75ef58c4300ec0e9d08babfbf939752908a11b8a8ae085da10e96c97ea17f0a1",
+    "build/frontend/src/components/ui/SearchableSelect.jsx": "0fc5a389f6e00761bd077af6fb0889101b97442c702f21793b596c4d67acec8f",
     "build/frontend/src/components/ui/SectionTabs.jsx": "99be49d4cba96c03e86616216a1769bdfc37195f29e03410afb1f69300bfb3e1",
     "build/frontend/src/components/ui/SegmentedControl.jsx": "d91d6df65a9883829dafdaaa0c49bb5807843d18f85190d9680887789fa99d1f",
     "build/frontend/src/components/ui/SelectionButton.jsx": "59c09037ba6dd3ce70ba753cdeae1596ba3c576bb15be32778510b3652a35132",
@@ -217,7 +218,7 @@
     "build/frontend/src/hooks/useVisibleTcgdexLanguages.js": "bf999a06457afacd5241f2dc93cc3f1da41210812953f8a8e064d9d862795a3a",
     "build/frontend/src/i18n/en.js": "e0e09dc49e053f7fe0bf2781501807f9ac3df154c32f1f05175d8c1f390a2123",
     "build/frontend/src/i18n/locales/en.json": "575dba323d04b0f0471179ae05247e70aff25d4b24d1b320ae1d869c8571eb10",
-    "build/frontend/src/index.css": "fc4eb1d7c70662b6336e3c426ce007619250a6b68a81d1fb85782dd339589126",
+    "build/frontend/src/index.css": "f531bbd7a228cf8dc7974c0c6ee96a6ec8ba4daeeaa6e00f27ec390477ef7418",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/AdminSetup.jsx": "115605d39d16da5ec95961460596eb55f4845b00ac23a5f0e8911751b5c5dd36",
     "build/frontend/src/pages/BinderLogoGeneratorPage.jsx": "fb79631d08520d40b33e736a9b608f9c4ffad224daeb3fc3e5fd8f354b547e8b",
@@ -67567,7 +67568,7 @@
       "file": "components/ImageHashLabModal.jsx",
       "name": "ImageHashLabModal",
       "id": "SRC-components-imagehashlabmodal",
-      "hash": "c32f7df63faa36bc56fb291a8942dceb41852d48fbb69f0890f8fc3e49caf5fe",
+      "hash": "0abd60d7c229e31f02ab94298e0a89ddfebfb4be1120ce1f5061fd0fbb5eda52",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -67582,7 +67583,7 @@
           "semantic": "( b) %",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
           "fingerprint": "4d02e0e86b4ba0f1cefd5d48a9b558026e03ba377d4ee46841b9255d684e33c0",
-          "line": 48,
+          "line": 49,
           "roles": [
             "admin",
             "guest"
@@ -67600,7 +67601,7 @@
           "semantic": "( b) %",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|( b) %",
           "fingerprint": "a4b2a6e99fce8e5cfa26637bcba3c2d9a277bbf3ed0211e894a13d52f7f11a45",
-          "line": 49,
+          "line": 50,
           "roles": [
             "admin",
             "guest"
@@ -67618,7 +67619,7 @@
           "semantic": "( b)",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
           "fingerprint": "94d5a80c5778fbff8327bcfdd24e630a3dd888054d64515c80922ddb144b1f2e",
-          "line": 50,
+          "line": 51,
           "roles": [
             "admin",
             "guest"
@@ -67636,7 +67637,7 @@
           "semantic": "( b)",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|( b)",
           "fingerprint": "ab1823d378c12229735aba10ec528286a35cfa7ffa68c405d486f190c3d26d59",
-          "line": 50,
+          "line": 51,
           "roles": [
             "admin",
             "guest"
@@ -67654,7 +67655,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|span|%",
           "fingerprint": "68ca53ba3031c32c4ceffa1e354f59c57c16d5be132976766ad66cc1736984d4",
-          "line": 51,
+          "line": 52,
           "roles": [
             "admin",
             "guest"
@@ -67672,7 +67673,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
           "fingerprint": "7b27fca081b2355a53054ae24dfa3172c8cb69aaace1bb22036f9591ff9e026c",
-          "line": 53,
+          "line": 54,
           "roles": [
             "admin",
             "guest"
@@ -67690,7 +67691,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ScoreBar|div|div",
           "fingerprint": "411a57dcdf72bd6f4a84e895ef78c944443fc92e89d96ed7bafbd7cc3ec63f8e",
-          "line": 54,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -67708,7 +67709,7 @@
           "semantic": "aria-label:Expected card diagnosis",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|section|aria-label:Expected card diagnosis",
           "fingerprint": "5190cb455495df41b28b03234b754ee5d1f231e7995bbbf3a4f45c1d67df3fb4",
-          "line": 76,
+          "line": 77,
           "roles": [
             "admin",
             "guest"
@@ -67726,7 +67727,7 @@
           "semantic": "· ID:",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
           "fingerprint": "bb2c050eca657d710361d659ddba9ea54240e01d413259e34bf27b2643c9420c",
-          "line": 80,
+          "line": 81,
           "roles": [
             "admin",
             "guest"
@@ -67744,7 +67745,7 @@
           "semantic": "· ID:",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
           "fingerprint": "a8137d271767b0e59df75022701418f89cb0f57d100c308798ee0f03bdab52a4",
-          "line": 81,
+          "line": 82,
           "roles": [
             "admin",
             "guest"
@@ -67762,7 +67763,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|img|img",
           "fingerprint": "4982cb9517db3ab8c9e1d68f94e04eadbc3643e4883c3f6b79f55b48218d8815",
-          "line": 83,
+          "line": 84,
           "roles": [
             "admin",
             "guest"
@@ -67782,7 +67783,7 @@
           "semantic": "· ID:",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|· ID:",
           "fingerprint": "af7a6f907807cdd1581b3116f7d5be8cb4644e75e8e14980bc4cb0a1d6ecd4ed",
-          "line": 89,
+          "line": 90,
           "roles": [
             "admin",
             "guest"
@@ -67800,7 +67801,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
           "fingerprint": "597cb0859f4a0366a099caada2ad98402ea6bddc947495e73bd48de661e45fb5",
-          "line": 90,
+          "line": 91,
           "roles": [
             "admin",
             "guest"
@@ -67818,7 +67819,7 @@
           "semantic": "#1 Match ( %)",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|#1 Match ( %)",
           "fingerprint": "4f2960459717cf99ecc35a6cc0e684f7485bc08e93ffaec8c79580ec93abd571",
-          "line": 92,
+          "line": 93,
           "roles": [
             "admin",
             "guest"
@@ -67838,7 +67839,7 @@
           "semantic": "CheckCircle2",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|CheckCircle2|CheckCircle2",
           "fingerprint": "5b625d81acc2fb99329fc2df4dc043b9024073e64a2af8eaf40102783820b65c",
-          "line": 92,
+          "line": 93,
           "roles": [
             "admin",
             "guest"
@@ -67858,7 +67859,7 @@
           "semantic": "Ranked # of ( %)",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Ranked # of ( %)",
           "fingerprint": "a7e8da58e08ebd631e87962346f5bd44ead904567f6211166a1dd5554e7453d5",
-          "line": 94,
+          "line": 95,
           "roles": [
             "admin",
             "guest"
@@ -67879,7 +67880,7 @@
           "semantic": "Not indexed",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Not indexed",
           "fingerprint": "7a8ae65ef9a11da60d6da44ff6d761d34437fe47e93caeb54844f96b28f86939",
-          "line": 96,
+          "line": 97,
           "roles": [
             "admin",
             "guest"
@@ -67900,7 +67901,7 @@
           "semantic": "AlertTriangle",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|AlertTriangle|AlertTriangle",
           "fingerprint": "bb26880386cdc930aa9551b01186ef96711dcd9b67d282ccedd5c6065566f85e",
-          "line": 96,
+          "line": 97,
           "roles": [
             "admin",
             "guest"
@@ -67921,7 +67922,7 @@
           "semantic": "Badge",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|Badge|Badge",
           "fingerprint": "a638cd2f229ced9efcb78910ea00fd08476a4778a0c8cf2b52a272b490a73e8e",
-          "line": 98,
+          "line": 99,
           "roles": [
             "admin",
             "guest"
@@ -67941,7 +67942,7 @@
           "semantic": "p",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
           "fingerprint": "b6758b7a1d8503b550a85665b0826638ace404663a39a7f0cc07f5bdcf65677f",
-          "line": 100,
+          "line": 101,
           "roles": [
             "admin",
             "guest"
@@ -67959,7 +67960,7 @@
           "semantic": "· ID:",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|· ID:",
           "fingerprint": "6457cbda5c5eb5bbdd93b9c3664fbf2a5ebccda9da2b729b560b97a6755b5ad6",
-          "line": 104,
+          "line": 105,
           "roles": [
             "admin",
             "guest"
@@ -67977,7 +67978,7 @@
           "semantic": "code",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|code|code",
           "fingerprint": "e7d4301bd403f3510b26180b20a94c14792b7e0b20c74d897b17d0b540a54030",
-          "line": 105,
+          "line": 106,
           "roles": [
             "admin",
             "guest"
@@ -67995,7 +67996,7 @@
           "semantic": "p",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|p",
           "fingerprint": "3bf21edbdbb28ab4f31e09bc10ecffecdec11e956ff66279f03e22112143339f",
-          "line": 108,
+          "line": 109,
           "roles": [
             "admin",
             "guest"
@@ -68015,7 +68016,7 @@
           "semantic": "Winning view: Orientation: Hamming distance: /",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|p|Winning view: Orientation: Hamming distance: /",
           "fingerprint": "ebbf30009968b12c5ce2b1529990bb16ba8955f3c02eacdb0e0f7eceaf03d8ff",
-          "line": 111,
+          "line": 112,
           "roles": [
             "admin",
             "guest"
@@ -68035,7 +68036,7 @@
           "semantic": "span",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
           "fingerprint": "670eb8eb904d957ef0310c6025b974547a916a54cabdf7642b9d6d957e0a745d",
-          "line": 112,
+          "line": 113,
           "roles": [
             "admin",
             "guest"
@@ -68055,7 +68056,7 @@
           "semantic": "span",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|span",
           "fingerprint": "c657b96a4e803041941421c162adb848b95c3282b75ceb9b58da6853c8cf9c09",
-          "line": 113,
+          "line": 114,
           "roles": [
             "admin",
             "guest"
@@ -68075,7 +68076,7 @@
           "semantic": "/",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|span|/",
           "fingerprint": "9476ea4a3c71383c5812b7da5e3e13e0bc4fbae0ec8ee7e93c5f69fdde0447ce",
-          "line": 114,
+          "line": 115,
           "roles": [
             "admin",
             "guest"
@@ -68095,7 +68096,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|div|div",
           "fingerprint": "a26e6df27c7f78ee707bff450763dfb7cc131df367fdd30c8f1fcb43ce4c3722",
-          "line": 122,
+          "line": 123,
           "roles": [
             "admin",
             "guest"
@@ -68115,7 +68116,7 @@
           "semantic": "ScoreBar",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
           "fingerprint": "e26076d757e946c7629c502f846a0c4ad998d2e041b23d5d6e8f3d9709b347a5",
-          "line": 123,
+          "line": 124,
           "roles": [
             "admin",
             "guest"
@@ -68135,7 +68136,7 @@
           "semantic": "ScoreBar",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
           "fingerprint": "fc3e50ff3c263908f1c43836c2a87c63803c0d8af808e5eb35363a223e92be1d",
-          "line": 124,
+          "line": 125,
           "roles": [
             "admin",
             "guest"
@@ -68155,7 +68156,7 @@
           "semantic": "ScoreBar",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
           "fingerprint": "7fb047af9648a879612beceaa30534856e7cd2d5e361b6fb63d753dc53c20aed",
-          "line": 125,
+          "line": 126,
           "roles": [
             "admin",
             "guest"
@@ -68175,7 +68176,7 @@
           "semantic": "ScoreBar",
           "identity": "components/ImageHashLabModal.jsx|ExpectedCardBanner|ScoreBar|ScoreBar",
           "fingerprint": "3e1d550731192f36905ec42610260c40fa7e378811b18ecb640a2c47df0d194a",
-          "line": 126,
+          "line": 127,
           "roles": [
             "admin",
             "guest"
@@ -68194,8 +68195,8 @@
           "owner": "ImageHashLabModal",
           "semantic": "Upload or capture a real card photo to inspect contour perspective detection, multi-region",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Modal|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
-          "fingerprint": "f0267d73cf6aedcfcd23897fee9bc210bc0135288ee45d868263a65bf9204ea5",
-          "line": 279,
+          "fingerprint": "24d2529cab6f79177b7c2d4f918d33bd9f33c8d8b8f63acf11978c35d2575f0e",
+          "line": 280,
           "roles": [
             "admin",
             "guest"
@@ -68203,7 +68204,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Upload or capture a real card photo to inspect contour perspective detection, multi-region",
-          "sourceLength": 20129,
+          "sourceLength": 20220,
           "truncated": true,
           "id": "EL-007401"
         },
@@ -68212,8 +68213,8 @@
           "owner": "ImageHashLabModal",
           "semantic": "Upload or capture a real card photo to inspect contour perspective detection, multi-region",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
-          "fingerprint": "89f67abd89aca02d24e12ab8906c4b5692e7ef40838f1eb9185f20ea24dda924",
-          "line": 285,
+          "fingerprint": "b7ea36308c1d93105d1c3bdd72d576459b14a8dde0f7b17eea9c50578ef3b97e",
+          "line": 286,
           "roles": [
             "admin",
             "guest"
@@ -68221,7 +68222,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Upload or capture a real card photo to inspect contour perspective detection, multi-region",
-          "sourceLength": 20006,
+          "sourceLength": 20097,
           "truncated": true,
           "id": "EL-007402"
         },
@@ -68231,7 +68232,7 @@
           "semantic": "Upload or capture a real card photo to inspect contour perspective detection, multi-region",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Upload or capture a real card photo to inspect contour perspective detection, multi-region",
           "fingerprint": "2d97406547058bbea5c2dbcab3088239ca05b90133b715fa579607eebf2e0b4f",
-          "line": 286,
+          "line": 287,
           "roles": [
             "admin",
             "guest"
@@ -68249,7 +68250,7 @@
           "semantic": "Upload photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
           "fingerprint": "1e7c8e5afda776f8947e32798803368cb9939d8f027a1bf03087b18f31c1c600",
-          "line": 291,
+          "line": 292,
           "roles": [
             "admin",
             "guest"
@@ -68267,7 +68268,7 @@
           "semantic": "Upload photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
           "fingerprint": "bec5fa9abdfeedc5e60c30702d528c7d49015c3e3ef604a2f98b1ccb83d4dcaa",
-          "line": 292,
+          "line": 293,
           "roles": [
             "admin",
             "guest"
@@ -68285,7 +68286,7 @@
           "semantic": "Upload photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Upload photo",
           "fingerprint": "3a93b111b6b21b16533a8793b1a8f529bb3ce28536b2292533e00648ba71d9d8",
-          "line": 293,
+          "line": 294,
           "roles": [
             "admin",
             "guest"
@@ -68303,7 +68304,7 @@
           "semantic": "aria-label:Upload test photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|aria-label:Upload test photo",
           "fingerprint": "7873c4f4b76c061159f82541a442b74c5aff34d9a727537ac81dfe81d18cae98",
-          "line": 294,
+          "line": 295,
           "roles": [
             "admin",
             "guest"
@@ -68321,7 +68322,7 @@
           "semantic": "Upload photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Upload photo",
           "fingerprint": "10791a6954ecf2d0c5c08068f68583d16c3bade9edda433fedcb3d0b811e6f46",
-          "line": 307,
+          "line": 308,
           "roles": [
             "admin",
             "guest"
@@ -68339,7 +68340,7 @@
           "semantic": "Upload",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Upload|Upload",
           "fingerprint": "9ba803bc44b5194f87f854f8c10d9405f62ec4d97eb1d0598745124a70896057",
-          "line": 312,
+          "line": 313,
           "roles": [
             "admin",
             "guest"
@@ -68357,7 +68358,7 @@
           "semantic": "button",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
           "fingerprint": "9d3745f6fdcdc2a431ff0a118eaa76c53d25f84fcb0b97639674f4eff1d68ad2",
-          "line": 314,
+          "line": 315,
           "roles": [
             "admin",
             "guest"
@@ -68375,7 +68376,7 @@
           "semantic": "Camera",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Camera|Camera",
           "fingerprint": "c24ac1473d071b9502117a4777f35f45d8175a7dd9435b8aa981f988a5ddd31d",
-          "line": 319,
+          "line": 320,
           "roles": [
             "admin",
             "guest"
@@ -68393,7 +68394,7 @@
           "semantic": "button",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
           "fingerprint": "fb6221e67378ba6c2453f5247e0405dfe3b4ac61f246a458e3cd29b568439e4b",
-          "line": 321,
+          "line": 322,
           "roles": [
             "admin",
             "guest"
@@ -68411,7 +68412,7 @@
           "semantic": "History",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|History|History",
           "fingerprint": "1301728052c47cb4f6cc48f131338702350fa660c74caded57dd388d62ab04d1",
-          "line": 327,
+          "line": 328,
           "roles": [
             "admin",
             "guest"
@@ -68429,7 +68430,7 @@
           "semantic": "Export JSON report",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|Export JSON report",
           "fingerprint": "548f8aead258d3c2df7b02c3fabea4a53e6084ac26d3597afffb59843bb48185",
-          "line": 331,
+          "line": 332,
           "roles": [
             "admin",
             "guest"
@@ -68449,7 +68450,7 @@
           "semantic": "Download",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Download|Download",
           "fingerprint": "73722248eba2609d3a6768bf1fceadca1dc85cf04becf6918f94aa5b2faf4bbd",
-          "line": 336,
+          "line": 337,
           "roles": [
             "admin",
             "guest"
@@ -68469,7 +68470,7 @@
           "semantic": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Crop camera capture to bright card cutout (recommended for highest resolution)",
           "fingerprint": "4efb5301f68d92bac963d4846c91451ffc15fb261fca994720ffa027f7dffecd",
-          "line": 342,
+          "line": 343,
           "roles": [
             "admin",
             "guest"
@@ -68489,7 +68490,7 @@
           "semantic": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Crop camera capture to bright card cutout (recommended for highest resolution)",
           "fingerprint": "510765672e18a4c80926f86c4d0a69ef1e78b275b0348b497ef4e04dc191e326",
-          "line": 343,
+          "line": 344,
           "roles": [
             "admin",
             "guest"
@@ -68509,7 +68510,7 @@
           "semantic": "Checkbox",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
           "fingerprint": "498d40ad2c2ea322574f3cc48ba69733f06dcc3e2551c88afe2a0bf051fdd7d0",
-          "line": 344,
+          "line": 345,
           "roles": [
             "admin",
             "guest"
@@ -68529,7 +68530,7 @@
           "semantic": "Crop camera capture to bright card cutout (recommended for highest resolution)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Crop camera capture to bright card cutout (recommended for highest resolution)",
           "fingerprint": "ed8555f8eebafb7e7a7632e2a23f81de14420baf80ad09b8ccd3aae49c287da4",
-          "line": 348,
+          "line": 349,
           "roles": [
             "admin",
             "guest"
@@ -68549,7 +68550,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
           "fingerprint": "b23cfe06f8f728c63bc0f2367539f6f547ef9f33ebdc0edf5cfb5c51cc8a0292",
-          "line": 350,
+          "line": 351,
           "roles": [
             "admin",
             "guest"
@@ -68569,7 +68570,7 @@
           "semantic": "WebcamCapture",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|WebcamCapture|WebcamCapture",
           "fingerprint": "350e4493dcae08ad0c10dce635c12f1390cf52a6ff0937579c5f5511e5b044c2",
-          "line": 351,
+          "line": 352,
           "roles": [
             "admin",
             "guest"
@@ -68589,7 +68590,7 @@
           "semantic": "KB staged",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
           "fingerprint": "591b55c53471b63836bd259ed8ca519ac3874be3bc605fdd04a9404700a7771f",
-          "line": 362,
+          "line": 363,
           "roles": [
             "admin",
             "guest"
@@ -68609,7 +68610,7 @@
           "semantic": "KB staged",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
           "fingerprint": "9eac06e20781e62e2224e44884cca095d84c64f7a40c90175c90a132141d2f7a",
-          "line": 363,
+          "line": 364,
           "roles": [
             "admin",
             "guest"
@@ -68629,7 +68630,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
           "fingerprint": "f8c4578e85e74e8603c983589b108ec6ddfda1ead3b368f2b10c481bf0f8b7cd",
-          "line": 365,
+          "line": 366,
           "roles": [
             "admin",
             "guest"
@@ -68650,7 +68651,7 @@
           "semantic": "KB staged",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|KB staged",
           "fingerprint": "3c3c51d618bfc110d408c7130981cceb652a9a4acf7b55647a3b6f5b7dd7b709",
-          "line": 371,
+          "line": 372,
           "roles": [
             "admin",
             "guest"
@@ -68670,7 +68671,7 @@
           "semantic": "p",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|p",
           "fingerprint": "dbb0d113700f8d0b7e66a1f05ff6521c2804684f3bc1b347d39393dcb8813d0e",
-          "line": 372,
+          "line": 373,
           "roles": [
             "admin",
             "guest"
@@ -68690,7 +68691,7 @@
           "semantic": "KB staged",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|KB staged",
           "fingerprint": "97c58bb35ab482c7842aabcfc8dd2d83a7112946199342be5d2cc557e46d5145",
-          "line": 373,
+          "line": 374,
           "roles": [
             "admin",
             "guest"
@@ -68710,7 +68711,7 @@
           "semantic": "aria-label:Clear staged photo",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear staged photo",
           "fingerprint": "e51a29d2aa88abc377146b0ef9876beaca6a92092c5b5d8fd546ca8312edd213",
-          "line": 376,
+          "line": 377,
           "roles": [
             "admin",
             "guest"
@@ -68730,7 +68731,7 @@
           "semantic": "X",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
           "fingerprint": "602ce7fa93622432e44eefcf4145c647c96f3887a92887bda3c7f854f96df615",
-          "line": 382,
+          "line": 383,
           "roles": [
             "admin",
             "guest"
@@ -68749,8 +68750,8 @@
           "owner": "ImageHashLabModal",
           "semantic": "Expected card (optional) Scan language Minimum match score (%)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional) Scan language Minimum match score (%)",
-          "fingerprint": "2f400f83950609a4b27f028018f8bb627c6158b1d1174e00e35fe1b6022cde5e",
-          "line": 389,
+          "fingerprint": "63fb63514befed435d75b98a9058d03e1d5de4a17cb8cfdfa6c2125728ee4dab",
+          "line": 390,
           "roles": [
             "admin",
             "guest"
@@ -68758,7 +68759,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Expected card (optional) Scan language Minimum match score (%)",
-          "sourceLength": 5413,
+          "sourceLength": 5504,
           "truncated": true,
           "id": "EL-007430"
         },
@@ -68767,8 +68768,8 @@
           "owner": "ImageHashLabModal",
           "semantic": "Expected card (optional)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Expected card (optional)",
-          "fingerprint": "dc178db7eb5889de50900447de4aef10ac0867cb89b6a528a2bdff9af3fdf263",
-          "line": 390,
+          "fingerprint": "1e5d1ed7119dc503f79f2ac43acf5c8ae3ce1c1a60d4d92fddb9caec9e05828c",
+          "line": 391,
           "roles": [
             "admin",
             "guest"
@@ -68776,7 +68777,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Expected card (optional)",
-          "sourceLength": 4419,
+          "sourceLength": 4510,
           "truncated": true,
           "id": "EL-007431"
         },
@@ -68786,7 +68787,7 @@
           "semantic": "Expected card (optional)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Expected card (optional)",
           "fingerprint": "636cd54e954fbb2c74a7b7b9ef99348e8a633e2c4739ac86133b7c1bba2ad235",
-          "line": 391,
+          "line": 392,
           "roles": [
             "admin",
             "guest"
@@ -68804,7 +68805,7 @@
           "semantic": "( )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|( )",
           "fingerprint": "d2073114bb892de65a499621814b98871843b69bea7f55a5cf7b2bf71c5cd9ea",
-          "line": 394,
+          "line": 395,
           "roles": [
             "admin",
             "guest"
@@ -68824,7 +68825,7 @@
           "semantic": "( )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|( )",
           "fingerprint": "db31b0dc57cf4013f79f779eed5555fa24d498d4f7c15670907f3d683b4ec540",
-          "line": 395,
+          "line": 396,
           "roles": [
             "admin",
             "guest"
@@ -68844,7 +68845,7 @@
           "semantic": "aria-label:Clear expected card",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|aria-label:Clear expected card",
           "fingerprint": "f67fcc92396f9b6e0f62b1ad869f0ff9e2f4f276050663c9ab13615eaf462ab4",
-          "line": 398,
+          "line": 399,
           "roles": [
             "admin",
             "guest"
@@ -68864,7 +68865,7 @@
           "semantic": "X",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|X|X",
           "fingerprint": "5ff97423bbedac340ec4a040494eb8234fe468ca0b80ce4595ad5798b2c967ca",
-          "line": 408,
+          "line": 409,
           "roles": [
             "admin",
             "guest"
@@ -68884,7 +68885,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
           "fingerprint": "286fec7e9af6ee98bfe587283f3f01e22cbda41d7a7d9cc4f250bc09c798a713",
-          "line": 412,
+          "line": 413,
           "roles": [
             "admin",
             "guest"
@@ -68904,7 +68905,7 @@
           "semantic": "Search",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Search|Search",
           "fingerprint": "465e6088eea83090af2569080c4fe059d1a343f2d2367d44405a7e734020f345",
-          "line": 413,
+          "line": 414,
           "roles": [
             "admin",
             "guest"
@@ -68924,7 +68925,7 @@
           "semantic": "input",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
           "fingerprint": "017416354f73d527e30ce43c2a0d0e58df977aaabf674c0096d4c232254d5e95",
-          "line": 414,
+          "line": 415,
           "roles": [
             "admin",
             "guest"
@@ -68941,10 +68942,10 @@
         {
           "tag": "div",
           "owner": "ImageHashLabModal",
-          "semantic": "aria-label:Expected card matches",
-          "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Expected card matches",
-          "fingerprint": "1cd3d9f1ad5668f0e1dde2a120c18c17df59ec6104dbf3f8017b8da7f5364459",
-          "line": 435,
+          "semantic": "div",
+          "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
+          "fingerprint": "0a28ff0e0cab1a5f5ac831e69c33c9d0f531e21c8b308b4da994e3803bd6c8b9",
+          "line": 436,
           "roles": [
             "admin",
             "guest"
@@ -68953,10 +68954,30 @@
             "(!expectedCard && dropdownOpen && deferredSearch.length >= 2)"
           ],
           "kind": "markup",
-          "label": "Expected card matches",
-          "sourceLength": 2192,
+          "label": "div",
+          "sourceLength": 2283,
           "truncated": true,
-          "id": "EL-007440"
+          "id": "EL-010251"
+        },
+        {
+          "tag": "ScrollableDropdownList",
+          "owner": "ImageHashLabModal",
+          "semantic": "ScrollableDropdownList",
+          "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|ScrollableDropdownList|ScrollableDropdownList",
+          "fingerprint": "0948afbfdaffbda3454a2a78bb9820f0fbb7882530c0ef66cc61bbbe88b4bf54",
+          "line": 437,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(!expectedCard && dropdownOpen && deferredSearch.length >= 2)"
+          ],
+          "kind": "component",
+          "label": "ScrollableDropdownList",
+          "sourceLength": 2137,
+          "truncated": true,
+          "id": "EL-010252"
         },
         {
           "tag": "div",
@@ -68964,7 +68985,7 @@
           "semantic": "Searching local catalogue…",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Searching local catalogue…",
           "fingerprint": "7cec8e848c975eaf17932a1dd8b1d67da64e3852da71246f962fc52d25222247",
-          "line": 441,
+          "line": 439,
           "roles": [
             "admin",
             "guest"
@@ -68985,7 +69006,7 @@
           "semantic": "No matching catalogue cards (raw ID will be checked if entered).",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|No matching catalogue cards (raw ID will be checked if entered).",
           "fingerprint": "a6bdbd249e2733649e820619801e95155ba420831675fb05beb290435c4c2c87",
-          "line": 443,
+          "line": 441,
           "roles": [
             "admin",
             "guest"
@@ -69007,7 +69028,7 @@
           "semantic": "·",
           "identity": "components/ImageHashLabModal.jsx|module|button|·",
           "fingerprint": "fc4a08b8a588269656388b7c0ef6ca714f0c48d55ccc81187bc6d146534d2f5d",
-          "line": 448,
+          "line": 446,
           "roles": [
             "admin",
             "guest"
@@ -69019,7 +69040,7 @@
           ],
           "kind": "control",
           "label": "·",
-          "sourceLength": 1362,
+          "sourceLength": 1410,
           "truncated": true,
           "id": "EL-007443"
         },
@@ -69029,7 +69050,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|module|img|img",
           "fingerprint": "d451ca7524ab57f354f3f5a741f10310b1d046dd8f764e8ad3b37b00fca5707f",
-          "line": 462,
+          "line": 460,
           "roles": [
             "admin",
             "guest"
@@ -69051,7 +69072,7 @@
           "semantic": "·",
           "identity": "components/ImageHashLabModal.jsx|module|span|·",
           "fingerprint": "a9922b72a7c1bdfdc38d9fd0f5c1a64b14e51b5e89592deb3581bb9554080d8b",
-          "line": 464,
+          "line": 462,
           "roles": [
             "admin",
             "guest"
@@ -69063,7 +69084,7 @@
           ],
           "kind": "markup",
           "label": "·",
-          "sourceLength": 521,
+          "sourceLength": 535,
           "truncated": false,
           "id": "EL-007445"
         },
@@ -69073,7 +69094,7 @@
           "semantic": "span",
           "identity": "components/ImageHashLabModal.jsx|module|span|span",
           "fingerprint": "0fb73d487f9b5e8bb32c06e8344950ac0b332aef65fc57ffd53e4f1ffdb33c35",
-          "line": 465,
+          "line": 463,
           "roles": [
             "admin",
             "guest"
@@ -69085,7 +69106,7 @@
           ],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 178,
+          "sourceLength": 182,
           "truncated": false,
           "id": "EL-007446"
         },
@@ -69095,7 +69116,7 @@
           "semantic": "·",
           "identity": "components/ImageHashLabModal.jsx|module|span|·",
           "fingerprint": "9dba3d2d9d375dcbdbb3a442a2f8d87e10d77fc1ff971d94728d77313be5d21c",
-          "line": 468,
+          "line": 466,
           "roles": [
             "admin",
             "guest"
@@ -69107,7 +69128,7 @@
           ],
           "kind": "markup",
           "label": "·",
-          "sourceLength": 224,
+          "sourceLength": 228,
           "truncated": false,
           "id": "EL-007447"
         },
@@ -69117,7 +69138,7 @@
           "semantic": "Scan language",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Scan language",
           "fingerprint": "d42cc0726411574ff973b400499da007d0122a5653d7163388a47fd3ef82d07e",
-          "line": 480,
+          "line": 479,
           "roles": [
             "admin",
             "guest"
@@ -69135,7 +69156,7 @@
           "semantic": "select",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|select|select",
           "fingerprint": "45ca3768e17294ddae20ef778c88ada50f368f866247744108271063f8e203ad",
-          "line": 482,
+          "line": 481,
           "roles": [
             "admin",
             "guest"
@@ -69153,7 +69174,7 @@
           "semantic": "option",
           "identity": "components/ImageHashLabModal.jsx|module|option|option",
           "fingerprint": "e47c4e737877065ac250d36418f451c6241767f73a2166be1570aa701bd31111",
-          "line": 488,
+          "line": 487,
           "roles": [
             "admin",
             "guest"
@@ -69171,7 +69192,7 @@
           "semantic": "Minimum match score (%)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Minimum match score (%)",
           "fingerprint": "0aa61719f7b281a699a4c074a0ebd373c857d024fd9cbefc0022666606f4025b",
-          "line": 493,
+          "line": 492,
           "roles": [
             "admin",
             "guest"
@@ -69189,7 +69210,7 @@
           "semantic": "input",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|input|input",
           "fingerprint": "66084bc8942b62d9b9b09efff6c10590e146eb6be2dc840c5defefd194234563",
-          "line": 495,
+          "line": 494,
           "roles": [
             "admin",
             "guest"
@@ -69207,7 +69228,7 @@
           "semantic": "Save latest diagnostic run locally ( last-lab-run.json )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Save latest diagnostic run locally ( last-lab-run.json )",
           "fingerprint": "d7843b19fb52376d74eb72aa1903f3235e10f8aa62f2f3f71c60cd7ecb2b04e0",
-          "line": 506,
+          "line": 505,
           "roles": [
             "admin",
             "guest"
@@ -69225,7 +69246,7 @@
           "semantic": "Save latest diagnostic run locally ( last-lab-run.json )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|label|Save latest diagnostic run locally ( last-lab-run.json )",
           "fingerprint": "12865775cd2d01d6ae1a910f49bbc065aa81b4bc41e52b08d2a0f4610f8b2cd6",
-          "line": 507,
+          "line": 506,
           "roles": [
             "admin",
             "guest"
@@ -69243,7 +69264,7 @@
           "semantic": "Checkbox",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Checkbox|Checkbox",
           "fingerprint": "ec0edb3ee6de5a9c1924b6854a2e224c930e0fa783c7622b9ffa47d499d3f0ed",
-          "line": 508,
+          "line": 507,
           "roles": [
             "admin",
             "guest"
@@ -69261,7 +69282,7 @@
           "semantic": "Save latest diagnostic run locally ( last-lab-run.json )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Save latest diagnostic run locally ( last-lab-run.json )",
           "fingerprint": "776f05a9ce264a4122debb4bd7b075bd67861b513f159dfd87800b76b0993aaf",
-          "line": 512,
+          "line": 511,
           "roles": [
             "admin",
             "guest"
@@ -69279,7 +69300,7 @@
           "semantic": "last-lab-run.json",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|code|last-lab-run.json",
           "fingerprint": "9f02529c540cd2e8f6365254137255b7bc80fb5fca2f2bcd962a23b64ab44900",
-          "line": 512,
+          "line": 511,
           "roles": [
             "admin",
             "guest"
@@ -69297,7 +69318,7 @@
           "semantic": "button",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|button|button",
           "fingerprint": "1889bd7f97b79e850f099157927e59a082d9d01d2679708c4fc20200a6aec3e4",
-          "line": 515,
+          "line": 514,
           "roles": [
             "admin",
             "guest"
@@ -69315,7 +69336,7 @@
           "semantic": "FlaskConical",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|FlaskConical|FlaskConical",
           "fingerprint": "89970c524468ea47540f25eca1ffc9f3d7b060fa2d15d3934e8dead20264ffc5",
-          "line": 521,
+          "line": 520,
           "roles": [
             "admin",
             "guest"
@@ -69333,7 +69354,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|LoadingIndicator|LoadingIndicator",
           "fingerprint": "3b9ab40fce027e20b726049ccef61bcf756f4a26af3cd31bdba2bd4ad0bb0019",
-          "line": 526,
+          "line": 525,
           "roles": [
             "admin",
             "guest"
@@ -69353,7 +69374,7 @@
           "semantic": "aria-label:Image hash lab results",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|aria-label:Image hash lab results",
           "fingerprint": "e4edc38352abc8bc3d23be2a69da32dee18006e64e3907af957c96d6182dcae0",
-          "line": 530,
+          "line": 529,
           "roles": [
             "admin",
             "guest"
@@ -69373,7 +69394,7 @@
           "semantic": "Winning view: Indexed: cards ms",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Winning view: Indexed: cards ms",
           "fingerprint": "3de3356989c79144a1e5920697d20183f8e23fc390f261ac18a93c3b33c8a6b9",
-          "line": 531,
+          "line": 530,
           "roles": [
             "admin",
             "guest"
@@ -69393,7 +69414,7 @@
           "semantic": "Badge",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Badge",
           "fingerprint": "d2b605222ea72da232faa09e8819600f51f7da62b3b5ea14df83b2f33f4a4c3a",
-          "line": 532,
+          "line": 531,
           "roles": [
             "admin",
             "guest"
@@ -69413,7 +69434,7 @@
           "semantic": "Winning view:",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Winning view:",
           "fingerprint": "5c476a865e4e2b54ada6053e8ecbd6ec5eaeaad023ff0998cdd167942c138d2b",
-          "line": 535,
+          "line": 534,
           "roles": [
             "admin",
             "guest"
@@ -69433,7 +69454,7 @@
           "semantic": "Indexed: cards",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Indexed: cards",
           "fingerprint": "ffc5935b3afddbc826e1cade1cfa8870d1e2274f944b85720eef3126f14cf7b6",
-          "line": 536,
+          "line": 535,
           "roles": [
             "admin",
             "guest"
@@ -69453,7 +69474,7 @@
           "semantic": "ms",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|ms",
           "fingerprint": "c31b48f89e42885c9653290c422c615bd92cbcf4e7dde33bdb57401595752241",
-          "line": 540,
+          "line": 539,
           "roles": [
             "admin",
             "guest"
@@ -69473,7 +69494,7 @@
           "semantic": "Input ×",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|Badge|Input ×",
           "fingerprint": "f3ffe632ffc66f4bde4ec59bdf40d889939627cca068f1744d3ab61e6a17eba7",
-          "line": 542,
+          "line": 541,
           "roles": [
             "admin",
             "guest"
@@ -69494,7 +69515,7 @@
           "semantic": "No cards are indexed in active scan languages yet. Close this lab and click Build / update",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No cards are indexed in active scan languages yet. Close this lab and click Build / update",
           "fingerprint": "8a4c7fabc25d3b3a9bce25f1816979e527e7738549f2da16c07284df369e3f0b",
-          "line": 549,
+          "line": 548,
           "roles": [
             "admin",
             "guest"
@@ -69515,7 +69536,7 @@
           "semantic": "Build / update hash index",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|b|Build / update hash index",
           "fingerprint": "aa32a282815ff6a5cee61e8fe9c278395c79f012156fabbff29e7ae26277bba5",
-          "line": 550,
+          "line": 549,
           "roles": [
             "admin",
             "guest"
@@ -69536,7 +69557,7 @@
           "semantic": "1. Input &amp; Detected Quad 2. Normalized View &amp; Regions Cyan: illustration window · ",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad 2. Normalized View &amp; Regions Cyan: illustration window · ",
           "fingerprint": "9b4573f34cd917df6023df6911bef82a67891f8c43c8a2804e82379cb565f1ef",
-          "line": 556,
+          "line": 555,
           "roles": [
             "admin",
             "guest"
@@ -69557,7 +69578,7 @@
           "semantic": "1. Input &amp; Detected Quad",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
           "fingerprint": "6470e9c22bce91e5d34e9cf071f4f59d273582c1b811bb78e7b9cebed94b5daa",
-          "line": 557,
+          "line": 556,
           "roles": [
             "admin",
             "guest"
@@ -69578,7 +69599,7 @@
           "semantic": "1. Input &amp; Detected Quad",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|1. Input &amp; Detected Quad",
           "fingerprint": "8ba2bf83f9e344977064029e3bb2b207ed6dc74005a260446d82d83687fdfd73",
-          "line": 558,
+          "line": 557,
           "roles": [
             "admin",
             "guest"
@@ -69599,7 +69620,7 @@
           "semantic": "1. Input &amp; Detected Quad",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|1. Input &amp; Detected Quad",
           "fingerprint": "99cdd17beb13fb7aba392bf078b692ca8a55e257358cc97cd4986afc3ce1e6dc",
-          "line": 559,
+          "line": 558,
           "roles": [
             "admin",
             "guest"
@@ -69620,7 +69641,7 @@
           "semantic": "span",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
           "fingerprint": "43302984765a4986db9a60503f28437d25fb6d2cb6ae02977a4c353a3760ebea",
-          "line": 560,
+          "line": 559,
           "roles": [
             "admin",
             "guest"
@@ -69641,7 +69662,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
           "fingerprint": "e9e95ab45b303f386c00ad51834229e1b81c4dd9f817e67f41306aabaf6f856f",
-          "line": 565,
+          "line": 564,
           "roles": [
             "admin",
             "guest"
@@ -69663,7 +69684,7 @@
           "semantic": "2. Normalized View &amp; Regions Cyan: illustration window · Amber: center subject",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions Cyan: illustration window · Amber: center subject",
           "fingerprint": "3b8bd4f1b16c163df1487091dea0935422a5a025b3be0a9544df11172cc8e3e4",
-          "line": 573,
+          "line": 572,
           "roles": [
             "admin",
             "guest"
@@ -69684,7 +69705,7 @@
           "semantic": "2. Normalized View &amp; Regions",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|2. Normalized View &amp; Regions",
           "fingerprint": "bae9918e596c38cedd861c6de5ceeee0c25384da31efeec4a6ed074f266d1f41",
-          "line": 574,
+          "line": 573,
           "roles": [
             "admin",
             "guest"
@@ -69705,7 +69726,7 @@
           "semantic": "2. Normalized View &amp; Regions",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|2. Normalized View &amp; Regions",
           "fingerprint": "00f0563e4d6a79a4f2b89c4261afd0c8148c034b6c9a25a0323ce89e47df0ad1",
-          "line": 575,
+          "line": 574,
           "roles": [
             "admin",
             "guest"
@@ -69726,7 +69747,7 @@
           "semantic": "span",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|span",
           "fingerprint": "b26df4125d75927f75a4962275c9625d0d77ec6df7901aa488085196edf9ef77",
-          "line": 576,
+          "line": 575,
           "roles": [
             "admin",
             "guest"
@@ -69747,7 +69768,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
           "fingerprint": "c9729de5dc530598aeea8e615c52748954c01572bc5ed69d9c2001918554e9db",
-          "line": 579,
+          "line": 578,
           "roles": [
             "admin",
             "guest"
@@ -69769,7 +69790,7 @@
           "semantic": "Cyan: illustration window · Amber: center subject",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|Cyan: illustration window · Amber: center subject",
           "fingerprint": "fbe954d34c12ad4a137355b652d370cf313cbcc50bcb10d3fbce1bc70fe6b162",
-          "line": 585,
+          "line": 584,
           "roles": [
             "admin",
             "guest"
@@ -69790,7 +69811,7 @@
           "semantic": "3. Illustration Window 192 / 512 bits",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
           "fingerprint": "4510bad6548902e860a7c42c589cde4c67df8018677ade40cd329e0646c3a73c",
-          "line": 590,
+          "line": 589,
           "roles": [
             "admin",
             "guest"
@@ -69811,7 +69832,7 @@
           "semantic": "3. Illustration Window 192 / 512 bits",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|3. Illustration Window 192 / 512 bits",
           "fingerprint": "f2ad147032bf4dd21184d3d567df9752966da6d9346ce30a9f536d300814eb76",
-          "line": 591,
+          "line": 590,
           "roles": [
             "admin",
             "guest"
@@ -69832,7 +69853,7 @@
           "semantic": "3. Illustration Window",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|3. Illustration Window",
           "fingerprint": "50b7c4b9b41b0183784d83ef2727263d2973b309c1b7bec965135a3cf1098b5c",
-          "line": 592,
+          "line": 591,
           "roles": [
             "admin",
             "guest"
@@ -69853,7 +69874,7 @@
           "semantic": "192 / 512 bits",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|192 / 512 bits",
           "fingerprint": "51f60754ea96e6cd5a4d41396329e3100269f3b827a3c9b801997bffdaff2383",
-          "line": 593,
+          "line": 592,
           "roles": [
             "admin",
             "guest"
@@ -69874,7 +69895,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|img|img",
           "fingerprint": "052dcb8e774fc27daca6874e0c0f43e41d293bb498b78c492b83faeb8748d51b",
-          "line": 596,
+          "line": 595,
           "roles": [
             "admin",
             "guest"
@@ -69896,7 +69917,7 @@
           "semantic": "ExpectedCardBanner",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|ExpectedCardBanner|ExpectedCardBanner",
           "fingerprint": "2a45d64fad17ed3085f0cb618e5263f2d2ad70097b33610d171a740dc44a15b4",
-          "line": 607,
+          "line": 606,
           "roles": [
             "admin",
             "guest"
@@ -69916,7 +69937,7 @@
           "semantic": "Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
           "fingerprint": "5c0c148305a7b45654ddeb4b370b191b69f8f219e95f6dfe681c84080f192ee7",
-          "line": 613,
+          "line": 612,
           "roles": [
             "admin",
             "guest"
@@ -69936,7 +69957,7 @@
           "semantic": "Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|Top ranked candidates ( ) Threshold: % (showing top candidates including below-threshold p",
           "fingerprint": "11a729cc0e7910c0f256c1ce98f74ab507efb17bffd5036589a427cf25da5541",
-          "line": 614,
+          "line": 613,
           "roles": [
             "admin",
             "guest"
@@ -69956,7 +69977,7 @@
           "semantic": "Top ranked candidates ( )",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|h3|Top ranked candidates ( )",
           "fingerprint": "2391ef95cbafd773c340da6a4f2b6078c64837dc22e58b3dc7c911e73b712ee8",
-          "line": 615,
+          "line": 614,
           "roles": [
             "admin",
             "guest"
@@ -69976,7 +69997,7 @@
           "semantic": "Threshold: % (showing top candidates including below-threshold printings)",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|span|Threshold: % (showing top candidates including below-threshold printings)",
           "fingerprint": "6b128c7222e11a6c01f553395ca62bc5fadfba48dbd8387e576a8309b6ec1494",
-          "line": 618,
+          "line": 617,
           "roles": [
             "admin",
             "guest"
@@ -69996,7 +70017,7 @@
           "semantic": "No indexed candidates available for the selected language scope.",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|p|No indexed candidates available for the selected language scope.",
           "fingerprint": "c50950850fe0ae58d5a50007166ef9a06987232a70a86dd475f055764d7c2752",
-          "line": 624,
+          "line": 623,
           "roles": [
             "admin",
             "guest"
@@ -70017,7 +70038,7 @@
           "semantic": "div",
           "identity": "components/ImageHashLabModal.jsx|ImageHashLabModal|div|div",
           "fingerprint": "aa9dc46a5b845829cd77ac11c28f9727bf6b0dd552abd10f00f3fd9d1d36e6c2",
-          "line": 628,
+          "line": 627,
           "roles": [
             "admin",
             "guest"
@@ -70038,7 +70059,7 @@
           "semantic": "# % Art: % Color: % Struct: % Center: % · · dist /512",
           "identity": "components/ImageHashLabModal.jsx|module|div|# % Art: % Color: % Struct: % Center: % · · dist /512",
           "fingerprint": "8a865248a9a6904d8532a0fd308c3229904284c63d9340e05beff53c20caff38",
-          "line": 634,
+          "line": 633,
           "roles": [
             "admin",
             "guest"
@@ -70059,7 +70080,7 @@
           "semantic": "#",
           "identity": "components/ImageHashLabModal.jsx|module|div|#",
           "fingerprint": "659a1c7eff961d8f09a7545c9137902612c4093150a334ec20f2a71b5d0dbb92",
-          "line": 644,
+          "line": 643,
           "roles": [
             "admin",
             "guest"
@@ -70080,7 +70101,7 @@
           "semantic": "img",
           "identity": "components/ImageHashLabModal.jsx|module|img|img",
           "fingerprint": "4784897a79637e57c98903ce41651c89349006d7886bee42d2e2d9a64ec88a1d",
-          "line": 646,
+          "line": 645,
           "roles": [
             "admin",
             "guest"
@@ -70102,7 +70123,7 @@
           "semantic": "No art",
           "identity": "components/ImageHashLabModal.jsx|module|div|No art",
           "fingerprint": "9d48facdedcff76c7aabf0af1b728884aac51d064efa12bbe896ec3f9a65bf98",
-          "line": 652,
+          "line": 651,
           "roles": [
             "admin",
             "guest"
@@ -70124,7 +70145,7 @@
           "semantic": "#",
           "identity": "components/ImageHashLabModal.jsx|module|span|#",
           "fingerprint": "3982ee241c88257dd3a4da1e7cbd51bb295ce83f4e1c8b29616918bc3213115c",
-          "line": 656,
+          "line": 655,
           "roles": [
             "admin",
             "guest"
@@ -70145,7 +70166,7 @@
           "semantic": "% Art: % Color: % Struct: % Center: % · · dist /512",
           "identity": "components/ImageHashLabModal.jsx|module|div|% Art: % Color: % Struct: % Center: % · · dist /512",
           "fingerprint": "b2c4430ae04a71626cfeaa546d59de5d6624817aab36c8363a9b0851b4b18f3d",
-          "line": 661,
+          "line": 660,
           "roles": [
             "admin",
             "guest"
@@ -70166,7 +70187,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|div|%",
           "fingerprint": "253233ed7f48bf233391129134eb47bb2feebea17e590194ece3276cb1515838",
-          "line": 662,
+          "line": 661,
           "roles": [
             "admin",
             "guest"
@@ -70187,7 +70208,7 @@
           "semantic": "p",
           "identity": "components/ImageHashLabModal.jsx|module|p|p",
           "fingerprint": "ef0fd200c7edbf69d7339f17f87cd0ef34037c4c8d210d62e5f7f14efc28cd91",
-          "line": 663,
+          "line": 662,
           "roles": [
             "admin",
             "guest"
@@ -70208,7 +70229,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|Badge|%",
           "fingerprint": "f86011d3914586f6e7cc01739327e5a554679950d06af01d4332082de244c107",
-          "line": 666,
+          "line": 665,
           "roles": [
             "admin",
             "guest"
@@ -70229,7 +70250,7 @@
           "semantic": "p",
           "identity": "components/ImageHashLabModal.jsx|module|p|p",
           "fingerprint": "ffea23d9e92b23d9c65b426ba44685a662e06dfa2e5ae49dee0c882b90425ba9",
-          "line": 671,
+          "line": 670,
           "roles": [
             "admin",
             "guest"
@@ -70250,7 +70271,7 @@
           "semantic": "Art: % Color: % Struct: % Center: %",
           "identity": "components/ImageHashLabModal.jsx|module|div|Art: % Color: % Struct: % Center: %",
           "fingerprint": "d4148b6c0f2f8a4af36a80e265cdc26ebd21c3005782a45b91830cf09d88ad4d",
-          "line": 678,
+          "line": 677,
           "roles": [
             "admin",
             "guest"
@@ -70271,7 +70292,7 @@
           "semantic": "Art: %",
           "identity": "components/ImageHashLabModal.jsx|module|span|Art: %",
           "fingerprint": "cfb04a06609ee456df21e929ef9850e1bd41ff8f6425f4f2c79281f284c0ddbd",
-          "line": 679,
+          "line": 678,
           "roles": [
             "admin",
             "guest"
@@ -70292,7 +70313,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|b|%",
           "fingerprint": "4e6afd21ef6555040099196349e6681334c782fd706d2ef3b3aee5438ef54259",
-          "line": 679,
+          "line": 678,
           "roles": [
             "admin",
             "guest"
@@ -70313,7 +70334,7 @@
           "semantic": "Color: %",
           "identity": "components/ImageHashLabModal.jsx|module|span|Color: %",
           "fingerprint": "55cee90aac82fdfb5623dba8873d6e2b83f42f8109e519af9cee58ddb508dc26",
-          "line": 680,
+          "line": 679,
           "roles": [
             "admin",
             "guest"
@@ -70334,7 +70355,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|b|%",
           "fingerprint": "da7acb78e3c541b6ef9682887501dfca3ad1e12d24502d4c85c6e2510990ef22",
-          "line": 680,
+          "line": 679,
           "roles": [
             "admin",
             "guest"
@@ -70355,7 +70376,7 @@
           "semantic": "Struct: %",
           "identity": "components/ImageHashLabModal.jsx|module|span|Struct: %",
           "fingerprint": "dfeebb89651e9ebdf7b381362c3be6e6a1277a727438e51ce324f719e8c48382",
-          "line": 681,
+          "line": 680,
           "roles": [
             "admin",
             "guest"
@@ -70376,7 +70397,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|b|%",
           "fingerprint": "0dbbceae77b7a91a7b22c289a310fec6c3bf8b93ba1fde9f55a40d63232d850a",
-          "line": 681,
+          "line": 680,
           "roles": [
             "admin",
             "guest"
@@ -70397,7 +70418,7 @@
           "semantic": "Center: %",
           "identity": "components/ImageHashLabModal.jsx|module|span|Center: %",
           "fingerprint": "023e69d1bc289b6995d6ee5a66cccd9ac3ea14dc5ad754620f8420e357de881a",
-          "line": 682,
+          "line": 681,
           "roles": [
             "admin",
             "guest"
@@ -70418,7 +70439,7 @@
           "semantic": "%",
           "identity": "components/ImageHashLabModal.jsx|module|b|%",
           "fingerprint": "a28f546d735838a06e4bb5c82c6610df79685fd6fe57a835d5b533d7dac98d4d",
-          "line": 682,
+          "line": 681,
           "roles": [
             "admin",
             "guest"
@@ -70439,7 +70460,7 @@
           "semantic": "· · dist /512",
           "identity": "components/ImageHashLabModal.jsx|module|p|· · dist /512",
           "fingerprint": "6c029b8b66fa71b7eb0c52121870127dd60aaa1b8eaa4a4668405315d6a213b4",
-          "line": 685,
+          "line": 684,
           "roles": [
             "admin",
             "guest"
@@ -75400,7 +75421,7 @@
       "file": "components/PrintingDetailSelector.jsx",
       "name": "PrintingDetailSelector",
       "id": "SRC-components-printingdetailselector",
-      "hash": "3819766e9a87b1c4b5718fd12effe62fa52dc7fec0a1deb27b443af7450934a5",
+      "hash": "a7d47dedfd893104141c24dd24a6cc16781b547170b333c4ec0fe8f6c7ea0d9c",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -75415,8 +75436,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "0af5682f8052feb2b6685c6e050eec6b45130addd54690cd6b9ed61d1465afef",
-          "line": 83,
+          "fingerprint": "e4a322fe7f77c66fdf1e7d3d7f2ac4a6e03b34d3ce481d11256c6e92b33bbcb9",
+          "line": 84,
           "roles": [
             "admin",
             "guest"
@@ -75424,7 +75445,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3407,
+          "sourceLength": 3549,
           "truncated": true,
           "id": "EL-002840"
         },
@@ -75434,7 +75455,7 @@
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
           "fingerprint": "145d6690236cdcf3230b914fdd2811d8500bf071569051802c04c7eae1c4eb99",
-          "line": 84,
+          "line": 85,
           "roles": [
             "admin",
             "guest"
@@ -75452,7 +75473,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "ad7ff4cdf5a2c3638bbab47a9f0db85f8da6e838b93a4fcae19f4a8a1de7eda0",
-          "line": 86,
+          "line": 87,
           "roles": [
             "admin",
             "guest"
@@ -75470,7 +75491,7 @@
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|module|button|button",
           "fingerprint": "6da78707b897837e43e13e50269ba6145ec8a310ad95bc3a43456b21e4406f78",
-          "line": 88,
+          "line": 89,
           "roles": [
             "admin",
             "guest"
@@ -75488,7 +75509,7 @@
           "semantic": "X",
           "identity": "components/PrintingDetailSelector.jsx|module|X|X",
           "fingerprint": "1c33067a59a4c17905827ea087316d745dd410ba32431f3624d2ba66edfe956a",
-          "line": 95,
+          "line": 96,
           "roles": [
             "admin",
             "guest"
@@ -75505,8 +75526,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "846fcf7aaa18148a634744964031e57b6f3b6429a6be8d2fe3e7f322a283bcb3",
-          "line": 100,
+          "fingerprint": "7a43284df41315d0069d796fb7c9896427b125a7d5b91ef8ec75a929e2b46464",
+          "line": 101,
           "roles": [
             "admin",
             "guest"
@@ -75514,7 +75535,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2402,
+          "sourceLength": 2544,
           "truncated": true,
           "id": "EL-002845"
         },
@@ -75524,7 +75545,7 @@
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
           "fingerprint": "87e9f0f7483ad388a869641692b8bd0193ff796f8b8d3d086a22ad16d864ac9e",
-          "line": 109,
+          "line": 110,
           "roles": [
             "admin",
             "guest"
@@ -75542,7 +75563,7 @@
           "semantic": "input",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|input|input",
           "fingerprint": "3f42bf5af2006f85d8011fffc2dad4ee872be0247215c22204a2392e755d181c",
-          "line": 110,
+          "line": 111,
           "roles": [
             "admin",
             "guest"
@@ -75560,7 +75581,7 @@
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|button|button",
           "fingerprint": "00bc25b2c6513768322f84bd7f7884cdacdbc731c500344b179251763b03c5e6",
-          "line": 129,
+          "line": 130,
           "roles": [
             "admin",
             "guest"
@@ -75578,7 +75599,7 @@
           "semantic": "Plus",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|Plus|Plus",
           "fingerprint": "2984ccee0546635d5fc5b76b4afe80f2e393d434fbaf529b17bb0a8e93a2964a",
-          "line": 136,
+          "line": 137,
           "roles": [
             "admin",
             "guest"
@@ -75595,8 +75616,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "61efbb93e4b758f3cd04cbab7eea369fc662aa2e55f987e8e200271929acaad1",
-          "line": 140,
+          "fingerprint": "39d0576b3b579a8baed7166772823ec1aba806f19072572dd890080c6a6ce7e8",
+          "line": 141,
           "roles": [
             "admin",
             "guest"
@@ -75606,9 +75627,29 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 956,
-          "truncated": false,
+          "sourceLength": 1098,
+          "truncated": true,
           "id": "EL-002850"
+        },
+        {
+          "tag": "ScrollableDropdownList",
+          "owner": "PrintingDetailSelector",
+          "semantic": "ScrollableDropdownList",
+          "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|ScrollableDropdownList|ScrollableDropdownList",
+          "fingerprint": "bde9363c59682b22dde27fa0e7f65f031894e1e7d1efb61eb22fa710858fb4e2",
+          "line": 142,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(focused && (normalizedSearch || suggestions.length > 0))"
+          ],
+          "kind": "component",
+          "label": "ScrollableDropdownList",
+          "sourceLength": 986,
+          "truncated": false,
+          "id": "EL-010253"
         },
         {
           "tag": "button",
@@ -75616,7 +75657,7 @@
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|module|button|button",
           "fingerprint": "d70a5586ea3b1a80179e06f4d356c64203bef1a0bc6898ce28ed1dfa294dd23c",
-          "line": 142,
+          "line": 144,
           "roles": [
             "admin",
             "guest"
@@ -75626,7 +75667,7 @@
           ],
           "kind": "control",
           "label": "button",
-          "sourceLength": 393,
+          "sourceLength": 399,
           "truncated": false,
           "id": "EL-002851"
         },
@@ -75636,7 +75677,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "a659c48f3d133fb10752b622a8d0cdeab73e27dec40afb68fdc288bedd7d17cf",
-          "line": 143,
+          "line": 145,
           "roles": [
             "admin",
             "guest"
@@ -75656,7 +75697,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "e894c2ab684949cddb42fba4f7fcc8fd2d93530a69fc14bc3a4aec0f70a4ad66",
-          "line": 144,
+          "line": 146,
           "roles": [
             "admin",
             "guest"
@@ -75676,7 +75717,7 @@
           "semantic": "“ ”",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|button|“ ”",
           "fingerprint": "b1b32a2487bffcc7e7344af591c3bc3f1f28ffa45035a626fed695e854bfa4f4",
-          "line": 148,
+          "line": 150,
           "roles": [
             "admin",
             "guest"
@@ -75687,7 +75728,7 @@
           ],
           "kind": "control",
           "label": "“ ”",
-          "sourceLength": 264,
+          "sourceLength": 268,
           "truncated": false,
           "id": "EL-002854"
         },
@@ -75697,7 +75738,7 @@
           "semantic": "“ ”",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|p|“ ”",
           "fingerprint": "a2a765ad69bed16aee3c2f379396da842dd010a0775178db6337a4021877f0f3",
-          "line": 156,
+          "line": 159,
           "roles": [
             "admin",
             "guest"
@@ -75717,7 +75758,7 @@
           "semantic": "p",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|p|p",
           "fingerprint": "d33e4fc4411840ac58e3dd9a8f72b57df040531fa173ea77445ebeb531d84206",
-          "line": 160,
+          "line": 163,
           "roles": [
             "admin",
             "guest"
@@ -90503,6 +90544,98 @@
       ]
     },
     {
+      "file": "components/ui/ScrollableDropdownList.jsx",
+      "name": "ScrollableDropdownList",
+      "id": "SRC-components-ui-scrollabledropdownlist",
+      "hash": "160e37e6cfe5c493f4daec0488a4fbabd46683ac38c34e25b7cff8d48ff09102",
+      "routes": [],
+      "category": "UI primitives",
+      "roles": [
+        "admin",
+        "guest"
+      ],
+      "previewId": "EL-010254",
+      "visibility": "guest-visible",
+      "elements": [
+        {
+          "tag": "div",
+          "owner": "ScrollableDropdownList",
+          "semantic": "div",
+          "identity": "components/ui/ScrollableDropdownList.jsx|ScrollableDropdownList|div|div",
+          "fingerprint": "e9ab4bf9e927e0efde6cc0713a38e3af081d73de122f534dfc10de3fcbf4c2e1",
+          "line": 179,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 1618,
+          "truncated": true,
+          "id": "EL-010254"
+        },
+        {
+          "tag": "div",
+          "owner": "ScrollableDropdownList",
+          "semantic": "div",
+          "identity": "components/ui/ScrollableDropdownList.jsx|ScrollableDropdownList|div|div",
+          "fingerprint": "eac35ea550e2ba8363d1f08c50a8274bf8743fa6dd7ee108c0f4e9e1cfbcb995",
+          "line": 180,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 274,
+          "truncated": false,
+          "id": "EL-010255"
+        },
+        {
+          "tag": "div",
+          "owner": "ScrollableDropdownList",
+          "semantic": "div",
+          "identity": "components/ui/ScrollableDropdownList.jsx|ScrollableDropdownList|div|div",
+          "fingerprint": "272f20776ff287873f2791f030742aca34dd240609887941601f8fdc1cf9c2d1",
+          "line": 191,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(metrics.scrollable)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 1209,
+          "truncated": true,
+          "id": "EL-010256"
+        },
+        {
+          "tag": "div",
+          "owner": "ScrollableDropdownList",
+          "semantic": "div",
+          "identity": "components/ui/ScrollableDropdownList.jsx|ScrollableDropdownList|div|div",
+          "fingerprint": "998b360afa4a8277ad4964e56541f267960e603983f9575f2362de806ef78252",
+          "line": 211,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(metrics.scrollable)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 399,
+          "truncated": false,
+          "id": "EL-010257"
+        }
+      ]
+    },
+    {
       "file": "components/ui/SearchableCheckboxList.jsx",
       "name": "SearchableCheckboxList",
       "id": "SRC-components-ui-searchablecheckboxlist",
@@ -90724,7 +90857,7 @@
       "file": "components/ui/SearchableSelect.jsx",
       "name": "SearchableSelect",
       "id": "SRC-components-ui-searchableselect",
-      "hash": "75ef58c4300ec0e9d08babfbf939752908a11b8a8ae085da10e96c97ea17f0a1",
+      "hash": "0fc5a389f6e00761bd077af6fb0889101b97442c702f21793b596c4d67acec8f",
       "routes": [],
       "category": "UI primitives",
       "roles": [
@@ -90739,8 +90872,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "58430b2e965190ec76909ec5d8ba21599b2b4b77c14a98c97bf0ac69b6f69e74",
-          "line": 35,
+          "fingerprint": "cddf3946005e58fde527c8331964e5bdb50348f984f3527f79e8cb10da630b05",
+          "line": 79,
           "roles": [
             "admin",
             "guest"
@@ -90748,7 +90881,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3127,
+          "sourceLength": 3523,
           "truncated": true,
           "id": "EL-003256"
         },
@@ -90758,7 +90891,7 @@
           "semantic": "button",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|button|button",
           "fingerprint": "db4b6c0a5a88bc6a5b3b225e5e086c2b3a62ea1962c98b60f468d21ca84b9edf",
-          "line": 42,
+          "line": 86,
           "roles": [
             "admin",
             "guest"
@@ -90776,7 +90909,7 @@
           "semantic": "span",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|span|span",
           "fingerprint": "e5cbe6801d8589d0b434c0ab92d119c2e23a1b0d0e1c0e40739db9682f6a1458",
-          "line": 45,
+          "line": 89,
           "roles": [
             "admin",
             "guest"
@@ -90794,7 +90927,7 @@
           "semantic": "ChevronDown",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|ChevronDown|ChevronDown",
           "fingerprint": "448d7f02f0ea3fff8f8b5bf2f353e84a8c2766ba59193970dfef17e461d3ca2b",
-          "line": 45,
+          "line": 89,
           "roles": [
             "admin",
             "guest"
@@ -90811,8 +90944,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "65399b4961c58536042daa7e6a108cb1bf0f28540d18ba740a626dec8c64e052",
-          "line": 47,
+          "fingerprint": "78fd52065e2e5555d6e48c107e065f5652558084615743b9f8b936797ab77868",
+          "line": 91,
           "roles": [
             "admin",
             "guest"
@@ -90822,7 +90955,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2317,
+          "sourceLength": 2713,
           "truncated": true,
           "id": "EL-003260"
         },
@@ -90831,8 +90964,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "8d70bf929b3417dcd7fef32fc93d3787cd6ed05a8e94af3a71e9190363c23056",
-          "line": 48,
+          "fingerprint": "48cf622f99af57ef36ad7da12b0e3b93eccbad61d706c30afc12014dd18af8c4",
+          "line": 92,
           "roles": [
             "admin",
             "guest"
@@ -90842,7 +90975,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1103,
+          "sourceLength": 1427,
           "truncated": true,
           "id": "EL-003261"
         },
@@ -90852,7 +90985,7 @@
           "semantic": "Search",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|Search|Search",
           "fingerprint": "3af84e4076887b99dd186b4ef57ad1133ad61f20db4230c21da0805173f7e810",
-          "line": 48,
+          "line": 92,
           "roles": [
             "admin",
             "guest"
@@ -90871,8 +91004,8 @@
           "owner": "SearchableSelect",
           "semantic": "input",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|input|input",
-          "fingerprint": "24700336ea3d4f89b198375ca063975b94ac09408a5a8462cc0e935f9c156a9e",
-          "line": 49,
+          "fingerprint": "6eb06b1a613013ac6f0f84f94141dfb28f8865841e31d33b1ab630df7c85f1eb",
+          "line": 93,
           "roles": [
             "admin",
             "guest"
@@ -90882,17 +91015,17 @@
           ],
           "kind": "control",
           "label": "input",
-          "sourceLength": 963,
-          "truncated": false,
+          "sourceLength": 1287,
+          "truncated": true,
           "id": "EL-003263"
         },
         {
-          "tag": "div",
+          "tag": "ScrollableDropdownList",
           "owner": "SearchableSelect",
-          "semantic": "div",
-          "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "4e242b2969d3f7f418588c0b580ec0bb5dbae25168f436b27c70b25620c73833",
-          "line": 58,
+          "semantic": "ScrollableDropdownList",
+          "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|ScrollableDropdownList|ScrollableDropdownList",
+          "fingerprint": "37175ae27e8674a77060d48c4c73957697c1c2f609bf8c240bfd1b84b6b7fc77",
+          "line": 114,
           "roles": [
             "admin",
             "guest"
@@ -90900,19 +91033,19 @@
           "conditions": [
             "(open)"
           ],
-          "kind": "markup",
-          "label": "div",
-          "sourceLength": 1016,
+          "kind": "component",
+          "label": "ScrollableDropdownList",
+          "sourceLength": 1088,
           "truncated": true,
-          "id": "EL-003264"
+          "id": "EL-010258"
         },
         {
           "tag": "button",
           "owner": "module",
           "semantic": "button",
           "identity": "components/ui/SearchableSelect.jsx|module|button|button",
-          "fingerprint": "7ccaefc8606199614819b4c57e8d4aa001b77f3562cd51c89e4a089ae77e9a94",
-          "line": 59,
+          "fingerprint": "9775f57a2e449f9f3460efa9816377a4aebb0ffe7311184dc9fb420ecd8e99b6",
+          "line": 115,
           "roles": [
             "admin",
             "guest"
@@ -90922,7 +91055,7 @@
           ],
           "kind": "control",
           "label": "button",
-          "sourceLength": 700,
+          "sourceLength": 736,
           "truncated": false,
           "id": "EL-003265"
         },
@@ -90932,7 +91065,7 @@
           "semantic": "span",
           "identity": "components/ui/SearchableSelect.jsx|module|span|span",
           "fingerprint": "48facfe5b5a2b6cc797ba0f8cd157ab20de08e43911c797fabc010698e9f25df",
-          "line": 62,
+          "line": 118,
           "roles": [
             "admin",
             "guest"
@@ -90952,7 +91085,7 @@
           "semantic": "Check",
           "identity": "components/ui/SearchableSelect.jsx|module|Check|Check",
           "fingerprint": "9508e41931e95b3ec1b2652397afd3c86bffc2c6a57afbee669fdf98474bcffd",
-          "line": 62,
+          "line": 118,
           "roles": [
             "admin",
             "guest"
@@ -90973,7 +91106,7 @@
           "semantic": "No matching options.",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|p|No matching options.",
           "fingerprint": "0a78006d8f4000cabbd7bace772872a8df7576bf21a774340ca7fcac4c1d331e",
-          "line": 64,
+          "line": 120,
           "roles": [
             "admin",
             "guest"
