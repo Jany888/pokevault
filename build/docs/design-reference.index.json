@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "e9a21e51d04d762c7977bffbbeebf936d299496580448a4eb8d75bba25d79684",
+  "sourceHash": "60c85ebcfadba3e5f8a8ca2c41b2a78e56be4078ca88e59b5c9af50ef8e4ff41",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -71,7 +71,7 @@
     "build/frontend/src/components/PriceHistoryModal.jsx": "1ddc5506eb76580785f2ba491b23f99697aa36512558cec1f79a7452f1415fbe",
     "build/frontend/src/components/PriceValue.jsx": "604c317b1b79b5fcc027dd5a9a3e4aa2fab27455e4aef2241341f306fb5ee1ab",
     "build/frontend/src/components/PrintingDetailBadges.jsx": "53d8c1f418fdf0674ed318e8dbc03b5241cc38e232107ba55ab5dccde04a9f85",
-    "build/frontend/src/components/PrintingDetailSelector.jsx": "0f891a9f19181e0e77b726dee36f3f6b8b59c6fa6c82a35ea4c7ff97063698ac",
+    "build/frontend/src/components/PrintingDetailSelector.jsx": "3819766e9a87b1c4b5718fd12effe62fa52dc7fec0a1deb27b443af7450934a5",
     "build/frontend/src/components/PrintingDetailTagManager.jsx": "6cd7e016d1b46de5dfba6912fda51d55cdc5fda4e77eb8e077d47252d768d0a6",
     "build/frontend/src/components/ProductSourceList.jsx": "87da3ef34656da6e39b633aa1b8c057563565a0ad71591917091a665f2d64614",
     "build/frontend/src/components/QuickCardScanner.jsx": "f692c1ab8cacbdf9403f1f13325aabf52b53d3ff6469f4491e22fbcbef0bc68f",
@@ -183,7 +183,7 @@
     "build/frontend/src/components/ui/PokeBallIcon.jsx": "a792da8635e59cd0eb2bc33f9a41fe76346c1c07e360a4aba171b8b3b94572a2",
     "build/frontend/src/components/ui/QuantityInput.jsx": "4c567dd700498a676adf937060416f9186aafe62ad7e8a6a0f6e8ed9337626b2",
     "build/frontend/src/components/ui/SearchableCheckboxList.jsx": "1aca0c72348021bb47f7f2a29bf134df858b13897c090c7e954107b4338af8ee",
-    "build/frontend/src/components/ui/SearchableSelect.jsx": "79483741a9bc808d38c2ab66d728357d0a5afbb15bd0ebdc9ccdc85e4f02a4ae",
+    "build/frontend/src/components/ui/SearchableSelect.jsx": "75ef58c4300ec0e9d08babfbf939752908a11b8a8ae085da10e96c97ea17f0a1",
     "build/frontend/src/components/ui/SectionTabs.jsx": "99be49d4cba96c03e86616216a1769bdfc37195f29e03410afb1f69300bfb3e1",
     "build/frontend/src/components/ui/SegmentedControl.jsx": "d91d6df65a9883829dafdaaa0c49bb5807843d18f85190d9680887789fa99d1f",
     "build/frontend/src/components/ui/SelectionButton.jsx": "59c09037ba6dd3ce70ba753cdeae1596ba3c576bb15be32778510b3652a35132",
@@ -75400,7 +75400,7 @@
       "file": "components/PrintingDetailSelector.jsx",
       "name": "PrintingDetailSelector",
       "id": "SRC-components-printingdetailselector",
-      "hash": "0f891a9f19181e0e77b726dee36f3f6b8b59c6fa6c82a35ea4c7ff97063698ac",
+      "hash": "3819766e9a87b1c4b5718fd12effe62fa52dc7fec0a1deb27b443af7450934a5",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -75415,8 +75415,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "a9f4c1ec085dc10397c41e26a39e10f0e43a4956767e90f79afd6727271b61f1",
-          "line": 73,
+          "fingerprint": "0af5682f8052feb2b6685c6e050eec6b45130addd54690cd6b9ed61d1465afef",
+          "line": 83,
           "roles": [
             "admin",
             "guest"
@@ -75424,7 +75424,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3048,
+          "sourceLength": 3407,
           "truncated": true,
           "id": "EL-002840"
         },
@@ -75434,7 +75434,7 @@
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
           "fingerprint": "145d6690236cdcf3230b914fdd2811d8500bf071569051802c04c7eae1c4eb99",
-          "line": 74,
+          "line": 84,
           "roles": [
             "admin",
             "guest"
@@ -75452,7 +75452,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "ad7ff4cdf5a2c3638bbab47a9f0db85f8da6e838b93a4fcae19f4a8a1de7eda0",
-          "line": 76,
+          "line": 86,
           "roles": [
             "admin",
             "guest"
@@ -75470,7 +75470,7 @@
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|module|button|button",
           "fingerprint": "6da78707b897837e43e13e50269ba6145ec8a310ad95bc3a43456b21e4406f78",
-          "line": 78,
+          "line": 88,
           "roles": [
             "admin",
             "guest"
@@ -75488,7 +75488,7 @@
           "semantic": "X",
           "identity": "components/PrintingDetailSelector.jsx|module|X|X",
           "fingerprint": "1c33067a59a4c17905827ea087316d745dd410ba32431f3624d2ba66edfe956a",
-          "line": 85,
+          "line": 95,
           "roles": [
             "admin",
             "guest"
@@ -75505,8 +75505,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "1ef20394c00fb43c4e4650e73842d90cb6d423f572e54a31301cc642b3c20171",
-          "line": 90,
+          "fingerprint": "846fcf7aaa18148a634744964031e57b6f3b6429a6be8d2fe3e7f322a283bcb3",
+          "line": 100,
           "roles": [
             "admin",
             "guest"
@@ -75514,7 +75514,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2043,
+          "sourceLength": 2402,
           "truncated": true,
           "id": "EL-002845"
         },
@@ -75523,8 +75523,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "f4de1a32be733f793f1454fbddb2e7fbd00b6a9dc039b429f02615591dbd7c5d",
-          "line": 91,
+          "fingerprint": "87e9f0f7483ad388a869641692b8bd0193ff796f8b8d3d086a22ad16d864ac9e",
+          "line": 109,
           "roles": [
             "admin",
             "guest"
@@ -75532,7 +75532,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1058,
+          "sourceLength": 1100,
           "truncated": true,
           "id": "EL-002846"
         },
@@ -75541,8 +75541,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "input",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|input|input",
-          "fingerprint": "7def874e6e343f7d57b4adedff1ca07ef1c6432455ce4455ed6bc9bcea47c8cb",
-          "line": 92,
+          "fingerprint": "3f42bf5af2006f85d8011fffc2dad4ee872be0247215c22204a2392e755d181c",
+          "line": 110,
           "roles": [
             "admin",
             "guest"
@@ -75550,7 +75550,7 @@
           "conditions": [],
           "kind": "control",
           "label": "input",
-          "sourceLength": 644,
+          "sourceLength": 686,
           "truncated": false,
           "id": "EL-002847"
         },
@@ -75560,7 +75560,7 @@
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|button|button",
           "fingerprint": "00bc25b2c6513768322f84bd7f7884cdacdbc731c500344b179251763b03c5e6",
-          "line": 109,
+          "line": 129,
           "roles": [
             "admin",
             "guest"
@@ -75578,7 +75578,7 @@
           "semantic": "Plus",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|Plus|Plus",
           "fingerprint": "2984ccee0546635d5fc5b76b4afe80f2e393d434fbaf529b17bb0a8e93a2964a",
-          "line": 116,
+          "line": 136,
           "roles": [
             "admin",
             "guest"
@@ -75595,8 +75595,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "div",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|div|div",
-          "fingerprint": "3800c5aa8d9a158c2606960b02655b1e516d2dbed56a54944018427c300acd90",
-          "line": 120,
+          "fingerprint": "61efbb93e4b758f3cd04cbab7eea369fc662aa2e55f987e8e200271929acaad1",
+          "line": 140,
           "roles": [
             "admin",
             "guest"
@@ -75606,7 +75606,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 845,
+          "sourceLength": 956,
           "truncated": false,
           "id": "EL-002850"
         },
@@ -75615,8 +75615,8 @@
           "owner": "module",
           "semantic": "button",
           "identity": "components/PrintingDetailSelector.jsx|module|button|button",
-          "fingerprint": "00df167e6ba39f9f3e37d768aba1d80dc8c43139a4559a578efd81ac52f6543c",
-          "line": 122,
+          "fingerprint": "d70a5586ea3b1a80179e06f4d356c64203bef1a0bc6898ce28ed1dfa294dd23c",
+          "line": 142,
           "roles": [
             "admin",
             "guest"
@@ -75626,7 +75626,7 @@
           ],
           "kind": "control",
           "label": "button",
-          "sourceLength": 347,
+          "sourceLength": 393,
           "truncated": false,
           "id": "EL-002851"
         },
@@ -75636,7 +75636,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "a659c48f3d133fb10752b622a8d0cdeab73e27dec40afb68fdc288bedd7d17cf",
-          "line": 123,
+          "line": 143,
           "roles": [
             "admin",
             "guest"
@@ -75656,7 +75656,7 @@
           "semantic": "span",
           "identity": "components/PrintingDetailSelector.jsx|module|span|span",
           "fingerprint": "e894c2ab684949cddb42fba4f7fcc8fd2d93530a69fc14bc3a4aec0f70a4ad66",
-          "line": 124,
+          "line": 144,
           "roles": [
             "admin",
             "guest"
@@ -75675,8 +75675,8 @@
           "owner": "PrintingDetailSelector",
           "semantic": "“ ”",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|button|“ ”",
-          "fingerprint": "a5464d358738a78d76078d1efa07246c2d392c0b385838858fe6091b24cb4421",
-          "line": 128,
+          "fingerprint": "b1b32a2487bffcc7e7344af591c3bc3f1f28ffa45035a626fed695e854bfa4f4",
+          "line": 148,
           "roles": [
             "admin",
             "guest"
@@ -75687,7 +75687,7 @@
           ],
           "kind": "control",
           "label": "“ ”",
-          "sourceLength": 218,
+          "sourceLength": 264,
           "truncated": false,
           "id": "EL-002854"
         },
@@ -75697,7 +75697,7 @@
           "semantic": "“ ”",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|p|“ ”",
           "fingerprint": "a2a765ad69bed16aee3c2f379396da842dd010a0775178db6337a4021877f0f3",
-          "line": 136,
+          "line": 156,
           "roles": [
             "admin",
             "guest"
@@ -75717,7 +75717,7 @@
           "semantic": "p",
           "identity": "components/PrintingDetailSelector.jsx|PrintingDetailSelector|p|p",
           "fingerprint": "d33e4fc4411840ac58e3dd9a8f72b57df040531fa173ea77445ebeb531d84206",
-          "line": 140,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -90724,7 +90724,7 @@
       "file": "components/ui/SearchableSelect.jsx",
       "name": "SearchableSelect",
       "id": "SRC-components-ui-searchableselect",
-      "hash": "79483741a9bc808d38c2ab66d728357d0a5afbb15bd0ebdc9ccdc85e4f02a4ae",
+      "hash": "75ef58c4300ec0e9d08babfbf939752908a11b8a8ae085da10e96c97ea17f0a1",
       "routes": [],
       "category": "UI primitives",
       "roles": [
@@ -90739,8 +90739,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "9da0a8a670d78e8969ee71ed7b5a3d393ed242f34d6ec134c76dea14f6639bdc",
-          "line": 25,
+          "fingerprint": "58430b2e965190ec76909ec5d8ba21599b2b4b77c14a98c97bf0ac69b6f69e74",
+          "line": 35,
           "roles": [
             "admin",
             "guest"
@@ -90748,7 +90748,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2996,
+          "sourceLength": 3127,
           "truncated": true,
           "id": "EL-003256"
         },
@@ -90758,7 +90758,7 @@
           "semantic": "button",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|button|button",
           "fingerprint": "db4b6c0a5a88bc6a5b3b225e5e086c2b3a62ea1962c98b60f468d21ca84b9edf",
-          "line": 26,
+          "line": 42,
           "roles": [
             "admin",
             "guest"
@@ -90776,7 +90776,7 @@
           "semantic": "span",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|span|span",
           "fingerprint": "e5cbe6801d8589d0b434c0ab92d119c2e23a1b0d0e1c0e40739db9682f6a1458",
-          "line": 29,
+          "line": 45,
           "roles": [
             "admin",
             "guest"
@@ -90794,7 +90794,7 @@
           "semantic": "ChevronDown",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|ChevronDown|ChevronDown",
           "fingerprint": "448d7f02f0ea3fff8f8b5bf2f353e84a8c2766ba59193970dfef17e461d3ca2b",
-          "line": 29,
+          "line": 45,
           "roles": [
             "admin",
             "guest"
@@ -90811,8 +90811,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "b32c1bdc748171591f19cb773fce76b1c0f4ab0227a092e49ffeee52a952e586",
-          "line": 31,
+          "fingerprint": "65399b4961c58536042daa7e6a108cb1bf0f28540d18ba740a626dec8c64e052",
+          "line": 47,
           "roles": [
             "admin",
             "guest"
@@ -90822,7 +90822,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2228,
+          "sourceLength": 2317,
           "truncated": true,
           "id": "EL-003260"
         },
@@ -90831,8 +90831,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "8f89a16ddeed02e6deac63180b7af8f590cfa60dbe99e5a499606f69452d71ec",
-          "line": 32,
+          "fingerprint": "8d70bf929b3417dcd7fef32fc93d3787cd6ed05a8e94af3a71e9190363c23056",
+          "line": 48,
           "roles": [
             "admin",
             "guest"
@@ -90842,7 +90842,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1017,
+          "sourceLength": 1103,
           "truncated": true,
           "id": "EL-003261"
         },
@@ -90852,7 +90852,7 @@
           "semantic": "Search",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|Search|Search",
           "fingerprint": "3af84e4076887b99dd186b4ef57ad1133ad61f20db4230c21da0805173f7e810",
-          "line": 32,
+          "line": 48,
           "roles": [
             "admin",
             "guest"
@@ -90871,8 +90871,8 @@
           "owner": "SearchableSelect",
           "semantic": "input",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|input|input",
-          "fingerprint": "b7c43722fbb2779c964b79e45d0bde17bc305bfe773fa6b9f01eb2fd8227ee02",
-          "line": 33,
+          "fingerprint": "24700336ea3d4f89b198375ca063975b94ac09408a5a8462cc0e935f9c156a9e",
+          "line": 49,
           "roles": [
             "admin",
             "guest"
@@ -90882,7 +90882,7 @@
           ],
           "kind": "control",
           "label": "input",
-          "sourceLength": 877,
+          "sourceLength": 963,
           "truncated": false,
           "id": "EL-003263"
         },
@@ -90891,8 +90891,8 @@
           "owner": "SearchableSelect",
           "semantic": "div",
           "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|div|div",
-          "fingerprint": "586cce21ebe4c60b4f7c8c8744154b4dec9accfb1f0e97af1d60957dfa54fa66",
-          "line": 41,
+          "fingerprint": "4e242b2969d3f7f418588c0b580ec0bb5dbae25168f436b27c70b25620c73833",
+          "line": 58,
           "roles": [
             "admin",
             "guest"
@@ -90902,7 +90902,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1013,
+          "sourceLength": 1016,
           "truncated": true,
           "id": "EL-003264"
         },
@@ -90912,7 +90912,7 @@
           "semantic": "button",
           "identity": "components/ui/SearchableSelect.jsx|module|button|button",
           "fingerprint": "7ccaefc8606199614819b4c57e8d4aa001b77f3562cd51c89e4a089ae77e9a94",
-          "line": 42,
+          "line": 59,
           "roles": [
             "admin",
             "guest"
@@ -90932,7 +90932,7 @@
           "semantic": "span",
           "identity": "components/ui/SearchableSelect.jsx|module|span|span",
           "fingerprint": "48facfe5b5a2b6cc797ba0f8cd157ab20de08e43911c797fabc010698e9f25df",
-          "line": 45,
+          "line": 62,
           "roles": [
             "admin",
             "guest"
@@ -90952,7 +90952,7 @@
           "semantic": "Check",
           "identity": "components/ui/SearchableSelect.jsx|module|Check|Check",
           "fingerprint": "9508e41931e95b3ec1b2652397afd3c86bffc2c6a57afbee669fdf98474bcffd",
-          "line": 45,
+          "line": 62,
           "roles": [
             "admin",
             "guest"
@@ -90970,10 +90970,10 @@
         {
           "tag": "p",
           "owner": "SearchableSelect",
-          "semantic": "No matching sets.",
-          "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|p|No matching sets.",
-          "fingerprint": "155ea47037e7fedde24a147653605fc968e1bc5125e839de51a360cf3b55b51f",
-          "line": 47,
+          "semantic": "No matching options.",
+          "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|p|No matching options.",
+          "fingerprint": "0a78006d8f4000cabbd7bace772872a8df7576bf21a774340ca7fcac4c1d331e",
+          "line": 64,
           "roles": [
             "admin",
             "guest"
@@ -90983,10 +90983,10 @@
             "(filtered.every(option => !option.value) && search.trim())"
           ],
           "kind": "markup",
-          "label": "No matching sets.",
-          "sourceLength": 64,
+          "label": "No matching options.",
+          "sourceLength": 67,
           "truncated": false,
-          "id": "EL-003268"
+          "id": "EL-010250"
         }
       ]
     },

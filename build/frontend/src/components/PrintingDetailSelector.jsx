@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Plus, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { createPrintingDetailTag, getPrintingDetailTags } from '../api/client'
 import { useSettings } from '../contexts/SettingsContext'
+import { shouldCloseDropdownOnBlur } from './ui/SearchableSelect'
 import {
   arePrintingDetailNamesSimilar,
   normalizePrintingDetailName,
@@ -16,6 +17,15 @@ export default function PrintingDetailSelector({ value = [], onChange, disabled 
   const queryClient = useQueryClient()
   const [search, setSearch] = useState('')
   const [focused, setFocused] = useState(false)
+  const dropdownRef = useRef(null)
+  useEffect(() => {
+    if (!focused) return undefined
+    const handleOutside = event => {
+      if (!dropdownRef.current?.contains(event.target)) setFocused(false)
+    }
+    document.addEventListener('pointerdown', handleOutside)
+    return () => document.removeEventListener('pointerdown', handleOutside)
+  }, [focused])
   const selected = printingDetailNames(value)
   const selectedKeys = useMemo(
     () => new Set(selected.map(normalizePrintingDetailName)),
@@ -87,15 +97,25 @@ export default function PrintingDetailSelector({ value = [], onChange, disabled 
           </span>
         ))}
       </div>
-      <div className="relative">
+      <div
+        ref={dropdownRef}
+        className="relative"
+        onBlur={event => {
+          if (shouldCloseDropdownOnBlur(event.currentTarget, event.relatedTarget)) {
+            setFocused(false)
+          }
+        }}
+      >
         <div className="flex gap-2">
           <input
             type="text"
             value={search}
             onChange={event => setSearch(event.target.value)}
             onFocus={() => setFocused(true)}
-            onBlur={() => window.setTimeout(() => setFocused(false), 100)}
             onKeyDown={event => {
+              if (event.key === 'Escape' || event.key === 'Tab') {
+                setFocused(false)
+              }
               if (event.key === 'Enter') {
                 event.preventDefault()
                 createCurrent()
@@ -117,15 +137,15 @@ export default function PrintingDetailSelector({ value = [], onChange, disabled 
           </button>
         </div>
         {focused && (normalizedSearch || suggestions.length > 0) && (
-          <div className="mt-1 max-h-36 overflow-y-auto rounded-lg border border-border bg-bg-surface p-1 shadow-lg">
+          <div className="mt-1 max-h-36 overflow-y-auto overscroll-contain rounded-lg border border-border bg-bg-surface p-1 shadow-lg">
             {suggestions.slice(0, 8).map(tag => (
-              <button key={tag.id} type="button" onClick={() => addName(tag.name)} className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-bg-card">
+              <button key={tag.id} type="button" onMouseDown={event => event.preventDefault()} onClick={() => addName(tag.name)} className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-sm text-text-primary hover:bg-bg-card">
                 <span>{tag.name}</span>
                 <span className="text-xs text-text-muted">{tag.usage_count || 0}</span>
               </button>
             ))}
             {normalizedSearch && !exact && (
-              <button type="button" onClick={createCurrent} className="w-full rounded px-2 py-1.5 text-left text-sm text-blue hover:bg-bg-card">
+              <button type="button" onMouseDown={event => event.preventDefault()} onClick={createCurrent} className="w-full rounded px-2 py-1.5 text-left text-sm text-blue hover:bg-bg-card">
                 {t('printingDetails.create')} “{search.trim()}”
               </button>
             )}
