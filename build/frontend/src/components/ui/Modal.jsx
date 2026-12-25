@@ -78,7 +78,9 @@ export default function Modal({
     lg: 'max-w-2xl',
     xl: 'max-w-4xl',
     '2xl': 'max-w-6xl',
+    wide: 'max-w-[min(95vw,92rem)]',
   }[size] || 'max-w-lg'
+  const heightClass = size === 'wide' ? 'max-h-[92vh]' : 'max-h-[85vh]'
 
   // On mobile — render as bottom sheet
   if (mobileSheet) {
@@ -97,6 +99,7 @@ export default function Modal({
         onBackdropClose={onBackdropClose}
         title={title}
         sizeClass={sizeClass}
+        heightClass={heightClass}
         className={className}
         closeLabel={t('common.close')}
         dialogLabel={t('common.dialog')}
@@ -116,6 +119,7 @@ export default function Modal({
       onBackdropClose={onBackdropClose}
       title={title}
       sizeClass={sizeClass}
+      heightClass={heightClass}
       className={className}
       closeLabel={t('common.close')}
       dialogLabel={t('common.dialog')}
@@ -127,7 +131,7 @@ export default function Modal({
   )
 }
 
-function DesktopModal({ isOpen, onClose, onBackdropClose, title, children, sizeClass, className = '', overlayClassName = 'z-50', closeLabel = 'Close', dialogLabel = 'Dialog', isObscured = false }) {
+function DesktopModal({ isOpen, onClose, onBackdropClose, title, children, sizeClass, heightClass = 'max-h-[85vh]', className = '', overlayClassName = 'z-50', closeLabel = 'Close', dialogLabel = 'Dialog', isObscured = false }) {
   const titleId = useId()
   const dismiss = onBackdropClose ?? onClose
   const { dialogRef, onDialogKeyDown } = useDialogBehavior(isOpen, dismiss, { restoreFocus: false })
@@ -151,7 +155,8 @@ function DesktopModal({ isOpen, onClose, onBackdropClose, title, children, sizeC
             'relative w-full mx-4',
             sizeClass,
             'bg-bg-card border border-border rounded-2xl',
-            'max-h-[85vh] flex flex-col',
+            heightClass,
+            'flex flex-col',
             'animate-slide-up',
             className,
           ].join(' ')}

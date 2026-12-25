@@ -368,6 +368,7 @@ class PricingContext:
             buy = amount * Decimal(str(rates["bank_buy_rate"]))
             sell = amount * Decimal(str(rates["bank_sell_rate"]))
             result.update(amount=money((buy + sell) / 2), bank_buy=money(buy), bank_sell=money(sell),
+                          conversion_rate=rates["rate"], rate_synced_at=rates.get("synced_at"),
                           provider=rates["provider"], provider_date=rates["provider_date"], stale=rates["stale"], rate_label=rates["rate_label"])
             self.exact[id(result)] = (result, {"amount": (buy + sell) / 2, "bank_buy": buy, "bank_sell": sell})
         except ExchangeRateUnavailable:

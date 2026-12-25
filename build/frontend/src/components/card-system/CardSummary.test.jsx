@@ -78,3 +78,65 @@ describe('exact variant availability', () => {
     expect(htmlNormalHoloString).toContain('aria-label="Shop availability for Pokemon help"')
   })
 })
+
+describe('variant tag capping and overflow trigger', () => {
+  it('shows up to 2 variant tags cleanly without an overflow trigger when 2 or fewer exist', () => {
+    const html = render({
+      variants: [
+        { key: 'normal_holo', name: 'Normal Holo' },
+        { key: 'reverse', name: 'Reverse Holo' },
+      ],
+    })
+    expect(html).toContain('Normal Holo')
+    expect(html).toContain('Reverse Holo')
+    expect(html).not.toContain('data-variant-overflow="true"')
+  })
+
+  it('caps inline tags at 2 and renders an interactive ... overflow button for 3+ variants', () => {
+    const html = render({
+      variants: [
+        { key: 'normal_holo', name: 'Normal Holo' },
+        { key: 'reverse', name: 'Reverse Holo' },
+        { key: 'cosmos', name: 'Cosmos Holo' },
+        { key: 'non_holo', name: 'Non-holo' },
+      ],
+    })
+    expect(html).toContain('Normal Holo')
+    expect(html).toContain('Reverse Holo')
+    expect(html).not.toContain('>Cosmos Holo<')
+    expect(html).not.toContain('>Non-holo<')
+    expect(html).toContain('data-variant-overflow="true"')
+    expect(html).toContain('aria-label="Show all 4 variants for Pokemon"')
+    expect(html).toContain('>...</button>')
+  })
+
+  it('omits the variant row completely when no variants are provided', () => {
+    const html = render({ variants: [] })
+    expect(html).not.toContain('card-variant-tags')
+  })
+
+  it('keeps long variant pairs on one line by collapsing the second long tag into ...', () => {
+    const toppsPair = render({
+      variants: [
+        { key: 'blue', name: 'Non-holo (Blue Topps Logo)' },
+        { key: 'black', name: 'Non-holo (Black Topps Logo)' },
+      ],
+    })
+    expect(toppsPair).toContain('Non-holo (Blue Topps Logo)')
+    expect(toppsPair).not.toContain('>Non-holo (Black Topps Logo)<')
+    expect(toppsPair).toContain('data-variant-overflow="true"')
+    expect(toppsPair).toContain('aria-label="Show all 2 variants for Pokemon"')
+
+    const toppsTriple = render({
+      variants: [
+        { key: 'chrome', name: 'Chrome' },
+        { key: 'spectra', name: 'Chrome (Spectra)' },
+        { key: 'sparkle', name: 'Chrome (Sparkle)' },
+      ],
+    })
+    expect(toppsTriple).toContain('>Chrome<')
+    expect(toppsTriple).not.toContain('>Chrome (Spectra)<')
+    expect(toppsTriple).toContain('data-variant-overflow="true"')
+    expect(toppsTriple).toContain('aria-label="Show all 3 variants for Pokemon"')
+  })
+})

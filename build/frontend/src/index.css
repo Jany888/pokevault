@@ -134,11 +134,11 @@
 .floating-page-button:focus-visible { outline: 2px solid var(--color-brand-red); outline-offset: 3px; }
 .search-with-clear::-webkit-search-cancel-button { display: none; }
 @media (prefers-reduced-motion: reduce) { .floating-page-button { transition: none; } }
-.card-summary-compact { min-height: 0; }
+.card-summary-compact { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
 .card-summary-price { font-size: .8125rem; font-weight: 800; line-height: 1.35; }
 .card-summary .card-price-highlight { justify-content: flex-end; padding: .25rem .375rem; font-size: .8125rem; }
-.card-summary-value .card-variant-tags { width: 100%; }
-.card-summary-value .card-variant-tags > span { max-width: 100%; }
+.card-summary > .card-variant-tags { width: 100%; }
+.card-summary > .card-variant-tags > span { max-width: 100%; }
 .card-summary-price [data-price-currency] > span:first-child { white-space: nowrap; }
 .card-summary-container { container: card-summary / inline-size; }
 .shopping-cart-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
@@ -169,7 +169,6 @@
 @container card-summary (max-width: 17rem) {
   .shopping-cart-grid .card-summary { grid-template-columns: minmax(0, 1fr); }
   .shopping-cart-grid .card-summary-value { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; }
-  .shopping-cart-grid .card-summary-value .card-variant-tags { width: auto; justify-content: flex-start; }
 }
 @container card-summary (max-width: 13rem) {
   .cart-line-controls { flex-wrap: wrap; }
@@ -188,17 +187,20 @@
   .card-summary { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .card-summary-value { align-items: flex-start; text-align: left; }
   .card-summary .card-price-highlight { justify-content: flex-start; }
-  .card-summary-value .card-variant-tags { justify-content: flex-start; }
  }
 }
 .catalogue-picker { container: catalogue / inline-size; }
 .catalogue-picker-dialog { height: min(85dvh, 56rem); }
+@media (min-width: 1024px) {
+  .catalogue-picker-dialog { height: min(92dvh, 72rem); }
+}
 .pokedex-card-grid .card-summary { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+.pokedex-card-grid .card-summary-title h3,
+.pokedex-card-grid .card-summary-title h3 button,
 .pokedex-card-grid .card-summary-identity h3,
 .pokedex-card-grid .card-summary-identity h3 button,
 .pokedex-card-grid .card-summary-identity > p { white-space: normal; overflow: visible; overflow-wrap: break-word; text-overflow: clip; }
 .pokedex-card-grid .card-summary-value { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem; text-align: left; }
-.pokedex-card-grid .card-summary-value .card-variant-tags { width: auto; max-width: 100%; }
 .pokedex-card-grid .card-summary .card-price-highlight { font-size: .8125rem; }
 @media (min-width: 640px) { .pokedex-card-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); } }
 .pokedex-tile [data-price-currency] > span:first-child { white-space: nowrap; }
@@ -207,12 +209,14 @@
 .catalogue-card-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; }
 .catalogue-list-actions { display: flex; min-width: 0; gap: .5rem; }
 .catalogue-card-actions .btn-ghost { min-height: 2.75rem; min-width: 0; gap: .375rem; padding: .5rem .375rem; font-size: .75rem; line-height: 1.25; white-space: nowrap; }
-.catalogue-card-selection.ownership-button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem; background: color-mix(in srgb, var(--color-card) 96%, transparent); color: var(--color-text-primary); border-color: var(--color-text-secondary); box-shadow: 0 2px 10px rgb(0 0 0 / .5); }
+.catalogue-card-selection.ownership-button { min-width: 2.75rem; min-height: 2.75rem; padding: .5rem; background: color-mix(in srgb, var(--color-card) 42%, transparent); backdrop-filter: blur(2px); color: var(--color-text-primary); border-color: color-mix(in srgb, var(--color-text-primary) 55%, transparent); opacity: .72; box-shadow: 0 2px 8px rgb(0 0 0 / .32); transition: opacity 150ms, background-color 150ms, border-color 150ms; }
 .catalogue-card-selection.ownership-button svg { width: 1.25rem; height: 1.25rem; }
-.catalogue-card-selection.ownership-button[data-ownership="owned"] { background: color-mix(in srgb, var(--color-green) 25%, var(--color-card)); border-color: var(--color-green); color: var(--color-green); }
-.catalogue-card-selection.ownership-button:enabled:hover { background: var(--color-elevated); border-color: var(--color-brand-red); }
+.catalogue-card-selection.ownership-button[data-ownership="owned"] { opacity: 1; background: color-mix(in srgb, var(--color-green) 32%, color-mix(in srgb, var(--color-card) 76%, transparent)); border-color: var(--color-green); color: var(--color-green); }
+.catalogue-card-selection.ownership-button:enabled:hover,
+.catalogue-card-selection.ownership-button:enabled:focus-visible { opacity: 1; background: color-mix(in srgb, var(--color-elevated) 78%, transparent); border-color: var(--color-brand-red); }
 .catalogue-card-actions svg { width: 1rem; height: 1rem; flex-shrink: 0; }
-.catalogue-card-actions > div > button { color: var(--color-blue); background: color-mix(in srgb, var(--color-blue) 10%, transparent); border: 1px solid color-mix(in srgb, var(--color-blue) 25%, transparent); }
+.catalogue-card-actions > div > button { font-weight: 600; color: var(--color-blue); background: color-mix(in srgb, var(--color-blue) 14%, transparent); border: 1px solid color-mix(in srgb, var(--color-blue) 32%, transparent); }
+.catalogue-card-actions > div > button:enabled:hover { background: color-mix(in srgb, var(--color-blue) 22%, transparent); border-color: color-mix(in srgb, var(--color-blue) 55%, transparent); }
 @media (min-width: 640px) {
   .catalogue-card-actions:has(> .cart-add-button) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .catalogue-card-actions:has(> .cart-quantity-action) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

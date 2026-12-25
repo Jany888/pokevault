@@ -1210,7 +1210,7 @@ function BinderAddCardsModal({ onAddCards, onClose }) {
   }
 
   return (
-    <Modal isOpen title="Add Cards to Binder Plan" onClose={onClose} size="lg">
+    <Modal isOpen title="Add Cards to Binder Plan" onClose={onClose} size="wide">
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
           <div className="flex flex-wrap gap-1.5">
@@ -1258,7 +1258,7 @@ function BinderAddCardsModal({ onAddCards, onClose }) {
             ) : !(searchData?.cards?.length) ? (
               <p className="text-xs text-text-muted">No cards matched “{debouncedQ}”.</p>
             ) : (
-              <div className="grid max-h-[50vh] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+              <div className="grid max-h-[50vh] grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:max-h-[65vh] lg:grid-cols-3 xl:grid-cols-4">
                 {searchData.cards.map(card => {
                   const variants = card.variants?.length ? card.variants : [{ key: 'normal', name: 'Normal' }]
                   const chosenKey = variantByCard[card.id] || variants[0].key

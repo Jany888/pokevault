@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "d0134d1b74b712b1348db98439bfed93390c3de026a3ff59e3beb0a20af46acf",
+  "sourceHash": "5337102fa65c8bac332113eedc0422c68742016284a345fa0e240219263337dc",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -43,7 +43,7 @@
     "build/frontend/src/components/CardInformation.jsx": "1d18725180878f5cc655e0e009cc25fa64fbdcf071da291ec8c58f4aa356c232",
     "build/frontend/src/components/CardItem.jsx": "0a46f90f0b6e4ebb97bffe26dff30698bc4ce63a09ec6c98fcc8045e3a03a22f",
     "build/frontend/src/components/CardListItem.jsx": "703acfb8753e97c13d5689e2a29c8870f65f9b1197908c9698fd2fea18091b4a",
-    "build/frontend/src/components/CardPrice.jsx": "f5d7a7874e66b04a9b9b5440676b2c9b12dc664da0214c4ca534cfeb5ee4bd04",
+    "build/frontend/src/components/CardPrice.jsx": "097e8697bf5a50e8df6fb2a096615d13f37da117e8af7f49e4bf0d1ad37a1957",
     "build/frontend/src/components/CardScanner.jsx": "ef0df9e703f39aebc1c1eb6ac4316472171c854eb42412b1129f0bbc57dd8b61",
     "build/frontend/src/components/CardStateIndicators.jsx": "acaec4fb38107f167fac58294978b15d718c6520d2abe0ec9e080ac5499e5e03",
     "build/frontend/src/components/CatalogueTransfer.jsx": "006c312027d187e9929d54733922f5ec32327f6a30df8e858adb6aa9d272d37b",
@@ -69,7 +69,7 @@
     "build/frontend/src/components/PriceChartingSettings.jsx": "e0fe33d6bc25f7799dcfeeb344049c3bd65fdc9edd356d0e3edb89ccc777fcf5",
     "build/frontend/src/components/PriceHistoryHost.jsx": "7b3f891a8a0473cb2d99d434f331c9499193ba973bad664df5755ebc2b207efe",
     "build/frontend/src/components/PriceHistoryModal.jsx": "1ddc5506eb76580785f2ba491b23f99697aa36512558cec1f79a7452f1415fbe",
-    "build/frontend/src/components/PriceValue.jsx": "604c317b1b79b5fcc027dd5a9a3e4aa2fab27455e4aef2241341f306fb5ee1ab",
+    "build/frontend/src/components/PriceValue.jsx": "2547ad200a4e10abf342e893c1ac990158c75cafd7533dc549bdd262de645886",
     "build/frontend/src/components/PrintingDetailBadges.jsx": "53d8c1f418fdf0674ed318e8dbc03b5241cc38e232107ba55ab5dccde04a9f85",
     "build/frontend/src/components/PrintingDetailSelector.jsx": "a7d47dedfd893104141c24dd24a6cc16781b547170b333c4ec0fe8f6c7ea0d9c",
     "build/frontend/src/components/PrintingDetailTagManager.jsx": "6cd7e016d1b46de5dfba6912fda51d55cdc5fda4e77eb8e077d47252d768d0a6",
@@ -110,11 +110,11 @@
     "build/frontend/src/components/card-system/CardRow.jsx": "9459f3fd8831c7c85633d4df3e604f18f630ed2928ad7c5c989d7b22e9a9b83c",
     "build/frontend/src/components/card-system/CardSelectionQuantityModal.jsx": "bd114c911ad3baa55df83a080308e3a53a61c2f7947320eafefa8a5805d6d089",
     "build/frontend/src/components/card-system/CardStack.jsx": "9cf4414fb6c1b44ee1fbe2465ff5baaff8469a94485627a6f23ca59a39a6b734",
-    "build/frontend/src/components/card-system/CardSummary.jsx": "f74ff040d4b87617a83e512910804c54a3962261a972c60e69a3be88f25155b6",
+    "build/frontend/src/components/card-system/CardSummary.jsx": "be28479d2fc49a1de5ec16bdac243c760c44ebb91c5618b28335bcf5ed1611ef",
     "build/frontend/src/components/card-system/CardSystemGallery.jsx": "c84639db488a599688931192ecf66d123110de3e9021e6b67194fa434c7d6d59",
     "build/frontend/src/components/card-system/DetailNavigation.jsx": "d54b60fc1c561755308ef569e5b2f4b027ebde9db1e5b990a08a0196f77089c1",
     "build/frontend/src/components/card-system/ReplaceImageButton.jsx": "c0e969a7ae713ca81b33dd4fe9f2c5b58b0b955560fe4dacc118a3c5bd6431fb",
-    "build/frontend/src/components/card-system/SelectionToolbar.jsx": "e705b492e6653a5072aad19be219e99d4742e015c60b251f0775383e88d23d51",
+    "build/frontend/src/components/card-system/SelectionToolbar.jsx": "adef78047cf0067b6d210f43b3f42fb0dcf02dbb16f2966ebe0982d4b9e324c6",
     "build/frontend/src/components/card-system/index.js": "871d96c046623b29eeb4d8ad2290278e9978e74c4cf7a87f32bd62372eca9ee2",
     "build/frontend/src/components/card-system/styles.css": "3fd962d02d7b08c172ee79cb40a791e7de81f6017798b30417ecc8b4228dee35",
     "build/frontend/src/components/card-system/tokens.css": "823a49a2762be50499a283d8a0aa0b5e8960f4482e798656e65ebd74a7d39d74",
@@ -127,7 +127,7 @@
     "build/frontend/src/components/cart/CartShareModal.jsx": "869b7b85aa6955bdf90aa7e84f442e4e0fe03f6f55d602f00899d68e09093205",
     "build/frontend/src/components/cart/InlineBuyPrice.jsx": "3fed130e4f4ccfe734139b7623d0bf466dec676aa08e41e1846ff428d9732983",
     "build/frontend/src/components/cart/SharedCartHistory.jsx": "516a38866c4814406e23877a3fa083a6a8df9b484f306121902e6a726c8f8787",
-    "build/frontend/src/components/checklists/CataloguePicker.jsx": "b1f99d020f4538d70f0e623b9f9498599f3d3b03f39a6594348bf4586c30673d",
+    "build/frontend/src/components/checklists/CataloguePicker.jsx": "2c8e8ecf511a3536338337589c7fb9c174a505186939d180c31396a4446192d6",
     "build/frontend/src/components/checklists/ChecklistHome.jsx": "985a2cc58f46e409b3d2a02e86f366d519dce9e1d20f378596d621004dd4760d",
     "build/frontend/src/components/checklists/ChecklistManager.jsx": "1ba8d48ccb14bb322a96ee4b450e273791d60058ad9bbcbfbd4d1b921f9803a3",
     "build/frontend/src/components/checklists/ChecklistNav.jsx": "e5b0b61056b7da34690512410e398418f21d3388cf5398493c4870d1085a11a1",
@@ -174,7 +174,7 @@
     "build/frontend/src/components/ui/HelpTooltip.jsx": "283b4daa373e6484698775b2f3ffa963891c72694a03d2902d920dd882d409d2",
     "build/frontend/src/components/ui/LoadingImage.jsx": "b4cbfe7e40302ff284ae9feb8b6350be3c33b1b2ffd1d71a922b0c5c7c1f4f75",
     "build/frontend/src/components/ui/LoadingIndicator.jsx": "a24e8a7c207891cebe6351584c9dacbaebc213c664781d07a7d71164fc3e6493",
-    "build/frontend/src/components/ui/Modal.jsx": "bd8db1f699e52e3e8d702ae8c786332c7b9a89dfe610de48bdae1c6425e44118",
+    "build/frontend/src/components/ui/Modal.jsx": "d65ec07d3e51ce59c0591968fed50748bc1646611c15f53563e9c66a324364cc",
     "build/frontend/src/components/ui/OverflowMenu.jsx": "94f2ae2ca89b7ff338caf786d469aef6039b26f0c139dc0083c4ef9bf4f06187",
     "build/frontend/src/components/ui/OwnershipButton.jsx": "1975f869c955696420b800dd9e1900b139d7b0212276536ecbc5ee14ab855581",
     "build/frontend/src/components/ui/PageContainer.jsx": "93036f1b8d2a19848db8bcea6a2f240cd41c78a29990f8193b1159c893489dd9",
@@ -218,7 +218,7 @@
     "build/frontend/src/hooks/useVisibleTcgdexLanguages.js": "bf999a06457afacd5241f2dc93cc3f1da41210812953f8a8e064d9d862795a3a",
     "build/frontend/src/i18n/en.js": "e0e09dc49e053f7fe0bf2781501807f9ac3df154c32f1f05175d8c1f390a2123",
     "build/frontend/src/i18n/locales/en.json": "575dba323d04b0f0471179ae05247e70aff25d4b24d1b320ae1d869c8571eb10",
-    "build/frontend/src/index.css": "f531bbd7a228cf8dc7974c0c6ee96a6ec8ba4daeeaa6e00f27ec390477ef7418",
+    "build/frontend/src/index.css": "8ed0c544097aaec434144f6ed02c8e1bc531e55656b4065c136ac4993e750f8e",
     "build/frontend/src/main.jsx": "37c5bd5c1a1504c72676d1f9bc581d93e94b7a9d59815ad6767cb3bc824b869b",
     "build/frontend/src/pages/AdminSetup.jsx": "115605d39d16da5ec95961460596eb55f4845b00ac23a5f0e8911751b5c5dd36",
     "build/frontend/src/pages/BinderLogoGeneratorPage.jsx": "fb79631d08520d40b33e736a9b608f9c4ffad224daeb3fc3e5fd8f354b547e8b",
@@ -233,7 +233,7 @@
     "build/frontend/src/pages/PokedexSpecies.jsx": "f8f7bae7d6c04503106e765379a22695808ac614a91aea08392307bd0cffecef",
     "build/frontend/src/pages/Products.jsx": "87c84e9d138838fd0c70c5a4337826a18959268c896f5f13ce2103aeb3e6af7f",
     "build/frontend/src/pages/ProxyGeneratorPage.jsx": "e61f4f93a2c6b2883e37c1761b4cde992ba666d696d15875ba34f098fcd84bf4",
-    "build/frontend/src/pages/PublicBinderPlannerPage.jsx": "773b06cd5a923e9b669862f1f8dc91b84ddc91e46fbbca48cff3bce9363da789",
+    "build/frontend/src/pages/PublicBinderPlannerPage.jsx": "560103b1506387249df0c566c72f98967891ddb2cf476379119af96c5e385ef8",
     "build/frontend/src/pages/SavedViews.jsx": "6b1d3d3f4be06e414cdef64c46d8ea00d0225cf8493df2d58dd3ab12bb43814f",
     "build/frontend/src/pages/ScanQueue.jsx": "e8e4f464c1b5fd723d2de1dcccbf9440fa336528ca4f95210cb743802740795e",
     "build/frontend/src/pages/Settings.jsx": "70132f5e748e4693f7fed3a052eba67fabf2d8a94c5ae2d07ea1338a59012013",
@@ -25627,7 +25627,7 @@
       "file": "components/card-system/CardSummary.jsx",
       "name": "CardSummary",
       "id": "SRC-components-card-system-cardsummary",
-      "hash": "f74ff040d4b87617a83e512910804c54a3962261a972c60e69a3be88f25155b6",
+      "hash": "be28479d2fc49a1de5ec16bdac243c760c44ebb91c5618b28335bcf5ed1611ef",
       "routes": [],
       "category": "Cards",
       "roles": [
@@ -25638,38 +25638,100 @@
       "visibility": "guest-visible",
       "elements": [
         {
-          "tag": "div",
-          "owner": "VariantTags",
-          "semantic": "div",
-          "identity": "components/card-system/CardSummary.jsx|VariantTags|div|div",
-          "fingerprint": "847cc05a0a8c865736072bd546dcd32645ef614bab683b030fc39a633f6f1bac",
-          "line": 19,
+          "tag": "button",
+          "owner": "VariantOverflowButton",
+          "semantic": "...",
+          "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|button|...",
+          "fingerprint": "81b99bb90d6be0f1e0ca82ef771e55d1fe42eeffebc9599de82f9d2646417757",
+          "line": 119,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
+          "kind": "control",
+          "label": "...",
+          "sourceLength": 1173,
+          "truncated": true,
+          "id": "EL-010259"
+        },
+        {
+          "tag": "div",
+          "owner": "VariantOverflowButton",
+          "semantic": "All variants ( )",
+          "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|div|All variants ( )",
+          "fingerprint": "ee5df9af98a0b7420dd1f23abd004be1b1a72540d348f52758e026d534dcdd78",
+          "line": 154,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position)"
+          ],
+          "kind": "markup",
+          "label": "All variants ( )",
+          "sourceLength": 1412,
+          "truncated": true,
+          "id": "EL-010260"
+        },
+        {
+          "tag": "p",
+          "owner": "VariantOverflowButton",
+          "semantic": "All variants ( )",
+          "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|p|All variants ( )",
+          "fingerprint": "a165603aec1d0c905fbe395119dea585593492dc4206f019d65a139b0801f0a6",
+          "line": 173,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position)"
+          ],
+          "kind": "markup",
+          "label": "All variants ( )",
+          "sourceLength": 95,
+          "truncated": false,
+          "id": "EL-010261"
+        },
+        {
+          "tag": "div",
+          "owner": "VariantOverflowButton",
+          "semantic": "div",
+          "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|div|div",
+          "fingerprint": "7c31a09ed6dc53f26c69d09e834b0914c28c15f7dcd502352a9f2281c99ccff3",
+          "line": 174,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position)"
+          ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1027,
-          "truncated": true,
-          "id": "EL-000513"
+          "sourceLength": 635,
+          "truncated": false,
+          "id": "EL-010262"
         },
         {
           "tag": "Fragment",
           "owner": "module",
           "semantic": "Fragment",
           "identity": "components/card-system/CardSummary.jsx|module|Fragment|Fragment",
-          "fingerprint": "86c78acd43fee1d3cd8358c86a73a24169857694666f40cd7a05bb902e38379a",
-          "line": 23,
+          "fingerprint": "ff2f0af64df710da6f4d4e7c191e4be39f4123b45f418a30497d5bc4e6d324c5",
+          "line": 177,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "(position)"
+          ],
           "kind": "component",
           "label": "Fragment",
-          "sourceLength": 397,
+          "sourceLength": 448,
           "truncated": false,
           "id": "EL-000514"
         },
@@ -25678,16 +25740,18 @@
           "owner": "module",
           "semantic": "span",
           "identity": "components/card-system/CardSummary.jsx|module|span|span",
-          "fingerprint": "ba7608b20217d2b5164e957543d5980f5d4c068cf3af87767d5caa18c67a4cfd",
-          "line": 23,
+          "fingerprint": "65417712084fd55cb6c98c73ae0379054be33b6df5057646ca7e0490c0b01bc3",
+          "line": 178,
           "roles": [
             "admin",
             "guest"
           ],
-          "conditions": [],
+          "conditions": [
+            "(position)"
+          ],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 172,
+          "sourceLength": 165,
           "truncated": false,
           "id": "EL-000515"
         },
@@ -25696,48 +25760,29 @@
           "owner": "module",
           "semantic": "Custom",
           "identity": "components/card-system/CardSummary.jsx|module|span|Custom",
-          "fingerprint": "c05d21f74dc36a954928457dc95afd04904cf5b559760f8be231a3dc29beb99a",
-          "line": 24,
+          "fingerprint": "ceacb56a2f5920bb715d0550ea562e315c0bbebf7cd92ab51de6e82e17f9b928",
+          "line": 179,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(variant.is_custom)"
+            "(position)",
+            "(typeof variant === 'object' && variant.is_custom)"
           ],
           "kind": "markup",
           "label": "Custom",
-          "sourceLength": 147,
+          "sourceLength": 140,
           "truncated": false,
           "id": "EL-000516"
         },
         {
-          "tag": "span",
-          "owner": "VariantTags",
-          "semantic": "+",
-          "identity": "components/card-system/CardSummary.jsx|VariantTags|span|+",
-          "fingerprint": "ddc0859ded75628d98a8f47a5333fed3613f52e6f32f5120ef52f8f6b3b53093",
-          "line": 26,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(entries.length > max)"
-          ],
-          "kind": "markup",
-          "label": "+",
-          "sourceLength": 278,
-          "truncated": false,
-          "id": "EL-000517"
-        },
-        {
           "tag": "div",
-          "owner": "CardSummary",
+          "owner": "VariantTags",
           "semantic": "div",
-          "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-          "fingerprint": "e704900d6a6ccbbc718dc6aba3df14326ee73a6e9d6515323f307f7712c5b2c8",
-          "line": 55,
+          "identity": "components/card-system/CardSummary.jsx|VariantTags|div|div",
+          "fingerprint": "7d159b385714bcd53364dec87804379ef0aa35e6653e6cbdc69cacaec649b503",
+          "line": 208,
           "roles": [
             "admin",
             "guest"
@@ -25745,7 +25790,101 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1484,
+          "sourceLength": 915,
+          "truncated": false,
+          "id": "EL-000513"
+        },
+        {
+          "tag": "Fragment",
+          "owner": "module",
+          "semantic": "Fragment",
+          "identity": "components/card-system/CardSummary.jsx|module|Fragment|Fragment",
+          "fingerprint": "49be039f7677127dfb056f702f39199ad159f817d3c60c487ea377d53b94a890",
+          "line": 213,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Fragment",
+          "sourceLength": 417,
+          "truncated": false,
+          "id": "EL-010263"
+        },
+        {
+          "tag": "span",
+          "owner": "module",
+          "semantic": "span",
+          "identity": "components/card-system/CardSummary.jsx|module|span|span",
+          "fingerprint": "be7191a23a6366fbdf9ec19570567071d43c0a6fcb60948c0a13a74e64c00208",
+          "line": 214,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 181,
+          "truncated": false,
+          "id": "EL-010264"
+        },
+        {
+          "tag": "span",
+          "owner": "module",
+          "semantic": "Custom",
+          "identity": "components/card-system/CardSummary.jsx|module|span|Custom",
+          "fingerprint": "9d0f0814e633ee108a6a09093e41ba2fa6673249dd1b4018ffa397af701985bd",
+          "line": 215,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(isCustom)"
+          ],
+          "kind": "markup",
+          "label": "Custom",
+          "sourceLength": 151,
+          "truncated": false,
+          "id": "EL-010265"
+        },
+        {
+          "tag": "VariantOverflowButton",
+          "owner": "VariantTags",
+          "semantic": "VariantOverflowButton",
+          "identity": "components/card-system/CardSummary.jsx|VariantTags|VariantOverflowButton|VariantOverflowButton",
+          "fingerprint": "6fb0db52e359c6d1c06e7690241311a3126e019fd4e1202f2af53df4018f3f33",
+          "line": 218,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(entries.length > visibleCount)"
+          ],
+          "kind": "component",
+          "label": "VariantOverflowButton",
+          "sourceLength": 63,
+          "truncated": false,
+          "id": "EL-010266"
+        },
+        {
+          "tag": "div",
+          "owner": "CardSummary",
+          "semantic": "div",
+          "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
+          "fingerprint": "21e57ec66550c2b9c83e1f2bd97f47d11843097963f85d3cd72026b4602af507",
+          "line": 247,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 1614,
           "truncated": true,
           "id": "EL-000518"
         },
@@ -25754,26 +25893,8 @@
           "owner": "CardSummary",
           "semantic": "div",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-          "fingerprint": "2992884643a035e71fa854536095b684d9b35a7235aa5564dc4796148329a551",
-          "line": 56,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [],
-          "kind": "markup",
-          "label": "div",
-          "sourceLength": 1004,
-          "truncated": true,
-          "id": "EL-000519"
-        },
-        {
-          "tag": "div",
-          "owner": "CardSummary",
-          "semantic": "div",
-          "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-          "fingerprint": "d22b1fdd53926d6c8d236f58cc04446a7034dbaa173878d00a6a36c2774bcb11",
-          "line": 57,
+          "fingerprint": "90610dabf0d65be1479aa02b2520517f88d73eb6a208873d7e7cc5c6db0d6ce0",
+          "line": 249,
           "roles": [
             "admin",
             "guest"
@@ -25783,17 +25904,17 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 457,
+          "sourceLength": 535,
           "truncated": false,
-          "id": "EL-000520"
+          "id": "EL-000519"
         },
         {
           "tag": "Heading",
           "owner": "CardSummary",
           "semantic": "Heading",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|Heading|Heading",
-          "fingerprint": "a3bc3d974ce842333e496ea8d7756954ab46a8e2464d675684973a7fdd2a11ee",
-          "line": 57,
+          "fingerprint": "c3b369950dbd4780b46a6b3a55ad6117dbb90de54dd51547c3a3806df9087903",
+          "line": 250,
           "roles": [
             "admin",
             "guest"
@@ -25803,7 +25924,7 @@
           ],
           "kind": "component",
           "label": "Heading",
-          "sourceLength": 320,
+          "sourceLength": 340,
           "truncated": false,
           "id": "EL-000521"
         },
@@ -25813,7 +25934,7 @@
           "semantic": "button",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|button|button",
           "fingerprint": "afd7323304100cf549904eb59714c268c517fec30a0e2796cde9f7d757706044",
-          "line": 57,
+          "line": 251,
           "roles": [
             "admin",
             "guest"
@@ -25834,7 +25955,7 @@
           "semantic": "AvailabilityHint",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|AvailabilityHint|AvailabilityHint",
           "fingerprint": "07243dac1b13a9f15b7ef4d65ee1f84a38ac9a5b735068fd5404af54d7c16e4c",
-          "line": 57,
+          "line": 253,
           "roles": [
             "admin",
             "guest"
@@ -25849,12 +25970,30 @@
           "id": "EL-000523"
         },
         {
+          "tag": "div",
+          "owner": "CardSummary",
+          "semantic": "div",
+          "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
+          "fingerprint": "28eaa552289d599f63c9c58bb7be414460a579b25f5d45bd114e1ce8247f979e",
+          "line": 256,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 532,
+          "truncated": false,
+          "id": "EL-000520"
+        },
+        {
           "tag": "p",
           "owner": "CardSummary",
           "semantic": "p",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|p|p",
           "fingerprint": "99ef978545720e25e512cb9f96f74986d50dd88e378178789bdf2c18b5d9a3e7",
-          "line": 58,
+          "line": 257,
           "roles": [
             "admin",
             "guest"
@@ -25874,7 +26013,7 @@
           "semantic": "p",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|p|p",
           "fingerprint": "1670ccf72fb154b6b6f4359c34bf8f707cec81f4996422bb2eb92349b97bce8c",
-          "line": 59,
+          "line": 258,
           "roles": [
             "admin",
             "guest"
@@ -25894,7 +26033,7 @@
           "semantic": "SetReleaseDate",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|SetReleaseDate|SetReleaseDate",
           "fingerprint": "4d78d7bcd9000f77ae214ee13e8ffb46d55de944c19ab10afa0d5d00182abf1b",
-          "line": 60,
+          "line": 259,
           "roles": [
             "admin",
             "guest"
@@ -25912,7 +26051,7 @@
           "semantic": "div",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
           "fingerprint": "5627cbb0ef9c519f0c4ec2a431c7f5540e5e6e098c6e67213a0e57bd04a1a273",
-          "line": 61,
+          "line": 260,
           "roles": [
             "admin",
             "guest"
@@ -25931,8 +26070,8 @@
           "owner": "CardSummary",
           "semantic": "div",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-          "fingerprint": "d63b6ef7dae55e5a97e62216ce915e07ff2c1fc611947e0fd00196bce20dbf38",
-          "line": 63,
+          "fingerprint": "cf0273916388d6900dfca82718b382e3b3a0e9ab28fca01b326e09fe69185f75",
+          "line": 262,
           "roles": [
             "admin",
             "guest"
@@ -25940,9 +26079,9 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 343,
+          "sourceLength": 275,
           "truncated": false,
-          "id": "EL-000528"
+          "id": "EL-010269"
         },
         {
           "tag": "div",
@@ -25950,7 +26089,7 @@
           "semantic": "div",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
           "fingerprint": "ba8b222ece8280091de2e90705a9d38b6ef593766eb4eea0fb0f82680b08758c",
-          "line": 64,
+          "line": 263,
           "roles": [
             "admin",
             "guest"
@@ -25968,7 +26107,7 @@
           "semantic": "CardPrice",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|CardPrice|CardPrice",
           "fingerprint": "42b491b4f6c6194c955a5e77cf327e7b257101a74ec0f9605384930b54b87843",
-          "line": 64,
+          "line": 263,
           "roles": [
             "admin",
             "guest"
@@ -25987,8 +26126,8 @@
           "owner": "CardSummary",
           "semantic": "VariantTags",
           "identity": "components/card-system/CardSummary.jsx|CardSummary|VariantTags|VariantTags",
-          "fingerprint": "bc675dbc137b0c362beaad6f864747877b5be755e3ef81caf2bc3ee9e6d033eb",
-          "line": 65,
+          "fingerprint": "dab03a21e824362e203499ecc121348e68640dea142ed84af2f5afcde32c8b71",
+          "line": 266,
           "roles": [
             "admin",
             "guest"
@@ -25996,7 +26135,7 @@
           "conditions": [],
           "kind": "component",
           "label": "VariantTags",
-          "sourceLength": 59,
+          "sourceLength": 102,
           "truncated": false,
           "id": "EL-000531"
         }
@@ -28190,7 +28329,7 @@
       "file": "components/card-system/SelectionToolbar.jsx",
       "name": "SelectionToolbar",
       "id": "SRC-components-card-system-selectiontoolbar",
-      "hash": "e705b492e6653a5072aad19be219e99d4742e015c60b251f0775383e88d23d51",
+      "hash": "adef78047cf0067b6d210f43b3f42fb0dcf02dbb16f2966ebe0982d4b9e324c6",
       "routes": [],
       "category": "Cards",
       "roles": [
@@ -28201,30 +28340,12 @@
       "visibility": "guest-visible",
       "elements": [
         {
-          "tag": "button",
-          "owner": "SelectionToolbar",
-          "semantic": "Select cards",
-          "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|button|Select cards",
-          "fingerprint": "ba80d8840eec25c4d194fe04807a74f798cf656be7658f30001711d15b115602",
-          "line": 6,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [],
-          "kind": "control",
-          "label": "Select cards",
-          "sourceLength": 127,
-          "truncated": false,
-          "id": "EL-000649"
-        },
-        {
           "tag": "div",
           "owner": "SelectionToolbar",
           "semantic": "aria-label:Card list actions",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|div|aria-label:Card list actions",
-          "fingerprint": "af4f548480eec7540f3ac28c2b20024360a7232a445fafd06204cc549f198673",
-          "line": 7,
+          "fingerprint": "1ad6a73b38cadf583da378b6dc55b76425455df55bf5012448080d6649e29bce",
+          "line": 6,
           "roles": [
             "admin",
             "guest"
@@ -28234,9 +28355,9 @@
           ],
           "kind": "markup",
           "label": "Card list actions",
-          "sourceLength": 118,
+          "sourceLength": 110,
           "truncated": false,
-          "id": "EL-000650"
+          "id": "EL-010272"
         },
         {
           "tag": "section",
@@ -28244,7 +28365,7 @@
           "semantic": "aria-label:Selected card actions",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|section|aria-label:Selected card actions",
           "fingerprint": "3e1b1b85f4c6f59f2de47cf7bafece1f9eaeacf890d46c265233ec57da470ba1",
-          "line": 9,
+          "line": 8,
           "roles": [
             "admin",
             "guest"
@@ -28262,7 +28383,7 @@
           "semantic": "selected",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|span|selected",
           "fingerprint": "4953785f108b175978266cfbe7d5abbf9e9ea5a596ef51cc4c01379a1d66746d",
-          "line": 10,
+          "line": 9,
           "roles": [
             "admin",
             "guest"
@@ -28280,7 +28401,7 @@
           "semantic": "SelectionButton",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|SelectionButton|SelectionButton",
           "fingerprint": "d13f8af910d069e892af120296ac042f29c4fb519f0634dc16e2e36da75a7d28",
-          "line": 12,
+          "line": 11,
           "roles": [
             "admin",
             "guest"
@@ -28298,7 +28419,7 @@
           "semantic": "aria-label:Exit selection",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|button|aria-label:Exit selection",
           "fingerprint": "1a40bc3d7e2166c04cc7b4d2d2b78097415e270cc15387f811f3b2e42ec1f0f5",
-          "line": 15,
+          "line": 14,
           "roles": [
             "admin",
             "guest"
@@ -28316,7 +28437,7 @@
           "semantic": "X",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|X|X",
           "fingerprint": "602ce7fa93622432e44eefcf4145c647c96f3887a92887bda3c7f854f96df615",
-          "line": 15,
+          "line": 14,
           "roles": [
             "admin",
             "guest"
@@ -28334,7 +28455,7 @@
           "semantic": "Done",
           "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|span|Done",
           "fingerprint": "302fa929308aede9589e44ce4cc59220c76c6212da171eee36509fe46808b448",
-          "line": 15,
+          "line": 14,
           "roles": [
             "admin",
             "guest"
@@ -33241,14 +33362,14 @@
       "file": "components/CardPrice.jsx",
       "name": "CardPrice",
       "id": "SRC-components-cardprice",
-      "hash": "f5d7a7874e66b04a9b9b5440676b2c9b12dc664da0214c4ca534cfeb5ee4bd04",
+      "hash": "097e8697bf5a50e8df6fb2a096615d13f37da117e8af7f49e4bf0d1ad37a1957",
       "routes": [],
       "category": "Cards",
       "roles": [
         "admin",
         "guest"
       ],
-      "previewId": "EL-000902",
+      "previewId": "EL-010270",
       "visibility": "guest-visible",
       "elements": [
         {
@@ -33256,8 +33377,8 @@
           "owner": "CardPrice",
           "semantic": "PriceValue",
           "identity": "components/CardPrice.jsx|CardPrice|PriceValue|PriceValue",
-          "fingerprint": "c8f0eaa6f4376884d1bcb73c516895b72844e056db0664a2e2ff96574b8eb967",
-          "line": 14,
+          "fingerprint": "36f220e1f15f8d9d6c83221ee4eef48845231322f266b37b1fff08e2bb89196d",
+          "line": 18,
           "roles": [
             "admin",
             "guest"
@@ -33265,7 +33386,7 @@
           "conditions": [],
           "kind": "component",
           "label": "PriceValue",
-          "sourceLength": 76,
+          "sourceLength": 185,
           "truncated": false,
           "id": "EL-000901"
         },
@@ -33274,8 +33395,8 @@
           "owner": "CardPrice",
           "semantic": "span",
           "identity": "components/CardPrice.jsx|CardPrice|span|span",
-          "fingerprint": "bbd4aba563a093e9d613888a9a24f07a85cb2f1ac662edb5304df4d97a14f67d",
-          "line": 16,
+          "fingerprint": "75cf5552b919efca1d485f62b81853d55f03269e53c3d125c30fc82a4108d4db",
+          "line": 21,
           "roles": [
             "admin",
             "guest"
@@ -33283,9 +33404,27 @@
           "conditions": [],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 79,
+          "sourceLength": 58,
           "truncated": false,
           "id": "EL-000902"
+        },
+        {
+          "tag": "span",
+          "owner": "CardPrice",
+          "semantic": "—",
+          "identity": "components/CardPrice.jsx|CardPrice|span|—",
+          "fingerprint": "886a6643c41c0bd0e466bebea82aac2e0fe6a567a9ecb9b2c07f106e2abac7bd",
+          "line": 22,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "—",
+          "sourceLength": 172,
+          "truncated": false,
+          "id": "EL-010270"
         }
       ]
     },
@@ -42180,7 +42319,7 @@
       "file": "components/checklists/CataloguePicker.jsx",
       "name": "CataloguePicker",
       "id": "SRC-components-checklists-cataloguepicker",
-      "hash": "b1f99d020f4538d70f0e623b9f9498599f3d3b03f39a6594348bf4586c30673d",
+      "hash": "2c8e8ecf511a3536338337589c7fb9c174a505186939d180c31396a4446192d6",
       "routes": [
         {
           "path": "/search",
@@ -42203,10 +42342,28 @@
         {
           "tag": "span",
           "owner": "CataloguePrice",
+          "semantic": "—",
+          "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|—",
+          "fingerprint": "96069330e5a94493da99011a041b40a7119f0f26982a1b878984fd7e44659a92",
+          "line": 38,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "—",
+          "sourceLength": 167,
+          "truncated": false,
+          "id": "EL-010271"
+        },
+        {
+          "tag": "span",
+          "owner": "CataloguePrice",
           "semantic": "span",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|span",
-          "fingerprint": "227196be79b99f32728cc018ba2dc35037b98eed49265f0e22997bad4c483cb3",
-          "line": 36,
+          "fingerprint": "9a1848183555576c2d1f2cc3fe0db8c3262684bd9792e9290ffc4a33bc78e8df",
+          "line": 49,
           "roles": [
             "admin",
             "guest"
@@ -42214,37 +42371,17 @@
           "conditions": [],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 221,
+          "sourceLength": 172,
           "truncated": false,
           "id": "EL-001347"
-        },
-        {
-          "tag": "span",
-          "owner": "CataloguePrice",
-          "semantic": "From",
-          "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|From",
-          "fingerprint": "45e4d724c58df0218328ec49295401518af8ee6b90711d1a9eb6347939727bee",
-          "line": 36,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(available.length > 1)"
-          ],
-          "kind": "markup",
-          "label": "From",
-          "sourceLength": 53,
-          "truncated": false,
-          "id": "EL-001348"
         },
         {
           "tag": "PriceValue",
           "owner": "CataloguePrice",
           "semantic": "PriceValue",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|PriceValue|PriceValue",
-          "fingerprint": "17596f1696ca58aafb7c42034cbfcb035fa3b4bd34dd06c31437eda1462edf9d",
-          "line": 36,
+          "fingerprint": "b27746204530a3f8acfc0ef4dd4056ec919a2be7e71eb6ebc36f8ef075b5e0eb",
+          "line": 49,
           "roles": [
             "admin",
             "guest"
@@ -42252,7 +42389,7 @@
           "conditions": [],
           "kind": "component",
           "label": "PriceValue",
-          "sourceLength": 96,
+          "sourceLength": 126,
           "truncated": false,
           "id": "EL-001349"
         },
@@ -42262,7 +42399,7 @@
           "semantic": "Pagination",
           "identity": "components/checklists/CataloguePicker.jsx|pagination|Pagination|Pagination",
           "fingerprint": "7e999a40bdb5b2f8aec509cd935e63fd5a6862fdf75773add8b48a2baa85f749",
-          "line": 122,
+          "line": 135,
           "roles": [
             "admin",
             "guest"
@@ -42279,8 +42416,8 @@
           "owner": "CataloguePicker",
           "semantic": "Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
-          "fingerprint": "334ebf0dddbb3f405e67d40491d5bab0b9e580f17a6501ce509ea884d33c5f34",
-          "line": 124,
+          "fingerprint": "1b32b42e4d91d91ae3aedb1a54b31cb09bdd9c0c224f6a757fc04654fead9f4c",
+          "line": 137,
           "roles": [
             "admin",
             "guest"
@@ -42288,7 +42425,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
-          "sourceLength": 8550,
+          "sourceLength": 8615,
           "truncated": true,
           "id": "EL-001351"
         },
@@ -42298,7 +42435,7 @@
           "semantic": "ChecklistNav",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|ChecklistNav|ChecklistNav",
           "fingerprint": "8a16229bc96e69105b2f94f56a9467d26ed354fa86e67dd33f34f5ad051c7522",
-          "line": 125,
+          "line": 138,
           "roles": [
             "admin",
             "guest"
@@ -42318,7 +42455,7 @@
           "semantic": "Card Search",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|Card Search",
           "fingerprint": "7e90c9d5b44689ce9bf1277737e1070815e40736008a488ce1025fa241dafbcc",
-          "line": 126,
+          "line": 139,
           "roles": [
             "admin",
             "guest"
@@ -42338,7 +42475,7 @@
           "semantic": "Card Search",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|h1|Card Search",
           "fingerprint": "5db63fe5ea49e745ab4bc12c01ce416e1fa01a046187242e6606e53adb55191e",
-          "line": 127,
+          "line": 140,
           "roles": [
             "admin",
             "guest"
@@ -42358,7 +42495,7 @@
           "semantic": "Scan Queue",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|Scan Queue",
           "fingerprint": "96c0d3253dc3428f4814d821f9622e3cd1be58706837402f7463428c5f79801f",
-          "line": 128,
+          "line": 141,
           "roles": [
             "admin",
             "guest"
@@ -42379,7 +42516,7 @@
           "semantic": "aria-label:Scan cards",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|button|aria-label:Scan cards",
           "fingerprint": "15904d47107fa19ff61df7dad2b8b8437bef634915ba3b8e5bd61af3547b908a",
-          "line": 129,
+          "line": 142,
           "roles": [
             "admin",
             "guest"
@@ -42401,7 +42538,7 @@
           "semantic": "Camera",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|Camera|Camera",
           "fingerprint": "10c6efb606bc9e23470aa025a13b1bc2ed01dc222dc0a97fb36036a1a1288da3",
-          "line": 129,
+          "line": 142,
           "roles": [
             "admin",
             "guest"
@@ -42423,7 +42560,7 @@
           "semantic": "Scan Queue",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|button|Scan Queue",
           "fingerprint": "528e182abd769f6a643ff0db8e99f4794943ed5ab1101a8b98c2cb894f77adde",
-          "line": 130,
+          "line": 143,
           "roles": [
             "admin",
             "guest"
@@ -42444,7 +42581,7 @@
           "semantic": "ScanLine",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|ScanLine|ScanLine",
           "fingerprint": "40c415333cff8971210a8c24bda52c6ee248f20dca5ae2af8e54ab064fffddd9",
-          "line": 130,
+          "line": 143,
           "roles": [
             "admin",
             "guest"
@@ -42465,7 +42602,7 @@
           "semantic": "Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
           "fingerprint": "24c0133a7fe7e2d9971d24215617b900b74f6711cbbb666829b01b68256287fd",
-          "line": 133,
+          "line": 146,
           "roles": [
             "admin",
             "guest"
@@ -42483,7 +42620,7 @@
           "semantic": "label",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|label|label",
           "fingerprint": "2f3353865d38e4fdcbfcdca75e9eb81cd11f0e775ae058d9340a47e323e21bee",
-          "line": 134,
+          "line": 147,
           "roles": [
             "admin",
             "guest"
@@ -42501,7 +42638,7 @@
           "semantic": "Search",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|Search|Search",
           "fingerprint": "83d0ad12d422bc221e4ce27e4c0a32c4205aaf6bec44cbf83540d110a9c649db",
-          "line": 135,
+          "line": 148,
           "roles": [
             "admin",
             "guest"
@@ -42519,7 +42656,7 @@
           "semantic": "aria-label:Search database cards",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|input|aria-label:Search database cards",
           "fingerprint": "2c0664e278a439dc6c8be970bc86643e605c83fb379d64ccfed35b0ac8844621",
-          "line": 136,
+          "line": 149,
           "roles": [
             "admin",
             "guest"
@@ -42537,7 +42674,7 @@
           "semantic": "aria-label:Card language",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|select|aria-label:Card language",
           "fingerprint": "e970d553d34d6fffbb369a099e782db6cc826bee55988d3c6b5302b0c151b99d",
-          "line": 139,
+          "line": 152,
           "roles": [
             "admin",
             "guest"
@@ -42555,7 +42692,7 @@
           "semantic": "option",
           "identity": "components/checklists/CataloguePicker.jsx|module|option|option",
           "fingerprint": "28d8cfe59cd7d5c092a172a2a46a31c63b478b4456465734b18d8c9563af73a8",
-          "line": 141,
+          "line": 154,
           "roles": [
             "admin",
             "guest"
@@ -42573,7 +42710,7 @@
           "semantic": "SearchableSelect",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|SearchableSelect|SearchableSelect",
           "fingerprint": "84db7eb3e4ca4fe4871f7e619dcf7e024e2b01d957cfe118c4a455054f818dee",
-          "line": 143,
+          "line": 156,
           "roles": [
             "admin",
             "guest"
@@ -42593,7 +42730,7 @@
           "semantic": "aria-label:Card release order",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|select|aria-label:Card release order",
           "fingerprint": "f2ab66ad1b2dfcccfb86015b3f0c8305cd7f08f13f275e4a87f86b5ee28d3f37",
-          "line": 146,
+          "line": 159,
           "roles": [
             "admin",
             "guest"
@@ -42611,7 +42748,7 @@
           "semantic": "Newest first",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Newest first",
           "fingerprint": "4134a1c238e4386ea51195c992bb1f1b27f99c746b7079f5e2e8e901d1f95611",
-          "line": 147,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -42629,7 +42766,7 @@
           "semantic": "Oldest first",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Oldest first",
           "fingerprint": "5477bf0576bf5a3a2fb1b7c6117a883ade9d37aceb3c5f1281258b8ccf2a1e33",
-          "line": 147,
+          "line": 160,
           "roles": [
             "admin",
             "guest"
@@ -42647,7 +42784,7 @@
           "semantic": "Card number: Low to high",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Card number: Low to high",
           "fingerprint": "bd2629f4e37faab9a0c047b2ed604f3869e79d8b75480fa7b2c91b9c369b781b",
-          "line": 148,
+          "line": 161,
           "roles": [
             "admin",
             "guest"
@@ -42665,7 +42802,7 @@
           "semantic": "Card number: High to low",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Card number: High to low",
           "fingerprint": "8d653098e5562dc8c052569c670936a5ea050a59c281d2192bc13d343bb1b23b",
-          "line": 148,
+          "line": 161,
           "roles": [
             "admin",
             "guest"
@@ -42683,7 +42820,7 @@
           "semantic": "Card price: low to high",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Card price: low to high",
           "fingerprint": "9c7be6e635bf8d66f3164e7208e141d3f34e6a6c8b63e673457a69d11d54b621",
-          "line": 149,
+          "line": 162,
           "roles": [
             "admin",
             "guest"
@@ -42701,7 +42838,7 @@
           "semantic": "Card price: high to low",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Card price: high to low",
           "fingerprint": "961d16d7167d88a246f4540a171d4d8480d47e614e24ce9b315525eac9b02f3a",
-          "line": 149,
+          "line": 162,
           "roles": [
             "admin",
             "guest"
@@ -42719,7 +42856,7 @@
           "semantic": "aria-label:Target Binder or Deck",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|select|aria-label:Target Binder or Deck",
           "fingerprint": "5d8e09d5a02cca213f4c042c7cc72ba233d69200d0f8df5ade311d056367e631",
-          "line": 151,
+          "line": 164,
           "roles": [
             "admin",
             "guest"
@@ -42739,7 +42876,7 @@
           "semantic": "Browse / Official Collections",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|option|Browse / Official Collections",
           "fingerprint": "a0e2cb894e86a7b4653e41f42466555f11e5fe5789770792a93bd7b5487c648d",
-          "line": 153,
+          "line": 166,
           "roles": [
             "admin",
             "guest"
@@ -42759,7 +42896,7 @@
           "semantic": ":",
           "identity": "components/checklists/CataloguePicker.jsx|module|option|:",
           "fingerprint": "872aa00870248cc511e8b36809030a3ee8420e680d5a6cd0e08b27cfa22d6698",
-          "line": 154,
+          "line": 167,
           "roles": [
             "admin",
             "guest"
@@ -42779,7 +42916,7 @@
           "semantic": "Add default variants to cart",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|SelectionToolbar|Add default variants to cart",
           "fingerprint": "16a81846a3b279a491d9664e2360d4ca1fcb4b8307f8f9a4912c90890bf635eb",
-          "line": 157,
+          "line": 170,
           "roles": [
             "admin",
             "guest"
@@ -42799,7 +42936,7 @@
           "semantic": "SaveViewButton",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|SaveViewButton|SaveViewButton",
           "fingerprint": "d70543a3ee28b7fdb6cb93db0a085c086e2546ae1a666a831c29ae20d6181c08",
-          "line": 158,
+          "line": 171,
           "roles": [
             "admin",
             "guest"
@@ -42820,7 +42957,7 @@
           "semantic": "( )",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|button|( )",
           "fingerprint": "a2ec24ca4bd82e29fa5e3a9705e0f3dc6092a23c2dd95730eb50af55f7d37bdb",
-          "line": 159,
+          "line": 172,
           "roles": [
             "admin",
             "guest"
@@ -42841,7 +42978,7 @@
           "semantic": "Plus",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|Plus|Plus",
           "fingerprint": "bc4e1001c292a71eaab047d41604bd41050404052b137e3bbea2618763592822",
-          "line": 160,
+          "line": 173,
           "roles": [
             "admin",
             "guest"
@@ -42862,7 +42999,7 @@
           "semantic": "( )",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|span|( )",
           "fingerprint": "0872038db69b052ff2015cc4805b0332188a72f2086de55d6b05f8d395af69ea",
-          "line": 160,
+          "line": 173,
           "roles": [
             "admin",
             "guest"
@@ -42883,7 +43020,7 @@
           "semantic": "Add default variants to cart",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|button|Add default variants to cart",
           "fingerprint": "f4db0f92fa1e22973120ca90931cb42be345577449c516ca7eb49b0158e08a08",
-          "line": 162,
+          "line": 175,
           "roles": [
             "admin",
             "guest"
@@ -42903,7 +43040,7 @@
           "semantic": "Could not load card languages.",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|p|Could not load card languages.",
           "fingerprint": "97c759ed84f2bcb809292637b7090e738fbc73777976c205491ffa7f65579ee8",
-          "line": 165,
+          "line": 178,
           "roles": [
             "admin",
             "guest"
@@ -42923,7 +43060,7 @@
           "semantic": "Could not load database cards.",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|p|Could not load database cards.",
           "fingerprint": "c0c762f86158e41d31ba74fb937042a427c8e3a81bbd7d15a2cfb64ab3ed8af4",
-          "line": 166,
+          "line": 179,
           "roles": [
             "admin",
             "guest"
@@ -42943,7 +43080,7 @@
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|div",
           "fingerprint": "e8f486c61bed63b9919c6e630455255c0749bd770e93daf2cd30452b306809ed",
-          "line": 167,
+          "line": 180,
           "roles": [
             "admin",
             "guest"
@@ -42961,7 +43098,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|LoadingIndicator|LoadingIndicator",
           "fingerprint": "894507d9dda6e7d3756d4144bf6ae727b5a7217cafe2c6964c29b4eaaf91b72b",
-          "line": 167,
+          "line": 180,
           "roles": [
             "admin",
             "guest"
@@ -42981,7 +43118,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|LoadingIndicator|LoadingIndicator",
           "fingerprint": "b8e59647534836c39cc0e44944f67fbe7969730ffbd60e9df9708816fae65a43",
-          "line": 169,
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -43000,8 +43137,8 @@
           "owner": "CataloguePicker",
           "semantic": "data-testid:catalogue-card-grid",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|data-testid:catalogue-card-grid",
-          "fingerprint": "8f7f2ad5380b30bf9b7a0b66d81746dd4f26748c7012ad9bc058caa26b9eadbc",
-          "line": 170,
+          "fingerprint": "13a93608d5c0e2190e2bdd6c6b3ea5297e128926fa8966726dbfc6dc364a21ea",
+          "line": 183,
           "roles": [
             "admin",
             "guest"
@@ -43011,7 +43148,7 @@
           ],
           "kind": "markup",
           "label": "catalogue-card-grid",
-          "sourceLength": 3473,
+          "sourceLength": 3538,
           "truncated": true,
           "id": "EL-001388"
         },
@@ -43020,8 +43157,8 @@
           "owner": "module",
           "semantic": "article",
           "identity": "components/checklists/CataloguePicker.jsx|module|article|article",
-          "fingerprint": "7138533d9a60e1c2ee0ac5204c0f6fe1a523ecc75497574ebceac325f5c85983",
-          "line": 172,
+          "fingerprint": "b1b3ba48a454e0ab5b307bf43dd28bf20143da20da2ddf3173dc1f1614a4ea74",
+          "line": 185,
           "roles": [
             "admin",
             "guest"
@@ -43031,7 +43168,7 @@
           ],
           "kind": "markup",
           "label": "article",
-          "sourceLength": 3195,
+          "sourceLength": 3247,
           "truncated": true,
           "id": "EL-001389"
         },
@@ -43041,14 +43178,14 @@
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|module|div|div",
           "fingerprint": "09bb830955d5f8564203b26995e9689697b60880f32d365eb9ab4bc0926679fb",
-          "line": 173,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
             "!(isLoading || (!setId && languagesPending))",
-            "(!selectionOnly && (selection.active || activeListId && selectableIds.has(item.id)))"
+            "(!selectionOnly && selection.active && (!activeListId || selectableIds.has(item.id)))"
           ],
           "kind": "markup",
           "label": "div",
@@ -43062,14 +43199,14 @@
           "semantic": "SelectionButton",
           "identity": "components/checklists/CataloguePicker.jsx|module|SelectionButton|SelectionButton",
           "fingerprint": "22b779dd7ca3ab254b2b3c9c5b4dec525ba515d4573f20a303a2e07aced64b35",
-          "line": 173,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
             "!(isLoading || (!setId && languagesPending))",
-            "(!selectionOnly && (selection.active || activeListId && selectableIds.has(item.id)))"
+            "(!selectionOnly && selection.active && (!activeListId || selectableIds.has(item.id)))"
           ],
           "kind": "component",
           "label": "SelectionButton",
@@ -43083,7 +43220,7 @@
           "semantic": "button",
           "identity": "components/checklists/CataloguePicker.jsx|module|button|button",
           "fingerprint": "7db8cead04f72641b42c226936e8e84dc8b9a3287560fed7462123d8ed89be7d",
-          "line": 174,
+          "line": 187,
           "roles": [
             "admin",
             "guest"
@@ -43103,7 +43240,7 @@
           "semantic": "LoadingImage",
           "identity": "components/checklists/CataloguePicker.jsx|module|LoadingImage|LoadingImage",
           "fingerprint": "7e5371c0dac8442342337b824ae7543fea85f0798239ad66f4418ef12cbe5d54",
-          "line": 175,
+          "line": 188,
           "roles": [
             "admin",
             "guest"
@@ -43122,8 +43259,8 @@
           "owner": "module",
           "semantic": "CardSummary",
           "identity": "components/checklists/CataloguePicker.jsx|module|CardSummary|CardSummary",
-          "fingerprint": "0911f5249601390e70a39ee319d3d02850cb38e5f99a5ee5007ad774525b29cc",
-          "line": 177,
+          "fingerprint": "54e1b79af893322614521bdce13fdef0a069451c15b97d0b3062db53b9decc38",
+          "line": 190,
           "roles": [
             "admin",
             "guest"
@@ -43143,7 +43280,7 @@
           "semantic": "CataloguePrice",
           "identity": "components/checklists/CataloguePicker.jsx|module|CataloguePrice|CataloguePrice",
           "fingerprint": "537823cf32f0f49f330429cba3879f58e79739d1cf05e4c5b39f77aea3c8e989",
-          "line": 177,
+          "line": 190,
           "roles": [
             "admin",
             "guest"
@@ -43162,8 +43299,8 @@
           "owner": "module",
           "semantic": "span",
           "identity": "components/checklists/CataloguePicker.jsx|module|span|span",
-          "fingerprint": "f720004e422dd9e6c3ba4a9bb71772c5bfacf5f124ffc4e721d1eb544b882c1d",
-          "line": 178,
+          "fingerprint": "e240da3bb95bb156a8e3b9de58ec48efa7e8b30642c081e9bfc3ae1e58a55da5",
+          "line": 191,
           "roles": [
             "admin",
             "guest"
@@ -43174,7 +43311,7 @@
           ],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 114,
+          "sourceLength": 145,
           "truncated": false,
           "id": "EL-001396"
         },
@@ -43183,8 +43320,8 @@
           "owner": "module",
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|module|div|div",
-          "fingerprint": "c054b8bc801b7037c480422fc1cd9496ac14b9792e67ec36ab3fba6f4402b122",
-          "line": 179,
+          "fingerprint": "fc8752bfbad9fbe9a77a43edd25711ed7c82ea963504776f3454fe44790a3abb",
+          "line": 192,
           "roles": [
             "admin",
             "guest"
@@ -43194,7 +43331,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1815,
+          "sourceLength": 1823,
           "truncated": true,
           "id": "EL-001397"
         },
@@ -43204,7 +43341,7 @@
           "semantic": "CartAddButton",
           "identity": "components/checklists/CataloguePicker.jsx|module|CartAddButton|CartAddButton",
           "fingerprint": "bd0d1180e32c3846f30275c04835425011d5dc2fd5cf7253ddabc136075444e3",
-          "line": 180,
+          "line": 193,
           "roles": [
             "admin",
             "guest"
@@ -43225,7 +43362,7 @@
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|module|div|div",
           "fingerprint": "ac9c76a8b341b624c5fe2406d19ea8f034dec728b433d3b0f0079a1d0af3085e",
-          "line": 181,
+          "line": 194,
           "roles": [
             "admin",
             "guest"
@@ -43245,7 +43382,7 @@
           "semantic": "Select",
           "identity": "components/checklists/CataloguePicker.jsx|module|button|Select",
           "fingerprint": "c04de0a23dc7942c1c3f714cc09886c275c474f5c144315fe3b5d3ae31129052",
-          "line": 182,
+          "line": 195,
           "roles": [
             "admin",
             "guest"
@@ -43266,7 +43403,7 @@
           "semantic": "Check",
           "identity": "components/checklists/CataloguePicker.jsx|module|Check|Check",
           "fingerprint": "c31fb202f982178286f26727f485d12153ff20350826d7f40a3abf5646313605",
-          "line": 182,
+          "line": 195,
           "roles": [
             "admin",
             "guest"
@@ -43287,7 +43424,7 @@
           "semantic": "Select",
           "identity": "components/checklists/CataloguePicker.jsx|module|span|Select",
           "fingerprint": "c8710d814bdbb2eeaedd8645b6e4ac6bb559f1718ff19b8b8cad0ca7f4f17416",
-          "line": 182,
+          "line": 195,
           "roles": [
             "admin",
             "guest"
@@ -43308,7 +43445,7 @@
           "semantic": "button",
           "identity": "components/checklists/CataloguePicker.jsx|module|button|button",
           "fingerprint": "53dd7d92edf1134d5bfee92d7585f012df4ebea5042d6e92afdf5a154a4e8499",
-          "line": 183,
+          "line": 196,
           "roles": [
             "admin",
             "guest"
@@ -43330,7 +43467,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CataloguePicker.jsx|module|LoadingIndicator|LoadingIndicator",
           "fingerprint": "bd1b36d2aa2e38462bb2ba8f503d530a71236039e8b6b28800d6ee8a8a0a2709",
-          "line": 186,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -43352,7 +43489,7 @@
           "semantic": "Check",
           "identity": "components/checklists/CataloguePicker.jsx|module|Check|Check",
           "fingerprint": "c31fb202f982178286f26727f485d12153ff20350826d7f40a3abf5646313605",
-          "line": 186,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -43374,7 +43511,7 @@
           "semantic": "Minus",
           "identity": "components/checklists/CataloguePicker.jsx|module|Minus|Minus",
           "fingerprint": "6f2adc474203a36eb5022bd0489b0b0523909c8d927016e017201dce499240b5",
-          "line": 186,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -43396,7 +43533,7 @@
           "semantic": "Plus",
           "identity": "components/checklists/CataloguePicker.jsx|module|Plus|Plus",
           "fingerprint": "2984ccee0546635d5fc5b76b4afe80f2e393d434fbaf529b17bb0a8e93a2964a",
-          "line": 186,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -43418,7 +43555,7 @@
           "semantic": "span",
           "identity": "components/checklists/CataloguePicker.jsx|module|span|span",
           "fingerprint": "99c802dbabd8ccf79eca2d4a652ce30e0b32f76f63b0c995cfd422f63340de56",
-          "line": 186,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -43440,7 +43577,7 @@
           "semantic": "Collection",
           "identity": "components/checklists/CataloguePicker.jsx|module|button|Collection",
           "fingerprint": "25f4837687d6f3a6da9bafc599a5004ade36a578ff5e8e3e327df0b4b67e4221",
-          "line": 187,
+          "line": 200,
           "roles": [
             "admin",
             "guest"
@@ -43462,7 +43599,7 @@
           "semantic": "Library",
           "identity": "components/checklists/CataloguePicker.jsx|module|Library|Library",
           "fingerprint": "462291322ce98fef96b9793209cc774a70d09cc6f4e9600cdeafc3675b948594",
-          "line": 188,
+          "line": 201,
           "roles": [
             "admin",
             "guest"
@@ -43484,7 +43621,7 @@
           "semantic": "Collection",
           "identity": "components/checklists/CataloguePicker.jsx|module|span|Collection",
           "fingerprint": "f31f87cd83edfe4f2fac989672c8c0bc1d6e08aacf85cd67b49c211317aae8b2",
-          "line": 188,
+          "line": 201,
           "roles": [
             "admin",
             "guest"
@@ -43506,7 +43643,7 @@
           "semantic": "No database cards found.",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|p|No database cards found.",
           "fingerprint": "067beec8565000feab2dc6bb98e27642528368b734775f1b56e267dd455cd72a",
-          "line": 195,
+          "line": 208,
           "roles": [
             "admin",
             "guest"
@@ -43526,7 +43663,7 @@
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|div",
           "fingerprint": "7db7421aff9c2a05bb328ab3c80464110f00fbb35de356ee4bf7c6ceb6aacdf9",
-          "line": 200,
+          "line": 213,
           "roles": [
             "admin",
             "guest"
@@ -43545,8 +43682,8 @@
           "owner": "CataloguePicker",
           "semantic": "Modal",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|Modal|Modal",
-          "fingerprint": "65f32570b3789a368416e86676f99fcb5f352844d3a6b241de1ccccdebf6fcfc",
-          "line": 200,
+          "fingerprint": "cdfc6ff3a038ef5c45d47fdb126ded72fb49d31fc9165dc8f8366a7ebd890657",
+          "line": 213,
           "roles": [
             "admin",
             "guest"
@@ -43556,7 +43693,7 @@
           ],
           "kind": "component",
           "label": "Modal",
-          "sourceLength": 238,
+          "sourceLength": 240,
           "truncated": false,
           "id": "EL-001414"
         },
@@ -43566,7 +43703,7 @@
           "semantic": "div",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|div",
           "fingerprint": "aa6a59768aa22ded917881f5488d7e79a4cbc5fc38c503247dc39754548aebba",
-          "line": 200,
+          "line": 213,
           "roles": [
             "admin",
             "guest"
@@ -43586,7 +43723,7 @@
           "semantic": "VariantPicker",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|VariantPicker|VariantPicker",
           "fingerprint": "27fe6c8e298441c62beafa31ab727515c2cac49c84e562a713833d3fea329ce6",
-          "line": 201,
+          "line": 214,
           "roles": [
             "admin",
             "guest"
@@ -43606,7 +43743,7 @@
           "semantic": "VariantPicker",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|VariantPicker|VariantPicker",
           "fingerprint": "0578faf7a67a79142c9d577822d2fdf9d61ebe1b987d2a4df8f274cdea774e90",
-          "line": 202,
+          "line": 215,
           "roles": [
             "admin",
             "guest"
@@ -43627,7 +43764,7 @@
           "semantic": "PublicCardDetails",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|PublicCardDetails|PublicCardDetails",
           "fingerprint": "8007e95dd9ece9e45821bac216dda3d42d39f9cbd86367752b3c9b585dd4429b",
-          "line": 202,
+          "line": 215,
           "roles": [
             "admin",
             "guest"
@@ -43648,7 +43785,7 @@
           "semantic": "UnifiedCardScanner",
           "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|UnifiedCardScanner|UnifiedCardScanner",
           "fingerprint": "f43a10d7b540cc294c2b5dac283c85e85d549522148a61b8a19a49828403bdee",
-          "line": 203,
+          "line": 216,
           "roles": [
             "admin",
             "guest"
@@ -74628,7 +74765,7 @@
       "file": "components/PriceValue.jsx",
       "name": "PriceValue",
       "id": "SRC-components-pricevalue",
-      "hash": "604c317b1b79b5fcc027dd5a9a3e4aa2fab27455e4aef2241341f306fb5ee1ab",
+      "hash": "2547ad200a4e10abf342e893c1ac990158c75cafd7533dc549bdd262de645886",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -74643,8 +74780,8 @@
           "owner": "PriceValue",
           "semantic": "span",
           "identity": "components/PriceValue.jsx|PriceValue|span|span",
-          "fingerprint": "291cf9a53c77c6829edd138b86fbfeaff7336710dac48aa879b858705aa5cb90",
-          "line": 66,
+          "fingerprint": "7b356b2bf4c547537670ee05f11560e6740dcbb37cb03af438d275679daf7954",
+          "line": 135,
           "roles": [
             "admin",
             "guest"
@@ -74652,7 +74789,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 5442,
+          "sourceLength": 10365,
           "truncated": true,
           "id": "EL-002803"
         },
@@ -74661,8 +74798,8 @@
           "owner": "PriceValue",
           "semantic": "span",
           "identity": "components/PriceValue.jsx|PriceValue|span|span",
-          "fingerprint": "c0207a18927c7ab5d48a98281a396f529210a650a45038b861029b0f0f4adc4c",
-          "line": 67,
+          "fingerprint": "14d8e49ae19feb04f0441246f80c11496d9ccc1c426ae0c4f7c16a9b6dbf7d83",
+          "line": 136,
           "roles": [
             "admin",
             "guest"
@@ -74670,7 +74807,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "span",
-          "sourceLength": 1159,
+          "sourceLength": 1144,
           "truncated": true,
           "id": "EL-002804"
         },
@@ -74680,7 +74817,7 @@
           "semantic": "PriceValue",
           "identity": "components/PriceValue.jsx|PriceValue|PriceValue|PriceValue",
           "fingerprint": "0345641812804b359483cd59cc9a6c36c73ee2ccf8865e3fe14e80900a0f4cc5",
-          "line": 78,
+          "line": 147,
           "roles": [
             "admin",
             "guest"
@@ -74701,7 +74838,7 @@
           "semantic": "EUR —",
           "identity": "components/PriceValue.jsx|PriceValue|span|EUR —",
           "fingerprint": "d2bc3a6e26e67e500d46a009dbb35b9b4ef98919925a78768921f3109b4ea980",
-          "line": 79,
+          "line": 148,
           "roles": [
             "admin",
             "guest"
@@ -74722,7 +74859,7 @@
           "semantic": "span",
           "identity": "components/PriceValue.jsx|PriceValue|span|span",
           "fingerprint": "20dc0ec0775c9405f3e467f672a431f425bb84301a25046db35e96c6621ee4ab",
-          "line": 80,
+          "line": 149,
           "roles": [
             "admin",
             "guest"
@@ -74742,7 +74879,7 @@
           "semantic": "Pencil",
           "identity": "components/PriceValue.jsx|PriceValue|Pencil|Pencil",
           "fingerprint": "ae2ac7f00de4918ee653b0c2d487d5f1d55da134d5d405c6e608ad17d96a09cf",
-          "line": 80,
+          "line": 149,
           "roles": [
             "admin",
             "guest"
@@ -74763,7 +74900,7 @@
           "semantic": "TrendingUp",
           "identity": "components/PriceValue.jsx|PriceValue|TrendingUp|TrendingUp",
           "fingerprint": "8864e1ba50663b171045ecbfbc000b12b5ae15227e619e9675abab474073e72c",
-          "line": 80,
+          "line": 149,
           "roles": [
             "admin",
             "guest"
@@ -74785,7 +74922,7 @@
           "semantic": "Library",
           "identity": "components/PriceValue.jsx|PriceValue|Library|Library",
           "fingerprint": "7f54bc06be017bc8fa4c9e0ea3aeaef2634f5f830840d6d934573dcaff18ec2c",
-          "line": 80,
+          "line": 149,
           "roles": [
             "admin",
             "guest"
@@ -74807,7 +74944,7 @@
           "semantic": "EN fallback",
           "identity": "components/PriceValue.jsx|PriceValue|span|EN fallback",
           "fingerprint": "44415424a45bc79657b257083925da1ef43b6dc9fabf0bb83ed1565c0a603f6d",
-          "line": 81,
+          "line": 150,
           "roles": [
             "admin",
             "guest"
@@ -74827,7 +74964,7 @@
           "semantic": "Cached guide",
           "identity": "components/PriceValue.jsx|PriceValue|span|Cached guide",
           "fingerprint": "25694bc52cee98f63781a1cf4fa692446833336509e7b8e24627cb7e9b114796",
-          "line": 82,
+          "line": 151,
           "roles": [
             "admin",
             "guest"
@@ -74844,187 +74981,638 @@
         {
           "tag": "div",
           "owner": "PriceValue",
-          "semantic": "Currency conversion · Median of buy / sell",
-          "identity": "components/PriceValue.jsx|PriceValue|div|Currency conversion · Median of buy / sell",
-          "fingerprint": "4c35bc1fecccb34759f3ea1f15d1f708f4b42d59b99ddfd80b83ed2ede3f0b51",
-          "line": 83,
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "62187d31b24302880831008324929df9aa6e15dae22d2c01328751ef7635dff6",
+          "line": 152,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)"
+            "(position && hasHoverInfo)"
           ],
           "kind": "markup",
-          "label": "Currency conversion · Median of buy / sell",
-          "sourceLength": 2918,
+          "label": "div",
+          "sourceLength": 7849,
           "truncated": true,
-          "id": "EL-002813"
+          "id": "EL-010273"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "PriceValue",
-          "semantic": "Currency conversion · Median of buy / sell",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Currency conversion · Median of buy / sell",
-          "fingerprint": "f834cb399568bf722099d9628dd51950079c3ee49238683978f9f940a318414f",
-          "line": 85,
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "27530f24ed73acf0da54dddb5835c7646dd67ff904947bc64db3edc7f4ce3f27",
+          "line": 164,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)"
+            "(position && hasHoverInfo)"
           ],
           "kind": "markup",
-          "label": "Currency conversion · Median of buy / sell",
-          "sourceLength": 71,
-          "truncated": false,
-          "id": "EL-002814"
+          "label": "div",
+          "sourceLength": 1236,
+          "truncated": true,
+          "id": "EL-010274"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "PriceValue",
-          "semantic": "English price fallback . This is an English price estimate.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|English price fallback . This is an English price estimate.",
-          "fingerprint": "6f105002a514165a06f2e52204d58d364a3bd81f2cb4f4c404703ac5bd666d95",
-          "line": 86,
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "1ce51452fb43f8c313c71eac0d9451d7654d3e924b90680cf51a5ba828df9e73",
+          "line": 165,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 796,
+          "truncated": false,
+          "id": "EL-010275"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "p",
+          "identity": "components/PriceValue.jsx|PriceValue|p|p",
+          "fingerprint": "a0b49361efb4b4d711721a321067d0e6a005430d498ece631a8339a882ad7cdd",
+          "line": 166,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)"
+          ],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 179,
+          "truncated": false,
+          "id": "EL-010276"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "Source:",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Source:",
+          "fingerprint": "bd798e217d61715c1134d3fafe0b77915ccb139cfaae4134000b000f54ffd6bd",
+          "line": 170,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.source_amount != null && isConverted)"
+          ],
+          "kind": "markup",
+          "label": "Source:",
+          "sourceLength": 237,
+          "truncated": false,
+          "id": "EL-010277"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "span",
+          "identity": "components/PriceValue.jsx|PriceValue|span|span",
+          "fingerprint": "d6aadff7f064573347ae1e31947061465a0fe1629c7505c04f606bc01fb29e18",
+          "line": 171,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.source_amount != null && isConverted)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 123,
+          "truncated": false,
+          "id": "EL-010278"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "p",
+          "identity": "components/PriceValue.jsx|PriceValue|p|p",
+          "fingerprint": "827315c0309d89fd8f66deb4afe788c8840e1df2f79995430e98608a7754ede5",
+          "line": 175,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.source_amount != null && !isConverted)"
+          ],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 136,
+          "truncated": false,
+          "id": "EL-010279"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "e60310cc4dee45c9a85b3331c99a53532221aad4cda9c5610193a6b832d37b8f",
+          "line": 181,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(value != null)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 276,
+          "truncated": false,
+          "id": "EL-010280"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "p",
+          "identity": "components/PriceValue.jsx|PriceValue|p|p",
+          "fingerprint": "01578000b5570091ad51d1938722584ac020e8b5c3d30d772e2a3ce227054cd6",
+          "line": 182,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(value != null)"
+          ],
+          "kind": "markup",
+          "label": "p",
+          "sourceLength": 102,
+          "truncated": false,
+          "id": "EL-010281"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "Lowest variant",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Lowest variant",
+          "fingerprint": "b093c7d5181dc79ee0c7208c9f5620d9282bd77f2388b319f4dc81567b81423b",
+          "line": 183,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(value != null)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "Lowest variant",
+          "sourceLength": 61,
+          "truncated": false,
+          "id": "EL-010282"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "d1c1446aff902011abfd408dd3a9c9d30544fe900adacc1f5b53bef4193a4ed1",
+          "line": 190,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 687,
+          "truncated": false,
+          "id": "EL-010283"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "English price fallback .",
+          "identity": "components/PriceValue.jsx|PriceValue|p|English price fallback .",
+          "fingerprint": "0d7f545cb0f64dfb42ed45fb03c36fa2a3a19b9a37f75ad08c136ea69d065fa6",
+          "line": 191,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)",
             "(quote.fallback_language)"
           ],
           "kind": "markup",
-          "label": "English price fallback . This is an English price estimate.",
-          "sourceLength": 221,
+          "label": "English price fallback .",
+          "sourceLength": 157,
           "truncated": false,
-          "id": "EL-002815"
-        },
-        {
-          "tag": "p",
-          "owner": "PriceValue",
-          "semantic": ":",
-          "identity": "components/PriceValue.jsx|PriceValue|p|:",
-          "fingerprint": "378c3894cd955f4212c381bd29824c93722ae6bfcde289801d4323fe6c6ce4d5",
-          "line": 87,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(position && quote)",
-            "(quote.source_amount != null)"
-          ],
-          "kind": "markup",
-          "label": ":",
-          "sourceLength": 126,
-          "truncated": false,
-          "id": "EL-002816"
-        },
-        {
-          "tag": "p",
-          "owner": "PriceValue",
-          "semantic": "Price guide checked:",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Price guide checked:",
-          "fingerprint": "0474c7af2c8939c6690f6f890dd0a51bf15ff91c96c703e1dea569bb7a1e95a4",
-          "line": 88,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "(position && quote)",
-            "(quote.price_checked_at)"
-          ],
-          "kind": "markup",
-          "label": "Price guide checked:",
-          "sourceLength": 124,
-          "truncated": false,
-          "id": "EL-002817"
+          "id": "EL-010284"
         },
         {
           "tag": "p",
           "owner": "PriceValue",
           "semantic": "General grade estimate across grading companies.",
           "identity": "components/PriceValue.jsx|PriceValue|p|General grade estimate across grading companies.",
-          "fingerprint": "4dfff92de268ee72091ef1d355d70c8f044bcbb0c1a94d7664b302aee95ffd0d",
-          "line": 89,
+          "fingerprint": "3f230429dec73fbaa31f94c2fd2080687e22a79bc5509d973c22d351d5574f70",
+          "line": 192,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)",
             "(quote.grade_estimate)"
           ],
           "kind": "markup",
           "label": "General grade estimate across grading companies.",
-          "sourceLength": 84,
+          "sourceLength": 55,
           "truncated": false,
           "id": "EL-002818"
         },
         {
-          "tag": "a",
+          "tag": "p",
           "owner": "PriceValue",
-          "semantic": "a",
-          "identity": "components/PriceValue.jsx|PriceValue|a|a",
-          "fingerprint": "87c2338310983e4910189ebdd2fc153a469568266611852a1529553b4a492411",
-          "line": 90,
+          "semantic": "Unpriced copies are excluded.",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Unpriced copies are excluded.",
+          "fingerprint": "915fc904e4738089e8a77b5fffb36ed8ec685a3cdee24a3e5d90ca85faf1c07a",
+          "line": 193,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.source_url)"
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)",
+            "(quote.incomplete)"
           ],
-          "kind": "control",
-          "label": "a",
-          "sourceLength": 235,
+          "kind": "markup",
+          "label": "Unpriced copies are excluded.",
+          "sourceLength": 36,
           "truncated": false,
-          "id": "EL-002819"
+          "id": "EL-002834"
         },
         {
           "tag": "p",
           "owner": "PriceValue",
-          "semantic": "Click the price to view its history graph.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Click the price to view its history graph.",
-          "fingerprint": "d1b68004959a4c49b71f91acb72a9ace8884834f6625e4786c069d6efc76086b",
-          "line": 91,
+          "semantic": "Includes English price estimates.",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Includes English price estimates.",
+          "fingerprint": "a2f76900e0aa32d637ec8d830eaf28d708aee90155d9287e87812ed565399a9a",
+          "line": 194,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.source_url)"
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)",
+            "(quote.includes_fallback)"
           ],
           "kind": "markup",
-          "label": "Click the price to view its history graph.",
-          "sourceLength": 98,
+          "label": "Includes English price estimates.",
+          "sourceLength": 40,
           "truncated": false,
-          "id": "EL-002820"
+          "id": "EL-002835"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "Includes general grade estimates across grading companies.",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Includes general grade estimates across grading companies.",
+          "fingerprint": "a3b4acc294dce523c156461a8e5903e1fd0b56661ab64bde2e4d8298a6ae1903",
+          "line": 195,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote?.fallback_language || quote?.grade_estimate || quote?.incomplete || quote?.includes_fallback |)",
+            "(quote.includes_grade_estimates)"
+          ],
+          "kind": "markup",
+          "label": "Includes general grade estimates across grading companies.",
+          "sourceLength": 65,
+          "truncated": false,
+          "id": "EL-002836"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "All variants ( ) Price",
+          "identity": "components/PriceValue.jsx|PriceValue|div|All variants ( ) Price",
+          "fingerprint": "c06488743e528aea3e79d25238b7d7f40626348b55c1341b714edc8092f0785c",
+          "line": 201,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "All variants ( ) Price",
+          "sourceLength": 1146,
+          "truncated": true,
+          "id": "EL-010285"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "All variants ( ) Price",
+          "identity": "components/PriceValue.jsx|PriceValue|div|All variants ( ) Price",
+          "fingerprint": "6369b401d4b4a9627ed9eb18b251c5ea5b24548820ac45d73d33437f62f00dc6",
+          "line": 202,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "All variants ( ) Price",
+          "sourceLength": 241,
+          "truncated": false,
+          "id": "EL-010286"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "All variants ( )",
+          "identity": "components/PriceValue.jsx|PriceValue|span|All variants ( )",
+          "fingerprint": "be8a4e259be3772e2954351298c19a1abdb42f1c39d3b93005c02cf080eabc30",
+          "line": 203,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "All variants ( )",
+          "sourceLength": 50,
+          "truncated": false,
+          "id": "EL-010287"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "Price",
+          "identity": "components/PriceValue.jsx|PriceValue|span|Price",
+          "fingerprint": "59bd96491a98635168e722a88b64988f260462c819f33c5dac1cdab98e83dda1",
+          "line": 204,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "Price",
+          "sourceLength": 18,
+          "truncated": false,
+          "id": "EL-010288"
+        },
+        {
+          "tag": "ul",
+          "owner": "PriceValue",
+          "semantic": "ul",
+          "identity": "components/PriceValue.jsx|PriceValue|ul|ul",
+          "fingerprint": "9983ae5ef797dc9f5ebb938851c852e934c47ff07c23defea6cec4c0d4854ebf",
+          "line": 206,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "ul",
+          "sourceLength": 793,
+          "truncated": false,
+          "id": "EL-010289"
+        },
+        {
+          "tag": "li",
+          "owner": "module",
+          "semantic": "li",
+          "identity": "components/PriceValue.jsx|module|li|li",
+          "fingerprint": "487f75945f93ad330ac54994583c3a21d43fc0aa658e791563fb8242765cc9b2",
+          "line": 208,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "li",
+          "sourceLength": 622,
+          "truncated": false,
+          "id": "EL-010290"
+        },
+        {
+          "tag": "span",
+          "owner": "module",
+          "semantic": "span",
+          "identity": "components/PriceValue.jsx|module|span|span",
+          "fingerprint": "4cd7ea37ffb13997f985b0367dfe99b251a866c7ff7bc6a38e8286efd41239fa",
+          "line": 209,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 53,
+          "truncated": false,
+          "id": "EL-010291"
+        },
+        {
+          "tag": "span",
+          "owner": "module",
+          "semantic": "span",
+          "identity": "components/PriceValue.jsx|module|span|span",
+          "fingerprint": "cf494f34c0179a708f5526df93965c6295aa9f2a2d9000b194082eb1f2348d6e",
+          "line": 210,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(hasVariants)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 298,
+          "truncated": false,
+          "id": "EL-010292"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "Bank buys Bank sells Median Median of buy / sell · calculated before rounding.",
+          "identity": "components/PriceValue.jsx|PriceValue|div|Bank buys Bank sells Median Median of buy / sell · calculated before rounding.",
+          "fingerprint": "ea08473fd925e070f29d27260349841ea3bd3ac74ae51a6ac83ef5092adc6b95",
+          "line": 222,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote)",
+            "(quote.amount != null)"
+          ],
+          "kind": "markup",
+          "label": "Bank buys Bank sells Median Median of buy / sell · calculated before rounding.",
+          "sourceLength": 1605,
+          "truncated": true,
+          "id": "EL-010293"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "Conversion rate 1 =",
+          "identity": "components/PriceValue.jsx|PriceValue|div|Conversion rate 1 =",
+          "fingerprint": "83ec3779bcc1c2d77b92275081a20bd3184967bb0f590615e7016560a1725725",
+          "line": 224,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(quote)",
+            "(quote.amount != null)",
+            "(formattedRate)"
+          ],
+          "kind": "markup",
+          "label": "Conversion rate 1 =",
+          "sourceLength": 576,
+          "truncated": false,
+          "id": "EL-010294"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "Conversion rate",
+          "identity": "components/PriceValue.jsx|PriceValue|span|Conversion rate",
+          "fingerprint": "1b0ce47a8b9405dc6a8831027310194a05b96dc2c86c6dc5fb37ab37ba0a6479",
+          "line": 225,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(quote)",
+            "(quote.amount != null)",
+            "(formattedRate)"
+          ],
+          "kind": "markup",
+          "label": "Conversion rate",
+          "sourceLength": 247,
+          "truncated": false,
+          "id": "EL-010295"
+        },
+        {
+          "tag": "ArrowRightLeft",
+          "owner": "PriceValue",
+          "semantic": "ArrowRightLeft",
+          "identity": "components/PriceValue.jsx|PriceValue|ArrowRightLeft|ArrowRightLeft",
+          "fingerprint": "50c88333faac16133e3b495cbe7e53ca2df597b2c88de9d762b79d6349f9e915",
+          "line": 226,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(quote)",
+            "(quote.amount != null)",
+            "(formattedRate)"
+          ],
+          "kind": "component",
+          "label": "ArrowRightLeft",
+          "sourceLength": 84,
+          "truncated": false,
+          "id": "EL-010296"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "1 =",
+          "identity": "components/PriceValue.jsx|PriceValue|span|1 =",
+          "fingerprint": "2c20db8abe0d65467100a796afcc3e7cfe589b0950070e376f6eeac74f5c5276",
+          "line": 229,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(quote)",
+            "(quote.amount != null)",
+            "(formattedRate)"
+          ],
+          "kind": "markup",
+          "label": "1 =",
+          "sourceLength": 164,
+          "truncated": false,
+          "id": "EL-010297"
         },
         {
           "tag": "dl",
           "owner": "PriceValue",
           "semantic": "Bank buys Bank sells Median",
           "identity": "components/PriceValue.jsx|PriceValue|dl|Bank buys Bank sells Median",
-          "fingerprint": "b34f9df5283b1a5f366d3f24bfe5347711ba3560e2664c81eb44adf6efb39e6e",
-          "line": 92,
+          "fingerprint": "72b6ee51bc702976320fd20cb366815a1da1bcfe45732483333a0aafca7d68db",
+          "line": 234,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Bank buys Bank sells Median",
-          "sourceLength": 562,
+          "sourceLength": 740,
           "truncated": false,
           "id": "EL-002821"
         },
@@ -75033,19 +75621,20 @@
           "owner": "PriceValue",
           "semantic": "Bank buys",
           "identity": "components/PriceValue.jsx|PriceValue|div|Bank buys",
-          "fingerprint": "1b02d957351b68f173d50877c34aa5235ad81832e9bf9d8bc548ee352492d668",
-          "line": 93,
+          "fingerprint": "924933dfe9e85cfbb2f26d32c058401493e13a32a87516d07731e9167e768460",
+          "line": 235,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Bank buys",
-          "sourceLength": 160,
+          "sourceLength": 198,
           "truncated": false,
           "id": "EL-002822"
         },
@@ -75055,13 +75644,14 @@
           "semantic": "Bank buys",
           "identity": "components/PriceValue.jsx|PriceValue|dt|Bank buys",
           "fingerprint": "33418eaa7756e2332cd2931a592713a8de9ca25bc666da66f63f055dad6cd42f",
-          "line": 93,
+          "line": 235,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
@@ -75075,19 +75665,20 @@
           "owner": "PriceValue",
           "semantic": "dd",
           "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-          "fingerprint": "c91fc8dbe09f6f43875b11ceb13b061c2f1c9d6910f297093633d53257373ad9",
-          "line": 93,
+          "fingerprint": "9dbd81df01b80fa6d6d88dba4e4d378a7d517e1bf327dc092a4820ba5f486405",
+          "line": 235,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "dd",
-          "sourceLength": 79,
+          "sourceLength": 97,
           "truncated": false,
           "id": "EL-002824"
         },
@@ -75096,19 +75687,20 @@
           "owner": "PriceValue",
           "semantic": "Bank sells",
           "identity": "components/PriceValue.jsx|PriceValue|div|Bank sells",
-          "fingerprint": "f4fbe61d8a02b5600f31bd8b444df2c850b4f630426cd6db37e4711aef4826e7",
-          "line": 94,
+          "fingerprint": "7417e8dc2fd13a4ae2386742adaa5a028a5ae6bbee00f3d3cfefab77dd913eaf",
+          "line": 236,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Bank sells",
-          "sourceLength": 162,
+          "sourceLength": 200,
           "truncated": false,
           "id": "EL-002825"
         },
@@ -75118,13 +75710,14 @@
           "semantic": "Bank sells",
           "identity": "components/PriceValue.jsx|PriceValue|dt|Bank sells",
           "fingerprint": "6977e3e6b51d7c4ca8b67f2d7771cca23c7545d5c1e89a1acf1d510fb975827b",
-          "line": 94,
+          "line": 236,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
@@ -75138,19 +75731,20 @@
           "owner": "PriceValue",
           "semantic": "dd",
           "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-          "fingerprint": "39dcfba502912820f618d03161b66b3207ecc5c5dd634274c4837394b27cd40b",
-          "line": 94,
+          "fingerprint": "b92cb677376f675113420f126e70f4f8c86251bdb1575230840e9d1dc44dc205",
+          "line": 236,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "dd",
-          "sourceLength": 80,
+          "sourceLength": 98,
           "truncated": false,
           "id": "EL-002827"
         },
@@ -75159,19 +75753,20 @@
           "owner": "PriceValue",
           "semantic": "Median",
           "identity": "components/PriceValue.jsx|PriceValue|div|Median",
-          "fingerprint": "c0d056aef67fc4c682867a785d192cf742a175b2b47f30690dab462adfeaac14",
-          "line": 95,
+          "fingerprint": "9add831596d3c407389cc3da951de46fd699a424cec8a1ac14cdfb36c4ee5a14",
+          "line": 237,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Median",
-          "sourceLength": 166,
+          "sourceLength": 224,
           "truncated": false,
           "id": "EL-002828"
         },
@@ -75180,19 +75775,20 @@
           "owner": "PriceValue",
           "semantic": "Median",
           "identity": "components/PriceValue.jsx|PriceValue|dt|Median",
-          "fingerprint": "4cb492a774a71ba0579d80885b830b541cd3643392b08308b2aba9f06f84ff82",
-          "line": 95,
+          "fingerprint": "eb9be4d5942ef7446bd86f1de2e917299b2311cee7535a2024d2973de5f6ba08",
+          "line": 237,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Median",
-          "sourceLength": 15,
+          "sourceLength": 41,
           "truncated": false,
           "id": "EL-002829"
         },
@@ -75201,147 +75797,351 @@
           "owner": "PriceValue",
           "semantic": "dd",
           "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-          "fingerprint": "705616ee93926e17e22828ca105b043e2d5c762afc2a3ae86f32ed8e8a14bea9",
-          "line": 95,
+          "fingerprint": "917d8f0875fe514e35239b4dfc9363e4ba8976b66a33f07051fef6431aae6ef9",
+          "line": 237,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
             "(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "dd",
-          "sourceLength": 73,
+          "sourceLength": 84,
           "truncated": false,
           "id": "EL-002830"
         },
         {
           "tag": "p",
           "owner": "PriceValue",
-          "semantic": "Conversion unavailable",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Conversion unavailable",
-          "fingerprint": "579cbe2a9e33dac4cb43b895c56b74e8426cb2eac82b4505cc9bb9a1fdcd1635",
-          "line": 96,
+          "semantic": "Median of buy / sell · calculated before rounding.",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Median of buy / sell · calculated before rounding.",
+          "fingerprint": "e42bbeb826f7c8e9cfb655bbc2d1fef3fd2c35d257c8aca72352760f4ddf10de",
+          "line": 239,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
+            "(position && hasHoverInfo)",
+            "(quote)",
+            "(quote.amount != null)"
+          ],
+          "kind": "markup",
+          "label": "Median of buy / sell · calculated before rounding.",
+          "sourceLength": 104,
+          "truncated": false,
+          "id": "EL-010298"
+        },
+        {
+          "tag": "p",
+          "owner": "PriceValue",
+          "semantic": "Conversion unavailable",
+          "identity": "components/PriceValue.jsx|PriceValue|p|Conversion unavailable",
+          "fingerprint": "77ec369544ed058dc558770816b405e88ef67f3c16e3e96790a56c0e26952b57",
+          "line": 242,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(quote)",
             "!(quote.amount != null)"
           ],
           "kind": "markup",
           "label": "Conversion unavailable",
-          "sourceLength": 58,
+          "sourceLength": 144,
           "truncated": false,
           "id": "EL-002831"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "PriceValue",
-          "semantic": "Calculated before rounding.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Calculated before rounding.",
-          "fingerprint": "b8daabdebc144ebc159ac2a7923c25f0059364b57b574335c0007c084bcd1696",
-          "line": 97,
+          "semantic": "div",
+          "identity": "components/PriceValue.jsx|PriceValue|div|div",
+          "fingerprint": "e4db1070ac8b7e71929a57b431a05ef3d2732b2693bc0ecaf60108c8cb0e85d7",
+          "line": 248,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.amount != null)"
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)"
           ],
           "kind": "markup",
-          "label": "Calculated before rounding.",
-          "sourceLength": 83,
-          "truncated": false,
-          "id": "EL-002832"
+          "label": "div",
+          "sourceLength": 1712,
+          "truncated": true,
+          "id": "EL-010299"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "PriceValue",
-          "semantic": "Exchange rate date:",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Exchange rate date:",
-          "fingerprint": "e67824bdc08216f34fda8be613bec2c2f263b55c3a4315f89ec8ff0fad35f6ac",
-          "line": 98,
+          "semantic": "Price fetched",
+          "identity": "components/PriceValue.jsx|PriceValue|div|Price fetched",
+          "fingerprint": "118c9db31aa81cb26e555177871fa4a23a8e972ee1cd373d1ea3117257ad821c",
+          "line": 250,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.provider_date)"
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(priceFetched)"
           ],
           "kind": "markup",
-          "label": "Exchange rate date:",
-          "sourceLength": 157,
+          "label": "Price fetched",
+          "sourceLength": 315,
           "truncated": false,
-          "id": "EL-002833"
+          "id": "EL-010300"
         },
         {
-          "tag": "p",
+          "tag": "span",
           "owner": "PriceValue",
-          "semantic": "Unpriced copies are excluded.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Unpriced copies are excluded.",
-          "fingerprint": "6619d81c2a26acce599bc02d6d23e0a67a0c9fcf4a6464d40b4f8a38a63cb5bc",
-          "line": 99,
+          "semantic": "Price fetched",
+          "identity": "components/PriceValue.jsx|PriceValue|span|Price fetched",
+          "fingerprint": "a09d87d2aa6e7e3a74fa0ebaa78d26ec82884aaa59009731093dd3f87abf8718",
+          "line": 251,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.incomplete)"
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(priceFetched)"
           ],
           "kind": "markup",
-          "label": "Unpriced copies are excluded.",
-          "sourceLength": 77,
+          "label": "Price fetched",
+          "sourceLength": 124,
           "truncated": false,
-          "id": "EL-002834"
+          "id": "EL-010301"
         },
         {
-          "tag": "p",
+          "tag": "Clock",
           "owner": "PriceValue",
-          "semantic": "Includes English price estimates.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Includes English price estimates.",
-          "fingerprint": "e516867e7e0050d2e81df934c1fc67ba4aec025b8e48c220127eb891873a9595",
-          "line": 100,
+          "semantic": "Clock",
+          "identity": "components/PriceValue.jsx|PriceValue|Clock|Clock",
+          "fingerprint": "c9e924e93354c4876de6cf57c83c6b25f762af1bae60b6274021da555818087a",
+          "line": 251,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.includes_fallback)"
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(priceFetched)"
           ],
-          "kind": "markup",
-          "label": "Includes English price estimates.",
-          "sourceLength": 81,
+          "kind": "component",
+          "label": "Clock",
+          "sourceLength": 38,
           "truncated": false,
-          "id": "EL-002835"
+          "id": "EL-010302"
         },
         {
-          "tag": "p",
+          "tag": "span",
           "owner": "PriceValue",
-          "semantic": "Includes general grade estimates across grading companies.",
-          "identity": "components/PriceValue.jsx|PriceValue|p|Includes general grade estimates across grading companies.",
-          "fingerprint": "4c4fbff0ad84245e16239b6d232be0a878add8cdb1956021252a72af69eae98e",
-          "line": 101,
+          "semantic": "span",
+          "identity": "components/PriceValue.jsx|PriceValue|span|span",
+          "fingerprint": "4a3f5e94d8e92b209eabe72a9c30b7b80373d9b40c994a3ab276d13b85fb48fb",
+          "line": 252,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "(position && quote)",
-            "(quote.includes_grade_estimates)"
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(priceFetched)"
           ],
           "kind": "markup",
-          "label": "Includes general grade estimates across grading companies.",
-          "sourceLength": 106,
+          "label": "span",
+          "sourceLength": 82,
           "truncated": false,
-          "id": "EL-002836"
+          "id": "EL-010303"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "Rate fetched",
+          "identity": "components/PriceValue.jsx|PriceValue|div|Rate fetched",
+          "fingerprint": "6d877c4e03b6a4fe8c033a8e7a72afb81b3eef74d045db4effd9e0ffc593088e",
+          "line": 256,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.provider_date || rateFetched)"
+          ],
+          "kind": "markup",
+          "label": "Rate fetched",
+          "sourceLength": 577,
+          "truncated": false,
+          "id": "EL-010304"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "Rate fetched",
+          "identity": "components/PriceValue.jsx|PriceValue|span|Rate fetched",
+          "fingerprint": "0eecb4d33a33e0b9f157c3e36abe876a2c3cb12976bdcf43db1c40c09b1e6455",
+          "line": 257,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.provider_date || rateFetched)"
+          ],
+          "kind": "markup",
+          "label": "Rate fetched",
+          "sourceLength": 132,
+          "truncated": false,
+          "id": "EL-010305"
+        },
+        {
+          "tag": "ArrowRightLeft",
+          "owner": "PriceValue",
+          "semantic": "ArrowRightLeft",
+          "identity": "components/PriceValue.jsx|PriceValue|ArrowRightLeft|ArrowRightLeft",
+          "fingerprint": "1b6cde79a1ab078b4e2f7956e9130246c69af2b3438d73c82eb319d41be2819d",
+          "line": 257,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.provider_date || rateFetched)"
+          ],
+          "kind": "component",
+          "label": "ArrowRightLeft",
+          "sourceLength": 47,
+          "truncated": false,
+          "id": "EL-010306"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "span",
+          "identity": "components/PriceValue.jsx|PriceValue|span|span",
+          "fingerprint": "10142cdd29539d040de033fffa0cb7b4c35772dbad3c3c0792063fd39b9342b2",
+          "line": 258,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.provider_date || rateFetched)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 336,
+          "truncated": false,
+          "id": "EL-010307"
+        },
+        {
+          "tag": "div",
+          "owner": "PriceValue",
+          "semantic": "Click price for history graph",
+          "identity": "components/PriceValue.jsx|PriceValue|div|Click price for history graph",
+          "fingerprint": "972270778a642d7dde9762f96b77e8216bd651cb56f501988293838892f2aad2",
+          "line": 266,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.source_url)"
+          ],
+          "kind": "markup",
+          "label": "Click price for history graph",
+          "sourceLength": 505,
+          "truncated": false,
+          "id": "EL-010308"
+        },
+        {
+          "tag": "span",
+          "owner": "PriceValue",
+          "semantic": "Click price for history graph",
+          "identity": "components/PriceValue.jsx|PriceValue|span|Click price for history graph",
+          "fingerprint": "caefb09da46da6c387f0a1ba2cb9a284b5d0c3c371d63697d501251b4307f522",
+          "line": 267,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.source_url)"
+          ],
+          "kind": "markup",
+          "label": "Click price for history graph",
+          "sourceLength": 70,
+          "truncated": false,
+          "id": "EL-010309"
+        },
+        {
+          "tag": "a",
+          "owner": "PriceValue",
+          "semantic": "a",
+          "identity": "components/PriceValue.jsx|PriceValue|a|a",
+          "fingerprint": "76f0263a78e1ed0d24a61a2830ad14d2bc3915dd86c095a0ac4b93616cb9ac6f",
+          "line": 268,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.source_url)"
+          ],
+          "kind": "control",
+          "label": "a",
+          "sourceLength": 321,
+          "truncated": false,
+          "id": "EL-002819"
+        },
+        {
+          "tag": "ExternalLink",
+          "owner": "PriceValue",
+          "semantic": "ExternalLink",
+          "identity": "components/PriceValue.jsx|PriceValue|ExternalLink|ExternalLink",
+          "fingerprint": "30aa5ad5db13df0641f872e4f3ec8b46aeecfec462eef03e8e1ba891086340c2",
+          "line": 269,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(position && hasHoverInfo)",
+            "(priceFetched || quote?.provider_date || rateFetched || quote?.source_url)",
+            "(quote?.source_url)"
+          ],
+          "kind": "component",
+          "label": "ExternalLink",
+          "sourceLength": 45,
+          "truncated": false,
+          "id": "EL-010310"
         }
       ]
     },
@@ -89536,7 +90336,7 @@
       "file": "components/ui/Modal.jsx",
       "name": "Modal",
       "id": "SRC-components-ui-modal",
-      "hash": "bd8db1f699e52e3e8d702ae8c786332c7b9a89dfe610de48bdae1c6425e44118",
+      "hash": "d65ec07d3e51ce59c0591968fed50748bc1646611c15f53563e9c66a324364cc",
       "routes": [],
       "category": "UI primitives",
       "roles": [
@@ -89552,7 +90352,7 @@
           "semantic": "Sheet",
           "identity": "components/ui/Modal.jsx|Modal|Sheet|Sheet",
           "fingerprint": "96c740f2892298dded29a6d6fc66ab166b4eddae8a6e411f1d6d68276071064f",
-          "line": 87,
+          "line": 89,
           "roles": [
             "admin",
             "guest"
@@ -89569,8 +90369,8 @@
           "owner": "Modal",
           "semantic": "DesktopModal",
           "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-          "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
-          "line": 94,
+          "fingerprint": "23e8a9a70adb1cb918ad799f0760135030d0762ed1db2255f8fda0ca5bae6990",
+          "line": 96,
           "roles": [
             "admin",
             "guest"
@@ -89578,7 +90378,7 @@
           "conditions": [],
           "kind": "component",
           "label": "DesktopModal",
-          "sourceLength": 392,
+          "sourceLength": 426,
           "truncated": false,
           "id": "EL-003220"
         },
@@ -89587,8 +90387,8 @@
           "owner": "Modal",
           "semantic": "DesktopModal",
           "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-          "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
-          "line": 113,
+          "fingerprint": "23e8a9a70adb1cb918ad799f0760135030d0762ed1db2255f8fda0ca5bae6990",
+          "line": 116,
           "roles": [
             "admin",
             "guest"
@@ -89596,7 +90396,7 @@
           "conditions": [],
           "kind": "component",
           "label": "DesktopModal",
-          "sourceLength": 366,
+          "sourceLength": 398,
           "truncated": false,
           "id": "EL-003221"
         },
@@ -89605,8 +90405,8 @@
           "owner": "DesktopModal",
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-          "fingerprint": "a89f627efcd4aabb87ba0d63c2da93484f32c590373daa3da6aae0863453914c",
-          "line": 139,
+          "fingerprint": "a8d4cf3898e9c0066256e64a1f508c384b68f772e4caeab36edba70d896d631b",
+          "line": 143,
           "roles": [
             "admin",
             "guest"
@@ -89614,7 +90414,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1804,
+          "sourceLength": 1816,
           "truncated": true,
           "id": "EL-003222"
         },
@@ -89623,8 +90423,8 @@
           "owner": "DesktopModal",
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-          "fingerprint": "a25bea922b742e1688d283d8b2d077afd7643a4f224b438a6f4db0443e144bb0",
-          "line": 148,
+          "fingerprint": "ef8caa28e36a56ced6f3306b13e8b9c10cd3c1cdf92b1392b64f3707bd7f6e9d",
+          "line": 152,
           "roles": [
             "admin",
             "guest"
@@ -89632,7 +90432,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 1436,
+          "sourceLength": 1448,
           "truncated": true,
           "id": "EL-003223"
         },
@@ -89642,7 +90442,7 @@
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
           "fingerprint": "cebd78fac7791c46d9b25d45da17e9879fc93347763fa16fdc1ff935e53fdb33",
-          "line": 169,
+          "line": 174,
           "roles": [
             "admin",
             "guest"
@@ -89662,7 +90462,7 @@
           "semantic": "h2",
           "identity": "components/ui/Modal.jsx|DesktopModal|h2|h2",
           "fingerprint": "c4b33406d542868e84e8292d89d4a4307a298c90046dc99f944a4e04a0cc50cd",
-          "line": 170,
+          "line": 175,
           "roles": [
             "admin",
             "guest"
@@ -89682,7 +90482,7 @@
           "semantic": "button",
           "identity": "components/ui/Modal.jsx|DesktopModal|button|button",
           "fingerprint": "6486e94858b5eebb72afdff7d5fbe42e358d9a1419bb4bb8aa488d7099447734",
-          "line": 171,
+          "line": 176,
           "roles": [
             "admin",
             "guest"
@@ -89702,7 +90502,7 @@
           "semantic": "X",
           "identity": "components/ui/Modal.jsx|DesktopModal|X|X",
           "fingerprint": "bd49976649c1b6c802e3e17a93e91b75d05702266dab1b53b7a19c72821b39d6",
-          "line": 176,
+          "line": 181,
           "roles": [
             "admin",
             "guest"
@@ -89722,7 +90522,7 @@
           "semantic": "div",
           "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
           "fingerprint": "bd0057098431d96c27beedc1c99cc2f4577f32de69450a4ecd5bdfc0b5b46fe6",
-          "line": 182,
+          "line": 187,
           "roles": [
             "admin",
             "guest"
@@ -135817,7 +136617,7 @@
       "file": "pages/PublicBinderPlannerPage.jsx",
       "name": "PublicBinderPlannerPage",
       "id": "SRC-pages-publicbinderplannerpage",
-      "hash": "773b06cd5a923e9b669862f1f8dc91b84ddc91e46fbbca48cff3bce9363da789",
+      "hash": "560103b1506387249df0c566c72f98967891ddb2cf476379119af96c5e385ef8",
       "routes": [
         {
           "path": "/binder-planner",
@@ -138642,7 +139442,7 @@
           "owner": "BinderAddCardsModal",
           "semantic": "Auto-place into open pockets",
           "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|Modal|Auto-place into open pockets",
-          "fingerprint": "0537021b75d0f1313b3c2349321c60e3dfe9de79c0ef639552e4b5f92d6c50cd",
+          "fingerprint": "c6e2828e82c3e9ccb13150ac88d231f332d5d224fc46ff87ff5c827a4a179796",
           "line": 1213,
           "roles": [
             "admin",
@@ -138651,7 +139451,7 @@
           "conditions": [],
           "kind": "component",
           "label": "Auto-place into open pockets",
-          "sourceLength": 8705,
+          "sourceLength": 8753,
           "truncated": true,
           "id": "EL-009285"
         },
@@ -138660,7 +139460,7 @@
           "owner": "BinderAddCardsModal",
           "semantic": "Auto-place into open pockets",
           "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|Auto-place into open pockets",
-          "fingerprint": "abea17c57bbfc31d9b3dc3ea5bdbe45ebed27b1f18465d760ac5768a13c58ecd",
+          "fingerprint": "4cdc891d72db0756fa17456efc1fa34e8c39a0f9237731050e681bdb49711700",
           "line": 1214,
           "roles": [
             "admin",
@@ -138669,7 +139469,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "Auto-place into open pockets",
-          "sourceLength": 8610,
+          "sourceLength": 8656,
           "truncated": true,
           "id": "EL-009286"
         },
@@ -138804,7 +139604,7 @@
           "owner": "BinderAddCardsModal",
           "semantic": "div",
           "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|div",
-          "fingerprint": "65e92ff70c70b63be5251ddd09ad527e0d7853740f728677adc4295af0134663",
+          "fingerprint": "e33ed6ef076b26bd6b824d0ed39eeaf4d2f37852b371ebda2358df3fb6d591d3",
           "line": 1242,
           "roles": [
             "admin",
@@ -138815,7 +139615,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 3549,
+          "sourceLength": 3595,
           "truncated": true,
           "id": "EL-009294"
         },
@@ -138949,7 +139749,7 @@
           "owner": "BinderAddCardsModal",
           "semantic": "div",
           "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|div",
-          "fingerprint": "3fa2de3444a5643c6b249f704ebc9ba452b5bccd5e5f1f7414fae7934f89241e",
+          "fingerprint": "244da30dafbcdf9a0bb768d54b900cd4460aaffee38822394361e00877f5fab9",
           "line": 1261,
           "roles": [
             "admin",
@@ -138962,7 +139762,7 @@
           ],
           "kind": "markup",
           "label": "div",
-          "sourceLength": 2528,
+          "sourceLength": 2574,
           "truncated": true,
           "id": "EL-009301"
         },

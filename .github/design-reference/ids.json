@@ -1,5 +1,5 @@
 {
-  "next": 10259,
+  "next": 10311,
   "entries": [
     {
       "id": "EL-000001",
@@ -3076,55 +3076,55 @@
     {
       "id": "EL-000513",
       "identity": "components/card-system/CardSummary.jsx|VariantTags|div|div",
-      "fingerprint": "847cc05a0a8c865736072bd546dcd32645ef614bab683b030fc39a633f6f1bac",
+      "fingerprint": "7d159b385714bcd53364dec87804379ef0aa35e6653e6cbdc69cacaec649b503",
       "active": true
     },
     {
       "id": "EL-000514",
       "identity": "components/card-system/CardSummary.jsx|module|Fragment|Fragment",
-      "fingerprint": "86c78acd43fee1d3cd8358c86a73a24169857694666f40cd7a05bb902e38379a",
+      "fingerprint": "ff2f0af64df710da6f4d4e7c191e4be39f4123b45f418a30497d5bc4e6d324c5",
       "active": true
     },
     {
       "id": "EL-000515",
       "identity": "components/card-system/CardSummary.jsx|module|span|span",
-      "fingerprint": "ba7608b20217d2b5164e957543d5980f5d4c068cf3af87767d5caa18c67a4cfd",
+      "fingerprint": "65417712084fd55cb6c98c73ae0379054be33b6df5057646ca7e0490c0b01bc3",
       "active": true
     },
     {
       "id": "EL-000516",
       "identity": "components/card-system/CardSummary.jsx|module|span|Custom",
-      "fingerprint": "c05d21f74dc36a954928457dc95afd04904cf5b559760f8be231a3dc29beb99a",
+      "fingerprint": "ceacb56a2f5920bb715d0550ea562e315c0bbebf7cd92ab51de6e82e17f9b928",
       "active": true
     },
     {
       "id": "EL-000517",
       "identity": "components/card-system/CardSummary.jsx|VariantTags|span|+",
       "fingerprint": "ddc0859ded75628d98a8f47a5333fed3613f52e6f32f5120ef52f8f6b3b53093",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000518",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "e704900d6a6ccbbc718dc6aba3df14326ee73a6e9d6515323f307f7712c5b2c8",
+      "fingerprint": "21e57ec66550c2b9c83e1f2bd97f47d11843097963f85d3cd72026b4602af507",
       "active": true
     },
     {
       "id": "EL-000519",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "2992884643a035e71fa854536095b684d9b35a7235aa5564dc4796148329a551",
+      "fingerprint": "90610dabf0d65be1479aa02b2520517f88d73eb6a208873d7e7cc5c6db0d6ce0",
       "active": true
     },
     {
       "id": "EL-000520",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "d22b1fdd53926d6c8d236f58cc04446a7034dbaa173878d00a6a36c2774bcb11",
+      "fingerprint": "28eaa552289d599f63c9c58bb7be414460a579b25f5d45bd114e1ce8247f979e",
       "active": true
     },
     {
       "id": "EL-000521",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|Heading|Heading",
-      "fingerprint": "a3bc3d974ce842333e496ea8d7756954ab46a8e2464d675684973a7fdd2a11ee",
+      "fingerprint": "c3b369950dbd4780b46a6b3a55ad6117dbb90de54dd51547c3a3806df9087903",
       "active": true
     },
     {
@@ -3166,8 +3166,8 @@
     {
       "id": "EL-000528",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
-      "fingerprint": "d63b6ef7dae55e5a97e62216ce915e07ff2c1fc611947e0fd00196bce20dbf38",
-      "active": true
+      "fingerprint": "d8143d0afa5855fdf389bb83927753ca71f19414b0f5579fc00713990a63648e",
+      "active": false
     },
     {
       "id": "EL-000529",
@@ -3184,7 +3184,7 @@
     {
       "id": "EL-000531",
       "identity": "components/card-system/CardSummary.jsx|CardSummary|VariantTags|VariantTags",
-      "fingerprint": "bc675dbc137b0c362beaad6f864747877b5be755e3ef81caf2bc3ee9e6d033eb",
+      "fingerprint": "dab03a21e824362e203499ecc121348e68640dea142ed84af2f5afcde32c8b71",
       "active": true
     },
     {
@@ -3893,13 +3893,13 @@
       "id": "EL-000649",
       "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|button|Select cards",
       "fingerprint": "ba80d8840eec25c4d194fe04807a74f798cf656be7658f30001711d15b115602",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000650",
       "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|div|aria-label:Card list actions",
       "fingerprint": "af4f548480eec7540f3ac28c2b20024360a7232a445fafd06204cc549f198673",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-000651",
@@ -5404,13 +5404,13 @@
     {
       "id": "EL-000901",
       "identity": "components/CardPrice.jsx|CardPrice|PriceValue|PriceValue",
-      "fingerprint": "c8f0eaa6f4376884d1bcb73c516895b72844e056db0664a2e2ff96574b8eb967",
+      "fingerprint": "36f220e1f15f8d9d6c83221ee4eef48845231322f266b37b1fff08e2bb89196d",
       "active": true
     },
     {
       "id": "EL-000902",
       "identity": "components/CardPrice.jsx|CardPrice|span|span",
-      "fingerprint": "bbd4aba563a093e9d613888a9a24f07a85cb2f1ac662edb5304df4d97a14f67d",
+      "fingerprint": "75cf5552b919efca1d485f62b81853d55f03269e53c3d125c30fc82a4108d4db",
       "active": true
     },
     {
@@ -8080,19 +8080,19 @@
     {
       "id": "EL-001347",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|span",
-      "fingerprint": "227196be79b99f32728cc018ba2dc35037b98eed49265f0e22997bad4c483cb3",
+      "fingerprint": "9a1848183555576c2d1f2cc3fe0db8c3262684bd9792e9290ffc4a33bc78e8df",
       "active": true
     },
     {
       "id": "EL-001348",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|From",
       "fingerprint": "45e4d724c58df0218328ec49295401518af8ee6b90711d1a9eb6347939727bee",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001349",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|PriceValue|PriceValue",
-      "fingerprint": "17596f1696ca58aafb7c42034cbfcb035fa3b4bd34dd06c31437eda1462edf9d",
+      "fingerprint": "b27746204530a3f8acfc0ef4dd4056ec919a2be7e71eb6ebc36f8ef075b5e0eb",
       "active": true
     },
     {
@@ -8104,7 +8104,7 @@
     {
       "id": "EL-001351",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|Newest first Oldest first Card number: Low to high Card number: High to low Card price: lo",
-      "fingerprint": "334ebf0dddbb3f405e67d40491d5bab0b9e580f17a6501ce509ea884d33c5f34",
+      "fingerprint": "1b32b42e4d91d91ae3aedb1a54b31cb09bdd9c0c224f6a757fc04654fead9f4c",
       "active": true
     },
     {
@@ -8326,13 +8326,13 @@
     {
       "id": "EL-001388",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|div|data-testid:catalogue-card-grid",
-      "fingerprint": "8f7f2ad5380b30bf9b7a0b66d81746dd4f26748c7012ad9bc058caa26b9eadbc",
+      "fingerprint": "13a93608d5c0e2190e2bdd6c6b3ea5297e128926fa8966726dbfc6dc364a21ea",
       "active": true
     },
     {
       "id": "EL-001389",
       "identity": "components/checklists/CataloguePicker.jsx|module|article|article",
-      "fingerprint": "7138533d9a60e1c2ee0ac5204c0f6fe1a523ecc75497574ebceac325f5c85983",
+      "fingerprint": "b1b3ba48a454e0ab5b307bf43dd28bf20143da20da2ddf3173dc1f1614a4ea74",
       "active": true
     },
     {
@@ -8362,7 +8362,7 @@
     {
       "id": "EL-001394",
       "identity": "components/checklists/CataloguePicker.jsx|module|CardSummary|CardSummary",
-      "fingerprint": "0911f5249601390e70a39ee319d3d02850cb38e5f99a5ee5007ad774525b29cc",
+      "fingerprint": "54e1b79af893322614521bdce13fdef0a069451c15b97d0b3062db53b9decc38",
       "active": true
     },
     {
@@ -8374,13 +8374,13 @@
     {
       "id": "EL-001396",
       "identity": "components/checklists/CataloguePicker.jsx|module|span|span",
-      "fingerprint": "f720004e422dd9e6c3ba4a9bb71772c5bfacf5f124ffc4e721d1eb544b882c1d",
+      "fingerprint": "e240da3bb95bb156a8e3b9de58ec48efa7e8b30642c081e9bfc3ae1e58a55da5",
       "active": true
     },
     {
       "id": "EL-001397",
       "identity": "components/checklists/CataloguePicker.jsx|module|div|div",
-      "fingerprint": "c054b8bc801b7037c480422fc1cd9496ac14b9792e67ec36ab3fba6f4402b122",
+      "fingerprint": "fc8752bfbad9fbe9a77a43edd25711ed7c82ea963504776f3454fe44790a3abb",
       "active": true
     },
     {
@@ -8482,7 +8482,7 @@
     {
       "id": "EL-001414",
       "identity": "components/checklists/CataloguePicker.jsx|CataloguePicker|Modal|Modal",
-      "fingerprint": "65f32570b3789a368416e86676f99fcb5f352844d3a6b241de1ccccdebf6fcfc",
+      "fingerprint": "cdfc6ff3a038ef5c45d47fdb126ded72fb49d31fc9165dc8f8366a7ebd890657",
       "active": true
     },
     {
@@ -16816,13 +16816,13 @@
     {
       "id": "EL-002803",
       "identity": "components/PriceValue.jsx|PriceValue|span|span",
-      "fingerprint": "291cf9a53c77c6829edd138b86fbfeaff7336710dac48aa879b858705aa5cb90",
+      "fingerprint": "7b356b2bf4c547537670ee05f11560e6740dcbb37cb03af438d275679daf7954",
       "active": true
     },
     {
       "id": "EL-002804",
       "identity": "components/PriceValue.jsx|PriceValue|span|span",
-      "fingerprint": "c0207a18927c7ab5d48a98281a396f529210a650a45038b861029b0f0f4adc4c",
+      "fingerprint": "14d8e49ae19feb04f0441246f80c11496d9ccc1c426ae0c4f7c16a9b6dbf7d83",
       "active": true
     },
     {
@@ -16877,60 +16877,60 @@
       "id": "EL-002813",
       "identity": "components/PriceValue.jsx|PriceValue|div|Currency conversion · Median of buy / sell",
       "fingerprint": "4c35bc1fecccb34759f3ea1f15d1f708f4b42d59b99ddfd80b83ed2ede3f0b51",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002814",
       "identity": "components/PriceValue.jsx|PriceValue|p|Currency conversion · Median of buy / sell",
       "fingerprint": "f834cb399568bf722099d9628dd51950079c3ee49238683978f9f940a318414f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002815",
       "identity": "components/PriceValue.jsx|PriceValue|p|English price fallback . This is an English price estimate.",
       "fingerprint": "6f105002a514165a06f2e52204d58d364a3bd81f2cb4f4c404703ac5bd666d95",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002816",
       "identity": "components/PriceValue.jsx|PriceValue|p|:",
       "fingerprint": "378c3894cd955f4212c381bd29824c93722ae6bfcde289801d4323fe6c6ce4d5",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002817",
       "identity": "components/PriceValue.jsx|PriceValue|p|Price guide checked:",
       "fingerprint": "0474c7af2c8939c6690f6f890dd0a51bf15ff91c96c703e1dea569bb7a1e95a4",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002818",
       "identity": "components/PriceValue.jsx|PriceValue|p|General grade estimate across grading companies.",
-      "fingerprint": "4dfff92de268ee72091ef1d355d70c8f044bcbb0c1a94d7664b302aee95ffd0d",
+      "fingerprint": "3f230429dec73fbaa31f94c2fd2080687e22a79bc5509d973c22d351d5574f70",
       "active": true
     },
     {
       "id": "EL-002819",
       "identity": "components/PriceValue.jsx|PriceValue|a|a",
-      "fingerprint": "87c2338310983e4910189ebdd2fc153a469568266611852a1529553b4a492411",
+      "fingerprint": "76f0263a78e1ed0d24a61a2830ad14d2bc3915dd86c095a0ac4b93616cb9ac6f",
       "active": true
     },
     {
       "id": "EL-002820",
       "identity": "components/PriceValue.jsx|PriceValue|p|Click the price to view its history graph.",
       "fingerprint": "d1b68004959a4c49b71f91acb72a9ace8884834f6625e4786c069d6efc76086b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002821",
       "identity": "components/PriceValue.jsx|PriceValue|dl|Bank buys Bank sells Median",
-      "fingerprint": "b34f9df5283b1a5f366d3f24bfe5347711ba3560e2664c81eb44adf6efb39e6e",
+      "fingerprint": "72b6ee51bc702976320fd20cb366815a1da1bcfe45732483333a0aafca7d68db",
       "active": true
     },
     {
       "id": "EL-002822",
       "identity": "components/PriceValue.jsx|PriceValue|div|Bank buys",
-      "fingerprint": "1b02d957351b68f173d50877c34aa5235ad81832e9bf9d8bc548ee352492d668",
+      "fingerprint": "924933dfe9e85cfbb2f26d32c058401493e13a32a87516d07731e9167e768460",
       "active": true
     },
     {
@@ -16942,13 +16942,13 @@
     {
       "id": "EL-002824",
       "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-      "fingerprint": "c91fc8dbe09f6f43875b11ceb13b061c2f1c9d6910f297093633d53257373ad9",
+      "fingerprint": "9dbd81df01b80fa6d6d88dba4e4d378a7d517e1bf327dc092a4820ba5f486405",
       "active": true
     },
     {
       "id": "EL-002825",
       "identity": "components/PriceValue.jsx|PriceValue|div|Bank sells",
-      "fingerprint": "f4fbe61d8a02b5600f31bd8b444df2c850b4f630426cd6db37e4711aef4826e7",
+      "fingerprint": "7417e8dc2fd13a4ae2386742adaa5a028a5ae6bbee00f3d3cfefab77dd913eaf",
       "active": true
     },
     {
@@ -16960,61 +16960,61 @@
     {
       "id": "EL-002827",
       "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-      "fingerprint": "39dcfba502912820f618d03161b66b3207ecc5c5dd634274c4837394b27cd40b",
+      "fingerprint": "b92cb677376f675113420f126e70f4f8c86251bdb1575230840e9d1dc44dc205",
       "active": true
     },
     {
       "id": "EL-002828",
       "identity": "components/PriceValue.jsx|PriceValue|div|Median",
-      "fingerprint": "c0d056aef67fc4c682867a785d192cf742a175b2b47f30690dab462adfeaac14",
+      "fingerprint": "9add831596d3c407389cc3da951de46fd699a424cec8a1ac14cdfb36c4ee5a14",
       "active": true
     },
     {
       "id": "EL-002829",
       "identity": "components/PriceValue.jsx|PriceValue|dt|Median",
-      "fingerprint": "4cb492a774a71ba0579d80885b830b541cd3643392b08308b2aba9f06f84ff82",
+      "fingerprint": "eb9be4d5942ef7446bd86f1de2e917299b2311cee7535a2024d2973de5f6ba08",
       "active": true
     },
     {
       "id": "EL-002830",
       "identity": "components/PriceValue.jsx|PriceValue|dd|dd",
-      "fingerprint": "705616ee93926e17e22828ca105b043e2d5c762afc2a3ae86f32ed8e8a14bea9",
+      "fingerprint": "917d8f0875fe514e35239b4dfc9363e4ba8976b66a33f07051fef6431aae6ef9",
       "active": true
     },
     {
       "id": "EL-002831",
       "identity": "components/PriceValue.jsx|PriceValue|p|Conversion unavailable",
-      "fingerprint": "579cbe2a9e33dac4cb43b895c56b74e8426cb2eac82b4505cc9bb9a1fdcd1635",
+      "fingerprint": "77ec369544ed058dc558770816b405e88ef67f3c16e3e96790a56c0e26952b57",
       "active": true
     },
     {
       "id": "EL-002832",
       "identity": "components/PriceValue.jsx|PriceValue|p|Calculated before rounding.",
       "fingerprint": "b8daabdebc144ebc159ac2a7923c25f0059364b57b574335c0007c084bcd1696",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002833",
       "identity": "components/PriceValue.jsx|PriceValue|p|Exchange rate date:",
       "fingerprint": "e67824bdc08216f34fda8be613bec2c2f263b55c3a4315f89ec8ff0fad35f6ac",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-002834",
       "identity": "components/PriceValue.jsx|PriceValue|p|Unpriced copies are excluded.",
-      "fingerprint": "6619d81c2a26acce599bc02d6d23e0a67a0c9fcf4a6464d40b4f8a38a63cb5bc",
+      "fingerprint": "915fc904e4738089e8a77b5fffb36ed8ec685a3cdee24a3e5d90ca85faf1c07a",
       "active": true
     },
     {
       "id": "EL-002835",
       "identity": "components/PriceValue.jsx|PriceValue|p|Includes English price estimates.",
-      "fingerprint": "e516867e7e0050d2e81df934c1fc67ba4aec025b8e48c220127eb891873a9595",
+      "fingerprint": "a2f76900e0aa32d637ec8d830eaf28d708aee90155d9287e87812ed565399a9a",
       "active": true
     },
     {
       "id": "EL-002836",
       "identity": "components/PriceValue.jsx|PriceValue|p|Includes general grade estimates across grading companies.",
-      "fingerprint": "4c4fbff0ad84245e16239b6d232be0a878add8cdb1956021252a72af69eae98e",
+      "fingerprint": "a3b4acc294dce523c156461a8e5903e1fd0b56661ab64bde2e4d8298a6ae1903",
       "active": true
     },
     {
@@ -19318,25 +19318,25 @@
     {
       "id": "EL-003220",
       "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-      "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
+      "fingerprint": "23e8a9a70adb1cb918ad799f0760135030d0762ed1db2255f8fda0ca5bae6990",
       "active": true
     },
     {
       "id": "EL-003221",
       "identity": "components/ui/Modal.jsx|Modal|DesktopModal|DesktopModal",
-      "fingerprint": "7f54fa2cc6fd8f147011206a51e6d81253f1f816c1d7859fbe6094284f791843",
+      "fingerprint": "23e8a9a70adb1cb918ad799f0760135030d0762ed1db2255f8fda0ca5bae6990",
       "active": true
     },
     {
       "id": "EL-003222",
       "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-      "fingerprint": "a89f627efcd4aabb87ba0d63c2da93484f32c590373daa3da6aae0863453914c",
+      "fingerprint": "a8d4cf3898e9c0066256e64a1f508c384b68f772e4caeab36edba70d896d631b",
       "active": true
     },
     {
       "id": "EL-003223",
       "identity": "components/ui/Modal.jsx|DesktopModal|div|div",
-      "fingerprint": "a25bea922b742e1688d283d8b2d077afd7643a4f224b438a6f4db0443e144bb0",
+      "fingerprint": "ef8caa28e36a56ced6f3306b13e8b9c10cd3c1cdf92b1392b64f3707bd7f6e9d",
       "active": true
     },
     {
@@ -55708,13 +55708,13 @@
     {
       "id": "EL-009285",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|Modal|Auto-place into open pockets",
-      "fingerprint": "0537021b75d0f1313b3c2349321c60e3dfe9de79c0ef639552e4b5f92d6c50cd",
+      "fingerprint": "c6e2828e82c3e9ccb13150ac88d231f332d5d224fc46ff87ff5c827a4a179796",
       "active": true
     },
     {
       "id": "EL-009286",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|Auto-place into open pockets",
-      "fingerprint": "abea17c57bbfc31d9b3dc3ea5bdbe45ebed27b1f18465d760ac5768a13c58ecd",
+      "fingerprint": "4cdc891d72db0756fa17456efc1fa34e8c39a0f9237731050e681bdb49711700",
       "active": true
     },
     {
@@ -55762,7 +55762,7 @@
     {
       "id": "EL-009294",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|div",
-      "fingerprint": "65e92ff70c70b63be5251ddd09ad527e0d7853740f728677adc4295af0134663",
+      "fingerprint": "e33ed6ef076b26bd6b824d0ed39eeaf4d2f37852b371ebda2358df3fb6d591d3",
       "active": true
     },
     {
@@ -55804,7 +55804,7 @@
     {
       "id": "EL-009301",
       "identity": "pages/PublicBinderPlannerPage.jsx|BinderAddCardsModal|div|div",
-      "fingerprint": "3fa2de3444a5643c6b249f704ebc9ba452b5bccd5e5f1f7414fae7934f89241e",
+      "fingerprint": "244da30dafbcdf9a0bb768d54b900cd4460aaffee38822394361e00877f5fab9",
       "active": true
     },
     {
@@ -61547,6 +61547,318 @@
       "id": "EL-010258",
       "identity": "components/ui/SearchableSelect.jsx|SearchableSelect|ScrollableDropdownList|ScrollableDropdownList",
       "fingerprint": "37175ae27e8674a77060d48c4c73957697c1c2f609bf8c240bfd1b84b6b7fc77",
+      "active": true
+    },
+    {
+      "id": "EL-010259",
+      "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|button|...",
+      "fingerprint": "81b99bb90d6be0f1e0ca82ef771e55d1fe42eeffebc9599de82f9d2646417757",
+      "active": true
+    },
+    {
+      "id": "EL-010260",
+      "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|div|All variants ( )",
+      "fingerprint": "ee5df9af98a0b7420dd1f23abd004be1b1a72540d348f52758e026d534dcdd78",
+      "active": true
+    },
+    {
+      "id": "EL-010261",
+      "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|p|All variants ( )",
+      "fingerprint": "a165603aec1d0c905fbe395119dea585593492dc4206f019d65a139b0801f0a6",
+      "active": true
+    },
+    {
+      "id": "EL-010262",
+      "identity": "components/card-system/CardSummary.jsx|VariantOverflowButton|div|div",
+      "fingerprint": "7c31a09ed6dc53f26c69d09e834b0914c28c15f7dcd502352a9f2281c99ccff3",
+      "active": true
+    },
+    {
+      "id": "EL-010263",
+      "identity": "components/card-system/CardSummary.jsx|module|Fragment|Fragment",
+      "fingerprint": "49be039f7677127dfb056f702f39199ad159f817d3c60c487ea377d53b94a890",
+      "active": true
+    },
+    {
+      "id": "EL-010264",
+      "identity": "components/card-system/CardSummary.jsx|module|span|span",
+      "fingerprint": "be7191a23a6366fbdf9ec19570567071d43c0a6fcb60948c0a13a74e64c00208",
+      "active": true
+    },
+    {
+      "id": "EL-010265",
+      "identity": "components/card-system/CardSummary.jsx|module|span|Custom",
+      "fingerprint": "9d0f0814e633ee108a6a09093e41ba2fa6673249dd1b4018ffa397af701985bd",
+      "active": true
+    },
+    {
+      "id": "EL-010266",
+      "identity": "components/card-system/CardSummary.jsx|VariantTags|VariantOverflowButton|VariantOverflowButton",
+      "fingerprint": "6fb0db52e359c6d1c06e7690241311a3126e019fd4e1202f2af53df4018f3f33",
+      "active": true
+    },
+    {
+      "id": "EL-010267",
+      "identity": "components/card-system/CardSummary.jsx|CardSummary|span|span",
+      "fingerprint": "0445a86e11fba8f0502061454b88271287ab07609bea81933f07e8a71938309a",
+      "active": false
+    },
+    {
+      "id": "EL-010268",
+      "identity": "components/card-system/CardSummary.jsx|CardSummary|span|·",
+      "fingerprint": "f5c56f48e3f29143b1ace196ea8326d3016bd5040975a319b94efd6f8bd49a26",
+      "active": false
+    },
+    {
+      "id": "EL-010269",
+      "identity": "components/card-system/CardSummary.jsx|CardSummary|div|div",
+      "fingerprint": "cf0273916388d6900dfca82718b382e3b3a0e9ab28fca01b326e09fe69185f75",
+      "active": true
+    },
+    {
+      "id": "EL-010270",
+      "identity": "components/CardPrice.jsx|CardPrice|span|—",
+      "fingerprint": "886a6643c41c0bd0e466bebea82aac2e0fe6a567a9ecb9b2c07f106e2abac7bd",
+      "active": true
+    },
+    {
+      "id": "EL-010271",
+      "identity": "components/checklists/CataloguePicker.jsx|CataloguePrice|span|—",
+      "fingerprint": "96069330e5a94493da99011a041b40a7119f0f26982a1b878984fd7e44659a92",
+      "active": true
+    },
+    {
+      "id": "EL-010272",
+      "identity": "components/card-system/SelectionToolbar.jsx|SelectionToolbar|div|aria-label:Card list actions",
+      "fingerprint": "1ad6a73b38cadf583da378b6dc55b76425455df55bf5012448080d6649e29bce",
+      "active": true
+    },
+    {
+      "id": "EL-010273",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "62187d31b24302880831008324929df9aa6e15dae22d2c01328751ef7635dff6",
+      "active": true
+    },
+    {
+      "id": "EL-010274",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "27530f24ed73acf0da54dddb5835c7646dd67ff904947bc64db3edc7f4ce3f27",
+      "active": true
+    },
+    {
+      "id": "EL-010275",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "1ce51452fb43f8c313c71eac0d9451d7654d3e924b90680cf51a5ba828df9e73",
+      "active": true
+    },
+    {
+      "id": "EL-010276",
+      "identity": "components/PriceValue.jsx|PriceValue|p|p",
+      "fingerprint": "a0b49361efb4b4d711721a321067d0e6a005430d498ece631a8339a882ad7cdd",
+      "active": true
+    },
+    {
+      "id": "EL-010277",
+      "identity": "components/PriceValue.jsx|PriceValue|p|Source:",
+      "fingerprint": "bd798e217d61715c1134d3fafe0b77915ccb139cfaae4134000b000f54ffd6bd",
+      "active": true
+    },
+    {
+      "id": "EL-010278",
+      "identity": "components/PriceValue.jsx|PriceValue|span|span",
+      "fingerprint": "d6aadff7f064573347ae1e31947061465a0fe1629c7505c04f606bc01fb29e18",
+      "active": true
+    },
+    {
+      "id": "EL-010279",
+      "identity": "components/PriceValue.jsx|PriceValue|p|p",
+      "fingerprint": "827315c0309d89fd8f66deb4afe788c8840e1df2f79995430e98608a7754ede5",
+      "active": true
+    },
+    {
+      "id": "EL-010280",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "e60310cc4dee45c9a85b3331c99a53532221aad4cda9c5610193a6b832d37b8f",
+      "active": true
+    },
+    {
+      "id": "EL-010281",
+      "identity": "components/PriceValue.jsx|PriceValue|p|p",
+      "fingerprint": "01578000b5570091ad51d1938722584ac020e8b5c3d30d772e2a3ce227054cd6",
+      "active": true
+    },
+    {
+      "id": "EL-010282",
+      "identity": "components/PriceValue.jsx|PriceValue|p|Lowest variant",
+      "fingerprint": "b093c7d5181dc79ee0c7208c9f5620d9282bd77f2388b319f4dc81567b81423b",
+      "active": true
+    },
+    {
+      "id": "EL-010283",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "d1c1446aff902011abfd408dd3a9c9d30544fe900adacc1f5b53bef4193a4ed1",
+      "active": true
+    },
+    {
+      "id": "EL-010284",
+      "identity": "components/PriceValue.jsx|PriceValue|p|English price fallback .",
+      "fingerprint": "0d7f545cb0f64dfb42ed45fb03c36fa2a3a19b9a37f75ad08c136ea69d065fa6",
+      "active": true
+    },
+    {
+      "id": "EL-010285",
+      "identity": "components/PriceValue.jsx|PriceValue|div|All variants ( ) Price",
+      "fingerprint": "c06488743e528aea3e79d25238b7d7f40626348b55c1341b714edc8092f0785c",
+      "active": true
+    },
+    {
+      "id": "EL-010286",
+      "identity": "components/PriceValue.jsx|PriceValue|div|All variants ( ) Price",
+      "fingerprint": "6369b401d4b4a9627ed9eb18b251c5ea5b24548820ac45d73d33437f62f00dc6",
+      "active": true
+    },
+    {
+      "id": "EL-010287",
+      "identity": "components/PriceValue.jsx|PriceValue|span|All variants ( )",
+      "fingerprint": "be8a4e259be3772e2954351298c19a1abdb42f1c39d3b93005c02cf080eabc30",
+      "active": true
+    },
+    {
+      "id": "EL-010288",
+      "identity": "components/PriceValue.jsx|PriceValue|span|Price",
+      "fingerprint": "59bd96491a98635168e722a88b64988f260462c819f33c5dac1cdab98e83dda1",
+      "active": true
+    },
+    {
+      "id": "EL-010289",
+      "identity": "components/PriceValue.jsx|PriceValue|ul|ul",
+      "fingerprint": "9983ae5ef797dc9f5ebb938851c852e934c47ff07c23defea6cec4c0d4854ebf",
+      "active": true
+    },
+    {
+      "id": "EL-010290",
+      "identity": "components/PriceValue.jsx|module|li|li",
+      "fingerprint": "487f75945f93ad330ac54994583c3a21d43fc0aa658e791563fb8242765cc9b2",
+      "active": true
+    },
+    {
+      "id": "EL-010291",
+      "identity": "components/PriceValue.jsx|module|span|span",
+      "fingerprint": "4cd7ea37ffb13997f985b0367dfe99b251a866c7ff7bc6a38e8286efd41239fa",
+      "active": true
+    },
+    {
+      "id": "EL-010292",
+      "identity": "components/PriceValue.jsx|module|span|span",
+      "fingerprint": "cf494f34c0179a708f5526df93965c6295aa9f2a2d9000b194082eb1f2348d6e",
+      "active": true
+    },
+    {
+      "id": "EL-010293",
+      "identity": "components/PriceValue.jsx|PriceValue|div|Bank buys Bank sells Median Median of buy / sell · calculated before rounding.",
+      "fingerprint": "ea08473fd925e070f29d27260349841ea3bd3ac74ae51a6ac83ef5092adc6b95",
+      "active": true
+    },
+    {
+      "id": "EL-010294",
+      "identity": "components/PriceValue.jsx|PriceValue|div|Conversion rate 1 =",
+      "fingerprint": "83ec3779bcc1c2d77b92275081a20bd3184967bb0f590615e7016560a1725725",
+      "active": true
+    },
+    {
+      "id": "EL-010295",
+      "identity": "components/PriceValue.jsx|PriceValue|span|Conversion rate",
+      "fingerprint": "1b0ce47a8b9405dc6a8831027310194a05b96dc2c86c6dc5fb37ab37ba0a6479",
+      "active": true
+    },
+    {
+      "id": "EL-010296",
+      "identity": "components/PriceValue.jsx|PriceValue|ArrowRightLeft|ArrowRightLeft",
+      "fingerprint": "50c88333faac16133e3b495cbe7e53ca2df597b2c88de9d762b79d6349f9e915",
+      "active": true
+    },
+    {
+      "id": "EL-010297",
+      "identity": "components/PriceValue.jsx|PriceValue|span|1 =",
+      "fingerprint": "2c20db8abe0d65467100a796afcc3e7cfe589b0950070e376f6eeac74f5c5276",
+      "active": true
+    },
+    {
+      "id": "EL-010298",
+      "identity": "components/PriceValue.jsx|PriceValue|p|Median of buy / sell · calculated before rounding.",
+      "fingerprint": "e42bbeb826f7c8e9cfb655bbc2d1fef3fd2c35d257c8aca72352760f4ddf10de",
+      "active": true
+    },
+    {
+      "id": "EL-010299",
+      "identity": "components/PriceValue.jsx|PriceValue|div|div",
+      "fingerprint": "e4db1070ac8b7e71929a57b431a05ef3d2732b2693bc0ecaf60108c8cb0e85d7",
+      "active": true
+    },
+    {
+      "id": "EL-010300",
+      "identity": "components/PriceValue.jsx|PriceValue|div|Price fetched",
+      "fingerprint": "118c9db31aa81cb26e555177871fa4a23a8e972ee1cd373d1ea3117257ad821c",
+      "active": true
+    },
+    {
+      "id": "EL-010301",
+      "identity": "components/PriceValue.jsx|PriceValue|span|Price fetched",
+      "fingerprint": "a09d87d2aa6e7e3a74fa0ebaa78d26ec82884aaa59009731093dd3f87abf8718",
+      "active": true
+    },
+    {
+      "id": "EL-010302",
+      "identity": "components/PriceValue.jsx|PriceValue|Clock|Clock",
+      "fingerprint": "c9e924e93354c4876de6cf57c83c6b25f762af1bae60b6274021da555818087a",
+      "active": true
+    },
+    {
+      "id": "EL-010303",
+      "identity": "components/PriceValue.jsx|PriceValue|span|span",
+      "fingerprint": "4a3f5e94d8e92b209eabe72a9c30b7b80373d9b40c994a3ab276d13b85fb48fb",
+      "active": true
+    },
+    {
+      "id": "EL-010304",
+      "identity": "components/PriceValue.jsx|PriceValue|div|Rate fetched",
+      "fingerprint": "6d877c4e03b6a4fe8c033a8e7a72afb81b3eef74d045db4effd9e0ffc593088e",
+      "active": true
+    },
+    {
+      "id": "EL-010305",
+      "identity": "components/PriceValue.jsx|PriceValue|span|Rate fetched",
+      "fingerprint": "0eecb4d33a33e0b9f157c3e36abe876a2c3cb12976bdcf43db1c40c09b1e6455",
+      "active": true
+    },
+    {
+      "id": "EL-010306",
+      "identity": "components/PriceValue.jsx|PriceValue|ArrowRightLeft|ArrowRightLeft",
+      "fingerprint": "1b6cde79a1ab078b4e2f7956e9130246c69af2b3438d73c82eb319d41be2819d",
+      "active": true
+    },
+    {
+      "id": "EL-010307",
+      "identity": "components/PriceValue.jsx|PriceValue|span|span",
+      "fingerprint": "10142cdd29539d040de033fffa0cb7b4c35772dbad3c3c0792063fd39b9342b2",
+      "active": true
+    },
+    {
+      "id": "EL-010308",
+      "identity": "components/PriceValue.jsx|PriceValue|div|Click price for history graph",
+      "fingerprint": "972270778a642d7dde9762f96b77e8216bd651cb56f501988293838892f2aad2",
+      "active": true
+    },
+    {
+      "id": "EL-010309",
+      "identity": "components/PriceValue.jsx|PriceValue|span|Click price for history graph",
+      "fingerprint": "caefb09da46da6c387f0a1ba2cb9a284b5d0c3c371d63697d501251b4307f522",
+      "active": true
+    },
+    {
+      "id": "EL-010310",
+      "identity": "components/PriceValue.jsx|PriceValue|ExternalLink|ExternalLink",
+      "fingerprint": "30aa5ad5db13df0641f872e4f3ec8b46aeecfec462eef03e8e1ba891086340c2",
       "active": true
     }
   ]

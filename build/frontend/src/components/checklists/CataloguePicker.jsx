@@ -33,7 +33,20 @@ import { useCatalogueDetailNavigation } from '../../hooks/useCatalogueDetailNavi
 function CataloguePrice({ card }) {
   const available = card.variants.filter(variant => variant.price != null).sort((left, right) => left.price - right.price)
   const variant = available[0] || card.variants.find(item => item.price_quote) || card.variants[0]
-  return <span className="card-price-highlight">{available.length > 1 && <span className="text-[10px] font-medium">From</span>}<PriceValue amount={variant?.price} quote={variant?.price_quote} currency={variant?.currency} /></span>
+  const hasPrice = variant?.price != null || variant?.price_quote?.amount != null || Boolean(variant?.price_quote?.unavailable_reason)
+  if (!hasPrice) {
+    return <span data-unpriced="true" className="inline-flex min-h-[24px] items-center px-1 text-[11px] font-medium text-text-muted/80" title="No market price available">—</span>
+  }
+  const variantPrices = card.variants.length > 1
+    ? card.variants.map(item => ({
+      key: item.key,
+      name: item.name || item.label || item.key,
+      amount: item.price_quote ? item.price_quote.amount : item.price,
+      currency: item.price_quote?.currency || item.currency,
+      isDisplayed: item === variant,
+    }))
+    : null
+  return <span className="card-price-highlight"><PriceValue amount={variant?.price} quote={variant?.price_quote} currency={variant?.currency} variantPrices={variantPrices} /></span>
 }
 
 export default function CataloguePicker({ listId = null, setId = null, initialLanguage = 'en', isOpen = true, onClose, embedded = false, selectionOnly = false, onSelect, publicCatalogue = false, tradeBinder }) {
@@ -167,16 +180,16 @@ export default function CataloguePicker({ listId = null, setId = null, initialLa
       <div aria-live="polite" className="min-h-5 text-xs text-text-muted">{updating ? <LoadingIndicator compact label="Updating cards" /> : data ? `${data.total || 0} cards found` : ''}</div>
       {pagination('top')}
       {isLoading || (!setId && languagesPending) ? <LoadingIndicator label="Loading cards" /> : (
-        <div data-testid="catalogue-card-grid" aria-busy={updating} className={`grid items-stretch gap-2 ${updating ? 'opacity-60' : ''}`} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+        <div data-testid="catalogue-card-grid" aria-busy={updating} className={`grid auto-rows-fr items-stretch gap-2 ${updating ? 'opacity-60' : ''}`} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
           {cards.map(item => (
-            <article key={item.id} {...selection.bind(item.id, item, !selectionOnly)} style={{ WebkitTouchCallout: 'none' }} className={`card-summary-container relative flex h-full min-w-0 flex-col rounded-lg border border-border bg-bg-card p-2 ${selection.has(item.id) ? 'outline outline-2 outline-brand-red' : ''}`}>
-              {!selectionOnly && (selection.active || activeListId && selectableIds.has(item.id)) && <div className="absolute left-2 top-2 z-10"><SelectionButton compact className="catalogue-card-selection" label={activeListId ? `Select ${item.name} for bulk add` : `Select ${item.name}`} selected={selection.has(item.id)} disabled={updating || bulkMutation.isPending} onClick={() => selection.toggle(item.id, item)} /></div>}
+            <article key={item.id} {...selection.bind(item.id, item, !selectionOnly)} style={{ WebkitTouchCallout: 'none' }} className={`card-summary-container relative flex h-full min-w-0 select-none flex-col rounded-lg border border-border bg-bg-card p-2 ${selection.has(item.id) ? 'outline outline-2 outline-brand-red' : ''}`}>
+              {!selectionOnly && selection.active && (!activeListId || selectableIds.has(item.id)) && <div className="absolute left-2 top-2 z-10"><SelectionButton compact className="catalogue-card-selection" label={activeListId ? `Select ${item.name} for bulk add` : `Select ${item.name}`} selected={selection.has(item.id)} disabled={updating || bulkMutation.isPending} onClick={() => selection.toggle(item.id, item)} /></div>}
               <button type="button" className="block w-full" disabled={updating} onClick={() => chooseCard(item)} aria-label={`View ${item.name} variants`}>
                 <LoadingImage src={resolveCardImageUrl(item)} alt={item.name} loading="lazy" decoding="async" className="card-grid-image" />
               </button>
-              <CardSummary className="my-3" card={item} variants={item.variants} price={<CataloguePrice card={item} />} />
-              {!item.variants.length && <span className="mb-2 text-[10px] text-text-muted">{item.is_custom ? 'No variants' : 'Variants not loaded'}</span>}
-              <div className="catalogue-card-actions border-t border-border pt-2" data-list-target={Boolean(activeListId)}>
+              <CardSummary className="my-2" card={item} variants={item.variants} price={<CataloguePrice card={item} />} />
+              {!item.variants.length && <span className="mb-1 flex min-h-[24px] items-center text-[10px] text-text-muted">{item.is_custom ? 'No variants' : 'Variants not loaded'}</span>}
+              <div className="catalogue-card-actions mt-auto border-t border-border pt-2" data-list-target={Boolean(activeListId)}>
                 {!selectionOnly && <CartAddButton card={item} />}
                 <div className="catalogue-list-actions">
                 {selectionOnly ? <button type="button" className="btn-ghost w-full" disabled={updating} onClick={() => onSelect?.(item)}><Check size={16} /> <span>Select</span></button>
@@ -197,7 +210,7 @@ export default function CataloguePicker({ listId = null, setId = null, initialLa
     </div>
   )
   return <>
-    {embedded ? <div className="space-y-4">{body}</div> : <Modal isOpen={isOpen} onClose={onClose} title={selectionOnly ? 'Select Database Card' : 'Add Cards'} size="xl" className="catalogue-picker-dialog" isObscured={Boolean(card || variantCard)}><div className="p-3 sm:p-5">{body}</div></Modal>}
+    {embedded ? <div className="space-y-4">{body}</div> : <Modal isOpen={isOpen} onClose={onClose} title={selectionOnly ? 'Select Database Card' : 'Add Cards'} size="wide" className="catalogue-picker-dialog" isObscured={Boolean(card || variantCard)}><div className="p-3 sm:p-5">{body}</div></Modal>}
     {variantCard && <VariantPicker key={variantCard.id} card={variantCard} listId={activeListId} tradeBinder={trade} variantsOnly isObscured={Boolean(card)} onShowDetails={() => details.open(variantCard)} onClose={() => setVariantCard(null)} />}
     {card && (editable && !publicMode ? <VariantPicker card={card} listId={activeListId} tradeBinder={trade} collection={Boolean(setId)} navigation={details.navigation} onClose={details.close} /> : <PublicCardDetails card={card} navigation={details.navigation} onClose={details.close} />)}
     {scannerOpen && settings.scanner_enabled === 'true' && <UnifiedCardScanner isOpen onClose={() => setScannerOpen(false)} />}

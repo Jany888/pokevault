@@ -11,7 +11,13 @@ export default function CardPrice({ card = {}, variant, className = '' }) {
   const hasQuote = hasVariant || Object.hasOwn(card, 'price_quote')
   const quote = hasVariant ? variants[variant] : card.price_quote
   const fallbackDisabled = settings?.cross_language_price_fallback === 'false' && card.price_source_lang
-  if (hasQuote || fallbackDisabled) return <PriceValue quote={fallbackDisabled ? null : quote} className={className} />
+  const effectiveQuote = fallbackDisabled ? null : quote
+  const unpricedClass = className.replace(/\bcard-price-highlight\b/g, '').trim()
+  if (hasQuote || fallbackDisabled) {
+    const hasAmount = effectiveQuote?.amount != null || Boolean(effectiveQuote?.unavailable_reason)
+    return <PriceValue quote={effectiveQuote} className={hasAmount ? className : `${unpricedClass} inline-flex min-h-[24px] items-center px-1 text-[11px] font-medium text-text-muted/80`.trim()} />
+  }
   const rawPrice = getPrimaryCardPrice(card, variant, pricePrimary, pricePrimaryField)
-  return <span className={className}>{rawPrice > 0 ? formatPrice(rawPrice) : '—'}</span>
+  if (rawPrice > 0) return <span className={className}>{formatPrice(rawPrice)}</span>
+  return <span className={`${unpricedClass} inline-flex min-h-[24px] items-center px-1 text-[11px] font-medium text-text-muted/80`.trim()} title="No market price available">—</span>
 }

@@ -137,7 +137,7 @@ test('Changing password requires matching confirmation before it can be submitte
 test('Card summaries give prices and actions room at the available card width', async ({ page }, testInfo) => {
   await fixture(page)
   const longName = 'Special stamped reverse holo printing with a very long variant name'
-  await page.route('**/api/cart/catalogue?**', route => route.fulfill({ json: { cards: [{ ...card, variants: [...variants, { key: 'special', name: longName, price_quote: null, price: null }] }], total: 1 } }))
+  await page.route('**/api/cart/catalogue?**', route => route.fulfill({ json: { cards: [{ ...card, variants: [{ key: 'special', name: longName, price_quote: null, price: null }, variants[0], variants[1]] }], total: 1 } }))
   await page.goto('/search')
   const tile = page.locator('article').first()
   await expect(tile.getByRole('heading', { name: 'Bulbasaur', exact: true })).toBeVisible()
@@ -151,6 +151,11 @@ test('Card summaries give prices and actions room at the available card width', 
   const tag = tile.locator('.card-variant-tags [title]').filter({ hasText: longName })
   await expect(tag).toHaveAttribute('title', longName)
   expect(await tag.evaluate(element => element.scrollWidth > element.clientWidth)).toBe(true)
+  const overflow = tile.locator('[data-variant-overflow="true"]')
+  await expect(overflow).toBeVisible()
+  await overflow.click()
+  await expect(page.locator('[data-variant-overflow-popover="true"]')).toContainText('Reverse Holo')
+  await overflow.click()
   const add = await tile.getByRole('button', { name: 'Add Bulbasaur to cart', exact: true }).boundingBox()
   const collection = await tile.getByRole('button', { name: 'Collection', exact: true }).boundingBox()
   if (page.viewportSize().width >= 640 || contentWidth >= 224) {
