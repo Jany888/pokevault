@@ -184,4 +184,64 @@ test.describe('Responsive layout & zero-error guards across all key routes', () 
     expect(harness.pageErrors).toEqual([])
     await ctx.close()
   })
+
+  test('Collections overview renders compact uniform tiles with side-by-side Owned/Full set stats and Group by series toggle', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    const page = await ctx.newPage()
+    const harness = await installSampleApp(page, { role: 'admin' })
+
+    await page.goto('/collection')
+    const grid = page.getByTestId('collections-grid')
+    const tiles = grid.getByTestId('collection-tile')
+    await expect(tiles.first()).toBeVisible()
+    const count = await tiles.count()
+    expect(count).toBeGreaterThanOrEqual(2)
+
+    // Verbose "variants collected · ... owned copies" paragraph is removed; count sits in progress bar
+    await expect(grid).not.toContainText('variants collected')
+    await expect(tiles.first()).toContainText('Owned')
+    await expect(tiles.first()).toContainText('Full set')
+
+    // All tiles in the same row have identical height & aligned progress bars
+    const boxes = await tiles.evaluateAll(nodes => nodes.map(node => ({
+      tile: node.getBoundingClientRect(),
+      bar: node.querySelector('[role="progressbar"]').getBoundingClientRect(),
+    })))
+    const firstRow = boxes.filter(b => Math.abs(b.tile.top - boxes[0].tile.top) < 4)
+    for (const entry of firstRow) {
+      expect(Math.abs(entry.tile.height - firstRow[0].tile.height)).toBeLessThanOrEqual(1.5)
+      expect(Math.abs(entry.bar.top - firstRow[0].bar.top)).toBeLessThanOrEqual(1.5)
+    }
+
+    // Verify set logos stay strictly contained inside their h-14 logo stage (no vertical overflow)
+    const logoBounds = await tiles.first().evaluate(node => {
+      const stage = node.querySelector('img').closest('div')
+      const img = node.querySelector('img')
+      return { stageHeight: stage.getBoundingClientRect().height, imgHeight: img.getBoundingClientRect().height }
+    })
+    expect(logoBounds.imgHeight).toBeLessThanOrEqual(logoBounds.stageHeight)
+
+    // Group by series toggle groups sets under collapsible headers, expanded by default, with Collapse all / Expand all controls
+    const groupBtn = page.getByRole('button', { name: 'Group by series' })
+    await groupBtn.click()
+    await expect(groupBtn).toHaveAttribute('aria-pressed', 'true')
+    const groups = page.getByTestId('collections-series-groups')
+    await expect(groups).toBeVisible()
+    const firstHeader = groups.locator('section > button').first()
+    await expect(firstHeader).toHaveAttribute('aria-expanded', 'true')
+
+    const collapseAll = groups.getByRole('button', { name: 'Collapse all', exact: true })
+    const expandAll = groups.getByRole('button', { name: 'Expand all', exact: true })
+    await expect(expandAll).toBeDisabled()
+    await expect(collapseAll).toBeEnabled()
+    await collapseAll.click()
+    await expect(firstHeader).toHaveAttribute('aria-expanded', 'false')
+    await expect(collapseAll).toBeDisabled()
+    await expect(expandAll).toBeEnabled()
+    await expandAll.click()
+    await expect(firstHeader).toHaveAttribute('aria-expanded', 'true')
+
+    expect(harness.pageErrors).toEqual([])
+    await ctx.close()
+  })
 })

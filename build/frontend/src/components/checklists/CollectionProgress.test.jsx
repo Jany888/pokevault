@@ -31,4 +31,18 @@ describe('collected copy progress', () => {
     expect(markup).toContain('aria-valuenow="50"')
     expect(markup).toContain('2 of 4 copies collected (50%)')
   })
+
+  it('supports a compact count label and hover title in place of Collected', () => {
+    const markup = renderToStaticMarkup(createElement(CollectionProgress, {
+      name: 'Delta Reign',
+      ownedQuantity: 216,
+      requiredQuantity: 228,
+      label: '216 / 228',
+      labelTitle: '216/228 variants collected · 1158 owned copies',
+    }))
+    expect(markup).toContain('216 / 228')
+    expect(markup).toContain('94.7%')
+    expect(markup).toContain('title="216/228 variants collected · 1158 owned copies"')
+    expect(markup).not.toContain('>Collected<')
+  })
 })

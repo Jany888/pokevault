@@ -14,12 +14,12 @@ export function collectionProgress(ownedQuantity, requiredQuantity) {
   return { owned, required, percent, label, complete }
 }
 
-export default function CollectionProgress({ ownedQuantity, requiredQuantity, name, className = '' }) {
+export default function CollectionProgress({ ownedQuantity, requiredQuantity, name, label = 'Collected', labelTitle, className = '' }) {
   const progress = collectionProgress(ownedQuantity, requiredQuantity)
   return <div className={`min-w-0 space-y-1.5 ${className}`}>
     <div className="flex items-center justify-between gap-2 text-xs">
-      <span className="text-text-secondary">Collected</span>
-      <span className={`font-bold tabular-nums ${progress.complete ? 'text-green' : 'text-text-primary'}`}>{progress.label}%</span>
+      <span className="truncate font-medium text-text-secondary tabular-nums" title={labelTitle}>{label}</span>
+      <span className={`shrink-0 font-bold tabular-nums ${progress.complete ? 'text-green' : 'text-text-primary'}`}>{progress.label}%</span>
     </div>
     <div role="progressbar" aria-label={`${name || 'Collection'} collection progress`}
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}

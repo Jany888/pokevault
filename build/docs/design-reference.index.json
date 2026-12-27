@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.5.0",
-  "sourceHash": "5337102fa65c8bac332113eedc0422c68742016284a345fa0e240219263337dc",
+  "sourceHash": "6703f2856a6c6a9b5eb9e1c6a45f353634979a3d78c4b4880c6df0329e045cb6",
   "sourceHashes": {
     "build/VERSION": "732f64d874f90788c0199b0c19bfd9b3b6436e140114e53e462832532d74c61c",
     "build/frontend/package-lock.json": "c3d21c43b1f535d981ee0e073134887b9018f94446708897680fa9d2a2409952",
@@ -134,9 +134,9 @@
     "build/frontend/src/components/checklists/ChecklistPage.jsx": "e43edf3839555a2116131183ec560fa4e2eb26125300573064a7842b9d59dc17",
     "build/frontend/src/components/checklists/ChecklistQrCode.jsx": "97e5ed489a4e6c9250f09e8b74c5301bd22074061332851a078637c99a99562f",
     "build/frontend/src/components/checklists/CollectionExportDialog.jsx": "2862c68c56d0e2e6128947d6c3c3fb1d17584e08e2bf21a427126aa5eaa00e6a",
-    "build/frontend/src/components/checklists/CollectionProgress.jsx": "bfe34758204ab1032ad77bb504e0534a24ced5b0602f8184dde77513c1dca9ec",
-    "build/frontend/src/components/checklists/CollectionValueBadge.jsx": "9d7b2b7187ab7666c9b6879db63b8c9174217719c409cadff5f900618777a5a7",
-    "build/frontend/src/components/checklists/CollectionsOverview.jsx": "2d115f1a7869182883d84e3939d69c2f5f441dbf3e1bf3690064050230af9320",
+    "build/frontend/src/components/checklists/CollectionProgress.jsx": "48d2eb371d37db28e61dac55ba5cbfa0aedc461f1294ff0a0e82f76644299bf4",
+    "build/frontend/src/components/checklists/CollectionValueBadge.jsx": "ba573710b8500b8f2192d22e00521ed27885ced069de13065c28698a8c13b111",
+    "build/frontend/src/components/checklists/CollectionsOverview.jsx": "45e384f6510cc7a0dbdac596eb3c1d2097cb5d27a2557cd1047f1f5422588f32",
     "build/frontend/src/components/checklists/CoverCropper.jsx": "34df22dd0f0609b0417268053287c8e9a56a65d675bbb92430a00b2931b3d207",
     "build/frontend/src/components/checklists/GradedCollectionPage.jsx": "3b2316eb2c0c24b1237c78ae092859a5846d3dd205b179a9f748d070ae5a5842",
     "build/frontend/src/components/checklists/ImageOverrideEditor.jsx": "7e203c6868d8281e24a57468b50ad673ef4298e73bfaa47f5e77811e44316a5b",
@@ -296,7 +296,7 @@
     "build/frontend/src/utils/scannerImages.js": "291368f09efbf3125c16ee5e086a75d12dff011c2aa4fe4024046f6e6fd74d01",
     "build/frontend/src/utils/scannerTimeout.js": "f651b42d7e64c86305dbfc586a213cbee6609038e585d2b803d3cc29f7502d02",
     "build/frontend/src/utils/searchableCheckboxList.js": "b39ceea75285fd1ad7d3a35ac195c5b7ed2c1d597353d5abae2068bcf08b04a6",
-    "build/frontend/src/utils/setPresentation.js": "efc0ebaaaa20603f8c88211d1f697bd593fdbe48770193e21ea0b5ebeffc67bc",
+    "build/frontend/src/utils/setPresentation.js": "9ea643ae00826667de73ea25923a03cc72a53cfe8978d44993b31f3d59a66894",
     "build/frontend/src/utils/settledResults.js": "9fd38d56c81dc2132c6d51171e96c49365efb01d8359e41d7978a58d0a22371f",
     "build/frontend/src/utils/shoppingCart.js": "2aead40d4cbf4f3614e0cd6707c018cab636ee581ebed0745e9dc7dc4c31d9fe",
     "build/frontend/src/utils/tcgdexLanguages.js": "7e877ad9e630dfe4f809ae759ff53d2559043db2489b07c16da1a4d65b405aef",
@@ -50545,22 +50545,22 @@
       "file": "components/checklists/CollectionProgress.jsx",
       "name": "CollectionProgress",
       "id": "SRC-components-checklists-collectionprogress",
-      "hash": "bfe34758204ab1032ad77bb504e0534a24ced5b0602f8184dde77513c1dca9ec",
+      "hash": "48d2eb371d37db28e61dac55ba5cbfa0aedc461f1294ff0a0e82f76644299bf4",
       "routes": [],
       "category": "Components",
       "roles": [
         "admin",
         "guest"
       ],
-      "previewId": "EL-001744",
+      "previewId": "EL-010311",
       "visibility": "guest-visible",
       "elements": [
         {
           "tag": "div",
           "owner": "CollectionProgress",
-          "semantic": "Collected %",
-          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|Collected %",
-          "fingerprint": "d42e3d84c97f9de18f6cb38e1ded6cddaaabd88622724170b65ef911cac77fa0",
+          "semantic": "%",
+          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|%",
+          "fingerprint": "9c4d533fe88584bdb4f3eee192499c78a99e45e029cf6c1804e9c079a0d16372",
           "line": 19,
           "roles": [
             "admin",
@@ -50568,17 +50568,17 @@
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Collected %",
-          "sourceLength": 922,
+          "label": "%",
+          "sourceLength": 982,
           "truncated": false,
-          "id": "EL-001744"
+          "id": "EL-010311"
         },
         {
           "tag": "div",
           "owner": "CollectionProgress",
-          "semantic": "Collected %",
-          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|Collected %",
-          "fingerprint": "ec48a8d4e26eb6584cd3e598744595a8b71b46e6b91d6cb236b1925c35394da1",
+          "semantic": "%",
+          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|%",
+          "fingerprint": "d089ce4bbb3ed0691e598ce969a9d099e0b9dc970d0abab29b661c4d8c7b0358",
           "line": 20,
           "roles": [
             "admin",
@@ -50586,17 +50586,17 @@
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Collected %",
-          "sourceLength": 269,
+          "label": "%",
+          "sourceLength": 329,
           "truncated": false,
-          "id": "EL-001745"
+          "id": "EL-010312"
         },
         {
           "tag": "span",
           "owner": "CollectionProgress",
-          "semantic": "Collected",
-          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|Collected",
-          "fingerprint": "77e68fc5df81215530a45d7b1959577b022f8d131e2da15964dca1157979c5c6",
+          "semantic": "span",
+          "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|span",
+          "fingerprint": "6f281c8fe275c214a1a0729c03a30220c8641fb9ba5c0fc9c39d20a06c814f39",
           "line": 21,
           "roles": [
             "admin",
@@ -50604,17 +50604,17 @@
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "Collected",
-          "sourceLength": 54,
+          "label": "span",
+          "sourceLength": 105,
           "truncated": false,
-          "id": "EL-001746"
+          "id": "EL-010313"
         },
         {
           "tag": "span",
           "owner": "CollectionProgress",
           "semantic": "%",
           "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|%",
-          "fingerprint": "04f6dd970a0de43c06ae68428d4912bca4a5ea51a2c6c57c1fd9a4261addf4e3",
+          "fingerprint": "3c4f3ff3267aacd8661f6b7a441cdce1ca40249e821d0651b23d4c8540aa100b",
           "line": 22,
           "roles": [
             "admin",
@@ -50623,7 +50623,7 @@
           "conditions": [],
           "kind": "markup",
           "label": "%",
-          "sourceLength": 125,
+          "sourceLength": 134,
           "truncated": false,
           "id": "EL-001747"
         },
@@ -50669,7 +50669,7 @@
       "file": "components/checklists/CollectionsOverview.jsx",
       "name": "CollectionsOverview",
       "id": "SRC-components-checklists-collectionsoverview",
-      "hash": "2d115f1a7869182883d84e3939d69c2f5f441dbf3e1bf3690064050230af9320",
+      "hash": "45e384f6510cc7a0dbdac596eb3c1d2097cb5d27a2557cd1047f1f5422588f32",
       "routes": [
         {
           "path": "/collection",
@@ -50686,26 +50686,436 @@
         "admin",
         "guest"
       ],
-      "previewId": "EL-001769",
+      "previewId": "EL-010341",
       "visibility": "guest-visible",
       "elements": [
         {
-          "tag": "PageContainer",
-          "owner": "CollectionsOverview",
-          "semantic": "All sets Started Complete Newest first Oldest first",
-          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageContainer|All sets Started Complete Newest first Oldest first",
-          "fingerprint": "d7415f2672b3b21c8b579c8c4c02230d57f26716a035b93e64c3007ff9486720",
-          "line": 62,
+          "tag": "article",
+          "owner": "CollectionTile",
+          "semantic": "data-testid:collection-tile",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|article|data-testid:collection-tile",
+          "fingerprint": "4da1f4cab50b635aaddddedbbd8a37b7d2e6cf4c07c92b801ab448c9ced2308b",
+          "line": 48,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "collection-tile",
+          "sourceLength": 3197,
+          "truncated": true,
+          "id": "EL-010314"
+        },
+        {
+          "tag": "button",
+          "owner": "CollectionTile",
+          "semantic": "button",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|button|button",
+          "fingerprint": "856a129ee9c8026ae2618a40c3a1c6edc152403e065c94b370a28b928f203a71",
+          "line": 53,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "button",
+          "sourceLength": 1820,
+          "truncated": true,
+          "id": "EL-010315"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+          "fingerprint": "03399b290dd587e68ee7f20e71d61736384ab2f98d256378f3a60aad2d866391",
+          "line": 54,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 307,
+          "truncated": false,
+          "id": "EL-010316"
+        },
+        {
+          "tag": "LoadingImage",
+          "owner": "CollectionTile",
+          "semantic": "LoadingImage",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|LoadingImage|LoadingImage",
+          "fingerprint": "96b86c2fb9fd272c579c603149111027a5e299f34157a1d8581202d098993594",
+          "line": 55,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "component",
-          "label": "All sets Started Complete Newest first Oldest first",
-          "sourceLength": 3539,
+          "label": "LoadingImage",
+          "sourceLength": 144,
+          "truncated": false,
+          "id": "EL-010317"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+          "fingerprint": "90fe631b0e4233ad0c18cc892e8c9ab5cc473ff2402d918abb8cb0d8cf8f06a2",
+          "line": 57,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 844,
+          "truncated": false,
+          "id": "EL-010318"
+        },
+        {
+          "tag": "h2",
+          "owner": "CollectionTile",
+          "semantic": "h2",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|h2|h2",
+          "fingerprint": "d8cc78b3cd5f032580addc26416776a035228dd6cb94183b35a704a7d5874c44",
+          "line": 58,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "h2",
+          "sourceLength": 123,
+          "truncated": false,
+          "id": "EL-010319"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionTile",
+          "semantic": "span",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+          "fingerprint": "574a5c7137f4633da8234505d3bafce0d68750bdb9e88de794df88a185c965a0",
+          "line": 60,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(progress.complete)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 320,
+          "truncated": false,
+          "id": "EL-010320"
+        },
+        {
+          "tag": "Check",
+          "owner": "CollectionTile",
+          "semantic": "Check",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|Check|Check",
+          "fingerprint": "924b66e1e34a15ffb8fa84f7f14fd8c74bd402ae64dee629e64fd132c71efa33",
+          "line": 61,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(progress.complete)"
+          ],
+          "kind": "component",
+          "label": "Check",
+          "sourceLength": 54,
+          "truncated": false,
+          "id": "EL-010321"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionTile",
+          "semantic": "span",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+          "fingerprint": "4a4346845c5c77044d4344d6c02c5e0b7ad7cfc07fd9b455752b9e890bc5fae3",
+          "line": 65,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(progress.complete)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 206,
+          "truncated": false,
+          "id": "EL-010322"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+          "fingerprint": "3943d9a3224a34992bec27bc5e4236ff3a57ad1c5ee24ab65ad34579db72888b",
+          "line": 70,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 458,
+          "truncated": false,
+          "id": "EL-010323"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionTile",
+          "semantic": "span",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+          "fingerprint": "dbbdc15bd9be6df372053f0afe40fbc7e8c253781870cf8928973e74af1149eb",
+          "line": 71,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(item.series)"
+          ],
+          "kind": "markup",
+          "label": "span",
+          "sourceLength": 75,
+          "truncated": false,
+          "id": "EL-010324"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionTile",
+          "semantic": "·",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|·",
+          "fingerprint": "55308cbe55e5afabf95120f6266295810dd45109b20ab40161900ce6c9d9776c",
+          "line": 72,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(item.series && item.release_date)"
+          ],
+          "kind": "markup",
+          "label": "·",
+          "sourceLength": 73,
+          "truncated": false,
+          "id": "EL-010325"
+        },
+        {
+          "tag": "SetReleaseDate",
+          "owner": "CollectionTile",
+          "semantic": "SetReleaseDate",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|SetReleaseDate|SetReleaseDate",
+          "fingerprint": "0602ad56c6ed97d3b59189271950e3e7c17a1207dd5ae639bd93146b47d72158",
+          "line": 73,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "SetReleaseDate",
+          "sourceLength": 105,
+          "truncated": false,
+          "id": "EL-010326"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "Owned",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+          "fingerprint": "454ba587c1f7cfe2c5225e5a29ac25794c257ffb9683ec57a0f7476bf3b28f7c",
+          "line": 77,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Owned",
+          "sourceLength": 1085,
           "truncated": true,
-          "id": "EL-009975"
+          "id": "EL-010327"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "Owned",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+          "fingerprint": "7180eb18160b427b5c6933b5693b5d2417f629b7330f7bf77a510bd85b17cc6f",
+          "line": 78,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Owned",
+          "sourceLength": 803,
+          "truncated": false,
+          "id": "EL-010328"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "Owned",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+          "fingerprint": "debf0a37a7b9bbd2da31dcd1f0e3bed809a952ff56079d86cd3d32f04f21c78b",
+          "line": 79,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Owned",
+          "sourceLength": 602,
+          "truncated": false,
+          "id": "EL-010329"
+        },
+        {
+          "tag": "p",
+          "owner": "CollectionTile",
+          "semantic": "Owned",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|p|Owned",
+          "fingerprint": "b16d98889dc39ba0e3a53c7f19add71c390839bd156a22f7c469be85b6bdd79e",
+          "line": 80,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Owned",
+          "sourceLength": 100,
+          "truncated": false,
+          "id": "EL-010330"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionTile",
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+          "fingerprint": "97b69d94aba013c1cd0db086c1a0fff2cdd08ff71a782d590da232818910e8c2",
+          "line": 81,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 419,
+          "truncated": false,
+          "id": "EL-010331"
+        },
+        {
+          "tag": "PriceValue",
+          "owner": "CollectionTile",
+          "semantic": "PriceValue",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|PriceValue|PriceValue",
+          "fingerprint": "a77f307c01d7c197dd5521163b0a99b9235e0a905bfd6f4b6148cfe2b905ae3c",
+          "line": 83,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(hasOwnedValue)"
+          ],
+          "kind": "component",
+          "label": "PriceValue",
+          "sourceLength": 142,
+          "truncated": false,
+          "id": "EL-010332"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionTile",
+          "semantic": "—",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|—",
+          "fingerprint": "cf92cf5e01fe8bce0087df83b89346952f611f904f62e0e2d6a35d56a230442e",
+          "line": 85,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(hasOwnedValue)"
+          ],
+          "kind": "markup",
+          "label": "—",
+          "sourceLength": 84,
+          "truncated": false,
+          "id": "EL-010333"
+        },
+        {
+          "tag": "CollectionValueBadge",
+          "owner": "CollectionTile",
+          "semantic": "CollectionValueBadge",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|CollectionValueBadge|CollectionValueBadge",
+          "fingerprint": "2862c700e45960fcb72f7616d8bf05691823739d89638b460146d8f4fc20c619",
+          "line": 89,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "CollectionValueBadge",
+          "sourceLength": 48,
+          "truncated": false,
+          "id": "EL-010334"
+        },
+        {
+          "tag": "CollectionProgress",
+          "owner": "CollectionTile",
+          "semantic": "CollectionProgress",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|CollectionProgress|CollectionProgress",
+          "fingerprint": "92fe5c5084216b3af19c7790f5fb167fe009cf051fcdf4e0368678f5c1770e8d",
+          "line": 91,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "CollectionProgress",
+          "sourceLength": 206,
+          "truncated": false,
+          "id": "EL-010335"
+        },
+        {
+          "tag": "PageContainer",
+          "owner": "CollectionsOverview",
+          "semantic": "All sets Started Complete Newest first Oldest first Group by series",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageContainer|All sets Started Complete Newest first Oldest first Group by series",
+          "fingerprint": "9ba7992a3c92e0b63867f672f77bf18a0e2bfde130dcbdc27be5ba41493f22ea",
+          "line": 178,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "All sets Started Complete Newest first Oldest first Group by series",
+          "sourceLength": 5894,
+          "truncated": true,
+          "id": "EL-010336"
         },
         {
           "tag": "ChecklistNav",
@@ -50713,7 +51123,7 @@
           "semantic": "ChecklistNav",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|ChecklistNav|ChecklistNav",
           "fingerprint": "8a16229bc96e69105b2f94f56a9467d26ed354fa86e67dd33f34f5ad051c7522",
-          "line": 63,
+          "line": 179,
           "roles": [
             "admin",
             "guest"
@@ -50731,7 +51141,7 @@
           "semantic": "PageHeader",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageHeader|PageHeader",
           "fingerprint": "f061ae1ffa83ea4b1d9fcc0a7bdcb04e482909ea8d1c24763056e1aea9df1769",
-          "line": 64,
+          "line": 180,
           "roles": [
             "admin",
             "guest"
@@ -50746,20 +51156,20 @@
         {
           "tag": "div",
           "owner": "CollectionsOverview",
-          "semantic": "All sets Started Complete Newest first Oldest first",
-          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|All sets Started Complete Newest first Oldest first",
-          "fingerprint": "c2688cd1a24b02e48728e5d69133792ac190f4705bcc9bd8ed71f1307b3ad192",
-          "line": 65,
+          "semantic": "All sets Started Complete Newest first Oldest first Group by series",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|All sets Started Complete Newest first Oldest first Group by series",
+          "fingerprint": "b19c417502d801ad7a74b06a0bd144dbbe65c89173e88bdd1e9fa3b348f73d9c",
+          "line": 181,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [],
           "kind": "markup",
-          "label": "All sets Started Complete Newest first Oldest first",
-          "sourceLength": 1224,
+          "label": "All sets Started Complete Newest first Oldest first Group by series",
+          "sourceLength": 1685,
           "truncated": true,
-          "id": "EL-001753"
+          "id": "EL-010337"
         },
         {
           "tag": "label",
@@ -50767,7 +51177,7 @@
           "semantic": "label",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|label|label",
           "fingerprint": "c2c1b51ffb86cfe1e9c6e15776f873b41d673f5c7cf9964f76fa63e7d282fd4f",
-          "line": 66,
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -50785,7 +51195,7 @@
           "semantic": "Search",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|Search|Search",
           "fingerprint": "b3c334a72adb279a3d0aabe5909f77def533c7958c6e7016ef1e8d7f2c9f5502",
-          "line": 66,
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -50803,7 +51213,7 @@
           "semantic": "aria-label:Search official sets",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|input|aria-label:Search official sets",
           "fingerprint": "29443e7475f87cb51e9f6e50836f18e4cdd032de6f01931aa813ea428536619e",
-          "line": 66,
+          "line": 182,
           "roles": [
             "admin",
             "guest"
@@ -50821,7 +51231,7 @@
           "semantic": "aria-label:Collection card language",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|select|aria-label:Collection card language",
           "fingerprint": "5f8dd7a63988127914a0410972e7396807667b21ba8c215b21251d0b17c5b0ff",
-          "line": 67,
+          "line": 183,
           "roles": [
             "admin",
             "guest"
@@ -50839,7 +51249,7 @@
           "semantic": "option",
           "identity": "components/checklists/CollectionsOverview.jsx|module|option|option",
           "fingerprint": "28d8cfe59cd7d5c092a172a2a46a31c63b478b4456465734b18d8c9563af73a8",
-          "line": 68,
+          "line": 184,
           "roles": [
             "admin",
             "guest"
@@ -50857,7 +51267,7 @@
           "semantic": "aria-label:Collection progress",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|select|aria-label:Collection progress",
           "fingerprint": "731092cfb8794eb61af221ca63e28eb08fa0be53812f540c97ef51efdee31d32",
-          "line": 70,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
@@ -50875,7 +51285,7 @@
           "semantic": "All sets",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|option|All sets",
           "fingerprint": "b5c78bb9cb183febed111f8742cff9c7cdd0bea4985bc9c53f725b638b29a6c8",
-          "line": 70,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
@@ -50893,7 +51303,7 @@
           "semantic": "Started",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|option|Started",
           "fingerprint": "5d1e4cfc526b13fe8be24b3dfa653d119424218a1694104913ef38cc8e1db3d7",
-          "line": 70,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
@@ -50911,7 +51321,7 @@
           "semantic": "Complete",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|option|Complete",
           "fingerprint": "f2bfb877394bd078a8bb045effc578e61c26cec28a8a1d41b382e39bcb4c0715",
-          "line": 70,
+          "line": 186,
           "roles": [
             "admin",
             "guest"
@@ -50929,7 +51339,7 @@
           "semantic": "aria-label:Collection release order",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|select|aria-label:Collection release order",
           "fingerprint": "a0fdfff5916a0767f2c0444ab906e03833e04c4fc02b07ad401aab70da6f638c",
-          "line": 71,
+          "line": 187,
           "roles": [
             "admin",
             "guest"
@@ -50947,7 +51357,7 @@
           "semantic": "Newest first",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|option|Newest first",
           "fingerprint": "4134a1c238e4386ea51195c992bb1f1b27f99c746b7079f5e2e8e901d1f95611",
-          "line": 71,
+          "line": 187,
           "roles": [
             "admin",
             "guest"
@@ -50965,7 +51375,7 @@
           "semantic": "Oldest first",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|option|Oldest first",
           "fingerprint": "5477bf0576bf5a3a2fb1b7c6117a883ade9d37aceb3c5f1281258b8ccf2a1e33",
-          "line": 71,
+          "line": 187,
           "roles": [
             "admin",
             "guest"
@@ -50978,12 +51388,66 @@
           "id": "EL-001765"
         },
         {
+          "tag": "button",
+          "owner": "CollectionsOverview",
+          "semantic": "Group by series",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Group by series",
+          "fingerprint": "f65a0725f39ce2d266c9f42b913feeb94863c391e3d0b8f8fd12b56c0620071a",
+          "line": 188,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "control",
+          "label": "Group by series",
+          "sourceLength": 453,
+          "truncated": false,
+          "id": "EL-010338"
+        },
+        {
+          "tag": "Layers",
+          "owner": "CollectionsOverview",
+          "semantic": "Layers",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|Layers|Layers",
+          "fingerprint": "7d232109b4bf90d51ac34a1b74efd7b74de05e325285d0a183377f4cf45f7796",
+          "line": 194,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "component",
+          "label": "Layers",
+          "sourceLength": 39,
+          "truncated": false,
+          "id": "EL-010339"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionsOverview",
+          "semantic": "Group by series",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Group by series",
+          "fingerprint": "4cd5d122fd2e362726e5e6eb9cde6f25d7cbf9045811361a8f0664996b96c031",
+          "line": 195,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Group by series",
+          "sourceLength": 28,
+          "truncated": false,
+          "id": "EL-010340"
+        },
+        {
           "tag": "LoadingIndicator",
           "owner": "CollectionsOverview",
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|LoadingIndicator|LoadingIndicator",
           "fingerprint": "5071448dee4e9be7a2b716bb137bd23a3767c270d880cec39dbaaee84d7223d7",
-          "line": 73,
+          "line": 198,
           "roles": [
             "admin",
             "guest"
@@ -51003,7 +51467,7 @@
           "semantic": "Could not load official Collections.",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|p|Could not load official Collections.",
           "fingerprint": "664e657e4082f66ea5d4b56767ff3a20fd7f8d58e80068ac5bb6bb669b3c9095",
-          "line": 74,
+          "line": 199,
           "roles": [
             "admin",
             "guest"
@@ -51023,7 +51487,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|LoadingIndicator|LoadingIndicator",
           "fingerprint": "e3b87f2cca01394713c34dddcba2adcf889939e543ca80f398f84a955fedda92",
-          "line": 75,
+          "line": 200,
           "roles": [
             "admin",
             "guest"
@@ -51040,242 +51504,478 @@
         {
           "tag": "div",
           "owner": "CollectionsOverview",
-          "semantic": "div",
-          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|div",
-          "fingerprint": "121b446b71fdf0a2dab75c5d603bb0ab28e49fed921c37380a0f4d2c68fb74b4",
-          "line": 75,
+          "semantic": "data-testid:collections-series-groups",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|data-testid:collections-series-groups",
+          "fingerprint": "19c7d7e12075293a0523bb21b1f6a453d0b267d03ccae3c3003e60093ed4f6c4",
+          "line": 201,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
           ],
           "kind": "markup",
-          "label": "div",
-          "sourceLength": 1728,
+          "label": "collections-series-groups",
+          "sourceLength": 3298,
           "truncated": true,
-          "id": "EL-001769"
+          "id": "EL-010341"
         },
         {
-          "tag": "article",
-          "owner": "module",
-          "semantic": "·",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|article|·",
-          "fingerprint": "d00f58b4a31db4e0fec9ebcd434529a2d2b5a18780087a4b8a4e33cf07803b74",
-          "line": 76,
+          "tag": "div",
+          "owner": "CollectionsOverview",
+          "semantic": "· Expand all Collapse all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|· Expand all Collapse all",
+          "fingerprint": "21a12324ae35f08389a6c12735789f935b6f03a60c012eab59e3a2b14e073b88",
+          "line": 203,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "markup",
+          "label": "· Expand all Collapse all",
+          "sourceLength": 1218,
+          "truncated": true,
+          "id": "EL-010364"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionsOverview",
+          "semantic": "·",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|·",
+          "fingerprint": "5a3106cbdb247497c97e24bdd5d481e69bf97f5cd31dd9ed02ac482eefc9e5d6",
+          "line": 204,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
           ],
           "kind": "markup",
           "label": "·",
-          "sourceLength": 1599,
+          "sourceLength": 145,
+          "truncated": false,
+          "id": "EL-010365"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionsOverview",
+          "semantic": "Expand all Collapse all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|Expand all Collapse all",
+          "fingerprint": "3d02b686c417ee12a841800cedcaadae6b0610a42b9982ed00b19f7f94ed5faa",
+          "line": 205,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "markup",
+          "label": "Expand all Collapse all",
+          "sourceLength": 936,
+          "truncated": false,
+          "id": "EL-010366"
+        },
+        {
+          "tag": "button",
+          "owner": "CollectionsOverview",
+          "semantic": "Expand all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Expand all",
+          "fingerprint": "bae867e708f435f53685afe7c2557557fee71f5c15d04bfb40345c6a5eba32c5",
+          "line": 206,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "control",
+          "label": "Expand all",
+          "sourceLength": 419,
+          "truncated": false,
+          "id": "EL-010367"
+        },
+        {
+          "tag": "ChevronsUpDown",
+          "owner": "CollectionsOverview",
+          "semantic": "ChevronsUpDown",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|ChevronsUpDown|ChevronsUpDown",
+          "fingerprint": "ea6b3bb6e45e31ab9aa81c266b276adec16c4b8cc9e514fb0b69f6896c859920",
+          "line": 212,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "component",
+          "label": "ChevronsUpDown",
+          "sourceLength": 47,
+          "truncated": false,
+          "id": "EL-010368"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionsOverview",
+          "semantic": "Expand all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Expand all",
+          "fingerprint": "26c44e0a58a5fb34841475eb1211a97035d690d2d4eb2ac3a784839c1fbbc998",
+          "line": 213,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "markup",
+          "label": "Expand all",
+          "sourceLength": 23,
+          "truncated": false,
+          "id": "EL-010369"
+        },
+        {
+          "tag": "button",
+          "owner": "CollectionsOverview",
+          "semantic": "Collapse all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Collapse all",
+          "fingerprint": "98ad22cfc25a4879233e07eef4615e1454d65fc52fe26bbacd54093ba77f374f",
+          "line": 215,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "control",
+          "label": "Collapse all",
+          "sourceLength": 424,
+          "truncated": false,
+          "id": "EL-010370"
+        },
+        {
+          "tag": "ChevronsDownUp",
+          "owner": "CollectionsOverview",
+          "semantic": "ChevronsDownUp",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|ChevronsDownUp|ChevronsDownUp",
+          "fingerprint": "c02c12072477dfbb60d70981f4a6fbffea402b968447b7ef7d363515b4c9c97a",
+          "line": 221,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "component",
+          "label": "ChevronsDownUp",
+          "sourceLength": 47,
+          "truncated": false,
+          "id": "EL-010371"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionsOverview",
+          "semantic": "Collapse all",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Collapse all",
+          "fingerprint": "6dd3ff63f9f41fc0993bbd1712fc2160e05cdb107bdf8dc75b11d77422567556",
+          "line": 222,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(seriesGroups.length > 0)"
+          ],
+          "kind": "markup",
+          "label": "Collapse all",
+          "sourceLength": 25,
+          "truncated": false,
+          "id": "EL-010372"
+        },
+        {
+          "tag": "section",
+          "owner": "module",
+          "semantic": "section",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|section|section",
+          "fingerprint": "0feec3ba955abf8250f15a180b8e19323685e0e2e3b3bdabdafece51d787ed56",
+          "line": 230,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
+          ],
+          "kind": "markup",
+          "label": "section",
+          "sourceLength": 1770,
           "truncated": true,
-          "id": "EL-001770"
+          "id": "EL-010342"
         },
         {
           "tag": "button",
           "owner": "module",
-          "semantic": "·",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|button|·",
-          "fingerprint": "8d6416ae1cc750a4b7833ae49cb9c3f98fd47d79cc18a461806c560d7e527d9b",
-          "line": 77,
+          "semantic": "button",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|button|button",
+          "fingerprint": "148d40b06077f3d20676d2557600b8d26c85b527a0b5c871efbca516d2f28f99",
+          "line": 231,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
           ],
           "kind": "control",
-          "label": "·",
-          "sourceLength": 1158,
+          "label": "button",
+          "sourceLength": 1347,
           "truncated": true,
-          "id": "EL-001771"
+          "id": "EL-010343"
         },
         {
-          "tag": "LoadingImage",
+          "tag": "div",
           "owner": "module",
-          "semantic": "LoadingImage",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|LoadingImage|LoadingImage",
-          "fingerprint": "d0b6bed22383b1f4992a4020d9fb2dcd87e55fcaafc45e2d8da613f66bdd4fae",
-          "line": 82,
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|div|div",
+          "fingerprint": "3759bb85f9ea1c6783db8fd5e9454ac78bb1b9f404d5314a50a287555a3eb805",
+          "line": 237,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
+          ],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 615,
+          "truncated": false,
+          "id": "EL-010344"
+        },
+        {
+          "tag": "ChevronRight",
+          "owner": "module",
+          "semantic": "ChevronRight",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|ChevronRight|ChevronRight",
+          "fingerprint": "90ea6c99ecd3fb7d291b7d856147bcacf50b2a3cae4193d15eb8bed865b9721e",
+          "line": 238,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(isCollapsed)"
           ],
           "kind": "component",
-          "label": "LoadingImage",
-          "sourceLength": 144,
+          "label": "ChevronRight",
+          "sourceLength": 63,
           "truncated": false,
-          "id": "EL-001772"
+          "id": "EL-010345"
+        },
+        {
+          "tag": "ChevronDown",
+          "owner": "module",
+          "semantic": "ChevronDown",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|ChevronDown|ChevronDown",
+          "fingerprint": "5498807a1e6dcbaf0482141485cda2deb43274ec0ef49765f5f77b95dd53a87e",
+          "line": 238,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "!(isCollapsed)"
+          ],
+          "kind": "component",
+          "label": "ChevronDown",
+          "sourceLength": 62,
+          "truncated": false,
+          "id": "EL-010346"
         },
         {
           "tag": "h2",
           "owner": "module",
           "semantic": "h2",
           "identity": "components/checklists/CollectionsOverview.jsx|module|h2|h2",
-          "fingerprint": "8dd4adda61f43fbb8e16c998f54c6000833e79398caab5c9bfb64a6a00a2e50f",
-          "line": 83,
+          "fingerprint": "a343e5e7d827e1dea6bd0b248523435aae7957ad1c186473e474a5803d94f662",
+          "line": 239,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
           ],
           "kind": "markup",
           "label": "h2",
-          "sourceLength": 67,
+          "sourceLength": 78,
           "truncated": false,
           "id": "EL-001773"
         },
         {
-          "tag": "p",
+          "tag": "span",
           "owner": "module",
-          "semantic": "·",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|p|·",
-          "fingerprint": "ef4d63dc05aa86af15aaad0247996b147b5ed2b2d106f509c7a3942066add6a6",
-          "line": 84,
+          "semantic": "span",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|span|span",
+          "fingerprint": "e90dcfef12d1a90d24706cbdb2f39690be9e6bb22350edbb0b19b509f7b13f52",
+          "line": 240,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)"
           ],
           "kind": "markup",
-          "label": "·",
-          "sourceLength": 90,
+          "label": "span",
+          "sourceLength": 260,
           "truncated": false,
-          "id": "EL-001774"
+          "id": "EL-010347"
         },
         {
-          "tag": "SetReleaseDate",
+          "tag": "span",
           "owner": "module",
-          "semantic": "SetReleaseDate",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|SetReleaseDate|SetReleaseDate",
-          "fingerprint": "b4bf6ebb12109c4460509f7aa94ca85c8a55ac702e8b20a645260ad931558a8b",
-          "line": 85,
+          "semantic": "/ complete",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|span|/ complete",
+          "fingerprint": "4d5ed5e5e78b0615f15cb80ded13a57f3bf9cf0a86b3bbba89b4e307f84709d4",
+          "line": 245,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
-          ],
-          "kind": "component",
-          "label": "SetReleaseDate",
-          "sourceLength": 67,
-          "truncated": false,
-          "id": "EL-001775"
-        },
-        {
-          "tag": "p",
-          "owner": "module",
-          "semantic": "p",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|p|p",
-          "fingerprint": "3003fdccf960e978171cbece992012659594aa188991d4ac1533d1a1e09bc140",
-          "line": 86,
-          "roles": [
-            "admin",
-            "guest"
-          ],
-          "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(group.completedSets > 0)"
           ],
           "kind": "markup",
-          "label": "p",
-          "sourceLength": 274,
+          "label": "/ complete",
+          "sourceLength": 173,
           "truncated": false,
-          "id": "EL-001776"
+          "id": "EL-010348"
         },
         {
-          "tag": "p",
+          "tag": "div",
           "owner": "module",
-          "semantic": "p",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|p|p",
-          "fingerprint": "dbd394d58185ecf459b63df5e99b92eb6f41f57742ca4c82cad83bd0a2aa819f",
-          "line": 87,
+          "semantic": "div",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|div|div",
+          "fingerprint": "4b6673eebe9e9da59fa5a7c2a043acbe1311a9501b191055241dcd318c9d96f9",
+          "line": 251,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(!isCollapsed)"
           ],
           "kind": "markup",
-          "label": "p",
-          "sourceLength": 191,
+          "label": "div",
+          "sourceLength": 265,
           "truncated": false,
-          "id": "EL-001777"
+          "id": "EL-010349"
         },
         {
-          "tag": "PriceValue",
+          "tag": "CollectionTile",
           "owner": "module",
-          "semantic": "PriceValue",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|PriceValue|PriceValue",
-          "fingerprint": "2aae72b10f857f8065c39f057cc7b6fa794d3993939dbe20b71ac69951dc96a3",
-          "line": 87,
+          "semantic": "CollectionTile",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionTile|CollectionTile",
+          "fingerprint": "263f0517d9b1a848c46f065a6a1102015576f4d01f8299dbc4cd5646efd0b5e1",
+          "line": 252,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "(groupBySeries)",
+            "(!isCollapsed)"
           ],
           "kind": "component",
-          "label": "PriceValue",
-          "sourceLength": 167,
+          "label": "CollectionTile",
+          "sourceLength": 80,
           "truncated": false,
-          "id": "EL-001778"
+          "id": "EL-010350"
         },
         {
-          "tag": "CollectionValueBadge",
-          "owner": "module",
-          "semantic": "CollectionValueBadge",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionValueBadge|CollectionValueBadge",
-          "fingerprint": "4aeafc8357f4e7458c7604fa49c67dfcb8adc43bc528863d26e01f42a9d33d22",
-          "line": 89,
+          "tag": "div",
+          "owner": "CollectionsOverview",
+          "semantic": "data-testid:collections-grid",
+          "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|data-testid:collections-grid",
+          "fingerprint": "930987972a0e5dc33a79e3f1e1a545b119175dcbc4b30878f9dfa234aae7aa0d",
+          "line": 260,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "!(groupBySeries)"
           ],
-          "kind": "component",
-          "label": "CollectionValueBadge",
-          "sourceLength": 40,
+          "kind": "markup",
+          "label": "collections-grid",
+          "sourceLength": 273,
           "truncated": false,
-          "id": "EL-001779"
+          "id": "EL-010351"
         },
         {
-          "tag": "CollectionProgress",
+          "tag": "CollectionTile",
           "owner": "module",
-          "semantic": "CollectionProgress",
-          "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionProgress|CollectionProgress",
-          "fingerprint": "923c38e067bdcb55d318b9740d9ec9f654bb906d231584341fcc23023c55075c",
-          "line": 90,
+          "semantic": "CollectionTile",
+          "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionTile|CollectionTile",
+          "fingerprint": "263f0517d9b1a848c46f065a6a1102015576f4d01f8299dbc4cd5646efd0b5e1",
+          "line": 261,
           "roles": [
             "admin",
             "guest"
           ],
           "conditions": [
-            "!(languagesPending || isLoading)"
+            "!(languagesPending || isLoading)",
+            "!(groupBySeries)"
           ],
           "kind": "component",
-          "label": "CollectionProgress",
-          "sourceLength": 227,
+          "label": "CollectionTile",
+          "sourceLength": 80,
           "truncated": false,
-          "id": "EL-001780"
+          "id": "EL-010352"
         },
         {
           "tag": "p",
@@ -51283,7 +51983,7 @@
           "semantic": "No matching official sets.",
           "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|p|No matching official sets.",
           "fingerprint": "be20468bc9d48a3d8f71f12352e8cc7c689e5ea2a8955a9f713b7f090715d0e5",
-          "line": 94,
+          "line": 264,
           "roles": [
             "admin",
             "guest"
@@ -51303,7 +52003,7 @@
       "file": "components/checklists/CollectionValueBadge.jsx",
       "name": "CollectionValueBadge",
       "id": "SRC-components-checklists-collectionvaluebadge",
-      "hash": "9d7b2b7187ab7666c9b6879db63b8c9174217719c409cadff5f900618777a5a7",
+      "hash": "ba573710b8500b8f2192d22e00521ed27885ced069de13065c28698a8c13b111",
       "routes": [],
       "category": "Components",
       "roles": [
@@ -51318,8 +52018,8 @@
           "owner": "CollectionValueBadge",
           "semantic": "aria-label:Full set value",
           "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|aria-label:Full set value",
-          "fingerprint": "cd7ab0275ea2ec84a7126ab9f36348f197d79615a88c51f41f6cfe378463ceb6",
-          "line": 26,
+          "fingerprint": "e26224c5028ea333108b5f6b3aec446c0f94bcff76cc98583f1880279895f613",
+          "line": 35,
           "roles": [
             "admin",
             "guest"
@@ -51327,9 +52027,206 @@
           "conditions": [],
           "kind": "markup",
           "label": "Full set value",
-          "sourceLength": 1007,
+          "sourceLength": 1159,
           "truncated": true,
           "id": "EL-001782"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionValueBadge",
+          "semantic": "Full set",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|Full set",
+          "fingerprint": "ab54110a7960b30c089824dbc83ab1753ca679d38a0e371063ea462fceda6be5",
+          "line": 36,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Full set",
+          "sourceLength": 478,
+          "truncated": false,
+          "id": "EL-010353"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionValueBadge",
+          "semantic": "Full set",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|Full set",
+          "fingerprint": "c9a1df18a17651e808c5160d2fe850acb67bff8bf9d3427b67de15a0ba374ebb",
+          "line": 37,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Full set",
+          "sourceLength": 109,
+          "truncated": false,
+          "id": "EL-010354"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionValueBadge",
+          "semantic": "~ ( )",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|~ ( )",
+          "fingerprint": "34a107ac0a50147b6dd6bbb0ad75748614903af01425f3dc8ea7c91f497fd314",
+          "line": 39,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(unpriced > 0)"
+          ],
+          "kind": "markup",
+          "label": "~ ( )",
+          "sourceLength": 241,
+          "truncated": false,
+          "id": "EL-010355"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionValueBadge",
+          "semantic": "( )",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|( )",
+          "fingerprint": "4f6a8eaf114fe5861972b9cd9a83829158d59b98dd3ab214be1c41efeb22aa10",
+          "line": 40,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(unpriced > 0)"
+          ],
+          "kind": "markup",
+          "label": "( )",
+          "sourceLength": 51,
+          "truncated": false,
+          "id": "EL-010356"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionValueBadge",
+          "semantic": "div",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|div",
+          "fingerprint": "638ae80198d5a6efe50feddbf870d7b4f47a145871902a8ce6412b45c56c0569",
+          "line": 44,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "div",
+          "sourceLength": 555,
+          "truncated": false,
+          "id": "EL-010357"
+        },
+        {
+          "tag": "LoadingIndicator",
+          "owner": "CollectionValueBadge",
+          "semantic": "LoadingIndicator",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|LoadingIndicator|LoadingIndicator",
+          "fingerprint": "7e726e0b0a12aee37e1a560a316de7260192c6f318354efb2e599c0ddefa7157",
+          "line": 45,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "(isPending)"
+          ],
+          "kind": "component",
+          "label": "LoadingIndicator",
+          "sourceLength": 59,
+          "truncated": false,
+          "id": "EL-001784"
+        },
+        {
+          "tag": "button",
+          "owner": "CollectionValueBadge",
+          "semantic": "Retry",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|button|Retry",
+          "fingerprint": "06fb56d0b0eb3f697308855d99cb4c1f2e5c3a37a1482c7266b0436a3f186b71",
+          "line": 46,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(isPending)",
+            "(isError)"
+          ],
+          "kind": "control",
+          "label": "Retry",
+          "sourceLength": 125,
+          "truncated": false,
+          "id": "EL-010358"
+        },
+        {
+          "tag": "PriceValue",
+          "owner": "CollectionValueBadge",
+          "semantic": "PriceValue",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|PriceValue|PriceValue",
+          "fingerprint": "9fc0afb94ccaef3526af2955d28dcf716f4af83650f2aa30b6adeb80454de56f",
+          "line": 47,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(isPending)",
+            "!(isError)",
+            "(hasValue)"
+          ],
+          "kind": "component",
+          "label": "PriceValue",
+          "sourceLength": 148,
+          "truncated": false,
+          "id": "EL-001786"
+        },
+        {
+          "tag": "span",
+          "owner": "CollectionValueBadge",
+          "semantic": "—",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|—",
+          "fingerprint": "ce2162f56865943eafb3dc42c93c99ff11bc7edd04345115040386c931745fce",
+          "line": 48,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [
+            "!(isPending)",
+            "!(isError)",
+            "!(hasValue)"
+          ],
+          "kind": "markup",
+          "label": "—",
+          "sourceLength": 57,
+          "truncated": false,
+          "id": "EL-010359"
+        },
+        {
+          "tag": "div",
+          "owner": "CollectionValueBadge",
+          "semantic": "aria-label:Full set value",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|aria-label:Full set value",
+          "fingerprint": "c7c4814729d96e399e11a10648a75eae539f0167b6cf75fb66d0b76874466e5f",
+          "line": 53,
+          "roles": [
+            "admin",
+            "guest"
+          ],
+          "conditions": [],
+          "kind": "markup",
+          "label": "Full set value",
+          "sourceLength": 761,
+          "truncated": false,
+          "id": "EL-010360"
         },
         {
           "tag": "span",
@@ -51337,7 +52234,7 @@
           "semantic": "Full set value",
           "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|Full set value",
           "fingerprint": "72ad9bc36b8feabf716f10797dcb9bb388db17a30a2fa694ca8e3ebed219cd15",
-          "line": 27,
+          "line": 54,
           "roles": [
             "admin",
             "guest"
@@ -51355,7 +52252,7 @@
           "semantic": "LoadingIndicator",
           "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|LoadingIndicator|LoadingIndicator",
           "fingerprint": "7e726e0b0a12aee37e1a560a316de7260192c6f318354efb2e599c0ddefa7157",
-          "line": 28,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -51367,7 +52264,7 @@
           "label": "LoadingIndicator",
           "sourceLength": 59,
           "truncated": false,
-          "id": "EL-001784"
+          "id": "EL-010361"
         },
         {
           "tag": "button",
@@ -51375,7 +52272,7 @@
           "semantic": "Retry value",
           "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|button|Retry value",
           "fingerprint": "a776c659960e34976713039871cb3e202f6550198ffde1eaad79f2254fe11e23",
-          "line": 28,
+          "line": 55,
           "roles": [
             "admin",
             "guest"
@@ -51396,7 +52293,7 @@
           "semantic": "PriceValue",
           "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|PriceValue|PriceValue",
           "fingerprint": "9fc0afb94ccaef3526af2955d28dcf716f4af83650f2aa30b6adeb80454de56f",
-          "line": 29,
+          "line": 56,
           "roles": [
             "admin",
             "guest"
@@ -51409,15 +52306,15 @@
           "label": "PriceValue",
           "sourceLength": 148,
           "truncated": false,
-          "id": "EL-001786"
+          "id": "EL-010362"
         },
         {
           "tag": "span",
           "owner": "CollectionValueBadge",
-          "semantic": "unpriced",
-          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|unpriced",
-          "fingerprint": "58f29e9c2ba9c2657d889c4f308e3b6fb8dd71c85068493d6da52eb1fdfae93e",
-          "line": 30,
+          "semantic": "span",
+          "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|span",
+          "fingerprint": "22ce6c98661521765040a678ffa0cb27e7abf506a1695bb50becd34eb868b8d9",
+          "line": 57,
           "roles": [
             "admin",
             "guest"
@@ -51425,13 +52322,13 @@
           "conditions": [
             "!(isPending)",
             "!(isError)",
-            "(data.unpriced_complete_variants > 0)"
+            "(unpriced > 0)"
           ],
           "kind": "markup",
-          "label": "unpriced",
-          "sourceLength": 160,
+          "label": "span",
+          "sourceLength": 68,
           "truncated": false,
-          "id": "EL-001787"
+          "id": "EL-010363"
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "next": 10311,
+  "next": 10373,
   "entries": [
     {
       "id": "EL-000001",
@@ -10463,24 +10463,24 @@
       "id": "EL-001744",
       "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|Collected %",
       "fingerprint": "d42e3d84c97f9de18f6cb38e1ded6cddaaabd88622724170b65ef911cac77fa0",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001745",
       "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|Collected %",
       "fingerprint": "ec48a8d4e26eb6584cd3e598744595a8b71b46e6b91d6cb236b1925c35394da1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001746",
       "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|Collected",
       "fingerprint": "77e68fc5df81215530a45d7b1959577b022f8d131e2da15964dca1157979c5c6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001747",
       "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|%",
-      "fingerprint": "04f6dd970a0de43c06ae68428d4912bca4a5ea51a2c6c57c1fd9a4261addf4e3",
+      "fingerprint": "3c4f3ff3267aacd8661f6b7a441cdce1ca40249e821d0651b23d4c8540aa100b",
       "active": true
     },
     {
@@ -10517,7 +10517,7 @@
       "id": "EL-001753",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|All sets Started Complete Newest first Oldest first",
       "fingerprint": "c2688cd1a24b02e48728e5d69133792ac190f4705bcc9bd8ed71f1307b3ad192",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001754",
@@ -10613,73 +10613,73 @@
       "id": "EL-001769",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|div",
       "fingerprint": "121b446b71fdf0a2dab75c5d603bb0ab28e49fed921c37380a0f4d2c68fb74b4",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001770",
       "identity": "components/checklists/CollectionsOverview.jsx|module|article|·",
       "fingerprint": "d00f58b4a31db4e0fec9ebcd434529a2d2b5a18780087a4b8a4e33cf07803b74",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001771",
       "identity": "components/checklists/CollectionsOverview.jsx|module|button|·",
       "fingerprint": "8d6416ae1cc750a4b7833ae49cb9c3f98fd47d79cc18a461806c560d7e527d9b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001772",
       "identity": "components/checklists/CollectionsOverview.jsx|module|LoadingImage|LoadingImage",
       "fingerprint": "d0b6bed22383b1f4992a4020d9fb2dcd87e55fcaafc45e2d8da613f66bdd4fae",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001773",
       "identity": "components/checklists/CollectionsOverview.jsx|module|h2|h2",
-      "fingerprint": "8dd4adda61f43fbb8e16c998f54c6000833e79398caab5c9bfb64a6a00a2e50f",
+      "fingerprint": "a343e5e7d827e1dea6bd0b248523435aae7957ad1c186473e474a5803d94f662",
       "active": true
     },
     {
       "id": "EL-001774",
       "identity": "components/checklists/CollectionsOverview.jsx|module|p|·",
       "fingerprint": "ef4d63dc05aa86af15aaad0247996b147b5ed2b2d106f509c7a3942066add6a6",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001775",
       "identity": "components/checklists/CollectionsOverview.jsx|module|SetReleaseDate|SetReleaseDate",
       "fingerprint": "b4bf6ebb12109c4460509f7aa94ca85c8a55ac702e8b20a645260ad931558a8b",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001776",
       "identity": "components/checklists/CollectionsOverview.jsx|module|p|p",
       "fingerprint": "3003fdccf960e978171cbece992012659594aa188991d4ac1533d1a1e09bc140",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001777",
       "identity": "components/checklists/CollectionsOverview.jsx|module|p|p",
       "fingerprint": "dbd394d58185ecf459b63df5e99b92eb6f41f57742ca4c82cad83bd0a2aa819f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001778",
       "identity": "components/checklists/CollectionsOverview.jsx|module|PriceValue|PriceValue",
       "fingerprint": "2aae72b10f857f8065c39f057cc7b6fa794d3993939dbe20b71ac69951dc96a3",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001779",
       "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionValueBadge|CollectionValueBadge",
       "fingerprint": "4aeafc8357f4e7458c7604fa49c67dfcb8adc43bc528863d26e01f42a9d33d22",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001780",
       "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionProgress|CollectionProgress",
       "fingerprint": "923c38e067bdcb55d318b9740d9ec9f654bb906d231584341fcc23023c55075c",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001781",
@@ -10690,7 +10690,7 @@
     {
       "id": "EL-001782",
       "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|aria-label:Full set value",
-      "fingerprint": "cd7ab0275ea2ec84a7126ab9f36348f197d79615a88c51f41f6cfe378463ceb6",
+      "fingerprint": "e26224c5028ea333108b5f6b3aec446c0f94bcff76cc98583f1880279895f613",
       "active": true
     },
     {
@@ -10721,7 +10721,7 @@
       "id": "EL-001787",
       "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|unpriced",
       "fingerprint": "58f29e9c2ba9c2657d889c4f308e3b6fb8dd71c85068493d6da52eb1fdfae93e",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-001788",
@@ -59849,7 +59849,7 @@
       "id": "EL-009975",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageContainer|All sets Started Complete Newest first Oldest first",
       "fingerprint": "d7415f2672b3b21c8b579c8c4c02230d57f26716a035b93e64c3007ff9486720",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-009976",
@@ -61859,6 +61859,378 @@
       "id": "EL-010310",
       "identity": "components/PriceValue.jsx|PriceValue|ExternalLink|ExternalLink",
       "fingerprint": "30aa5ad5db13df0641f872e4f3ec8b46aeecfec462eef03e8e1ba891086340c2",
+      "active": true
+    },
+    {
+      "id": "EL-010311",
+      "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|%",
+      "fingerprint": "9c4d533fe88584bdb4f3eee192499c78a99e45e029cf6c1804e9c079a0d16372",
+      "active": true
+    },
+    {
+      "id": "EL-010312",
+      "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|div|%",
+      "fingerprint": "d089ce4bbb3ed0691e598ce969a9d099e0b9dc970d0abab29b661c4d8c7b0358",
+      "active": true
+    },
+    {
+      "id": "EL-010313",
+      "identity": "components/checklists/CollectionProgress.jsx|CollectionProgress|span|span",
+      "fingerprint": "6f281c8fe275c214a1a0729c03a30220c8641fb9ba5c0fc9c39d20a06c814f39",
+      "active": true
+    },
+    {
+      "id": "EL-010314",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|article|data-testid:collection-tile",
+      "fingerprint": "4da1f4cab50b635aaddddedbbd8a37b7d2e6cf4c07c92b801ab448c9ced2308b",
+      "active": true
+    },
+    {
+      "id": "EL-010315",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|button|button",
+      "fingerprint": "856a129ee9c8026ae2618a40c3a1c6edc152403e065c94b370a28b928f203a71",
+      "active": true
+    },
+    {
+      "id": "EL-010316",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+      "fingerprint": "03399b290dd587e68ee7f20e71d61736384ab2f98d256378f3a60aad2d866391",
+      "active": true
+    },
+    {
+      "id": "EL-010317",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|LoadingImage|LoadingImage",
+      "fingerprint": "96b86c2fb9fd272c579c603149111027a5e299f34157a1d8581202d098993594",
+      "active": true
+    },
+    {
+      "id": "EL-010318",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+      "fingerprint": "90fe631b0e4233ad0c18cc892e8c9ab5cc473ff2402d918abb8cb0d8cf8f06a2",
+      "active": true
+    },
+    {
+      "id": "EL-010319",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|h2|h2",
+      "fingerprint": "d8cc78b3cd5f032580addc26416776a035228dd6cb94183b35a704a7d5874c44",
+      "active": true
+    },
+    {
+      "id": "EL-010320",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+      "fingerprint": "574a5c7137f4633da8234505d3bafce0d68750bdb9e88de794df88a185c965a0",
+      "active": true
+    },
+    {
+      "id": "EL-010321",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|Check|Check",
+      "fingerprint": "924b66e1e34a15ffb8fa84f7f14fd8c74bd402ae64dee629e64fd132c71efa33",
+      "active": true
+    },
+    {
+      "id": "EL-010322",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+      "fingerprint": "4a4346845c5c77044d4344d6c02c5e0b7ad7cfc07fd9b455752b9e890bc5fae3",
+      "active": true
+    },
+    {
+      "id": "EL-010323",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+      "fingerprint": "3943d9a3224a34992bec27bc5e4236ff3a57ad1c5ee24ab65ad34579db72888b",
+      "active": true
+    },
+    {
+      "id": "EL-010324",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|span",
+      "fingerprint": "dbbdc15bd9be6df372053f0afe40fbc7e8c253781870cf8928973e74af1149eb",
+      "active": true
+    },
+    {
+      "id": "EL-010325",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|·",
+      "fingerprint": "55308cbe55e5afabf95120f6266295810dd45109b20ab40161900ce6c9d9776c",
+      "active": true
+    },
+    {
+      "id": "EL-010326",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|SetReleaseDate|SetReleaseDate",
+      "fingerprint": "0602ad56c6ed97d3b59189271950e3e7c17a1207dd5ae639bd93146b47d72158",
+      "active": true
+    },
+    {
+      "id": "EL-010327",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+      "fingerprint": "454ba587c1f7cfe2c5225e5a29ac25794c257ffb9683ec57a0f7476bf3b28f7c",
+      "active": true
+    },
+    {
+      "id": "EL-010328",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+      "fingerprint": "7180eb18160b427b5c6933b5693b5d2417f629b7330f7bf77a510bd85b17cc6f",
+      "active": true
+    },
+    {
+      "id": "EL-010329",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|Owned",
+      "fingerprint": "debf0a37a7b9bbd2da31dcd1f0e3bed809a952ff56079d86cd3d32f04f21c78b",
+      "active": true
+    },
+    {
+      "id": "EL-010330",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|p|Owned",
+      "fingerprint": "b16d98889dc39ba0e3a53c7f19add71c390839bd156a22f7c469be85b6bdd79e",
+      "active": true
+    },
+    {
+      "id": "EL-010331",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|div|div",
+      "fingerprint": "97b69d94aba013c1cd0db086c1a0fff2cdd08ff71a782d590da232818910e8c2",
+      "active": true
+    },
+    {
+      "id": "EL-010332",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|PriceValue|PriceValue",
+      "fingerprint": "a77f307c01d7c197dd5521163b0a99b9235e0a905bfd6f4b6148cfe2b905ae3c",
+      "active": true
+    },
+    {
+      "id": "EL-010333",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|span|—",
+      "fingerprint": "cf92cf5e01fe8bce0087df83b89346952f611f904f62e0e2d6a35d56a230442e",
+      "active": true
+    },
+    {
+      "id": "EL-010334",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|CollectionValueBadge|CollectionValueBadge",
+      "fingerprint": "2862c700e45960fcb72f7616d8bf05691823739d89638b460146d8f4fc20c619",
+      "active": true
+    },
+    {
+      "id": "EL-010335",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionTile|CollectionProgress|CollectionProgress",
+      "fingerprint": "92fe5c5084216b3af19c7790f5fb167fe009cf051fcdf4e0368678f5c1770e8d",
+      "active": true
+    },
+    {
+      "id": "EL-010336",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|PageContainer|All sets Started Complete Newest first Oldest first Group by series",
+      "fingerprint": "9ba7992a3c92e0b63867f672f77bf18a0e2bfde130dcbdc27be5ba41493f22ea",
+      "active": true
+    },
+    {
+      "id": "EL-010337",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|All sets Started Complete Newest first Oldest first Group by series",
+      "fingerprint": "b19c417502d801ad7a74b06a0bd144dbbe65c89173e88bdd1e9fa3b348f73d9c",
+      "active": true
+    },
+    {
+      "id": "EL-010338",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Group by series",
+      "fingerprint": "f65a0725f39ce2d266c9f42b913feeb94863c391e3d0b8f8fd12b56c0620071a",
+      "active": true
+    },
+    {
+      "id": "EL-010339",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|Layers|Layers",
+      "fingerprint": "7d232109b4bf90d51ac34a1b74efd7b74de05e325285d0a183377f4cf45f7796",
+      "active": true
+    },
+    {
+      "id": "EL-010340",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Group by series",
+      "fingerprint": "4cd5d122fd2e362726e5e6eb9cde6f25d7cbf9045811361a8f0664996b96c031",
+      "active": true
+    },
+    {
+      "id": "EL-010341",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|data-testid:collections-series-groups",
+      "fingerprint": "19c7d7e12075293a0523bb21b1f6a453d0b267d03ccae3c3003e60093ed4f6c4",
+      "active": true
+    },
+    {
+      "id": "EL-010342",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|section|section",
+      "fingerprint": "0feec3ba955abf8250f15a180b8e19323685e0e2e3b3bdabdafece51d787ed56",
+      "active": true
+    },
+    {
+      "id": "EL-010343",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|button|button",
+      "fingerprint": "148d40b06077f3d20676d2557600b8d26c85b527a0b5c871efbca516d2f28f99",
+      "active": true
+    },
+    {
+      "id": "EL-010344",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|div|div",
+      "fingerprint": "3759bb85f9ea1c6783db8fd5e9454ac78bb1b9f404d5314a50a287555a3eb805",
+      "active": true
+    },
+    {
+      "id": "EL-010345",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|ChevronRight|ChevronRight",
+      "fingerprint": "90ea6c99ecd3fb7d291b7d856147bcacf50b2a3cae4193d15eb8bed865b9721e",
+      "active": true
+    },
+    {
+      "id": "EL-010346",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|ChevronDown|ChevronDown",
+      "fingerprint": "5498807a1e6dcbaf0482141485cda2deb43274ec0ef49765f5f77b95dd53a87e",
+      "active": true
+    },
+    {
+      "id": "EL-010347",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|span|span",
+      "fingerprint": "e90dcfef12d1a90d24706cbdb2f39690be9e6bb22350edbb0b19b509f7b13f52",
+      "active": true
+    },
+    {
+      "id": "EL-010348",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|span|/ complete",
+      "fingerprint": "4d5ed5e5e78b0615f15cb80ded13a57f3bf9cf0a86b3bbba89b4e307f84709d4",
+      "active": true
+    },
+    {
+      "id": "EL-010349",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|div|div",
+      "fingerprint": "4b6673eebe9e9da59fa5a7c2a043acbe1311a9501b191055241dcd318c9d96f9",
+      "active": true
+    },
+    {
+      "id": "EL-010350",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionTile|CollectionTile",
+      "fingerprint": "263f0517d9b1a848c46f065a6a1102015576f4d01f8299dbc4cd5646efd0b5e1",
+      "active": true
+    },
+    {
+      "id": "EL-010351",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|data-testid:collections-grid",
+      "fingerprint": "930987972a0e5dc33a79e3f1e1a545b119175dcbc4b30878f9dfa234aae7aa0d",
+      "active": true
+    },
+    {
+      "id": "EL-010352",
+      "identity": "components/checklists/CollectionsOverview.jsx|module|CollectionTile|CollectionTile",
+      "fingerprint": "263f0517d9b1a848c46f065a6a1102015576f4d01f8299dbc4cd5646efd0b5e1",
+      "active": true
+    },
+    {
+      "id": "EL-010353",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|Full set",
+      "fingerprint": "ab54110a7960b30c089824dbc83ab1753ca679d38a0e371063ea462fceda6be5",
+      "active": true
+    },
+    {
+      "id": "EL-010354",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|Full set",
+      "fingerprint": "c9a1df18a17651e808c5160d2fe850acb67bff8bf9d3427b67de15a0ba374ebb",
+      "active": true
+    },
+    {
+      "id": "EL-010355",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|~ ( )",
+      "fingerprint": "34a107ac0a50147b6dd6bbb0ad75748614903af01425f3dc8ea7c91f497fd314",
+      "active": true
+    },
+    {
+      "id": "EL-010356",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|( )",
+      "fingerprint": "4f6a8eaf114fe5861972b9cd9a83829158d59b98dd3ab214be1c41efeb22aa10",
+      "active": true
+    },
+    {
+      "id": "EL-010357",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|div",
+      "fingerprint": "638ae80198d5a6efe50feddbf870d7b4f47a145871902a8ce6412b45c56c0569",
+      "active": true
+    },
+    {
+      "id": "EL-010358",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|button|Retry",
+      "fingerprint": "06fb56d0b0eb3f697308855d99cb4c1f2e5c3a37a1482c7266b0436a3f186b71",
+      "active": true
+    },
+    {
+      "id": "EL-010359",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|—",
+      "fingerprint": "ce2162f56865943eafb3dc42c93c99ff11bc7edd04345115040386c931745fce",
+      "active": true
+    },
+    {
+      "id": "EL-010360",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|div|aria-label:Full set value",
+      "fingerprint": "c7c4814729d96e399e11a10648a75eae539f0167b6cf75fb66d0b76874466e5f",
+      "active": true
+    },
+    {
+      "id": "EL-010361",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|LoadingIndicator|LoadingIndicator",
+      "fingerprint": "7e726e0b0a12aee37e1a560a316de7260192c6f318354efb2e599c0ddefa7157",
+      "active": true
+    },
+    {
+      "id": "EL-010362",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|PriceValue|PriceValue",
+      "fingerprint": "9fc0afb94ccaef3526af2955d28dcf716f4af83650f2aa30b6adeb80454de56f",
+      "active": true
+    },
+    {
+      "id": "EL-010363",
+      "identity": "components/checklists/CollectionValueBadge.jsx|CollectionValueBadge|span|span",
+      "fingerprint": "22ce6c98661521765040a678ffa0cb27e7abf506a1695bb50becd34eb868b8d9",
+      "active": true
+    },
+    {
+      "id": "EL-010364",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|· Expand all Collapse all",
+      "fingerprint": "21a12324ae35f08389a6c12735789f935b6f03a60c012eab59e3a2b14e073b88",
+      "active": true
+    },
+    {
+      "id": "EL-010365",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|·",
+      "fingerprint": "5a3106cbdb247497c97e24bdd5d481e69bf97f5cd31dd9ed02ac482eefc9e5d6",
+      "active": true
+    },
+    {
+      "id": "EL-010366",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|div|Expand all Collapse all",
+      "fingerprint": "3d02b686c417ee12a841800cedcaadae6b0610a42b9982ed00b19f7f94ed5faa",
+      "active": true
+    },
+    {
+      "id": "EL-010367",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Expand all",
+      "fingerprint": "bae867e708f435f53685afe7c2557557fee71f5c15d04bfb40345c6a5eba32c5",
+      "active": true
+    },
+    {
+      "id": "EL-010368",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|ChevronsUpDown|ChevronsUpDown",
+      "fingerprint": "ea6b3bb6e45e31ab9aa81c266b276adec16c4b8cc9e514fb0b69f6896c859920",
+      "active": true
+    },
+    {
+      "id": "EL-010369",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Expand all",
+      "fingerprint": "26c44e0a58a5fb34841475eb1211a97035d690d2d4eb2ac3a784839c1fbbc998",
+      "active": true
+    },
+    {
+      "id": "EL-010370",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|button|Collapse all",
+      "fingerprint": "98ad22cfc25a4879233e07eef4615e1454d65fc52fe26bbacd54093ba77f374f",
+      "active": true
+    },
+    {
+      "id": "EL-010371",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|ChevronsDownUp|ChevronsDownUp",
+      "fingerprint": "c02c12072477dfbb60d70981f4a6fbffea402b968447b7ef7d363515b4c9c97a",
+      "active": true
+    },
+    {
+      "id": "EL-010372",
+      "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Collapse all",
+      "fingerprint": "6dd3ff63f9f41fc0993bbd1712fc2160e05cdb107bdf8dc75b11d77422567556",
       "active": true
     }
   ]
