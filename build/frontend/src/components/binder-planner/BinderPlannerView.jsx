@@ -181,14 +181,14 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
       queryClient.invalidateQueries({ queryKey: ['binder-planner-artworks'] })
       setCoverUploadName('')
       if (planner) {
-        setEditCover(prev => ({ ...prev, cover_artwork_id: uploaded.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }))
+        const nextCover = { ...editCover, cover_artwork_id: uploaded.id, cover_zoom: 1, cover_offset_x: 0, cover_offset_y: 0 }
+        setEditCover(nextCover)
         updateMutation.mutate(
           {
-            cover_artwork_id: uploaded.id,
-            cover_zoom: 1,
-            cover_offset_x: 0,
-            cover_offset_y: 0,
-            show_cover_title: editCover.show_cover_title,
+            name: editName || planner.name,
+            outer_color: editOuterColor,
+            inside_color: editInsideColor,
+            ...nextCover,
           },
           { onSuccess: () => toast.success(`Front cover "${uploaded.name}" uploaded and applied`) },
         )
@@ -321,6 +321,58 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
     },
     onError: error => toast.error(getApiErrorMessage(error)),
   })
+
+  const hasUnsavedAppearance = useMemo(() => {
+    if (!planner) return false
+    return (
+      (editName || '') !== (planner.name || defaultTitle)
+      || (editOuterColor || '#1e293b') !== (planner.outer_color || '#1e293b')
+      || (editInsideColor || '#0f172a') !== (planner.inside_color || '#0f172a')
+      || (editCover.cover_artwork_id || null) !== (planner.cover_artwork_id || null)
+      || Math.abs(Number(editCover.cover_zoom ?? 1) - Number(planner.cover_zoom ?? 1)) > 0.001
+      || Math.abs(Number(editCover.cover_offset_x ?? 0) - Number(planner.cover_offset_x ?? 0)) > 0.01
+      || Math.abs(Number(editCover.cover_offset_y ?? 0) - Number(planner.cover_offset_y ?? 0)) > 0.01
+      || (editCover.cover_logo_set_id || null) !== (planner.cover_logo_set_id || null)
+      || (editCover.cover_logo_url || null) !== (planner.cover_logo_url || null)
+      || Math.abs(Number(editCover.cover_logo_size ?? 55) - Number(planner.cover_logo_size ?? 55)) > 0.01
+      || Math.abs(Number(editCover.cover_logo_x ?? 0) - Number(planner.cover_logo_x ?? 0)) > 0.01
+      || Math.abs(Number(editCover.cover_logo_y ?? 0) - Number(planner.cover_logo_y ?? 0)) > 0.01
+      || Boolean(editCover.show_cover_title !== false) !== Boolean(planner.show_cover_title !== false)
+    )
+  }, [planner, defaultTitle, editName, editOuterColor, editInsideColor, editCover])
+
+  const buildAppearancePayload = (overrides = {}) => ({
+    name: editName?.trim() || planner?.name || defaultTitle,
+    outer_color: editOuterColor,
+    inside_color: editInsideColor,
+    ...editCover,
+    cover_artwork_id: editCover.cover_artwork_id || null,
+    ...overrides,
+  })
+
+  const handleCloseSettings = async () => {
+    setResizeWarning(null)
+    if (planner && hasUnsavedAppearance && !updateMutation.isPending) {
+      try {
+        await updateMutation.mutateAsync(buildAppearancePayload())
+        toast.success('Binder appearance saved')
+      } catch {
+        return
+      }
+    }
+    setSettingsOpen(false)
+  }
+
+  const displayedPlanner = useMemo(() => {
+    if (!planner || !settingsOpen) return planner
+    return {
+      ...planner,
+      name: editName || planner.name,
+      outer_color: editOuterColor,
+      inside_color: editInsideColor,
+      ...editCover,
+    }
+  }, [planner, settingsOpen, editName, editOuterColor, editInsideColor, editCover])
 
   const ownershipByKey = useMemo(() => {
     const map = new Map()
@@ -986,7 +1038,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
         <div className={`relative min-w-0 overflow-hidden rounded-xl border border-border/60 bg-black/25 ${fullscreen ? 'min-h-[320px] flex-1' : 'h-[380px] w-full flex-none sm:h-[480px] lg:h-full lg:w-auto lg:flex-1'}`}>
           {viewMode === '2d' ? (
             <BinderFlatSpread
-              planner={planner}
+              planner={displayedPlanner}
               spreadIndex={spreadIndex}
               onChangeSpread={setSpreadManually}
               ownershipByKey={ownershipByKey}
@@ -1001,7 +1053,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
             />
           ) : (
             <BinderFlipBook
-              planner={planner}
+              planner={displayedPlanner}
               spreadIndex={spreadIndex}
               onChangeSpread={setSpreadManually}
               ownershipByKey={ownershipByKey}
@@ -1149,7 +1201,7 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
 
       {/* Binder Settings & Linked Sources Modal */}
       {!readOnly && (
-        <Modal isOpen={settingsOpen} onClose={() => { setSettingsOpen(false); setResizeWarning(null) }} title="Binder Planner Settings" size="lg">
+        <Modal isOpen={settingsOpen} onClose={handleCloseSettings} title="Binder Planner Settings" size="lg">
           <div className="space-y-5 p-4 sm:p-5">
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="text-xs text-text-muted sm:col-span-2">
@@ -1250,23 +1302,21 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
                 />
               </div>
 
-              <div className="sm:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-2">
                 <button
                   type="button"
-                  className="btn-secondary text-xs"
+                  disabled={updateMutation.isPending}
+                  className={hasUnsavedAppearance ? 'btn-primary text-xs' : 'btn-secondary text-xs'}
                   onClick={() => updateMutation.mutate(
-                    {
-                      name: editName,
-                      outer_color: editOuterColor,
-                      inside_color: editInsideColor,
-                      ...editCover,
-                      cover_artwork_id: editCover.cover_artwork_id || null,
-                    },
+                    buildAppearancePayload(),
                     { onSuccess: () => toast.success('Binder appearance saved') },
                   )}
                 >
-                  Save appearance
+                  {updateMutation.isPending ? 'Saving…' : hasUnsavedAppearance ? 'Save appearance' : 'Appearance saved'}
                 </button>
+                {hasUnsavedAppearance && (
+                  <span className="text-[11px] font-medium text-yellow">Unsaved front cover changes (also saved on Done)</span>
+                )}
               </div>
             </div>
 
@@ -1546,7 +1596,9 @@ export default function BinderPlannerView({ sourceKind, sourceId, defaultTitle =
               >
                 <Trash2 size={14} aria-hidden="true" /> Delete binder planner
               </button>
-              <button type="button" className="btn-primary text-xs" onClick={() => setSettingsOpen(false)}>Done</button>
+              <button type="button" className="btn-primary text-xs" disabled={updateMutation.isPending} onClick={handleCloseSettings}>
+                {updateMutation.isPending ? 'Saving…' : hasUnsavedAppearance ? 'Save & Done' : 'Done'}
+              </button>
             </div>
           </div>
         </Modal>

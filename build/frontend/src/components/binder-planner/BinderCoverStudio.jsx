@@ -62,6 +62,8 @@ export default function BinderCoverStudio({
   const [pdfOpen, setPdfOpen] = useState(false)
   const [pdfPaper, setPdfPaper] = useState('a4')
   const [pdfScaleMode, setPdfScaleMode] = useState('actual')
+  const [pdfOrientation, setPdfOrientation] = useState('auto')
+  const [pdfOverlap, setPdfOverlap] = useState(true)
   const [pdfPaintStyle, setPdfPaintStyle] = useState('color')
   const [pdfCutLines, setPdfCutLines] = useState(true)
   const defaultPhysical = useMemo(
@@ -122,9 +124,13 @@ export default function BinderCoverStudio({
   const activeCoverWidthMm = customWidthMm ?? defaultPhysical.widthMm
   const activeCoverHeightMm = customHeightMm ?? defaultPhysical.heightMm
   const pdfPlan = useMemo(
-    () => planCoverPdfTiles(activeCoverWidthMm, activeCoverHeightMm, pdfPaper, pdfScaleMode),
-    [activeCoverWidthMm, activeCoverHeightMm, pdfPaper, pdfScaleMode],
+    () => planCoverPdfTiles(activeCoverWidthMm, activeCoverHeightMm, pdfPaper, pdfScaleMode, {
+      orientation: pdfOrientation,
+      overlapMm: pdfOverlap ? 5 : 0,
+    }),
+    [activeCoverWidthMm, activeCoverHeightMm, pdfPaper, pdfScaleMode, pdfOrientation, pdfOverlap],
   )
+  const pdfOrientationLabel = pdfPlan.orientation === 'landscape' ? 'Landscape' : 'Portrait'
 
   const handlePointerDown = event => {
     if (!effectiveDragTarget || event.button !== 0) return
@@ -200,13 +206,16 @@ export default function BinderCoverStudio({
         planner,
         paper: pdfPaper,
         scaleMode: pdfScaleMode,
+        orientation: pdfOrientation,
+        overlapMm: pdfOverlap ? 5 : 0,
         coverWidthMm: activeCoverWidthMm,
         coverHeightMm: activeCoverHeightMm,
         paintStyle: pdfPaintStyle,
         cutLines: pdfCutLines,
         resolveArtworkUrl,
       })
-      toast.success(`Exported cover PDF (${res.pages} page${res.pages === 1 ? '' : 's'} · ${res.widthMm}×${res.heightMm} mm)`)
+      const orient = res.orientation === 'landscape' ? 'Landscape' : 'Portrait'
+      toast.success(`Exported cover PDF (${res.pages} ${orient} page${res.pages === 1 ? '' : 's'} · ${res.widthMm}×${res.heightMm} mm)`)
     } catch (err) {
       toast.error(err?.message || 'Could not export cover PDF')
     } finally {
@@ -698,13 +707,13 @@ export default function BinderCoverStudio({
                 Print at 100% scale to use as a full-color reference or exact 1:1 tracing guide before painting your binder.
               </p>
             </div>
-            <span className="font-mono text-[11px] font-semibold text-text-secondary tabular-nums">
-              {pdfPlan.pages.length} {pdfPaper.toUpperCase()} page{pdfPlan.pages.length === 1 ? '' : 's'}
+            <span className="font-mono text-[11px] font-semibold text-text-secondary tabular-nums" data-testid="binder-cover-pdf-summary">
+              {pdfPlan.pages.length} {pdfPaper.toUpperCase()} {pdfOrientationLabel} page{pdfPlan.pages.length === 1 ? '' : 's'}
               {pdfPlan.pages.length > 1 ? ` (${pdfPlan.cols}×${pdfPlan.rows} tiles)` : ''}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="space-y-1">
               <span className="block text-[11px] font-semibold text-text-secondary">Painting template style</span>
               <div className="grid grid-cols-3 gap-1">
@@ -751,6 +760,30 @@ export default function BinderCoverStudio({
                 ))}
               </div>
             </div>
+
+            <div className="space-y-1">
+              <span className="block text-[11px] font-semibold text-text-secondary">Page orientation</span>
+              <div className="grid grid-cols-3 gap-1">
+                {[
+                  { id: 'auto', label: 'Auto' },
+                  { id: 'portrait', label: 'Portrait' },
+                  { id: 'landscape', label: 'Landscape' },
+                ].map(opt => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setPdfOrientation(opt.id)}
+                    className={`rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                      pdfOrientation === opt.id
+                        ? 'border-brand-red bg-brand-red text-brand-contrast'
+                        : 'border-border bg-bg-elevated/40 text-text-secondary hover:text-text-primary'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -786,10 +819,16 @@ export default function BinderCoverStudio({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
-              <Checkbox checked={pdfCutLines} onChange={e => setPdfCutLines(e.target.checked)} />
-              <span>Dashed cut & alignment border</span>
-            </label>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-text-secondary">
+                <Checkbox checked={pdfCutLines} onChange={e => setPdfCutLines(e.target.checked)} />
+                <span>Dashed cut & alignment border</span>
+              </label>
+              <label className={`inline-flex items-center gap-2 text-xs ${pdfPlan.pages.length > 1 ? 'cursor-pointer text-text-secondary' : 'cursor-not-allowed text-text-muted/70'}`}>
+                <Checkbox checked={pdfOverlap} disabled={pdfPlan.pages.length <= 1} onChange={e => setPdfOverlap(e.target.checked)} />
+                <span>5 mm tape overlap & alignment marks</span>
+              </label>
+            </div>
             <button
               type="button"
               className="btn-primary-sm text-xs"

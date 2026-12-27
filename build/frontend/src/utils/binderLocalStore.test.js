@@ -146,9 +146,15 @@ describe('binderLocalStore utilities', () => {
     expect(getDefaultCoverPhysicalSizeMm(4, 4)).toEqual({ widthMm: 325, heightMm: 405 })
 
     const actual3x3 = planCoverPdfTiles(240, 305, 'a4', 'actual')
-    expect(actual3x3.cols).toBe(2)
+    expect(actual3x3.orientation).toBe('landscape')
+    expect(actual3x3.cols).toBe(1)
     expect(actual3x3.rows).toBe(2)
-    expect(actual3x3.pages).toHaveLength(4)
+    expect(actual3x3.pages).toHaveLength(2)
+
+    const portrait3x3 = planCoverPdfTiles(240, 305, 'a4', 'actual', { orientation: 'portrait' })
+    expect(portrait3x3.cols).toBe(2)
+    expect(portrait3x3.rows).toBe(2)
+    expect(portrait3x3.pages).toHaveLength(4)
 
     const fit3x3 = planCoverPdfTiles(240, 305, 'a4', 'fit')
     expect(fit3x3.pages).toHaveLength(1)

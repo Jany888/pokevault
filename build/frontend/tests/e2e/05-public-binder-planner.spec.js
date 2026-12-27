@@ -79,17 +79,110 @@ test.describe('Public Binder / Page Planner (/binder-planner)', () => {
     await settingsDialog.getByRole('button', { name: /Set as default size/i }).click()
     await expect(settingsDialog.getByText(/Saved default:\s*72%/)).toBeVisible()
 
-    // Open Cover PDF export controls for painting and verify Outline + 1:1 multi-page tiling readout
+    // Open Cover PDF export controls for painting and verify Auto Landscape (2 pages, 1x2), manual Portrait (4 pages, 2x2), and Fit to 1 Page
     await settingsDialog.getByRole('button', { name: 'Export Cover PDF' }).click()
     const pdfPanel = settingsDialog.getByTestId('binder-cover-pdf-panel')
     await expect(pdfPanel).toBeVisible()
     await pdfPanel.getByRole('button', { name: 'Outline', exact: true }).click()
-    await expect(pdfPanel.getByText(/4 A4 pages/i)).toBeVisible()
+    await expect(pdfPanel.getByTestId('binder-cover-pdf-summary')).toContainText(/2 A4 Landscape pages \(1×2 tiles\)/i)
+    await pdfPanel.getByRole('button', { name: 'Portrait', exact: true }).click()
+    await expect(pdfPanel.getByTestId('binder-cover-pdf-summary')).toContainText(/4 A4 Portrait pages \(2×2 tiles\)/i)
+    await pdfPanel.getByRole('button', { name: 'Auto', exact: true }).click()
+    await expect(pdfPanel.getByTestId('binder-cover-pdf-summary')).toContainText(/2 A4 Landscape pages \(1×2 tiles\)/i)
     await pdfPanel.getByRole('button', { name: 'Fit to 1 Page' }).click()
-    await expect(pdfPanel.getByText(/1 A4 page/i)).toBeVisible()
+    await expect(pdfPanel.getByTestId('binder-cover-pdf-summary')).toContainText(/1 A4 Portrait page$/i)
+
+    // Close Settings and flip to Front Cover -> verify the selected Collection Logo is rendered on the live binder front cover
+    await settingsDialog.getByRole('button', { name: 'Done', exact: true }).click()
+    await expect(settingsDialog).toBeHidden()
+    await page.getByRole('button', { name: /Previous/i }).first().click()
+    const frontCoverLogo = page.getByRole('button', { name: /Open .* front cover/i }).locator('img[alt="Collection logo overlay"]')
+    await expect(frontCoverLogo).toBeVisible()
+    await expect(frontCoverLogo).toHaveAttribute('src', /\/api\/images\/set\/sv3_en\/logo/)
 
     // Zero backend database mutations or file uploads
     expect(harness.dbWrites).toEqual([])
+    expect(harness.pageErrors).toEqual([])
+  })
+
+  test('Admin Binder Planner saves Front Cover Artwork & Collection Logo automatically on Save & Done and updates the live front cover', async ({ page }) => {
+    const harness = await installSampleApp(page, { role: 'admin' })
+    let savedPlanner = {
+      id: 'bp_admin_1',
+      name: 'Favorite Cards Planner',
+      size_id: '3x3',
+      cols: 3,
+      rows: 3,
+      pages: 12,
+      size_locked: true,
+      outer_color: '#1e293b',
+      inside_color: '#0f172a',
+      cover_artwork_id: null,
+      cover_zoom: 1,
+      cover_offset_x: 0,
+      cover_offset_y: 0,
+      cover_logo_set_id: null,
+      cover_logo_url: null,
+      cover_logo_size: 55,
+      cover_logo_x: 0,
+      cover_logo_y: 0,
+      show_cover_title: true,
+      linked_sources: [{ kind: 'binder', id: '1' }],
+      placements: [],
+    }
+    const updatePayloads = []
+
+    await page.route('**/api/binder-planner/by-source**', route => route.fulfill({
+      json: {
+        planner: savedPlanner,
+        cards: [],
+        sizes: [{ id: '3x3', name: '9-Pocket (3×3)', cols: 3, rows: 3, pages: 12, capacity: 108, builtin: true }],
+        read_only: false,
+      },
+    }))
+    await page.route('**/api/binder-planner/planners/bp_admin_1', async route => {
+      if (route.request().method() === 'PUT') {
+        const body = route.request().postDataJSON()
+        updatePayloads.push(body)
+        savedPlanner = { ...savedPlanner, ...body }
+        return route.fulfill({
+          json: {
+            planner: savedPlanner,
+            cards: [],
+            sizes: [{ id: '3x3', name: '9-Pocket (3×3)', cols: 3, rows: 3, pages: 12, capacity: 108, builtin: true }],
+            read_only: false,
+          },
+        })
+      }
+      return route.fallback()
+    })
+    await page.route('**/api/binder-planner/sources**', route => route.fulfill({ json: { collections: [], binders: [], pokedex: [] } }))
+
+    await page.goto('/binders/1')
+    await page.getByRole('tab', { name: /Binder Planner/i }).click()
+    const main = page.locator('main')
+    await expect(main.getByRole('button', { name: /Settings/i }).first()).toBeVisible()
+
+    // Open Settings, select a Collection Logo in Front Cover Artwork & Collection Logo, and click "Save & Done"
+    await main.getByRole('button', { name: /Settings/i }).first().click()
+    const settingsDialog = page.getByRole('dialog', { name: /Binder Planner Settings/i })
+    await expect(settingsDialog).toBeVisible()
+    await settingsDialog.getByRole('button', { name: /Collection Logo/i }).click()
+    await settingsDialog.getByRole('option', { name: /Obsidian Flames/i }).click()
+    await settingsDialog.getByRole('button', { name: 'Save & Done', exact: true }).click()
+    await expect(settingsDialog).toBeHidden()
+
+    expect(updatePayloads.length).toBeGreaterThanOrEqual(1)
+    expect(updatePayloads.at(-1).cover_logo_url).toBe('/api/images/set/sv3_en/logo')
+
+    // Ensure front cover shows the saved Collection Logo
+    const coverBtn = page.getByRole('button', { name: /Open .* front cover/i })
+    if (!(await coverBtn.isVisible().catch(() => false))) {
+      await page.getByRole('button', { name: /Previous/i }).first().click()
+    }
+    const adminCoverLogo = coverBtn.locator('img[alt="Collection logo overlay"]')
+    await expect(adminCoverLogo).toBeVisible()
+    await expect(adminCoverLogo).toHaveAttribute('src', /\/api\/images\/set\/sv3_en\/logo/)
     expect(harness.pageErrors).toEqual([])
   })
 })

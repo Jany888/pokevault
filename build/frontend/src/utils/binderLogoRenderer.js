@@ -2324,6 +2324,9 @@ export async function applyLogoToPublicBinderCover(config, { includeSurfaceBackg
     planner: {
       ...state.planner,
       cover_artwork_id: newArtwork.id,
+      cover_zoom: 1,
+      cover_offset_x: 0,
+      cover_offset_y: 0,
       show_cover_title: false,
     },
   }

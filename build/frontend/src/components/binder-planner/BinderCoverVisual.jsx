@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 /**
  * Deterministic front-cover artwork + Official Collection Logo + optional title
@@ -28,6 +28,17 @@ export default function BinderCoverVisual({
   const logoX = Math.max(-50, Math.min(50, Number(planner?.cover_logo_x ?? 0)))
   const logoY = Math.max(-50, Math.min(50, Number(planner?.cover_logo_y ?? 0)))
 
+  useEffect(() => {
+    setImgRatio(null)
+  }, [coverUrl])
+
+  const measureImage = el => {
+    if (el && el.complete && el.naturalWidth > 0 && el.naturalHeight > 0) {
+      const next = el.naturalWidth / el.naturalHeight
+      setImgRatio(prev => (prev != null && Math.abs(prev - next) < 0.001 ? prev : next))
+    }
+  }
+
   const hasCoverVisual = Boolean(coverUrl || logoUrl)
   const showTitle = !hasCoverVisual || planner?.show_cover_title !== false
 
@@ -39,15 +50,12 @@ export default function BinderCoverVisual({
     <>
       {coverUrl && (
         <img
+          key={coverUrl}
+          ref={measureImage}
           src={coverUrl}
           alt={`${planner?.name || 'Binder'} front cover`}
           draggable={false}
-          onLoad={event => {
-            const el = event.currentTarget
-            if (el.naturalWidth > 0 && el.naturalHeight > 0) {
-              setImgRatio(el.naturalWidth / el.naturalHeight)
-            }
-          }}
+          onLoad={event => measureImage(event.currentTarget)}
           className={`pointer-events-none absolute max-w-none select-none ${
             interactiveTarget === 'artwork' ? 'ring-1 ring-white/30' : ''
           }`}

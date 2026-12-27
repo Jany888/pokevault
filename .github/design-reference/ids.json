@@ -1,5 +1,5 @@
 {
-  "next": 10373,
+  "next": 10392,
   "entries": [
     {
       "id": "EL-000001",
@@ -42616,7 +42616,7 @@
     {
       "id": "EL-007103",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|section|aria-label:Binder Planner workspace",
-      "fingerprint": "1f0001dd19d2ea9fc9a20c03740866a74615e5e3f6af1f41130c72e79777c754",
+      "fingerprint": "caadaeb5e21c5efa8ad345ded5d4308a8b4d94b6b051690bcc4c084e36047945",
       "active": true
     },
     {
@@ -42796,19 +42796,19 @@
     {
       "id": "EL-007133",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "15b2b315e3c53b9af75105a4a98535b0bcf3094a51c17d282e4978a3fddf1a07",
+      "fingerprint": "e398424016e1e874db360712ee6e5a69c054457d104d94dc6485fe5fac7981ee",
       "active": true
     },
     {
       "id": "EL-007134",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
-      "fingerprint": "8fceeaa6ed31843e67e35c92770fac7f556689f9311b34914f448a765bd8211a",
+      "fingerprint": "8630e6bd7a6536afc8ba188425c943564d0a65a847220df25f0999a00ac0dc9c",
       "active": true
     },
     {
       "id": "EL-007135",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|BinderFlipBook|BinderFlipBook",
-      "fingerprint": "41a2acb412b94f18d53a42b2fe21a4f21d52ae149dc59433eea1e643d0d73ffd",
+      "fingerprint": "41191d11384716b2f9a9c88b905e9715ed572868e06a518d9851c203336edaf9",
       "active": true
     },
     {
@@ -43247,7 +43247,7 @@
       "id": "EL-007208",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Delete binder planner Done",
       "fingerprint": "2d04ac2695aa67530b035309186a8910bfd35912117ef29f0e0cca06c13ba8b1",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007209",
@@ -43265,7 +43265,7 @@
       "id": "EL-007211",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Done",
       "fingerprint": "eec22958d65093d76b3c2c2b53d036237b1a9daa2731314e7be426afdc1b7144",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007212",
@@ -43835,13 +43835,13 @@
       "id": "EL-007306",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Save appearance",
       "fingerprint": "9af14dab23e1c7522b692083f77357cdecfc4a9a3428131d58e661491c83f60f",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007307",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|Save appearance",
       "fingerprint": "0232ee92f21008442f300db5709fd255eb041fe198313ec0bbe87d3e86fb74c8",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-007308",
@@ -52864,7 +52864,7 @@
     {
       "id": "EL-008811",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|BinderFlatSpread|BinderFlatSpread",
-      "fingerprint": "f4bc2b5ddb2005263ff8f6212eed13de065f835cd877c6f7d2fc973cc69f2923",
+      "fingerprint": "5b418e52a0a2aad68d0ccb84a91bd49f72f2fb065de7a659ab48ae74eef0a235",
       "active": true
     },
     {
@@ -60430,7 +60430,7 @@
     {
       "id": "EL-010072",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|data-testid:binder-cover-studio",
-      "fingerprint": "2ce8689060d3814bf914e2d576223817be4aaba33ec766ed4523de73b8a79e7c",
+      "fingerprint": "14fcf5b978d4792ff2d1a56769dde49d3ee59d7e839a4ec2c2cf3829b37016d3",
       "active": true
     },
     {
@@ -61090,13 +61090,13 @@
     {
       "id": "EL-010182",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|data-testid:binder-cover-pdf-panel",
-      "fingerprint": "1a7d09b093206d953ed6dae644d97974e698561d4e8c7c1336d88c6cce68643a",
+      "fingerprint": "0878da7720ffe60e8bb3afb0bb081d1a866596cafcacc1c967c7a0c836e55e71",
       "active": true
     },
     {
       "id": "EL-010183",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Export Front Cover PDF (Painting / Tracing Reference) Print at 100% scale to use as a full",
-      "fingerprint": "af9ae0a8f1de544eebc2826e86dcf0415a9770df4c8d0b1f3d1cb504db491f30",
+      "fingerprint": "8a350f6d9ac5b5b07409ea06e7786cb2a839f44e9852a4d47fb83b971af97138",
       "active": true
     },
     {
@@ -61121,13 +61121,13 @@
       "id": "EL-010187",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|span|page",
       "fingerprint": "ad7e99201f326c35a83a92ae3dd1112da00f595f21c719e0c26bb13858f50978",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010188",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Painting template style Print scale",
       "fingerprint": "4f4ce67bbd282285541cca282723803fbd14e0a5e705e4f5f74a10f1aa772949",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010189",
@@ -61235,7 +61235,7 @@
       "id": "EL-010206",
       "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Dashed cut & alignment border",
       "fingerprint": "9e587823638a1d14749388ae85973dd613e2ec787bc2aebe1f0176b5ea76ec05",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010207",
@@ -61270,7 +61270,7 @@
     {
       "id": "EL-010212",
       "identity": "components/binder-planner/BinderCoverVisual.jsx|BinderCoverVisual|img|img",
-      "fingerprint": "fec8177bda23e266e3f1f05cfe637d3844ed8d2e70e03b4895a3cc34caad5554",
+      "fingerprint": "70e79ec116fb9b833c6aba7ced03ada3af2373ccf5d302fded0d09fb888509ef",
       "active": true
     },
     {
@@ -61325,19 +61325,19 @@
       "id": "EL-010221",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Save appearance Binder Size Size is locke",
       "fingerprint": "674a740b1df73aa0a05b14deeb532a0da999dba6884ee4ab446c70531c1703c5",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010222",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Save appearance Binder Size Size is locke",
       "fingerprint": "62ae536c3a5f5603435d5ee0c706a4dfc486b238afd7400f6b9f48379a54b944",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010223",
       "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Save appearance",
       "fingerprint": "102e8552785fb21e0a40ac55f010d403f18bc5b29e061aac2b59fd4d8c157361",
-      "active": true
+      "active": false
     },
     {
       "id": "EL-010224",
@@ -62231,6 +62231,120 @@
       "id": "EL-010372",
       "identity": "components/checklists/CollectionsOverview.jsx|CollectionsOverview|span|Collapse all",
       "fingerprint": "6dd3ff63f9f41fc0993bbd1712fc2160e05cdb107bdf8dc75b11d77422567556",
+      "active": true
+    },
+    {
+      "id": "EL-010373",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|span|data-testid:binder-cover-pdf-summary",
+      "fingerprint": "c24c11c9620ecf4e1c1bfe564b24ee047f91c836cfb01ce311adf465b4c9f51f",
+      "active": true
+    },
+    {
+      "id": "EL-010374",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Painting template style Print scale Page orientation",
+      "fingerprint": "9e51c7b40698cd7784fdcacdaa6a2ce6270ff0e3b21f42ba9e988a61aa46fe80",
+      "active": true
+    },
+    {
+      "id": "EL-010375",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Page orientation",
+      "fingerprint": "02a921d06d9f70b095c8d72c4f9fd1483b894997b30b818e33d1b41cc175a131",
+      "active": true
+    },
+    {
+      "id": "EL-010376",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|span|Page orientation",
+      "fingerprint": "638d5a4e570d7f905b3cbec60f01a57522c9260d2f976095f297a7b8e5b986dd",
+      "active": true
+    },
+    {
+      "id": "EL-010377",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|div",
+      "fingerprint": "009f5b27d5b6ee8c25afcd2765fd483bbeb9d3158f50b63d816fae0bbc0584e6",
+      "active": true
+    },
+    {
+      "id": "EL-010378",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|module|button|button",
+      "fingerprint": "c12342549b66acf849b6e1e7ba22829dd96f3707ea7cd3dd590b9e8494454fb7",
+      "active": true
+    },
+    {
+      "id": "EL-010379",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Dashed cut & alignment border 5 mm tape overlap & alignment marks",
+      "fingerprint": "9310dbda9c381a74d5d69a8312a0457b4fe5a23772ad593768086f3c190bcba0",
+      "active": true
+    },
+    {
+      "id": "EL-010380",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|div|Dashed cut & alignment border 5 mm tape overlap & alignment marks",
+      "fingerprint": "85bf32525a5fe1b4847dc23839832da3669d20f3b18706006433199cf95c3260",
+      "active": true
+    },
+    {
+      "id": "EL-010381",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|label|5 mm tape overlap & alignment marks",
+      "fingerprint": "8f28fab112c601fb6f02124498f4636cc5dc62fdff89ff919f7acfa5f37146ab",
+      "active": true
+    },
+    {
+      "id": "EL-010382",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|Checkbox|Checkbox",
+      "fingerprint": "632c10d2132e70bc89c56e3a32ee817d489d3ab21ba8c093fc4e7d6d80902261",
+      "active": true
+    },
+    {
+      "id": "EL-010383",
+      "identity": "components/binder-planner/BinderCoverStudio.jsx|BinderCoverStudio|span|5 mm tape overlap & alignment marks",
+      "fingerprint": "0c247aa877716b9450c4c51406c9145f7f7817b13663d435319a622e024f6ac2",
+      "active": true
+    },
+    {
+      "id": "EL-010384",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|Modal|Binder title Outer cover color Inside page color Binder Size Size is locked to protect pla",
+      "fingerprint": "d9466b06c778cd7267ebf2adf36d38fea94727581982102e1f2e7b194c68a3b4",
+      "active": true
+    },
+    {
+      "id": "EL-010385",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color Binder Size Size is locked to protect pla",
+      "fingerprint": "f51c8a5af6eb715af719bb1a162a2eb7ecabc1b9c0a7b019076d1c626cb6e3c5",
+      "active": true
+    },
+    {
+      "id": "EL-010386",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Binder title Outer cover color Inside page color",
+      "fingerprint": "3b0b324f36a56b4c094b4a5840dfab036216b3d08ebf11ec6309bd4c0c6ad8b6",
+      "active": true
+    },
+    {
+      "id": "EL-010387",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|div",
+      "fingerprint": "de06036abe705842f89f9c837763bb82d4cfafa0b6374211c544389cdafd5c46",
+      "active": true
+    },
+    {
+      "id": "EL-010388",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|button",
+      "fingerprint": "396e214b5fdadaf884c47dffc3abd9b0e37bdfa199d968660659b4f9079affe9",
+      "active": true
+    },
+    {
+      "id": "EL-010389",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|span|Unsaved front cover changes (also saved on Done)",
+      "fingerprint": "ffac4d83e9692aa5f5a8d791b95bb9d600caeeb98f4b8f45d00c1bfe894b6f8a",
+      "active": true
+    },
+    {
+      "id": "EL-010390",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|div|Delete binder planner",
+      "fingerprint": "9a9283a3cf3b8d84df29ae41f53ca9ffd897be92d51aa9869c8be1545a105864",
+      "active": true
+    },
+    {
+      "id": "EL-010391",
+      "identity": "components/binder-planner/BinderPlannerView.jsx|BinderPlannerView|button|button",
+      "fingerprint": "a19b613c05ef919fd81034b3060667eaf7a3150bf32dd019b71c91ea64a5a1a4",
       "active": true
     }
   ]

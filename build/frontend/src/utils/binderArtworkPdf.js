@@ -208,12 +208,12 @@ export function getDefaultCoverPhysicalSizeMm(cols = 3, rows = 3) {
   }
 }
 
-export function planCoverPdfTiles(coverWidthMm, coverHeightMm, paper = 'a4', scaleMode = 'fit') {
-  const spec = COVER_PAPER_MM[paper] || COVER_PAPER_MM.a4
-  const printableW = spec.widthMm - COVER_PRINT_MARGIN_MM * 2
-  const printableH = spec.heightMm - COVER_PRINT_MARGIN_MM * 2 - 8 // Reserve footer note strip
-  const wMm = Math.max(80, Math.min(600, Number(coverWidthMm) || 240))
-  const hMm = Math.max(80, Math.min(600, Number(coverHeightMm) || 305))
+function buildOrientedCoverPlan(wMm, hMm, spec, orientation, scaleMode, overlapMm) {
+  const isLandscape = orientation === 'landscape'
+  const pageWidthMm = isLandscape ? spec.heightMm : spec.widthMm
+  const pageHeightMm = isLandscape ? spec.widthMm : spec.heightMm
+  const printableW = pageWidthMm - COVER_PRINT_MARGIN_MM * 2
+  const printableH = pageHeightMm - COVER_PRINT_MARGIN_MM * 2 - 8 // Reserve footer note strip
 
   if (scaleMode === 'fit' || (wMm <= printableW + 0.1 && hMm <= printableH + 0.1)) {
     const scale = Math.min(1, printableW / wMm, printableH / hMm)
@@ -221,9 +221,14 @@ export function planCoverPdfTiles(coverWidthMm, coverHeightMm, paper = 'a4', sca
     const drawH = Number((hMm * scale).toFixed(2))
     return {
       paper: spec,
+      orientation,
+      pageWidthMm,
+      pageHeightMm,
       coverWidthMm: wMm,
       coverHeightMm: hMm,
       scaleMode: scale < 0.999 ? 'fit' : 'actual',
+      fitScale: scale,
+      overlapMm: 0,
       cols: 1,
       rows: 1,
       pages: [
@@ -234,47 +239,102 @@ export function planCoverPdfTiles(coverWidthMm, coverHeightMm, paper = 'a4', sca
           srcYFrac: 0,
           srcWFrac: 1,
           srcHFrac: 1,
-          drawXMm: Number(((spec.widthMm - drawW) / 2).toFixed(2)),
-          drawYMm: Number(((spec.heightMm - drawH) / 2 - 2).toFixed(2)),
+          drawXMm: Number(((pageWidthMm - drawW) / 2).toFixed(2)),
+          drawYMm: Number(((pageHeightMm - drawH) / 2 - 2).toFixed(2)),
           drawWMm: drawW,
           drawHMm: drawH,
+          overlapTopMm: 0,
+          overlapBottomMm: 0,
+          overlapLeftMm: 0,
+          overlapRightMm: 0,
         },
       ],
     }
   }
 
-  const tileCols = Math.ceil(wMm / printableW)
-  const tileRows = Math.ceil(hMm / printableH)
+  const ov = Math.max(0, Math.min(20, Number(overlapMm) || 0))
+  const tileCols = wMm <= printableW + 0.1 ? 1 : Math.max(2, Math.ceil((wMm - ov) / Math.max(20, printableW - ov)))
+  const tileRows = hMm <= printableH + 0.1 ? 1 : Math.max(2, Math.ceil((hMm - ov) / Math.max(20, printableH - ov)))
+
+  const ovX = tileCols > 1 ? ov : 0
+  const ovY = tileRows > 1 ? ov : 0
+  const sliceWMm = (wMm + (tileCols - 1) * ovX) / tileCols
+  const sliceHMm = (hMm + (tileRows - 1) * ovY) / tileRows
+  const strideX = sliceWMm - ovX
+  const strideY = sliceHMm - ovY
+
   const pages = []
   for (let r = 0; r < tileRows; r++) {
-    const yStartMm = r * printableH
-    const sliceHMm = Math.min(printableH, hMm - yStartMm)
+    const yStartMm = r * strideY
+    const yEndMm = r === tileRows - 1 ? hMm : yStartMm + sliceHMm
+    const actualSliceHMm = yEndMm - yStartMm
     for (let c = 0; c < tileCols; c++) {
-      const xStartMm = c * printableW
-      const sliceWMm = Math.min(printableW, wMm - xStartMm)
+      const xStartMm = c * strideX
+      const xEndMm = c === tileCols - 1 ? wMm : xStartMm + sliceWMm
+      const actualSliceWMm = xEndMm - xStartMm
       pages.push({
         row: r,
         col: c,
         srcXFrac: xStartMm / wMm,
         srcYFrac: yStartMm / hMm,
-        srcWFrac: sliceWMm / wMm,
-        srcHFrac: sliceHMm / hMm,
-        drawXMm: Number(((spec.widthMm - sliceWMm) / 2).toFixed(2)),
-        drawYMm: Number(((spec.heightMm - sliceHMm) / 2 - 2).toFixed(2)),
-        drawWMm: Number(sliceWMm.toFixed(2)),
-        drawHMm: Number(sliceHMm.toFixed(2)),
+        srcWFrac: actualSliceWMm / wMm,
+        srcHFrac: actualSliceHMm / hMm,
+        drawXMm: Number(((pageWidthMm - actualSliceWMm) / 2).toFixed(2)),
+        drawYMm: Number(((pageHeightMm - actualSliceHMm) / 2 - 2).toFixed(2)),
+        drawWMm: Number(actualSliceWMm.toFixed(2)),
+        drawHMm: Number(actualSliceHMm.toFixed(2)),
+        overlapTopMm: r > 0 ? ovY : 0,
+        overlapBottomMm: r < tileRows - 1 ? ovY : 0,
+        overlapLeftMm: c > 0 ? ovX : 0,
+        overlapRightMm: c < tileCols - 1 ? ovX : 0,
       })
     }
   }
   return {
     paper: spec,
+    orientation,
+    pageWidthMm,
+    pageHeightMm,
     coverWidthMm: wMm,
     coverHeightMm: hMm,
     scaleMode: 'actual',
+    fitScale: 1,
+    overlapMm: (tileCols > 1 || tileRows > 1) ? ov : 0,
     cols: tileCols,
     rows: tileRows,
     pages,
   }
+}
+
+export function planCoverPdfTiles(coverWidthMm, coverHeightMm, paper = 'a4', scaleMode = 'fit', options = {}) {
+  const spec = COVER_PAPER_MM[paper] || COVER_PAPER_MM.a4
+  const wMm = Math.max(80, Math.min(600, Number(coverWidthMm) || 240))
+  const hMm = Math.max(80, Math.min(600, Number(coverHeightMm) || 305))
+  const requestedOrientation = ['auto', 'portrait', 'landscape'].includes(options?.orientation) ? options.orientation : 'auto'
+  const overlapMm = options?.overlapMm ?? 0
+
+  if (requestedOrientation === 'portrait' || requestedOrientation === 'landscape') {
+    return buildOrientedCoverPlan(wMm, hMm, spec, requestedOrientation, scaleMode, overlapMm)
+  }
+
+  const portraitPlan = buildOrientedCoverPlan(wMm, hMm, spec, 'portrait', scaleMode, overlapMm)
+  const landscapePlan = buildOrientedCoverPlan(wMm, hMm, spec, 'landscape', scaleMode, overlapMm)
+
+  if (scaleMode === 'fit') {
+    // Match cover aspect ratio / maximize printed size on 1 page (ties stay portrait)
+    return landscapePlan.fitScale > portraitPlan.fitScale + 0.001 ? landscapePlan : portraitPlan
+  }
+
+  // 1:1 Actual Size: pick fewest pages, then fewest seams, then match cover aspect ratio
+  if (landscapePlan.pages.length !== portraitPlan.pages.length) {
+    return landscapePlan.pages.length < portraitPlan.pages.length ? landscapePlan : portraitPlan
+  }
+  const landscapeSeams = (landscapePlan.cols - 1) + (landscapePlan.rows - 1)
+  const portraitSeams = (portraitPlan.cols - 1) + (portraitPlan.rows - 1)
+  if (landscapeSeams !== portraitSeams) {
+    return landscapeSeams < portraitSeams ? landscapePlan : portraitPlan
+  }
+  return wMm > hMm ? landscapePlan : portraitPlan
 }
 
 function applySobelOutlineFilter(ctx, width, height) {
@@ -392,10 +452,17 @@ export function coverPdfFilename(binderName = 'binder-cover', paintStyle = 'colo
   return `${slug}${suffix}.pdf`
 }
 
+function drawAlignmentCrosshair(pdf, cx, cy, arm = 2) {
+  pdf.line(cx - arm, cy, cx + arm, cy)
+  pdf.line(cx, cy - arm, cx, cy + arm)
+}
+
 export async function downloadBinderCoverPdf({
   planner,
   paper = 'a4',
   scaleMode = 'fit',
+  orientation = 'auto',
+  overlapMm = 0,
   coverWidthMm,
   coverHeightMm,
   paintStyle = 'color',
@@ -412,6 +479,7 @@ export async function downloadBinderCoverPdf({
     coverHeightMm ?? defaults.heightMm,
     paper,
     scaleMode,
+    { orientation, overlapMm },
   )
 
   const coverUrl = planner.cover_artwork_id
@@ -443,7 +511,7 @@ export async function downloadBinderCoverPdf({
   const { jsPDF } = await import('jspdf')
   signal?.throwIfAborted()
 
-  const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: plan.paper.format, compress: true })
+  const pdf = new jsPDF({ orientation: plan.orientation, unit: 'mm', format: plan.paper.format, compress: true })
   pdf.setProperties({
     title: `${planner.name || 'Binder'} Front Cover`,
     subject: 'PokeVault Binder Cover Painting Template — print at 100% / Actual Size',
@@ -454,7 +522,7 @@ export async function downloadBinderCoverPdf({
   const sliceCtx = sliceCanvas.getContext('2d')
 
   plan.pages.forEach((tile, idx) => {
-    if (idx > 0) pdf.addPage()
+    if (idx > 0) pdf.addPage(plan.paper.format, plan.orientation)
     const sx = Math.round(tile.srcXFrac * renderW)
     const sy = Math.round(tile.srcYFrac * renderH)
     const sw = Math.max(1, Math.round(tile.srcWFrac * renderW))
@@ -473,22 +541,71 @@ export async function downloadBinderCoverPdf({
       pdf.setLineWidth(0.25)
       pdf.setLineDashPattern?.([2.4, 1.8], 0)
       pdf.rect(tile.drawXMm, tile.drawYMm, tile.drawWMm, tile.drawHMm)
+
+      // Draw seam alignment guides & crosshairs for any shared overlap edges
+      const hasOverlap = tile.overlapTopMm > 0 || tile.overlapBottomMm > 0 || tile.overlapLeftMm > 0 || tile.overlapRightMm > 0
+      if (hasOverlap) {
+        pdf.setDrawColor(210, 75, 75)
+        pdf.setLineWidth(0.2)
+        pdf.setLineDashPattern?.([1.2, 1.2], 0)
+        if (tile.overlapBottomMm > 0) {
+          const seamY = tile.drawYMm + tile.drawHMm - tile.overlapBottomMm
+          pdf.line(tile.drawXMm, seamY, tile.drawXMm + tile.drawWMm, seamY)
+          pdf.setLineDashPattern?.([], 0)
+          drawAlignmentCrosshair(pdf, tile.drawXMm - 3.5, seamY)
+          drawAlignmentCrosshair(pdf, tile.drawXMm + tile.drawWMm + 3.5, seamY)
+          pdf.setLineDashPattern?.([1.2, 1.2], 0)
+        }
+        if (tile.overlapTopMm > 0) {
+          const seamY = tile.drawYMm + tile.overlapTopMm
+          pdf.line(tile.drawXMm, seamY, tile.drawXMm + tile.drawWMm, seamY)
+          pdf.setLineDashPattern?.([], 0)
+          drawAlignmentCrosshair(pdf, tile.drawXMm - 3.5, seamY)
+          drawAlignmentCrosshair(pdf, tile.drawXMm + tile.drawWMm + 3.5, seamY)
+          pdf.setLineDashPattern?.([1.2, 1.2], 0)
+        }
+        if (tile.overlapRightMm > 0) {
+          const seamX = tile.drawXMm + tile.drawWMm - tile.overlapRightMm
+          pdf.line(seamX, tile.drawYMm, seamX, tile.drawYMm + tile.drawHMm)
+          pdf.setLineDashPattern?.([], 0)
+          drawAlignmentCrosshair(pdf, seamX, tile.drawYMm - 3.5)
+          drawAlignmentCrosshair(pdf, seamX, tile.drawYMm + tile.drawHMm + 3.5)
+          pdf.setLineDashPattern?.([1.2, 1.2], 0)
+        }
+        if (tile.overlapLeftMm > 0) {
+          const seamX = tile.drawXMm + tile.overlapLeftMm
+          pdf.line(seamX, tile.drawYMm, seamX, tile.drawYMm + tile.drawHMm)
+          pdf.setLineDashPattern?.([], 0)
+          drawAlignmentCrosshair(pdf, seamX, tile.drawYMm - 3.5)
+          drawAlignmentCrosshair(pdf, seamX, tile.drawYMm + tile.drawHMm + 3.5)
+        }
+      }
       pdf.setLineDashPattern?.([], 0)
     }
 
     pdf.setFontSize(7.5)
     pdf.setTextColor(100, 110, 125)
+    const orientationLabel = plan.orientation === 'landscape' ? 'Landscape' : 'Portrait'
     const tileTag = plan.pages.length > 1 ? ` · Tile Row ${tile.row + 1}/${plan.rows}, Col ${tile.col + 1}/${plan.cols}` : ''
+    const overlapTag = plan.overlapMm > 0 ? ` · ${plan.overlapMm} mm overlap` : ''
     const modeTag = plan.scaleMode === 'actual' ? '1:1 Actual Size' : 'Fit to Page'
     pdf.text(
-      `PokeVault Binder Cover · ${plan.coverWidthMm} × ${plan.coverHeightMm} mm (${modeTag}${tileTag}) · Print at 100% scale`,
-      plan.paper.widthMm / 2,
-      plan.paper.heightMm - 5,
+      `PokeVault Binder Cover · ${plan.coverWidthMm} × ${plan.coverHeightMm} mm (${modeTag} · ${orientationLabel}${tileTag}${overlapTag}) · Print at 100% scale`,
+      plan.pageWidthMm / 2,
+      plan.pageHeightMm - 5,
       { align: 'center' },
     )
   })
 
   signal?.throwIfAborted()
   pdf.save(coverPdfFilename(planner.name, paintStyle))
-  return { pages: plan.pages.length, widthMm: plan.coverWidthMm, heightMm: plan.coverHeightMm }
+  return {
+    pages: plan.pages.length,
+    cols: plan.cols,
+    rows: plan.rows,
+    orientation: plan.orientation,
+    overlapMm: plan.overlapMm,
+    widthMm: plan.coverWidthMm,
+    heightMm: plan.coverHeightMm,
+  }
 }

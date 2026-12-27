@@ -485,15 +485,35 @@ export async function downloadBinderSpreadPng({
   const drawCover = async (x, y, isFront) => {
     if (isFront) {
       const coverUrl = planner.cover_artwork_id ? resolveArtworkUrl?.(planner.cover_artwork_id) : null
-      const coverCanvas = await renderBinderCoverCanvas({
+      const logoUrl = planner.cover_logo_url || null
+      const [coverImage, logoImage] = await Promise.all([
+        coverUrl ? loadImageElement(coverUrl).catch(() => null) : Promise.resolve(null),
+        logoUrl ? loadImageElement(logoUrl).catch(() => null) : Promise.resolve(null),
+      ])
+      const coverCanvas = renderBinderCoverCanvas({
         planner,
-        coverArtworkUrl: coverUrl,
+        coverImage,
+        logoImage,
         widthPx: pageW,
         heightPx: pageH,
-        style: 'color',
-        includeTitle: planner.show_cover_title !== false,
+        paintStyle: 'color',
       })
       ctx.drawImage(coverCanvas, x, y, pageW, pageH)
+      const hasVisual = Boolean(coverImage || logoImage)
+      if (!hasVisual || planner.show_cover_title !== false) {
+        if (hasVisual) {
+          ctx.fillStyle = 'rgba(0,0,0,0.52)'
+          ctx.fillRect(x + 32, y + pageH / 2 - 54, pageW - 64, 108)
+        }
+        ctx.fillStyle = '#ffffff'
+        ctx.textAlign = 'center'
+        ctx.font = 'bold 28px system-ui, sans-serif'
+        ctx.fillText(planner.name || 'My Binder', x + pageW / 2, y + pageH / 2)
+        ctx.fillStyle = 'rgba(255,255,255,0.75)'
+        ctx.font = '14px system-ui, sans-serif'
+        ctx.fillText(`${cols}×${rows} · ${cols * rows * pages} Pockets`, x + pageW / 2, y + pageH / 2 + 28)
+        ctx.textAlign = 'left'
+      }
       return
     }
     ctx.fillStyle = planner.outer_color || '#1e293b'
